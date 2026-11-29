@@ -33,6 +33,7 @@ from dupeguru.qt.util import move_to_screen_center, create_actions
 
 from dupeguru.qt import platform
 from dupeguru.qt.directories_model import DirectoriesModel, DirectoriesDelegate, DirectoriesView
+from dupeguru.qt.folder_picker import pick_folders, resolve_folder_shortcut
 
 tr = trget("ui")
 
@@ -290,20 +291,26 @@ class DirectoriesDialog(QMainWindow):
     def addFolderTriggered(self):
         no_native = not self.app.prefs.use_native_dialogs
         title = tr("Select a folder to add to the scanning list")
-        file_dialog = QFileDialog(self, title, self.lastAddedFolder)
-        file_dialog.setFileMode(QFileDialog.FileMode.Directory)
-        file_dialog.setOption(QFileDialog.Option.DontUseNativeDialog, no_native)
-        if no_native:
-            file_view = file_dialog.findChild(QListView, "listView")
-            if file_view:
-                file_view.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
-            f_tree_view = file_dialog.findChild(QTreeView)
-            if f_tree_view:
-                f_tree_view.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
-        if not file_dialog.exec():
+        # Qt's native folder dialog takes a single folder; Windows' own takes several
+        paths = None if no_native else pick_folders(int(self.winId()), title, self.lastAddedFolder or "")
+        if paths is None:
+            file_dialog = QFileDialog(self, title, self.lastAddedFolder)
+            file_dialog.setFileMode(QFileDialog.FileMode.Directory)
+            file_dialog.setOption(QFileDialog.Option.DontUseNativeDialog, no_native)
+            if no_native:
+                file_view = file_dialog.findChild(QListView, "listView")
+                if file_view:
+                    file_view.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
+                f_tree_view = file_dialog.findChild(QTreeView)
+                if f_tree_view:
+                    f_tree_view.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
+            if not file_dialog.exec():
+                return
+            paths = file_dialog.selectedFiles()
+        if not paths:
             return
 
-        paths = file_dialog.selectedFiles()
+        paths = [resolve_folder_shortcut(path) for path in paths]
         self.lastAddedFolder = paths[-1]
         [self.app.model.add_directory(path) for path in paths]
         [self.recentFolders.insertItem(path) for path in paths]

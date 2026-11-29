@@ -19,6 +19,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtGui import QBrush, QColor
 
 from dupeguru.hscommon.trans import trget
+from dupeguru.qt.folder_picker import resolve_folder_shortcut
 from dupeguru.qt.tree_model import RefNode, TreeModel
 
 tr = trget("ui")
@@ -133,7 +134,7 @@ class DirectoriesModel(TreeModel):
             return False
         data = bytes(mime_data.data(self.MIME_TYPE_FORMAT)).decode("ascii")
         urls = data.split("\r\n")
-        paths = [QUrl(url).toLocalFile() for url in urls if url]
+        paths = [resolve_folder_shortcut(QUrl(url).toLocalFile()) for url in urls if url]
         for path in paths:
             self.model.add_directory(path)
         self.foldersAdded.emit(paths)
