@@ -79,6 +79,10 @@ choose Reference. Albums stays Normal and the artists' deeper subfolders inherit
 If a parent and its child are both selected, both receive the chosen state. Changing a parent's
 state still resets its descendants' overrides according to the usual inheritance rules.
 
+Reference folders are shown in blue and excluded ones in red. A normal folder with a subfolder set
+to **Reference** or **Excluded** somewhere below it is shown in orange, so that a state set deep in
+a collapsed folder doesn't go unnoticed. Folders excluded by the exclude list don't count.
+
 Scan
 ----
 
