@@ -17,6 +17,7 @@ from dupeguru.core.util import executable_folder
 from dupeguru.hscommon.util import first
 from dupeguru.hscommon.plat import ISWINDOWS
 
+from dupeguru.qt import shortcuts
 from PyQt6.QtCore import QStandardPaths, QSettings
 from PyQt6.QtGui import QPixmap, QIcon, QGuiApplication, QAction
 from PyQt6.QtWidgets import QSpacerItem, QSizePolicy, QHBoxLayout, QWidget
@@ -74,6 +75,8 @@ def create_actions(actions, target):
         action = QAction(target)
         if icon:
             action.setIcon(QIcon(QPixmap(":/" + icon)))  # TODO stop using qrc file path
+        # The user may have chosen another shortcut, or none, in the Keyboard Shortcuts dialog
+        shortcut = shortcuts.register(name, desc, shortcut, action)
         if shortcut:
             action.setShortcut(shortcut)
         action.setText(desc)

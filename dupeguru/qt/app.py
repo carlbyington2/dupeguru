@@ -40,6 +40,8 @@ from dupeguru.qt.me.preferences_dialog import PreferencesDialog as PreferencesDi
 from dupeguru.qt.pe.preferences_dialog import PreferencesDialog as PreferencesDialogPicture
 from dupeguru.qt.pe.photo import File as PlatSpecificPhoto
 from dupeguru.qt.tabbed_window import TabBarWindow, TabWindow
+from dupeguru.qt import shortcuts
+from dupeguru.qt.shortcuts_dialog import ShortcutsDialog
 
 tr = trget("ui")
 
@@ -52,6 +54,8 @@ class DupeGuru(QObject):
         super().__init__(**kwargs)
         self.prefs = Preferences()
         self.prefs.load()
+        # Before any action is made, so that each gets the user's shortcut
+        shortcuts.set_overrides(self.prefs.shortcuts)
         # Enable tabs instead of separate floating windows for each dialog
         # Could be passed as an argument to this class if we wanted
         self.use_tabs = True
@@ -77,6 +81,8 @@ class DupeGuru(QObject):
             self.main_window = None
             self.directories_dialog = DirectoriesDialog(self)
             parent_window = self.directories_dialog
+        # The results window is made for the first scan; its shortcuts are listed before that
+        shortcuts.declare(ResultWindow, self)
 
         self.progress_window = ProgressWindow(parent_window, self.model.progress_window)
         self.problemDialog = ProblemDialog(parent=parent_window, model=self.model.problem_dialog)
@@ -144,6 +150,13 @@ class DupeGuru(QObject):
                 "",
                 tr("Exclusion Filters"),
                 self.excludeListTriggered,
+            ),
+            (
+                "actionKeyboardShortcuts",
+                "",
+                "",
+                tr("Keyboard Shortcuts..."),
+                self.keyboardShortcutsTriggered,
             ),
             ("actionShowHelp", "F1", "", tr("dupeGuru Help"), self.showHelpTriggered),
             ("actionAbout", "", "", tr("About dupeGuru"), self.showAboutBoxTriggered),
@@ -366,6 +379,15 @@ class DupeGuru(QObject):
     def openDebugLogTriggered(self) -> None:
         debug_log_path = op.join(self.model.appdata, "debug.log")
         desktop.open_path(debug_log_path)
+
+    def keyboardShortcutsTriggered(self):
+        parent = self.main_window if self.main_window else self.directories_dialog
+        dialog = ShortcutsDialog(parent)
+        if dialog.exec() == QDialog.Accepted:
+            shortcuts.set_overrides(dialog.chosen())
+            self.prefs.shortcuts = shortcuts.overrides()  # only those that differ from the default
+            self.prefs.save()
+        dialog.setParent(None)
 
     def preferencesTriggered(self) -> None:
         preferences_dialog = self._get_preferences_dialog_class()(

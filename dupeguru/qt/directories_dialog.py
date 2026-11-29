@@ -91,7 +91,7 @@ class DirectoriesDialog(QMainWindow):
                 tr("Scan Results"),
                 self.app.showResultsWindow,
             ),
-            ("actionAddFolder", "", "", tr("Add Folder..."), self.addFolderTriggered),
+            ("actionAddFolder", "Ctrl+Shift+F", "", tr("Add Folder..."), self.addFolderTriggered),
             ("actionLoadDirectories", "", "", tr("Load Directories..."), self.loadDirectoriesTriggered),
             ("actionSaveDirectories", "", "", tr("Save Directories..."), self.saveDirectoriesTriggered),
         ]
@@ -100,6 +100,7 @@ class DirectoriesDialog(QMainWindow):
             # Keep track of actions which should only be accessible from this window
             self.specific_actions.add(self.actionLoadDirectories)
             self.specific_actions.add(self.actionSaveDirectories)
+            self.specific_actions.add(self.actionAddFolder)
 
     def _setupMenu(self):
         if not self.app.use_tabs:
@@ -124,6 +125,8 @@ class DirectoriesDialog(QMainWindow):
         self.menuLoadRecent = QMenu(self.menuFile)
         self.menuLoadRecent.setTitle(tr("Load Recent Results"))
 
+        # In a menu, so that its shortcut works; it's also in the + button's menu
+        self.menuFile.addAction(self.actionAddFolder)
         self.menuFile.addAction(self.actionLoadResults)
         self.menuFile.addAction(self.menuLoadRecent.menuAction())
         self.menuFile.addSeparator()
@@ -140,6 +143,7 @@ class DirectoriesDialog(QMainWindow):
         self.menuView.addAction(self.app.actionExcludeList)
         self.menuView.addSeparator()
         self.menuView.addAction(self.app.actionPreferences)
+        self.menuView.addAction(self.app.actionKeyboardShortcuts)
 
         self.menuHelp.addAction(self.app.actionShowHelp)
         self.menuHelp.addAction(self.app.actionOpenDebugLog)
