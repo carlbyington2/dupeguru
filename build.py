@@ -103,7 +103,7 @@ def build_updatepot():
     print("Building columns.pot")
     loc.generate_pot(["dupeguru/core"], Path("locale", "columns.pot"), ["coltr"])
     print("Building ui.pot")
-    loc.generate_pot(["dupeguru/qt"], Path("locale", "ui.pot"), ["tr"], merge=True)
+    loc.generate_pot(["dupeguru/qt"], Path("locale", "ui.pot"), ["tr"])
 
 
 def build_mergepot():

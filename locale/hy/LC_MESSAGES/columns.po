@@ -14,7 +14,7 @@ msgstr ""
 #: dupeguru/core/gui/ignore_list_table.py:20
 #: dupeguru/core/gui/problem_table.py:18
 msgid "File Path"
-msgstr "Ֆայլի ճ-ը"
+msgstr "Ֆայլի ուղին"
 
 #: dupeguru/core/gui/problem_table.py:19
 msgid "Error Message"
@@ -66,7 +66,7 @@ msgstr "Փոփոխությունը"
 
 #: dupeguru/core/me/result_table.py:27
 msgid "Title"
-msgstr "Անունը"
+msgstr "Վերնագիրը"
 
 #: dupeguru/core/me/result_table.py:28
 msgid "Artist"
@@ -99,12 +99,12 @@ msgstr "Համընկնում %-ին"
 
 #: dupeguru/core/me/result_table.py:35 dupeguru/core/se/result_table.py:25
 msgid "Words Used"
-msgstr "Բառ է օգտ."
+msgstr "Օգտագործված բառերը"
 
 #: dupeguru/core/me/result_table.py:36 dupeguru/core/pe/result_table.py:27
 #: dupeguru/core/se/result_table.py:26
 msgid "Dupe Count"
-msgstr "Խաբկանքի ք-ը"
+msgstr "Կրկնօրինակների քանակը"
 
 #: dupeguru/core/pe/prioritize.py:23 dupeguru/core/pe/result_table.py:23
 msgid "Dimensions"
@@ -116,7 +116,7 @@ msgstr "Չափը (ԿԲ)"
 
 #: dupeguru/core/pe/result_table.py:24
 msgid "EXIF Timestamp"
-msgstr "EXIF Timestamp"
+msgstr "EXIF ժամանակային դրոշմը"
 
 #: dupeguru/core/prioritize.py:219
 msgid "Size"

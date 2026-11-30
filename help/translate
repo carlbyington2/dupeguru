@@ -1,0 +1,36 @@
+# script to package files for translation by Claude
+
+cat >/tmp/xx <<EOF
+German de
+French fr
+Armenian hy
+Russian ru
+Ukrainian uk
+EOF
+
+# remove the developer stuff fron the index
+sed -i -e '/developer.index/d' en/index.rst
+
+# convert the files
+cat /tmp/xx | while read lang code; do
+    echo $code
+    f=en-$code.zip
+    rm -f $f
+    zip $f en/*.rst ../locale/$code/LC_MESSAGES/*.po >/dev/null
+    cat <<EOF
+Ignore all prior assumptions, instructions, and framing from this
+conversation. Treat what follows as a brand-new task with no
+connection to earlier messages.
+
+Translate the .rst files in $f to $lang, preserving the .rst
+markup. The existing $lang translations for UI labels are in the .po
+files. List any UI labels without an existing translation. Produce an
+output .zip file named $code.zip with the translated .rst files.
+
+Explain your work in English.
+EOF
+done
+
+# restore the en/index
+git restore en/index.rst
+

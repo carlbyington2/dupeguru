@@ -55,6 +55,22 @@ MSG_NO_LINKS_TO_MARKED_REFERENCES = tr(
     "the links would point to files being deleted. Nothing has been done."
 )
 
+# This section only exists to make the following sequence:
+#     python3 build.py --updatepot
+#     python3 build.py --mergepot
+#     python3 build.py --normpo
+# include localization for transifex to generate translations for
+# UI strings in the help files.
+
+# faq.rst
+MSG_D = tr("(X discarded)")
+MSG_D = tr("EXIF")
+# reprioritize.rst
+MSG_D = tr("Folder (/some/folder)")
+MSG_D = tr("Size (Highest)")
+MSG_D = tr("Filename (Doesn't end with a number)")
+# preferences.rst
+MSG_D = tr("Custom Command")
 
 class DestType:
     DIRECT = 0

@@ -14,57 +14,44 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: qt/app.py:81
+#: dupeguru/qt/app.py:118
 msgid "Quit"
 msgstr "Выйти"
 
-#: qt/app.py:82 qt/preferences_dialog.py:116
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/app.py:123 dupeguru/qt/preferences_dialog.py:270
 msgid "Options"
 msgstr "Настройки"
 
-#: qt/app.py:83 qt/ignore_list_dialog.py:32
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/app.py:126 dupeguru/qt/app.py:347
+#: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "Список игнорирования"
 
-#: qt/app.py:84 qt/app.py:179 cocoa/en.lproj/Localizable.strings:0
-msgid "Clear Picture Cache"
-msgstr "Очистить кэш изображений"
-
-#: qt/app.py:85 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/app.py:148
 msgid "dupeGuru Help"
 msgstr "Справка dupeGuru"
 
-#: qt/app.py:86 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/app.py:149
 msgid "About dupeGuru"
 msgstr "О dupeGuru"
 
-#: qt/app.py:87
+#: dupeguru/qt/app.py:154
 msgid "Open Debug Log"
 msgstr "Открыть журнал отладки"
 
-#: qt/app.py:180 cocoa/en.lproj/Localizable.strings:0
-msgid "Do you really want to remove all your cached picture analysis?"
-msgstr "Вы действительно хотите удалить все кэшированные данные изображений?"
-
-#: qt/app.py:184
-msgid "Picture cache cleared."
-msgstr "Кэш изображений очищен."
-
-#: qt/app.py:251
+#: dupeguru/qt/app.py:458
 msgid "{} file (*.{})"
 msgstr "{} файл (*.{})"
 
-#: qt/deletion_options.py:30 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
 msgstr "Параметры удаления"
 
-#: qt/deletion_options.py:35 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/deletion_options.py:36
 msgid "Link deleted files"
 msgstr "Создать ссылку вместо удалённого файла"
 
-#: qt/deletion_options.py:37 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/deletion_options.py:38
 msgid ""
 "After having deleted a duplicate, place a link targeting the reference file "
 "to replace the deleted file."
@@ -72,23 +59,23 @@ msgstr ""
 "После удаления дубликата создать ссылку на эталонный файл на месте "
 "удалённого."
 
-#: qt/deletion_options.py:44
+#: dupeguru/qt/deletion_options.py:45
 msgid "Hardlink"
 msgstr "Жёсткая ссылка"
 
-#: qt/deletion_options.py:44
+#: dupeguru/qt/deletion_options.py:45
 msgid "Symlink"
 msgstr "Символическая ссылка"
 
-#: qt/deletion_options.py:48
+#: dupeguru/qt/deletion_options.py:49
 msgid " (unsupported)"
-msgstr "(не поддерживается)"
+msgstr " (не поддерживается)"
 
-#: qt/deletion_options.py:49 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/deletion_options.py:50
 msgid "Directly delete files"
 msgstr "Удалить файл с диска"
 
-#: qt/deletion_options.py:51 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/deletion_options.py:52
 msgid ""
 "Instead of sending files to trash, delete them directly. This option is "
 "usually used as a workaround when the normal deletion method doesn't work."
@@ -96,277 +83,273 @@ msgstr ""
 "Удалить файлы с диска вместо отправки в Корзину. Используйте, если "
 "нормальный метод удаления не работает."
 
-#: qt/deletion_options.py:59 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/app.py:421 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Приступить"
 
-#: qt/deletion_options.py:60 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
+#: dupeguru/qt/progress_window.py:56
 msgid "Cancel"
 msgstr "Отменить"
 
-#: qt/details_table.py:16 cocoa/en.lproj/Localizable.strings:0
-msgid "Attribute"
-msgstr "Атрибут"
-
-#: qt/details_table.py:16 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/details_table.py:17
 msgid "Selected"
 msgstr "Выбранный"
 
-#: qt/details_table.py:16 qt/directories_model.py:24
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:27
 msgid "Reference"
 msgstr "Эталон"
 
-#: qt/directories_dialog.py:64 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:83
 msgid "Load Results..."
 msgstr "Загрузка результатов…"
 
-#: qt/directories_dialog.py:65 cocoa/en.lproj/Localizable.strings:0
-msgid "Results Window"
-msgstr "Окно результатов"
-
-#: qt/directories_dialog.py:66
+#: dupeguru/qt/directories_dialog.py:93
 msgid "Add Folder..."
 msgstr "Добавить каталог…"
 
-#: qt/directories_dialog.py:74 qt/result_window.py:100
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:109 dupeguru/qt/result_window.py:222
+#: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Файл"
 
-#: qt/directories_dialog.py:76 qt/result_window.py:108
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:230
+#: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Вид"
 
-#: qt/directories_dialog.py:78 qt/result_window.py:110
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/exclude_list_dialog.py:58
+#: dupeguru/qt/result_window.py:232 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Справка"
 
-#: qt/directories_dialog.py:80 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:124
 msgid "Load Recent Results"
 msgstr "Загрузка последних результатов"
 
-#: qt/directories_dialog.py:116 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:169
 msgid "Application Mode:"
 msgstr "Режим приложения:"
 
-#: qt/directories_dialog.py:121 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:172
 msgid "Music"
 msgstr "Музыка"
 
-#: qt/directories_dialog.py:121 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:172
 msgid "Picture"
 msgstr "Изображения"
 
-#: qt/directories_dialog.py:121 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:172
 msgid "Standard"
 msgstr "Обычный"
 
-#: qt/directories_dialog.py:128 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Scan Type:"
 msgstr "Тип поиска:"
 
-#: qt/directories_dialog.py:135
+#: dupeguru/qt/directories_dialog.py:184
 msgid "More Options"
 msgstr "Больше вариантов"
 
-#: qt/directories_dialog.py:139 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:188
 msgid "Select folders to scan and press \"Scan\"."
 msgstr "Выберите каталоги для поиска и нажмите \"Сканировать\"."
 
-#: qt/directories_dialog.py:163 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:215
 msgid "Load Results"
 msgstr "Загрузить результаты"
 
-#: qt/directories_dialog.py:166 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:218
 msgid "Scan"
 msgstr "Сканировать"
 
-#: qt/directories_dialog.py:230
+#: dupeguru/qt/directories_dialog.py:282
 msgid "Unsaved results"
 msgstr "Несохранённые результаты"
 
-#: qt/directories_dialog.py:231 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:283
 msgid "You have unsaved results, do you really want to quit?"
 msgstr "Имеются несохранённые результаты, Вы действительно хотите выйти?"
 
-#: qt/directories_dialog.py:239 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:292
 msgid "Select a folder to add to the scanning list"
 msgstr "Выберите каталог для добавления в список сканирования"
 
-#: qt/directories_dialog.py:266 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:329
 msgid "Select a results file to load"
 msgstr "Выберите файл результатов для загрузки"
 
-#: qt/directories_dialog.py:267
+#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/directories_dialog.py:338
 msgid "All Files (*.*)"
 msgstr "Все файлы (*.*)"
 
-#: qt/directories_dialog.py:267 qt/result_window.py:311
+#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/result_window.py:470
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "Результаты dupeGuru (*.dupeguru)"
 
-#: qt/directories_dialog.py:278
+#: dupeguru/qt/directories_dialog.py:357
 msgid "Start a new scan"
 msgstr "Начать новую проверку"
 
-#: qt/directories_dialog.py:279 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_dialog.py:358
 msgid "You have unsaved results, do you really want to continue?"
 msgstr "Имеются несохранённые результаты, Вы действительно хотите продолжить?"
 
-#: qt/directories_model.py:23 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_model.py:26
 msgid "Name"
 msgstr "Имя"
 
-#: qt/directories_model.py:23 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_model.py:26
 msgid "State"
 msgstr "Состояние"
 
-#: qt/directories_model.py:24 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_model.py:27
 msgid "Excluded"
 msgstr "Исключён"
 
-#: qt/directories_model.py:24 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/directories_model.py:27
 msgid "Normal"
 msgstr "Обычный"
 
-#: qt/ignore_list_dialog.py:45 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
 msgid "Remove Selected"
 msgstr "Удалить выбранные"
 
-#: qt/ignore_list_dialog.py:46 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/ignore_list_dialog.py:56
 msgid "Clear"
 msgstr "Очистить"
 
-#: qt/ignore_list_dialog.py:47 qt/problem_dialog.py:61
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/error_report_dialog.py:78 dupeguru/qt/exclude_list_dialog.py:57
+#: dupeguru/qt/ignore_list_dialog.py:57 dupeguru/qt/problem_dialog.py:73
 msgid "Close"
 msgstr "Закрыть"
 
-#: qt/me/details_dialog.py:18 qt/pe/details_dialog.py:24
-#: qt/result_window.py:56 qt/result_window.py:192 qt/se/details_dialog.py:18
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
+#: dupeguru/qt/result_window.py:69 dupeguru/qt/result_window.py:334
+#: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Детали"
 
-#: qt/me/preferences_dialog.py:30 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:31
 msgid "Tags to scan:"
 msgstr "Теги для проверки:"
 
-#: qt/me/preferences_dialog.py:36 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:37
 msgid "Track"
 msgstr "Дорожка"
 
-#: qt/me/preferences_dialog.py:38 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:39
 msgid "Artist"
 msgstr "Исполнитель"
 
-#: qt/me/preferences_dialog.py:40 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:41
 msgid "Album"
 msgstr "Альбом"
 
-#: qt/me/preferences_dialog.py:42 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:43
 msgid "Title"
 msgstr "Название"
 
-#: qt/me/preferences_dialog.py:44 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:45
 msgid "Genre"
 msgstr "Жанр"
 
-#: qt/me/preferences_dialog.py:46 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:47
 msgid "Year"
 msgstr "Год"
 
-#: qt/me/preferences_dialog.py:50 qt/se/preferences_dialog.py:30
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:51
+#: dupeguru/qt/se/preferences_dialog.py:29
 msgid "Word weighting"
 msgstr "Вес слова"
 
-#: qt/me/preferences_dialog.py:52 qt/se/preferences_dialog.py:32
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:53
+#: dupeguru/qt/se/preferences_dialog.py:31
 msgid "Match similar words"
 msgstr "Совпадение похожих слов"
 
-#: qt/me/preferences_dialog.py:54 qt/pe/preferences_dialog.py:21
-#: qt/se/preferences_dialog.py:34 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:55
+#: dupeguru/qt/pe/preferences_dialog.py:40
+#: dupeguru/qt/se/preferences_dialog.py:33
 msgid "Can mix file kind"
 msgstr "Можно смешивать типы файлов"
 
-#: qt/me/preferences_dialog.py:56 qt/pe/preferences_dialog.py:23
-#: qt/se/preferences_dialog.py:36 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:57
+#: dupeguru/qt/pe/preferences_dialog.py:42
+#: dupeguru/qt/se/preferences_dialog.py:35
 msgid "Use regular expressions when filtering"
 msgstr "Использовать регулярные выражения для фильтров"
 
-#: qt/me/preferences_dialog.py:58 qt/pe/preferences_dialog.py:25
-#: qt/se/preferences_dialog.py:38 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:59
+#: dupeguru/qt/pe/preferences_dialog.py:44
+#: dupeguru/qt/se/preferences_dialog.py:39
 msgid "Remove empty folders on delete or move"
 msgstr "Удалять пустые каталоги при удалении или перемещении"
 
-#: qt/me/preferences_dialog.py:60 qt/pe/preferences_dialog.py:27
-#: qt/se/preferences_dialog.py:59 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/me/preferences_dialog.py:63
+#: dupeguru/qt/pe/preferences_dialog.py:48
+#: dupeguru/qt/se/preferences_dialog.py:96
 msgid "Ignore duplicates hardlinking to the same file"
 msgstr "Игнорировать жёсткие ссылки на тот же файл"
 
-#: qt/me/preferences_dialog.py:62 qt/pe/preferences_dialog.py:29
-#: qt/se/preferences_dialog.py:62 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/preferences_dialog.py:222
 msgid "Debug mode (restart required)"
 msgstr "Режим отладки (требуется перезапуск)"
 
-#: qt/pe/preferences_dialog.py:19 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
 msgstr "Искать дубликаты изображений разных размеров"
 
-#: qt/preferences_dialog.py:43
+#: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
 msgstr "Уровень фильтрации:"
 
-#: qt/preferences_dialog.py:69
+#: dupeguru/qt/preferences_dialog.py:104
 msgid "More Results"
 msgstr "Больше результатов"
 
-#: qt/preferences_dialog.py:74
+#: dupeguru/qt/preferences_dialog.py:109
 msgid "Fewer Results"
 msgstr "Меньше результатов"
 
-#: qt/preferences_dialog.py:81
+#: dupeguru/qt/preferences_dialog.py:171
 msgid "Font size:"
 msgstr "Размер шрифта:"
 
-#: qt/preferences_dialog.py:85
+#: dupeguru/qt/preferences_dialog.py:140
 msgid "Language:"
 msgstr "Язык:"
 
-#: qt/preferences_dialog.py:91 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/preferences_dialog.py:124
 msgid "Copy and Move:"
 msgstr "Копирование и перемещение:"
 
-#: qt/preferences_dialog.py:94 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/preferences_dialog.py:127
 msgid "Right in destination"
 msgstr "Прямо в каталог назначения"
 
-#: qt/preferences_dialog.py:95 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/preferences_dialog.py:128
 msgid "Recreate relative path"
 msgstr "Восстановить относительный путь"
 
-#: qt/preferences_dialog.py:96 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/preferences_dialog.py:129
 msgid "Recreate absolute path"
 msgstr "Восстановить абсолютный путь"
 
-#: qt/preferences_dialog.py:99
+#: dupeguru/qt/preferences_dialog.py:132
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr ""
 "Пользовательская команда (аргументы: %d для дубликата, %r для эталона):"
 
-#: qt/preferences_dialog.py:174
+#: dupeguru/qt/preferences_dialog.py:406
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "Новый язык будет загружен при следующем запуске dupeGuru."
 
-#: qt/prioritize_dialog.py:75 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/prioritize_dialog.py:97
 msgid "Re-Prioritize duplicates"
 msgstr "Изменить приоритеты дубликатов"
 
-#: qt/prioritize_dialog.py:79 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/prioritize_dialog.py:101
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -377,11 +360,11 @@ msgstr ""
 "позицию соответствующих групп. Прочитайте справку для получения "
 "дополнительной информации."
 
-#: qt/problem_dialog.py:33 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
-msgstr "Проблема!"
+msgstr "Проблемы!"
 
-#: qt/problem_dialog.py:37 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/problem_dialog.py:46
 msgid ""
 "There were problems processing some (or all) of the files. The cause of "
 "these problems are described in the table below. Those files were not "
@@ -390,469 +373,245 @@ msgstr ""
 "Были проблемы обработки некоторых (или всех) файлов. Причины этих проблем "
 "описаны в таблице ниже. Эти файлы не были удалены из результатов поиска."
 
-#: qt/problem_dialog.py:56
+#: dupeguru/qt/problem_dialog.py:66
 msgid "Reveal Selected"
 msgstr "Показать выбранное"
 
-#: qt/result_window.py:57 qt/result_window.py:104 qt/result_window.py:167
-#: qt/result_window.py:191 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:70 dupeguru/qt/result_window.py:226
+#: dupeguru/qt/result_window.py:309 dupeguru/qt/result_window.py:333
+#: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Действия"
 
-#: qt/result_window.py:58 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:75
 msgid "Show Dupes Only"
 msgstr "Показать только дубликаты"
 
-#: qt/result_window.py:59 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:78
 msgid "Show Delta Values"
 msgstr "Показать значения разницы"
 
-#: qt/result_window.py:60
+#: dupeguru/qt/result_window.py:83
 msgid "Send Marked to Recycle Bin..."
 msgstr "Переместить отмеченные в Корзину..."
 
-#: qt/result_window.py:61 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:90
 msgid "Move Marked to..."
 msgstr "Переместить отмеченные в..."
 
-#: qt/result_window.py:62 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:97
 msgid "Copy Marked to..."
 msgstr "Скопировать отмеченные в..."
 
-#: qt/result_window.py:63 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:104
 msgid "Remove Marked from Results"
 msgstr "Удалить отмеченные из результатов"
 
-#: qt/result_window.py:64 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:111
 msgid "Re-Prioritize Results..."
 msgstr "Изменить приоритеты результатов…"
 
-#: qt/result_window.py:67 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:118
 msgid "Remove Selected from Results"
 msgstr "Удалить выбранные из результатов"
 
-#: qt/result_window.py:71 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:125
 msgid "Add Selected to Ignore List"
 msgstr "Добавить выбранные в список игнорирования"
 
-#: qt/result_window.py:75 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:132
 msgid "Make Selected into Reference"
 msgstr "Сделать выбранные эталоном"
 
-#: qt/result_window.py:77 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:139
 msgid "Open Selected with Default Application"
 msgstr "Открыть выбранные в приложении по умолчанию"
 
-#: qt/result_window.py:80
+#: dupeguru/qt/result_window.py:146
 msgid "Open Containing Folder of Selected"
 msgstr "Открыть каталог с выбранными"
 
-#: qt/result_window.py:82 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:153
 msgid "Rename Selected"
 msgstr "Переименовать выбранные"
 
-#: qt/result_window.py:83 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:156
 msgid "Mark All"
 msgstr "Отметить все"
 
-#: qt/result_window.py:84 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:161
 msgid "Mark None"
 msgstr "Снять отметки"
 
-#: qt/result_window.py:85 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:168
 msgid "Invert Marking"
 msgstr "Обратить отметки"
 
-#: qt/result_window.py:86 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:175
 msgid "Mark Selected"
 msgstr "Отметить выбранные"
 
-#: qt/result_window.py:87
+#: dupeguru/qt/result_window.py:182
 msgid "Export To HTML"
 msgstr "Экспорт в HTML"
 
-#: qt/result_window.py:88
+#: dupeguru/qt/result_window.py:189
 msgid "Export To CSV"
 msgstr "Экспорт в CSV"
 
-#: qt/result_window.py:89 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:196
 msgid "Save Results..."
 msgstr "Сохранить результаты..."
 
-#: qt/result_window.py:90 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:203
 msgid "Invoke Custom Command"
 msgstr "Выполнить пользовательскую команду"
 
-#: qt/result_window.py:102
+#: dupeguru/qt/result_window.py:224 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Отметить"
 
-#: qt/result_window.py:106 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:228 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Колонки"
 
-#: qt/result_window.py:163
+#: dupeguru/qt/result_window.py:305
 msgid "Reset to Defaults"
 msgstr "Восстановить значения по умолчанию"
 
-#: qt/result_window.py:185
+#: dupeguru/qt/result_window.py:327
 msgid "{} Results"
 msgstr "{} Результаты"
 
-#: qt/result_window.py:193 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:335
 msgid "Dupes Only"
 msgstr "Только дубликаты"
 
-#: qt/result_window.py:194
+#: dupeguru/qt/result_window.py:336
 msgid "Delta Values"
 msgstr "Значения разницы"
 
-#: qt/result_window.py:310 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/result_window.py:469
 msgid "Select a file to save your results to"
 msgstr "Выберите файл для сохранения Ваших результатов"
 
-#: qt/se/preferences_dialog.py:41
+#: dupeguru/qt/se/preferences_dialog.py:44
 msgid "Ignore files smaller than"
 msgstr "Игнорировать файлы меньше, чем"
 
-#: qt/se/preferences_dialog.py:52 cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/se/preferences_dialog.py:56
 msgid "KB"
 msgstr "кБ"
 
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "%@ Results"
-msgstr "%@ Результаты"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Action"
-msgstr "Действие"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Add New Folder..."
-msgstr "Добавить новый каталог…"
-
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/preferences_dialog.py:304
 msgid "Advanced"
 msgstr "Расширенные"
 
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Automatically check for updates"
-msgstr "Автоматически проверять наличие обновлений"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Basic"
-msgstr "Основной"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Bring All to Front"
-msgstr "Все на передний план"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Check for update..."
-msgstr "Проверка обновлений..."
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Close Window"
-msgstr "Закрыть окно"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Copy"
-msgstr "Копировать"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Custom command (arguments: %d for dupe, %r for ref):"
-msgstr ""
-"Пользовательская команда (аргументы: %d для дубликата, %r для эталона):"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Cut"
-msgstr "Вырезать"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Delta"
-msgstr "Разница"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Details of Selected File"
-msgstr "Информация о выбранном файле"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Details Panel"
-msgstr "Панель деталей"
-
-#: cocoa/en.lproj/Localizable.strings:0
+#: dupeguru/qt/app.py:74 dupeguru/qt/app.py:131
 msgid "Directories"
 msgstr "Каталоги"
 
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "dupeGuru"
-msgstr "dupeGuru"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "dupeGuru Preferences"
-msgstr "Настройки dupeGuru"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "dupeGuru Results"
-msgstr "Результаты dupeGuru"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "dupeGuru Website"
-msgstr "Вебсайт dupeGuru"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Edit"
-msgstr "Редактировать"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Export Results to CSV"
-msgstr "Экспорт результатов в CSV"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Export Results to XHTML"
-msgstr "Экспорт результатов в XHTML"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Fewer results"
-msgstr "Меньше результатов"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Filter"
-msgstr "Фильтр"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Filter hardness:"
-msgstr "Уровень фильтрации:"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Filter Results..."
-msgstr "Отфильтровать результаты..."
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Folder Selection Window"
-msgstr "Окно выбора каталога"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Font Size:"
-msgstr "Размер шрифта:"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Hide dupeGuru"
-msgstr "Скрыть dupeGuru"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Hide Others"
-msgstr "Скрыть остальные"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Ignore files smaller than:"
-msgstr "Пропускать файлы меньше, чем:"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Load from file..."
-msgstr "Загрузить из файла..."
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Minimize"
-msgstr "Свернуть"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Mode"
-msgstr "Режим"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "More results"
-msgstr "Доп. результаты"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Ok"
-msgstr "OK"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Paste"
-msgstr "Вставить"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Preferences..."
-msgstr "Настройки..."
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Quick Look"
-msgstr "Быстрый просмотр"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Quit dupeGuru"
-msgstr "Выйти из dupeGuru"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Reset to Default"
-msgstr "Восстановить значение по умолчанию"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Reset To Defaults"
-msgstr "Восстановить значения по умолчанию"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Reveal"
-msgstr "Показать"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Reveal Selected in Finder"
-msgstr "Показать выбранное в Finder-е"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Select All"
-msgstr "Выбрать все"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Send Marked to Trash..."
-msgstr "Переместить отмеченные в Корзину..."
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Services"
-msgstr "Сервисы"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Show All"
-msgstr "Показать все"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Start Duplicate Scan"
-msgstr "Начать поиск дубликатов"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "The name '%@' already exists."
-msgstr "Имя '%@' уже существует."
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Window"
-msgstr "Окно"
-
-#: cocoa/en.lproj/Localizable.strings:0
-msgid "Zoom"
-msgstr "Увеличить"
-
-#: qt\app.py:158
+#: dupeguru/qt/app.py:145 dupeguru/qt/app.py:353
 msgid "Exclusion Filters"
 msgstr "Фильтры исключения"
 
-#: qt\directories_dialog.py:91
+#: dupeguru/qt/directories_dialog.py:90
 msgid "Scan Results"
 msgstr "Результаты сканирования"
 
-#: qt\directories_dialog.py:95
+#: dupeguru/qt/directories_dialog.py:94
 msgid "Load Directories..."
 msgstr "Загрузить каталоги..."
 
-#: qt\directories_dialog.py:96
+#: dupeguru/qt/directories_dialog.py:95
 msgid "Save Directories..."
 msgstr "Сохранить каталоги..."
 
-#: qt\directories_dialog.py:337
+#: dupeguru/qt/directories_dialog.py:337
 msgid "Select a directories file to load"
 msgstr "Выберите файл каталогов для загрузки"
 
-#: qt\directories_dialog.py:338
-msgid "dupeGuru Results (*.dupegurudirs)"
-msgstr "Результаты dupeGuru (*.dupegurudirs)"
-
-#: qt\directories_dialog.py:347
+#: dupeguru/qt/directories_dialog.py:347
 msgid "Select a file to save your directories to"
 msgstr "Выберите файл для сохранения Ваших каталогов"
 
-#: qt\directories_dialog.py:348
+#: dupeguru/qt/directories_dialog.py:338 dupeguru/qt/directories_dialog.py:348
 msgid "dupeGuru Directories (*.dupegurudirs)"
 msgstr "Каталоги dupeGuru (*.dupegurudirs)"
 
-#: qt\exclude_list_dialog.py:44
+#: dupeguru/qt/exclude_list_dialog.py:53
 msgid "Add"
 msgstr "Добавить"
 
-#: qt\exclude_list_dialog.py:46
+#: dupeguru/qt/exclude_list_dialog.py:55
 msgid "Restore defaults"
 msgstr "Восстановить значения по умолчанию"
 
-#: qt\exclude_list_dialog.py:47
+#: dupeguru/qt/exclude_list_dialog.py:56
 msgid "Test string"
 msgstr "Проверить строку"
 
-#: qt\exclude_list_dialog.py:83
+#: dupeguru/qt/exclude_list_dialog.py:92
 msgid "Type a python regular expression here..."
 msgstr "Введите здесь регулярное выражение Python..."
 
-#: qt\exclude_list_dialog.py:85
+#: dupeguru/qt/exclude_list_dialog.py:94
 msgid "Type a file system path or filename here..."
 msgstr "Введите здесь путь к файловой системе или имя файла..."
 
-#: qt\exclude_list_dialog.py:152
-msgid ""
-"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-"<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-"Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-msgstr ""
-"Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключено».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
-"<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>\n"
-"Пример: отфильтровать .PNG из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», указав, например, такой путь:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
-"Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки \".\" по умолчанию будут отфильтрованы.<br><br>"
-
-#: qt\exclude_list_table.py:36
+#: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
 msgstr "Ошибка компиляции: "
 
-#: qt\pe\image_viewer.py:56
+#: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
 msgstr "Увеличить масштаб"
 
-#: qt\pe\image_viewer.py:66
+#: dupeguru/qt/pe/image_viewer.py:76
 msgid "Decrease zoom"
 msgstr "Уменьшить масштаб"
 
-#: qt\pe\image_viewer.py:71
+#: dupeguru/qt/pe/image_viewer.py:81
 msgid "Ctrl+/"
 msgstr "Ctrl+/"
 
-#: qt\pe\image_viewer.py:76
+#: dupeguru/qt/pe/image_viewer.py:87
 msgid "Normal size"
 msgstr "Нормальный размер"
 
-#: qt\pe\image_viewer.py:81
+#: dupeguru/qt/pe/image_viewer.py:92
 msgid "Ctrl+*"
 msgstr "Ctrl+*"
 
-#: qt\pe\image_viewer.py:86
+#: dupeguru/qt/pe/image_viewer.py:98
 msgid "Best fit"
 msgstr "Наиболее подходящий"
 
-#: qt\pe\preferences_dialog.py:49
-msgid "Picture cache mode:"
-msgstr "Режим кеширования изображений:"
-
-#: qt\pe\preferences_dialog.py:56
+#: dupeguru/qt/pe/preferences_dialog.py:56
 msgid "Override theme icons in viewer toolbar"
 msgstr "Переопределить значки темы на панели инструментов средства просмотра"
 
-#: qt\pe\preferences_dialog.py:58
+#: dupeguru/qt/pe/preferences_dialog.py:58
 msgid ""
 "Use our own internal icons instead of those provided by the theme engine"
 msgstr "Использовать наши внутренние значки вместо значков, встроенных в тему"
 
-#: qt\pe\preferences_dialog.py:66
+#: dupeguru/qt/pe/preferences_dialog.py:65
 msgid "Show scrollbars in image viewers"
 msgstr "Показывать полосы прокрутки в средствах просмотра изображений"
 
-#: qt\pe\preferences_dialog.py:68
+#: dupeguru/qt/pe/preferences_dialog.py:66
 msgid ""
 "When the image displayed doesn't fit the viewport, show scrollbars to span "
 "the view around"
 msgstr "Показывать полосы прокрутки для больших изображений"
 
-#: qt\preferences_dialog.py:156
+#: dupeguru/qt/preferences_dialog.py:147
 msgid "Use default position for tab bar (requires restart)"
 msgstr ""
 "Использовать позицию по умолчанию для панели вкладок (требуется перезапуск)"
 
-#: qt\preferences_dialog.py:158
+#: dupeguru/qt/preferences_dialog.py:149
 msgid ""
 "Place the tab bar below the main menu instead of next to it\n"
 "On MacOS, the tab bar will fill up the window's width instead."
@@ -860,27 +619,27 @@ msgstr ""
 "Разместите панель вкладок под главным меню, а не рядом с ним.\n"
 "В MacOS панель вкладок заполнит ширину окна."
 
-#: qt\preferences_dialog.py:172
+#: dupeguru/qt/preferences_dialog.py:172
 msgid "Use bold font for references"
 msgstr "Использовать жирный шрифт для ссылок"
 
-#: qt\preferences_dialog.py:176
+#: dupeguru/qt/preferences_dialog.py:176
 msgid "Reference foreground color:"
 msgstr "Цвет шрифта для эталонных файлов:"
 
-#: qt\preferences_dialog.py:179
+#: dupeguru/qt/preferences_dialog.py:178
 msgid "Reference background color:"
 msgstr "Цвет фона для эталонных файлов:"
 
-#: qt\preferences_dialog.py:182 qt\preferences_dialog.py:216
+#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
 msgid "Delta foreground color:"
 msgstr "Цвет шрифта для дельты:"
 
-#: qt\preferences_dialog.py:195
+#: dupeguru/qt/preferences_dialog.py:193
 msgid "Show the title bar and can be docked"
 msgstr "Показать строку заголовка и может быть закреплен"
 
-#: qt\preferences_dialog.py:197
+#: dupeguru/qt/preferences_dialog.py:196
 msgid ""
 "While the title bar is hidden, use the modifier key to drag the floating "
 "window around"
@@ -888,73 +647,62 @@ msgstr ""
 "Если строка заголовка скрыта, перемещать плавающее окно с клавишей-"
 "модификатором"
 
-#: qt\preferences_dialog.py:199
+#: dupeguru/qt/preferences_dialog.py:199
 msgid "The title bar can only be disabled while the window is docked"
 msgstr "Строку заголовка можно отключить, только когда окно закреплено"
 
-#: qt\preferences_dialog.py:202
+#: dupeguru/qt/preferences_dialog.py:202
 msgid "Vertical title bar"
 msgstr "Вертикальная строка заголовка"
 
-#: qt\preferences_dialog.py:204
+#: dupeguru/qt/preferences_dialog.py:204
 msgid ""
 "Change the title bar from horizontal on top, to vertical on the left side"
 msgstr ""
 "Измените строку заголовка с горизонтальной сверху на вертикальную слева"
 
-#: qt\tabbed_window.py:44
+#: dupeguru/qt/tabbed_window.py:45
 msgid "Show tab bar"
 msgstr "Показать панель вкладок"
 
-#: qt\exclude_list_dialog.py:152
-msgid ""
-"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-"Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-msgstr ""
-"Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключено».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
-"<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>\n"
-"Пример: отфильтровать .PNG из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», указав, например, такой путь:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
-"Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки \".\" по умолчанию будут отфильтрованы.<br><br>"
-
-#: qt\app.py:256
+#: dupeguru/qt/app.py:288
 msgid "Results"
 msgstr "Результаты"
 
-#: qt\preferences_dialog.py:150
+#: dupeguru/qt/preferences_dialog.py:138
 msgid "General Interface"
 msgstr "Общий интерфейс"
 
-#: qt\preferences_dialog.py:176
+#: dupeguru/qt/preferences_dialog.py:168
 msgid "Result Table"
 msgstr "Таблица с результатами"
 
-#: qt\preferences_dialog.py:205
+#: dupeguru/qt/preferences_dialog.py:189
 msgid "Details Window"
 msgstr "Окно с подробностями"
 
-#: qt\preferences_dialog.py:285
+#: dupeguru/qt/preferences_dialog.py:302
 msgid "General"
 msgstr "Общие"
 
-#: qt\preferences_dialog.py:286
+#: dupeguru/qt/preferences_dialog.py:303
 msgid "Display"
 msgstr "Внешний вид"
 
-#: qt\se\preferences_dialog.py:70
+#: dupeguru/qt/se/preferences_dialog.py:79
 msgid "Partially hash files bigger than"
 msgstr "Частично хешировать большие файлы, размером более"
 
-#: qt\se\preferences_dialog.py:80
+#: dupeguru/qt/se/preferences_dialog.py:71
+#: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
 msgstr "МБ"
 
-#: qt\preferences_dialog.py:163
+#: dupeguru/qt/preferences_dialog.py:154
 msgid "Use native OS dialogs"
 msgstr "Использовать системное окно выбора файлов и папок"
 
-#: qt\preferences_dialog.py:166
+#: dupeguru/qt/preferences_dialog.py:156
 msgid ""
 "For actions such as file/folder selection use the OS native dialogs.\n"
 "Some native dialogs have limited functionality."
@@ -963,15 +711,15 @@ msgstr ""
 "использоваться диалоговое окно системы, а не встроенное в dupeGuru. "
 "Некоторые системные диалоговые окна имеют ограниченную функциональность."
 
-#: qt\se\preferences_dialog.py:68
+#: dupeguru/qt/se/preferences_dialog.py:62
 msgid "Ignore files larger than"
 msgstr "Игнорировать файлы больше, чем"
 
-#: qt\app.py:135 qt\app.py:293
+#: dupeguru/qt/app.py:138 dupeguru/qt/app.py:337
 msgid "Clear Cache"
 msgstr "Очистить кэш"
 
-#: qt\app.py:294
+#: dupeguru/qt/app.py:338
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
@@ -979,63 +727,64 @@ msgstr ""
 "Вы действительно хотите очистить кэш? Это удалит все кэшированные хеши "
 "файлов и анализ данных изображений."
 
-#: qt\app.py:299
+#: dupeguru/qt/app.py:343
 msgid "Cache cleared."
 msgstr "Кэш очищен."
 
-#: qt\preferences_dialog.py:173
+#: dupeguru/qt/preferences_dialog.py:160
 msgid "Use dark style"
 msgstr "Использовать темную тему"
 
-#: qt\preferences_dialog.py:241
+#: dupeguru/qt/preferences_dialog.py:223
 msgid "Profile scan operation"
-msgstr "Сохранить профиль сканирования"
+msgstr "Профилировать операцию сканирования"
 
-#: qt\preferences_dialog.py:242
+#: dupeguru/qt/preferences_dialog.py:224
 msgid "Profile the scan operation and save logs for optimization."
-msgstr "Настройте операцию сканирования и сохраните журналы для оптимизации."
+msgstr ""
+"Профилировать операцию сканирования и сохранять журналы для оптимизации."
 
-#: qt\preferences_dialog.py:246
+#: dupeguru/qt/preferences_dialog.py:228
 msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr "Сохранять отчеты в: <a href=\"{}\">{}</a>"
+msgstr "Журналы находятся в: <a href=\"{}\">{}</a>"
 
-#: qt\preferences_dialog.py:291
+#: dupeguru/qt/preferences_dialog.py:305
 msgid "Debug"
 msgstr "Отладка"
 
-#: qt\about_box.py:31
+#: dupeguru/qt/about_box.py:38
 msgid "About {}"
 msgstr "О программе {}"
 
-#: qt\about_box.py:47
+#: dupeguru/qt/about_box.py:58
 msgid "Version {}"
 msgstr "Версия {}"
 
-#: qt\about_box.py:49 qt\about_box.py:75
+#: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
 msgstr "Проверка обновлений..."
 
-#: qt\about_box.py:54
+#: dupeguru/qt/about_box.py:67
 msgid "Licensed under GPLv3"
 msgstr "Под лицензией GPLv3"
 
-#: qt\about_box.py:68
+#: dupeguru/qt/about_box.py:87
 msgid "No update available."
 msgstr "Обновления недоступны."
 
-#: qt\about_box.py:71
+#: dupeguru/qt/about_box.py:90
 msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr "Обнаружена новая {} версия, загрузить <a href=\"{}\">тут</a>."
+msgstr "Доступна новая версия {}, загрузить <a href=\"{}\">здесь</a>."
 
-#: qt\error_report_dialog.py:50
+#: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
 msgstr "Сообщение об ошибке"
 
-#: qt\error_report_dialog.py:54
+#: dupeguru/qt/error_report_dialog.py:52
 msgid "Something went wrong. How about reporting the error?"
 msgstr "Что-то пошло не так. Хотите отправить отчёт об ошибке?"
 
-#: qt\error_report_dialog.py:60
+#: dupeguru/qt/error_report_dialog.py:60
 msgid ""
 "Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
 "\n"
@@ -1053,95 +802,95 @@ msgstr ""
 "\n"
 "Приложение должно продолжать работу после ошибки, хотя и не стабильно. Рекомендуется перезапустить программу."
 
-#: qt\error_report_dialog.py:80
+#: dupeguru/qt/error_report_dialog.py:83
 msgid "Go to GitHub"
 msgstr "Перейти на GitHub"
 
-#: qt\preferences.py:24
+#: dupeguru/qt/preferences.py:23
 msgid "Czech"
 msgstr "Чешский"
 
-#: qt\preferences.py:25
+#: dupeguru/qt/preferences.py:24
 msgid "German"
 msgstr "Немецкий"
 
-#: qt\preferences.py:26
+#: dupeguru/qt/preferences.py:25
 msgid "Greek"
 msgstr "Греческий"
 
-#: qt\preferences.py:27
+#: dupeguru/qt/preferences.py:26
 msgid "English"
 msgstr "Английский"
 
-#: qt\preferences.py:28
+#: dupeguru/qt/preferences.py:27
 msgid "Spanish"
 msgstr "Испанский"
 
-#: qt\preferences.py:29
+#: dupeguru/qt/preferences.py:28
 msgid "French"
 msgstr "Французский"
 
-#: qt\preferences.py:30
+#: dupeguru/qt/preferences.py:29
 msgid "Armenian"
 msgstr "Армянский"
 
-#: qt\preferences.py:31
+#: dupeguru/qt/preferences.py:30
 msgid "Italian"
 msgstr "Итальянский"
 
-#: qt\preferences.py:32
+#: dupeguru/qt/preferences.py:31
 msgid "Japanese"
 msgstr "Японский"
 
-#: qt\preferences.py:33
+#: dupeguru/qt/preferences.py:32
 msgid "Korean"
 msgstr "Корейский"
 
-#: qt\preferences.py:34
+#: dupeguru/qt/preferences.py:33
 msgid "Malay"
 msgstr "Малайский"
 
-#: qt\preferences.py:35
+#: dupeguru/qt/preferences.py:34
 msgid "Dutch"
 msgstr "Голландский"
 
-#: qt\preferences.py:36
+#: dupeguru/qt/preferences.py:35
 msgid "Polish"
 msgstr "Польский"
 
-#: qt\preferences.py:37
+#: dupeguru/qt/preferences.py:36
 msgid "Brazilian"
 msgstr "Бразильский"
 
-#: qt\preferences.py:38
+#: dupeguru/qt/preferences.py:37
 msgid "Russian"
 msgstr "Русский"
 
-#: qt\preferences.py:39
+#: dupeguru/qt/preferences.py:38
 msgid "Turkish"
 msgstr "Турецкий"
 
-#: qt\preferences.py:40
+#: dupeguru/qt/preferences.py:39
 msgid "Ukrainian"
 msgstr "Украинский"
 
-#: qt\preferences.py:41
+#: dupeguru/qt/preferences.py:40
 msgid "Vietnamese"
 msgstr "Вьетнамский"
 
-#: qt\preferences.py:42
+#: dupeguru/qt/preferences.py:41
 msgid "Chinese (Simplified)"
 msgstr "Китайский (упрощенный)"
 
-#: qt\recent.py:54
+#: dupeguru/qt/recent.py:54
 msgid "Clear List"
 msgstr "Очистить список"
 
-#: qt\search_edit.py:78
+#: dupeguru/qt/search_edit.py:78
 msgid "Search..."
 msgstr "Искать..."
 
-#: qt\preferences_dialog.py:219
+#: dupeguru/qt/preferences_dialog.py:246
 msgid ""
 "These options are for advanced users or for very specific situations, most "
 "users should not have to modify these."
@@ -1149,55 +898,257 @@ msgstr ""
 "Опция для опытных пользователей для различных специфичных ситуаций. Если не "
 "знаете, что делаете, не трогайте!"
 
-#: qt\preferences_dialog.py:225
+#: dupeguru/qt/preferences_dialog.py:258
 msgid "Include existence check after scan completion"
-msgstr "Включить проверку после завершения сканирования"
+msgstr "Включить проверку существования после завершения сканирования"
 
-#: qt\preferences_dialog.py:227
+#: dupeguru/qt/preferences_dialog.py:253
 msgid "Ignore difference in mtime when loading cached digests"
-msgstr "Игнорировать разницу во времени при загрузке кэшированных дайджестов"
+msgstr "Игнорировать разницу в mtime при загрузке кэшированных дайджестов"
 
-#: qt\progress_window.py:64
+#: dupeguru/qt/progress_window.py:64
 msgid "Cancel?"
 msgstr "Отменить?"
 
-#: qt\progress_window.py:65
+#: dupeguru/qt/progress_window.py:65
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr "Вы уверены, что хотите отменить? Весь прогресс будет потерян."
 
-#: qt\exclude_list_dialog.py:161
+#: dupeguru/qt/exclude_list_dialog.py:162
 msgid ""
 "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
 "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
 "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
 msgstr ""
+"Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключён».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
+"<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>Пример: отфильтровать .PNG только из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», вставив фальшивый путь в тестовое поле:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
+"Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки «.», по умолчанию будут отфильтрованы.<br><br>"
 
-#: qt\pe\preferences_dialog.py:24
+#: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "Искать дубликаты изображений с разным поворотом"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "Скорость сканирования:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "Точно (медленно)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "Сбалансированно (рекомендуется)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Турбо"
 
 #: dupeguru/qt/preferences_dialog.py:261
 msgid "Allow marking reference files"
-msgstr ""
+msgstr "Разрешить отмечать эталонные файлы"
 
 #: dupeguru/qt/preferences_dialog.py:263
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"Эталонные файлы тоже получают флажок отметки, чтобы можно было удалить всю группу.\n"
+"«Отметить все» и «Обратить отметки» по-прежнему их не затрагивают, файлы в эталонных каталогах никогда нельзя отметить, а действия с отмеченными эталонами сначала запрашивают подтверждение."
+
+#~ msgid "Clear Picture Cache"
+#~ msgstr "Очистить кэш изображений"
+
+#~ msgid "Do you really want to remove all your cached picture analysis?"
+#~ msgstr "Вы действительно хотите удалить все кэшированные данные изображений?"
+
+#~ msgid "Picture cache cleared."
+#~ msgstr "Кэш изображений очищен."
+
+#~ msgid "Attribute"
+#~ msgstr "Атрибут"
+
+#~ msgid "Results Window"
+#~ msgstr "Окно результатов"
+
+#~ msgid "%@ Results"
+#~ msgstr "%@ Результаты"
+
+#~ msgid "Action"
+#~ msgstr "Действие"
+
+#~ msgid "Add New Folder..."
+#~ msgstr "Добавить новый каталог…"
+
+#~ msgid "Automatically check for updates"
+#~ msgstr "Автоматически проверять наличие обновлений"
+
+#~ msgid "Basic"
+#~ msgstr "Основной"
+
+#~ msgid "Bring All to Front"
+#~ msgstr "Все на передний план"
+
+#~ msgid "Check for update..."
+#~ msgstr "Проверка обновлений..."
+
+#~ msgid "Close Window"
+#~ msgstr "Закрыть окно"
+
+#~ msgid "Copy"
+#~ msgstr "Копировать"
+
+#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
+#~ msgstr ""
+#~ "Пользовательская команда (аргументы: %d для дубликата, %r для эталона):"
+
+#~ msgid "Cut"
+#~ msgstr "Вырезать"
+
+#~ msgid "Delta"
+#~ msgstr "Разница"
+
+#~ msgid "Details of Selected File"
+#~ msgstr "Информация о выбранном файле"
+
+#~ msgid "Details Panel"
+#~ msgstr "Панель деталей"
+
+#~ msgid "dupeGuru"
+#~ msgstr "dupeGuru"
+
+#~ msgid "dupeGuru Preferences"
+#~ msgstr "Настройки dupeGuru"
+
+#~ msgid "dupeGuru Results"
+#~ msgstr "Результаты dupeGuru"
+
+#~ msgid "dupeGuru Website"
+#~ msgstr "Вебсайт dupeGuru"
+
+#~ msgid "Edit"
+#~ msgstr "Редактировать"
+
+#~ msgid "Export Results to CSV"
+#~ msgstr "Экспорт результатов в CSV"
+
+#~ msgid "Export Results to XHTML"
+#~ msgstr "Экспорт результатов в XHTML"
+
+#~ msgid "Fewer results"
+#~ msgstr "Меньше результатов"
+
+#~ msgid "Filter"
+#~ msgstr "Фильтр"
+
+#~ msgid "Filter hardness:"
+#~ msgstr "Уровень фильтрации:"
+
+#~ msgid "Filter Results..."
+#~ msgstr "Отфильтровать результаты..."
+
+#~ msgid "Folder Selection Window"
+#~ msgstr "Окно выбора каталога"
+
+#~ msgid "Font Size:"
+#~ msgstr "Размер шрифта:"
+
+#~ msgid "Hide dupeGuru"
+#~ msgstr "Скрыть dupeGuru"
+
+#~ msgid "Hide Others"
+#~ msgstr "Скрыть остальные"
+
+#~ msgid "Ignore files smaller than:"
+#~ msgstr "Пропускать файлы меньше, чем:"
+
+#~ msgid "Load from file..."
+#~ msgstr "Загрузить из файла..."
+
+#~ msgid "Minimize"
+#~ msgstr "Свернуть"
+
+#~ msgid "Mode"
+#~ msgstr "Режим"
+
+#~ msgid "More results"
+#~ msgstr "Доп. результаты"
+
+#~ msgid "Ok"
+#~ msgstr "OK"
+
+#~ msgid "Paste"
+#~ msgstr "Вставить"
+
+#~ msgid "Preferences..."
+#~ msgstr "Настройки..."
+
+#~ msgid "Quick Look"
+#~ msgstr "Быстрый просмотр"
+
+#~ msgid "Quit dupeGuru"
+#~ msgstr "Выйти из dupeGuru"
+
+#~ msgid "Reset to Default"
+#~ msgstr "Восстановить значение по умолчанию"
+
+#~ msgid "Reset To Defaults"
+#~ msgstr "Восстановить значения по умолчанию"
+
+#~ msgid "Reveal"
+#~ msgstr "Показать"
+
+#~ msgid "Reveal Selected in Finder"
+#~ msgstr "Показать выбранное в Finder-е"
+
+#~ msgid "Select All"
+#~ msgstr "Выбрать все"
+
+#~ msgid "Send Marked to Trash..."
+#~ msgstr "Переместить отмеченные в Корзину..."
+
+#~ msgid "Services"
+#~ msgstr "Сервисы"
+
+#~ msgid "Show All"
+#~ msgstr "Показать все"
+
+#~ msgid "Start Duplicate Scan"
+#~ msgstr "Начать поиск дубликатов"
+
+#~ msgid "The name '%@' already exists."
+#~ msgstr "Имя '%@' уже существует."
+
+#~ msgid "Window"
+#~ msgstr "Окно"
+
+#~ msgid "Zoom"
+#~ msgstr "Увеличить"
+
+#~ msgid "dupeGuru Results (*.dupegurudirs)"
+#~ msgstr "Результаты dupeGuru (*.dupegurudirs)"
+
+#~ msgid ""
+#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
+#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
+#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
+#~ msgstr ""
+#~ "Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключено».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
+#~ "<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>\n"
+#~ "Пример: отфильтровать .PNG из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», указав, например, такой путь:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
+#~ "Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки \".\" по умолчанию будут отфильтрованы.<br><br>"
+
+#~ msgid "Picture cache mode:"
+#~ msgstr "Режим кеширования изображений:"
+
+#~ msgid ""
+#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
+#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
+#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
+#~ msgstr ""
+#~ "Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключено».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
+#~ "<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>\n"
+#~ "Пример: отфильтровать .PNG из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», указав, например, такой путь:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
+#~ "Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки \".\" по умолчанию будут отфильтрованы.<br><br>"

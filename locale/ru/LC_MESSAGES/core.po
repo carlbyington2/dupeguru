@@ -41,37 +41,37 @@ msgstr "{} из {} отмеченных файлов являются этало
 
 #: dupeguru/core/app.py:52
 msgid "{} of the {} selected files are reference files!"
-msgstr "{} из {} выбранных файлов являются опорными файлами!"
+msgstr "{} из {} выбранных файлов являются эталонными!"
 
 #: dupeguru/core/app.py:53
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
 msgstr ""
-"Удаленные файлы нельзя заменить ссылками, пока помечены файлы-ссылки: ссылки"
-" будут указывать на удаляемые файлы. Ничего не сделано."
+"Удалённые файлы нельзя заменить ссылками, пока отмечены эталонные файлы: "
+"ссылки будут указывать на удаляемые файлы. Ничего не сделано."
 
-#: dupeguru/core/app.py:80
+#: dupeguru/core/app.py:96
 msgid "Scanning for duplicates"
 msgstr "Проверка на наличие дубликатов"
 
-#: dupeguru/core/app.py:81
+#: dupeguru/core/app.py:97
 msgid "Loading"
 msgstr "Загрузка"
 
-#: dupeguru/core/app.py:82
+#: dupeguru/core/app.py:98
 msgid "Moving"
 msgstr "Перемещение"
 
-#: dupeguru/core/app.py:83
+#: dupeguru/core/app.py:99
 msgid "Copying"
 msgstr "Копирование"
 
-#: dupeguru/core/app.py:84
+#: dupeguru/core/app.py:100
 msgid "Sending to Trash"
 msgstr "Перемещение в Корзину"
 
-#: dupeguru/core/app.py:301
+#: dupeguru/core/app.py:317
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -79,35 +79,35 @@ msgstr ""
 "Предыдущее действие до сих пор выполняется. Вы не можете начать новое. "
 "Подождите несколько секунд, затем повторите попытку."
 
-#: dupeguru/core/app.py:312
+#: dupeguru/core/app.py:328
 msgid "No duplicates found."
 msgstr "Дубликаты не найдены."
 
-#: dupeguru/core/app.py:327
+#: dupeguru/core/app.py:343
 msgid "All marked files were copied successfully."
 msgstr "Все отмеченные файлы были скопированы успешно."
 
-#: dupeguru/core/app.py:329
+#: dupeguru/core/app.py:345
 msgid "All marked files were moved successfully."
 msgstr "Все отмеченные файлы были перемещены успешно."
 
-#: dupeguru/core/app.py:331
+#: dupeguru/core/app.py:347
 msgid "All marked files were deleted successfully."
 msgstr "Все отмеченные файлы были удалены успешно."
 
-#: dupeguru/core/app.py:333
+#: dupeguru/core/app.py:349
 msgid "All marked files were successfully sent to Trash."
 msgstr "Все отмеченные файлы были успешно отправлены в Корзину."
 
-#: dupeguru/core/app.py:338
+#: dupeguru/core/app.py:354
 msgid "Could not load file: {}"
 msgstr "Не удалось загрузить файл: {}"
 
-#: dupeguru/core/app.py:405
+#: dupeguru/core/app.py:421
 msgid "'{}' already is in the list."
 msgstr "'{}' уже присутствует в списке."
 
-#: dupeguru/core/app.py:408
+#: dupeguru/core/app.py:424
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -115,11 +115,11 @@ msgstr ""
 "Не удалось прочитать '{}'. Возможно, сетевой ресурс отключен или у вас нет "
 "прав доступа к нему."
 
-#: dupeguru/core/app.py:414
+#: dupeguru/core/app.py:430
 msgid "'{}' does not exist."
 msgstr "'{}' не существует."
 
-#: dupeguru/core/app.py:422
+#: dupeguru/core/app.py:438
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
@@ -127,51 +127,51 @@ msgstr ""
 "Все выбранные %d совпадений будут игнорироваться при всех последующих "
 "проверках. Продолжить?"
 
-#: dupeguru/core/app.py:506
+#: dupeguru/core/app.py:522
 msgid "Select a directory to copy marked files to"
 msgstr "Выберите каталог, в который Вы хотите скопировать отмеченные файлы"
 
-#: dupeguru/core/app.py:508
+#: dupeguru/core/app.py:524
 msgid "Select a directory to move marked files to"
 msgstr "Выберите каталог для перемещения отмеченных файлов"
 
-#: dupeguru/core/app.py:554
+#: dupeguru/core/app.py:570
 msgid "Select a destination for your exported CSV"
 msgstr "Выберите назначение для Вашего экспортируемого CSV"
 
-#: dupeguru/core/app.py:560 dupeguru/core/app.py:830 dupeguru/core/app.py:840
+#: dupeguru/core/app.py:576 dupeguru/core/app.py:846 dupeguru/core/app.py:856
 msgid "Couldn't write to file: {}"
 msgstr "Не удалось записать в файл: {}"
 
-#: dupeguru/core/app.py:584
+#: dupeguru/core/app.py:600
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "Вы не создали пользовательскую команду. Задайте её в настройках."
 
-#: dupeguru/core/app.py:600
+#: dupeguru/core/app.py:616
 msgid "Invalid custom command syntax: {}"
 msgstr "Неверный синтаксис пользовательской команды: {}"
 
-#: dupeguru/core/app.py:610
+#: dupeguru/core/app.py:626
 msgid "Failed to execute custom command: {}"
 msgstr "Не удалось выполнить пользовательскую команду: {}"
 
-#: dupeguru/core/app.py:753 dupeguru/core/app.py:765
+#: dupeguru/core/app.py:769 dupeguru/core/app.py:781
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Вы собираетесь удалить %d файлов из результата поиска. Продолжить?"
 
-#: dupeguru/core/app.py:802
+#: dupeguru/core/app.py:818
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} групп дубликатов было изменено при обновлении приоритета."
 
-#: dupeguru/core/app.py:850
+#: dupeguru/core/app.py:866
 msgid "The selected directories contain no scannable file."
 msgstr "Выбранные каталоги не содержат файлов для сканирования."
 
-#: dupeguru/core/app.py:866
+#: dupeguru/core/app.py:882
 msgid "Collecting files to scan"
 msgstr "Сбор файлов для сканирования"
 
-#: dupeguru/core/app.py:932
+#: dupeguru/core/app.py:948
 msgid "%s (%d discarded)"
 msgstr "%s (%d отменено)"
 
@@ -198,7 +198,7 @@ msgstr "Регулярные выражения"
 #: dupeguru/core/gui/ignore_list_dialog.py:25
 msgid "Do you really want to remove all %d items from the ignore list?"
 msgstr ""
-"Вы действительно хотите удалить все элементы %d из списка игнорирования?"
+"Вы действительно хотите удалить все элементы (%d) из списка игнорирования?"
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"
@@ -283,7 +283,7 @@ msgstr "От Я до А"
 
 #: dupeguru/core/prioritize.py:149
 msgid "A to Z, natural order"
-msgstr "от А до Я, в естественном порядке"
+msgstr "От А до Я, в естественном порядке"
 
 #: dupeguru/core/prioritize.py:150
 msgid "Z to A, natural order"
@@ -328,3 +328,27 @@ msgstr "Почти готово! Вожусь с результатами..."
 #: dupeguru/core/se/scanner.py:18
 msgid "Folders"
 msgstr "Папки"
+
+#: dupeguru/core/app.py:66
+msgid "(X discarded)"
+msgstr "(X отменено)"
+
+#: dupeguru/core/app.py:69
+msgid "Folder (/some/folder)"
+msgstr "Каталог (/какой-то/каталог)"
+
+#: dupeguru/core/app.py:70
+msgid "Size (Highest)"
+msgstr "Размер (Наивысший)"
+
+#: dupeguru/core/app.py:71
+msgid "Filename (Doesn't end with a number)"
+msgstr "Имя файла (Не заканчивается номером)"
+
+#: dupeguru/core/app.py:73
+msgid "Custom Command"
+msgstr "Пользовательская команда"
+
+#: dupeguru/core/app.py:67
+msgid "EXIF"
+msgstr "EXIF"

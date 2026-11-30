@@ -23,7 +23,7 @@ msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
 msgstr ""
-"Ֆայլը գտնվող որևէ թղթապանակում չէ Ցուցակների վահանակում: Հնարավոր չէ "
+"Ֆայլը չի գտնվում Թղթապանակների վահանակի ոչ մի թղթապանակում: Հնարավոր չէ "
 "վերստեղծել հարաբերական ուղին:"
 
 #: dupeguru/core/app.py:47
@@ -37,11 +37,11 @@ msgstr ""
 
 #: dupeguru/core/app.py:51
 msgid "{} of the {} marked files are reference files!"
-msgstr "Նշված {} ֆայլերից {}-ը հղումային ֆայլեր են:"
+msgstr "{}-ը հղումային ֆայլեր են ({} նշված ֆայլից):"
 
 #: dupeguru/core/app.py:52
 msgid "{} of the {} selected files are reference files!"
-msgstr "Ընտրված {} ֆայլերից {}֊ը հղման ֆայլեր են:"
+msgstr "{}-ը հղումային ֆայլեր են ({} ընտրված ֆայլից):"
 
 #: dupeguru/core/app.py:53
 msgid ""
@@ -51,63 +51,63 @@ msgstr ""
 "Ջնջված ֆայլերը չեն կարող փոխարինվել հղումներով, քանի դեռ նշված են հղումային "
 "ֆայլերը. հղումները ցույց կտան դեպի ջնջվող ֆայլերը: Ոչինչ չի արվել:"
 
-#: dupeguru/core/app.py:80
+#: dupeguru/core/app.py:96
 msgid "Scanning for duplicates"
 msgstr "Ստուգվում են կրկնօրինակները"
 
-#: dupeguru/core/app.py:81
+#: dupeguru/core/app.py:97
 msgid "Loading"
 msgstr "Բացվում է"
 
-#: dupeguru/core/app.py:82
+#: dupeguru/core/app.py:98
 msgid "Moving"
 msgstr "Տեղափոխվում է"
 
-#: dupeguru/core/app.py:83
+#: dupeguru/core/app.py:99
 msgid "Copying"
 msgstr "Պատճենվում է"
 
-#: dupeguru/core/app.py:84
+#: dupeguru/core/app.py:100
 msgid "Sending to Trash"
 msgstr "Ուղարկվում է Աղբարկղ"
 
-#: dupeguru/core/app.py:301
+#: dupeguru/core/app.py:317
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr ""
-"Նախորդ գործողությունը դեռևս ձեռադրում է այստեղ: Չեք կարող սկսել մեկ ուրիշը: "
-"Սպասեք մի քանի վայրկյան և կրկին փորձեք:"
+"Նախորդ գործողությունը դեռ կատարվում է: Դեռ չեք կարող նորը սկսել: Սպասեք մի "
+"քանի վայրկյան և կրկին փորձեք:"
 
-#: dupeguru/core/app.py:312
+#: dupeguru/core/app.py:328
 msgid "No duplicates found."
 msgstr "Կրկնօրինակներ չկան:"
 
-#: dupeguru/core/app.py:327
+#: dupeguru/core/app.py:343
 msgid "All marked files were copied successfully."
 msgstr "Բոլոր նշված ֆայլերը հաջողությամբ պատճենվել են:"
 
-#: dupeguru/core/app.py:329
+#: dupeguru/core/app.py:345
 msgid "All marked files were moved successfully."
 msgstr "Բոլոր նշված ֆայլերը հաջողությամբ տեղափոխվել են:"
 
-#: dupeguru/core/app.py:331
+#: dupeguru/core/app.py:347
 msgid "All marked files were deleted successfully."
 msgstr "Բոլոր նշված ֆայլերը հաջողությամբ ջնջվել են:"
 
-#: dupeguru/core/app.py:333
+#: dupeguru/core/app.py:349
 msgid "All marked files were successfully sent to Trash."
-msgstr "Բոլոր նշված ֆայլերը հաջողությամբ Ջնջվել են:"
+msgstr "Բոլոր նշված ֆայլերը հաջողությամբ ուղարկվել են Աղբարկղ:"
 
-#: dupeguru/core/app.py:338
+#: dupeguru/core/app.py:354
 msgid "Could not load file: {}"
 msgstr "Հնարավոր չէ բեռնել ֆայլը: {}"
 
-#: dupeguru/core/app.py:405
+#: dupeguru/core/app.py:421
 msgid "'{}' already is in the list."
 msgstr "'{}'-ը արդեն առկա է ցանկում:"
 
-#: dupeguru/core/app.py:408
+#: dupeguru/core/app.py:424
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -116,63 +116,63 @@ msgstr ""
 "ռեսուրսի վրա, կամ դուք կարող եք թույլտվություն չունենալ մուտք գործելու "
 "այնտեղ:"
 
-#: dupeguru/core/app.py:414
+#: dupeguru/core/app.py:430
 msgid "'{}' does not exist."
 msgstr "'{}'-ը գոյություն չունի:"
 
-#: dupeguru/core/app.py:422
+#: dupeguru/core/app.py:438
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr ""
 "Ընտրված %d համընկնումները կանտեսվեն հետագա բոլոր ստուգումներից: Շարունակե՞լ:"
 
-#: dupeguru/core/app.py:506
+#: dupeguru/core/app.py:522
 msgid "Select a directory to copy marked files to"
 msgstr "Ընտրեք գրացուցակ, որտեղ ցանկանում եք պատճենել նշված ֆայլերը"
 
-#: dupeguru/core/app.py:508
+#: dupeguru/core/app.py:524
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Խնդրում ենք ընտրել գրացուցակ, որտեղ ցանկանում եք տեղափոխել նշված ֆայլերը"
 
-#: dupeguru/core/app.py:554
+#: dupeguru/core/app.py:570
 msgid "Select a destination for your exported CSV"
 msgstr "Ընտրեք նպատակակետ ձեր արտահանված CSV- ի համար"
 
-#: dupeguru/core/app.py:560 dupeguru/core/app.py:830 dupeguru/core/app.py:840
+#: dupeguru/core/app.py:576 dupeguru/core/app.py:846 dupeguru/core/app.py:856
 msgid "Couldn't write to file: {}"
-msgstr "Չէր կարող գրել է ֆայլը: {}"
+msgstr "Հնարավոր չէ գրել ֆայլում: {}"
 
-#: dupeguru/core/app.py:584
+#: dupeguru/core/app.py:600
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "Դուք չեք կատարել Հրամանի ընտրություն: Կատարեք այն կարգավորումներում:"
 
-#: dupeguru/core/app.py:600
+#: dupeguru/core/app.py:616
 msgid "Invalid custom command syntax: {}"
 msgstr "Հրամանի անվավեր շարահյուսություն՝ {}"
 
-#: dupeguru/core/app.py:610
+#: dupeguru/core/app.py:626
 msgid "Failed to execute custom command: {}"
 msgstr "Չհաջողվեց կատարել օգտատիրոջ հրամանը՝ {}"
 
-#: dupeguru/core/app.py:753 dupeguru/core/app.py:765
+#: dupeguru/core/app.py:769 dupeguru/core/app.py:781
 msgid "You are about to remove %d files from results. Continue?"
-msgstr "Դուք պատրաստվում եք ջնջելու %d ֆայլեր: Շարունակե՞լ:"
+msgstr "Դուք պատրաստվում եք արդյունքներից հեռացնել %d ֆայլ: Շարունակե՞լ:"
 
-#: dupeguru/core/app.py:802
+#: dupeguru/core/app.py:818
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} կրկնօրինակ խմբերը փոխվել են առաջնահերթության կարգով:"
 
-#: dupeguru/core/app.py:850
-msgid "The selected directories contain no scannable file."
-msgstr "Ընտրված թղթապանակները պարունակում են չստուգվող ֆայլ:"
-
 #: dupeguru/core/app.py:866
+msgid "The selected directories contain no scannable file."
+msgstr "Ընտրված թղթապանակները չեն պարունակում ստուգելի ֆայլեր:"
+
+#: dupeguru/core/app.py:882
 msgid "Collecting files to scan"
 msgstr "Հավաքվում են ֆայլեր՝ ստուգելու համար"
 
-#: dupeguru/core/app.py:932
+#: dupeguru/core/app.py:948
 msgid "%s (%d discarded)"
 msgstr "%s (%d անպիտան)"
 
@@ -214,7 +214,7 @@ msgstr "Ֆայլի անուն - դաշտեր (պատվեր չկա)"
 
 #: dupeguru/core/me/scanner.py:23
 msgid "Tags"
-msgstr "Tags"
+msgstr "Կցապիտակներ"
 
 #: dupeguru/core/me/scanner.py:24 dupeguru/core/pe/scanner.py:23
 #: dupeguru/core/se/scanner.py:17
@@ -239,11 +239,11 @@ msgstr "Ստուգում է %d/%d համընկնումները"
 
 #: dupeguru/core/pe/matchexif.py:19
 msgid "Read EXIF of %d/%d pictures"
-msgstr "Կարդալ EXIF-ը d/%d նկարներից"
+msgstr "Կարդալ EXIF-ը %d/%d նկարներից"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
-msgstr "EXIF Timestamp"
+msgstr "EXIF ժամանակային դրոշմը"
 
 #: dupeguru/core/prioritize.py:103
 msgid "None"
@@ -255,7 +255,7 @@ msgstr "Ավարտվում է թվով"
 
 #: dupeguru/core/prioritize.py:142
 msgid "Doesn't end with number"
-msgstr "Չի ավարտվում է թվով"
+msgstr "Չի ավարտվում թվով"
 
 #: dupeguru/core/prioritize.py:143
 msgid "Longest"
@@ -283,7 +283,7 @@ msgstr "Z-ից A"
 
 #: dupeguru/core/prioritize.py:149
 msgid "A to Z, natural order"
-msgstr "Ա-ից Ֆ, բնական կարգով"
+msgstr "A-ից Z, բնական կարգով"
 
 #: dupeguru/core/prioritize.py:150
 msgid "Z to A, natural order"
@@ -315,7 +315,7 @@ msgstr " Հղումային ֆայլեր նշված՝ %d (%s):"
 
 #: dupeguru/core/results.py:156
 msgid " filter: %s"
-msgstr "ֆիլտր. %s"
+msgstr " ֆիլտր. %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
@@ -328,3 +328,27 @@ msgstr "Գրեթե արված է! Արդյունքների կազմակերպո�
 #: dupeguru/core/se/scanner.py:18
 msgid "Folders"
 msgstr "Թղթապանակներ"
+
+#: dupeguru/core/app.py:66
+msgid "(X discarded)"
+msgstr "(X անպիտան)"
+
+#: dupeguru/core/app.py:69
+msgid "Folder (/some/folder)"
+msgstr "Թղթապանակ (/ինչ-որ/թղթապանակ)"
+
+#: dupeguru/core/app.py:70
+msgid "Size (Highest)"
+msgstr "Չափը (Ամենաբարձրը)"
+
+#: dupeguru/core/app.py:71
+msgid "Filename (Doesn't end with a number)"
+msgstr "Ֆայլի անունը (Չի ավարտվում թվով)"
+
+#: dupeguru/core/app.py:73
+msgid "Custom Command"
+msgstr "Օգտատիրոջ հրաման"
+
+#: dupeguru/core/app.py:67
+msgid "EXIF"
+msgstr "EXIF"

@@ -99,7 +99,7 @@ msgstr "Übereinstimmung %"
 
 #: dupeguru/core/me/result_table.py:35 dupeguru/core/se/result_table.py:25
 msgid "Words Used"
-msgstr "genutzte Wörter"
+msgstr "Genutzte Wörter"
 
 #: dupeguru/core/me/result_table.py:36 dupeguru/core/pe/result_table.py:27
 #: dupeguru/core/se/result_table.py:26

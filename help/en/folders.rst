@@ -35,11 +35,11 @@ types.
 Folder List
 -----------
 
-To add a folder, click on the **+** button. If you added folder before, a popup
+To add a folder, click on the **+** button. If you have added a folder before, a popup
 menu with a list of recent folders you added will pop. You can click on one of
 them to add it directly to your list. If you click on the first item of the
 popup menu, **Add New Folder...**, you will be prompted for a folder to add. If
-you never added a folder, no menu will pop and you will directly be prompted
+you have never added a folder, no menu will pop and you will directly be prompted
 for a new folder to add.
 
 An alternate way to add folders to the list is to drag them in the list.

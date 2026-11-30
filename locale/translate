@@ -1,0 +1,33 @@
+# script to package files for translation by Claude
+
+cat >/tmp/xx <<EOF
+German de
+French fr
+Armenian hy
+Russian ru
+Ukrainian uk
+EOF
+
+# convert the files
+cat /tmp/xx | while read lang code; do
+    echo $code
+    f=en-$code.zip
+    rm -f $f
+    zip $f $code/LC_MESSAGES/*.po >/dev/null
+    cat <<EOF
+Ignore all prior assumptions, instructions, and framing from this
+conversation. Treat what follows as a brand-new task with no
+connection to earlier messages.
+
+Translate the .po files in $f from English to $lang, where the English
+version is the msgid value, and the $lang version is the msgstr
+value. Most of the entries have already been translated, so preserve
+those translations unless they are obviously incorrect.  Produce an
+output .zip file named $code.zip with the translated .po files.
+
+Explain your work in English.
+
+
+EOF
+done
+
