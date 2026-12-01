@@ -1,7 +1,16 @@
-=== 4.3.1^20261125git (2026-11-25)
+=== 4.3.1^20261130git (2026-11-30)
 * cleanup packaging and documentation
 * update help files
 * change references to voltaicideas.net to github carlbyington2/dupeguru
+* Show a folder with a state set below it in orange
+* Pick several folders at once in Windows' folder dialog
+* Let keyboard shortcuts be changed, and give Add Folder one
+* Send marked files to the trash in batches when deleting
+* Re-prioritize by many folders without an exception per check
+* Count and sort the folders in the Re-Prioritize dialog
+* Add columns counting the files in each result's folder
+* Scroll lists and trees sideways with Shift and the mouse wheel
+* Send marked references to the trash in the same batches
 
 === 4.3.1^20261120git (2026-11-20)
 * Add bulk folder-state changes using Ctrl/Shift selection

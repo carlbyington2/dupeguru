@@ -124,7 +124,7 @@ class DirectoriesModel(TreeModel):
                 return QBrush(Qt.GlobalColor.red)
             elif ref.state_below:
                 return QBrush(STATE_BELOW_COLOR)
-        elif role == Qt.ToolTipRole and ref.state == 0 and ref.state_below:
+        elif role == Qt.ItemDataRole.ToolTipRole and ref.state == 0 and ref.state_below:
             return STATE_BELOW_TOOLTIP
         return None
 

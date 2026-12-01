@@ -10,15 +10,15 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dupeguru/core/app.py:44
+#: dupeguru/core/app.py:54
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr "Δεν υπάρχουν μαρκαρισμένα διπλότυπα. Δεν έγινε τίποτα."
 
-#: dupeguru/core/app.py:45
+#: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "Δεν υπάρχουν επιλεγμένα διπλότυπα. Δεν έγινε τίποτα."
 
-#: dupeguru/core/app.py:46
+#: dupeguru/core/app.py:56
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
@@ -26,7 +26,7 @@ msgstr ""
 "Το αρχείο δεν βρίσκεται σε κανέναν φάκελο στον πίνακα Καταλόγων. Δεν είναι "
 "δυνατή η αναδημιουργία της σχετικής διαδρομής."
 
-#: dupeguru/core/app.py:47
+#: dupeguru/core/app.py:57
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
@@ -35,15 +35,15 @@ msgstr ""
 "ανοίγουν αυτάτα αρχεία, κάτι τέτοιο μπορεί να προκαλέσει ένα μικρό χάος. "
 "Συνέχεια;"
 
-#: dupeguru/core/app.py:51
+#: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
 msgstr "Από τα {} επισημασμένα αρχεία, τα {} είναι αρχεία αναφοράς!"
 
-#: dupeguru/core/app.py:52
+#: dupeguru/core/app.py:62
 msgid "{} of the {} selected files are reference files!"
 msgstr "Τα {} από τα {} επιλεγμένα αρχεία είναι αρχεία αναφοράς!"
 
-#: dupeguru/core/app.py:53
+#: dupeguru/core/app.py:63
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
@@ -52,27 +52,27 @@ msgstr ""
 "υπάρχουν επισημασμένα αρχεία αναφοράς: οι σύνδεσμοι θα έδειχναν σε αρχεία "
 "που διαγράφονται. Δεν έχει γίνει καμία ενέργεια."
 
-#: dupeguru/core/app.py:96
+#: dupeguru/core/app.py:106
 msgid "Scanning for duplicates"
 msgstr "Σάρωση για διπλότυπα"
 
-#: dupeguru/core/app.py:97
+#: dupeguru/core/app.py:107
 msgid "Loading"
 msgstr "Φόρτωση"
 
-#: dupeguru/core/app.py:98
+#: dupeguru/core/app.py:108
 msgid "Moving"
 msgstr "Μετακίνηση"
 
-#: dupeguru/core/app.py:99
+#: dupeguru/core/app.py:109
 msgid "Copying"
 msgstr "Αντιγραφή"
 
-#: dupeguru/core/app.py:100
+#: dupeguru/core/app.py:110
 msgid "Sending to Trash"
 msgstr "Αποστολή στα σκουπίδια"
 
-#: dupeguru/core/app.py:317
+#: dupeguru/core/app.py:385
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -80,35 +80,35 @@ msgstr ""
 "Μια προηγούμενη ενέργεια είναι σε εξέλιξη. Δεν μπορείτε να ξεκινήσετε "
 "καινούργια ακόμα. Περιμένετε λίγα δευτερόλεπτα, έπειτα προσπαθήστε ξανά."
 
-#: dupeguru/core/app.py:328
+#: dupeguru/core/app.py:396
 msgid "No duplicates found."
 msgstr "Δεν βρέθηκαν διπλότυπα."
 
-#: dupeguru/core/app.py:343
+#: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
 msgstr "Όλα τα επιλεγμένα αρχεία αντιγράφηκαν επιτυχώς."
 
-#: dupeguru/core/app.py:345
+#: dupeguru/core/app.py:413
 msgid "All marked files were moved successfully."
 msgstr "Όλα τα επιλεγμένα αρχεία μετακινήθηκαν επιτυχώς."
 
-#: dupeguru/core/app.py:347
+#: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
 msgstr "Όλα τα επιλεγμένα αρχεία διαγράφηκαν επιτυχώς."
 
-#: dupeguru/core/app.py:349
+#: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
 msgstr "Όλα τα επιλεγμένα αρχεία στάλθηκαν με επιτυχία στον κάδο."
 
-#: dupeguru/core/app.py:354
+#: dupeguru/core/app.py:422
 msgid "Could not load file: {}"
 msgstr "Δεν ήταν δυνατή η φόρτωση του αρχείου: {}"
 
-#: dupeguru/core/app.py:421
+#: dupeguru/core/app.py:489
 msgid "'{}' already is in the list."
 msgstr "'{}' υπάρχει ήδη στη λίστα."
 
-#: dupeguru/core/app.py:424
+#: dupeguru/core/app.py:492
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -117,70 +117,70 @@ msgstr ""
 "κοινόχρηστη θέση δικτύου ή ενδέχεται να μην έχετε δικαιώματα πρόσβασης σε "
 "αυτό."
 
-#: dupeguru/core/app.py:430
+#: dupeguru/core/app.py:498
 msgid "'{}' does not exist."
 msgstr "'{}' δεν υπάρχει."
 
-#: dupeguru/core/app.py:438
+#: dupeguru/core/app.py:506
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr ""
 "Όλα τα επιλεγμένα %d στοιχεία θα αγνοηθούν σε μελλοντικές σαρώσεις.Συνέχεια;"
 
-#: dupeguru/core/app.py:522
+#: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
 msgstr "Επιλέξτε έναν κατάλογο για να αντιγράψετε επισημασμένα αρχεία."
 
-#: dupeguru/core/app.py:524
+#: dupeguru/core/app.py:592
 msgid "Select a directory to move marked files to"
 msgstr "Επιλέξτε έναν κατάλογο για να μετακινήσετε τα επισημασμένα αρχεία."
 
-#: dupeguru/core/app.py:570
+#: dupeguru/core/app.py:638
 msgid "Select a destination for your exported CSV"
 msgstr "Επιλέξτε έναν προορισμό για το εξαγόμενο CSV σας"
 
-#: dupeguru/core/app.py:576 dupeguru/core/app.py:846 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
 msgstr "Δεν ήταν δυνατή η εγγραφή στο αρχείο: {}"
 
-#: dupeguru/core/app.py:600
+#: dupeguru/core/app.py:671
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "Δεν έχετε ορίσει ειδική εντολή. Ρυθμίστε τη στις προτιμήσεις σας. "
 
-#: dupeguru/core/app.py:616
+#: dupeguru/core/app.py:687
 msgid "Invalid custom command syntax: {}"
 msgstr "Μη έγκυρη σύνταξη προσαρμοσμένης εντολής: {}"
 
-#: dupeguru/core/app.py:626
+#: dupeguru/core/app.py:697
 msgid "Failed to execute custom command: {}"
 msgstr "Αποτυχία εκτέλεσης προσαρμοσμένης εντολής: {}"
 
-#: dupeguru/core/app.py:769 dupeguru/core/app.py:781
+#: dupeguru/core/app.py:843 dupeguru/core/app.py:855
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Πρόκειται να αφαιρέσετε %d αρχεία από τα αποτελέσματα. Συνέχεια;"
 
-#: dupeguru/core/app.py:818
+#: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} ομάδες διπλοτύπων άλλαξαν από το επαναπροσδιορισμό."
 
-#: dupeguru/core/app.py:866
+#: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
 msgstr "Οι επιλεγμένοι φάκελοι δεν περιέχουν σαρώσιμα αρχεία."
 
-#: dupeguru/core/app.py:882
+#: dupeguru/core/app.py:956
 msgid "Collecting files to scan"
 msgstr "Συλλογή αρχείων για σάρωση"
 
-#: dupeguru/core/app.py:948
+#: dupeguru/core/app.py:1022
 msgid "%s (%d discarded)"
 msgstr "%s (%d απορρίφθηκαν)"
 
-#: dupeguru/core/directories.py:227
+#: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
 msgstr "Συλλέχθηκαν {} αρχεία για σάρωση"
 
-#: dupeguru/core/directories.py:243
+#: dupeguru/core/directories.py:247
 msgid "Collected {} folders to scan"
 msgstr "Συλλέχθηκαν {} φάκελοι για σάρωση"
 
@@ -245,75 +245,75 @@ msgstr "Ανάγνωση EXIF %d/%d εικόνες"
 msgid "EXIF Timestamp"
 msgstr "Χρονική σήμανση EXIF"
 
-#: dupeguru/core/prioritize.py:103
+#: dupeguru/core/prioritize.py:108
 msgid "None"
 msgstr "Καμμία"
 
-#: dupeguru/core/prioritize.py:141
+#: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
 msgstr "Λήγει με αριθμό"
 
-#: dupeguru/core/prioritize.py:142
+#: dupeguru/core/prioritize.py:166
 msgid "Doesn't end with number"
 msgstr "Δεν λήγει με αριθμό"
 
-#: dupeguru/core/prioritize.py:143
+#: dupeguru/core/prioritize.py:167
 msgid "Longest"
 msgstr ""
 
-#: dupeguru/core/prioritize.py:144
+#: dupeguru/core/prioritize.py:168
 msgid "Shortest"
 msgstr ""
 
-#: dupeguru/core/prioritize.py:145
+#: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
 msgstr ""
 
-#: dupeguru/core/prioritize.py:146
+#: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
 msgstr ""
 
-#: dupeguru/core/prioritize.py:147
+#: dupeguru/core/prioritize.py:171
 msgid "A to Z"
 msgstr "Α έως Ω"
 
-#: dupeguru/core/prioritize.py:148
+#: dupeguru/core/prioritize.py:172
 msgid "Z to A"
 msgstr "Z έως A"
 
-#: dupeguru/core/prioritize.py:149
+#: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
 msgstr "Α έως Ω, φυσική σειρά"
 
-#: dupeguru/core/prioritize.py:150
+#: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
 msgstr "Ζ προς Α, φυσική σειρά"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Highest"
 msgstr "Υψηλότερη"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Lowest"
 msgstr "Χαμηλότερη"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Newest"
 msgstr "Νεώτερο"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Oldest"
 msgstr "Παλαιότερο"
 
-#: dupeguru/core/results.py:143
+#: dupeguru/core/results.py:145
 msgid "%d / %d (%s / %s) duplicates marked."
 msgstr "%d / %d (%s / %s) επιλεγμένα διπλότυπα."
 
-#: dupeguru/core/results.py:151
+#: dupeguru/core/results.py:153
 msgid " Reference files marked: %d (%s)."
 msgstr " Αρχεία αναφοράς επισημασμένα: %d (%s)."
 
-#: dupeguru/core/results.py:156
+#: dupeguru/core/results.py:158
 msgid " filter: %s"
 msgstr " φίλτρο: %s"
 
@@ -329,26 +329,26 @@ msgstr "Σχεδόν τελείωσα! Παιχνίδι με αποτελέσμ�
 msgid "Folders"
 msgstr "ντοσιέ"
 
-#: dupeguru/core/app.py:66
+#: dupeguru/core/app.py:76
 msgid "(X discarded)"
 msgstr ""
 
-#: dupeguru/core/app.py:69
+#: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
 msgstr ""
 
-#: dupeguru/core/app.py:70
+#: dupeguru/core/app.py:80
 msgid "Size (Highest)"
 msgstr ""
 
-#: dupeguru/core/app.py:71
+#: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
 msgstr ""
 
-#: dupeguru/core/app.py:73
+#: dupeguru/core/app.py:83
 msgid "Custom Command"
 msgstr ""
 
-#: dupeguru/core/app.py:67
+#: dupeguru/core/app.py:77
 msgid "EXIF"
 msgstr ""

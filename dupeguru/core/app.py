@@ -82,6 +82,7 @@ MSG_D = tr("Filename (Doesn't end with a number)")
 # preferences.rst
 MSG_D = tr("Custom Command")
 
+
 class DestType:
     DIRECT = 0
     RELATIVE = 1

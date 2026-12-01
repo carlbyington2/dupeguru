@@ -14,7 +14,7 @@ from dupeguru.qt.directories_model import DirectoriesModel, DirectoriesDelegate,
 
 @pytest.fixture
 def folders(tmp_path):
-    application = QApplication([])
+    application = QApplication.instance() or QApplication([])
     root = tmp_path / "Albums"
     for name in ["Aaron", "Alice", "Bob"]:
         (root / name / "Record").mkdir(parents=True)
@@ -77,10 +77,26 @@ def test_ctrl_shift_bulk_and_persistence(folders, tmp_path, value):
 
 def test_click_state_preserves_bulk_selection(folders):
     application, root, store, tree, view, model = folders
+
+    # On headless macOS GitHub Actions runners, windows often don't receive
+    # active window focus unless explicitly activated (view.show(),
+    # view.activateWindow(), QApplication.setActiveWindow(view)).
+    # Without focus, SelectedClicked will not spawn the delegate editor (QComboBox).
+
+    view.show()
+    view.activateWindow()
+    QTest.qWaitForWindowExposed(view)
+
     click(view, child(model, 0))
     click(view, child(model, 1), Qt.KeyboardModifier.ControlModifier)
     click(view, child(model, 0, 1))
-    QTest.qWait(QApplication.doubleClickInterval() + 50)
+
+    # QTest.qWait() runs the event loop, but on slower/virtualized
+    # macOS CI runners, doubleClickInterval() + 50 ms can be slightly
+    # too tight for the single-shot timer that triggers edit().
+    QTest.qWait(QApplication.doubleClickInterval() + 200)
+    application.processEvents()
+
     assert len(view.selectionModel().selectedRows()) == 2
     editor = view.findChild(QComboBox)
     assert editor is not None

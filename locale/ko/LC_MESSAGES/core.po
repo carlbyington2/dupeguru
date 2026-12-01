@@ -10,35 +10,35 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/core/app.py:44
+#: dupeguru/core/app.py:54
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr "아무 파일도 마크되지 않아 작업을 수행하지 않았습니다."
 
-#: dupeguru/core/app.py:45
+#: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "아무 파일도 선택되지 않아 작업을 수행하지 않았습니다."
 
-#: dupeguru/core/app.py:46
+#: dupeguru/core/app.py:56
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
 msgstr "파일이 디렉터리 패널의 어떤 폴더에도 없습니다. 상대 경로를 다시 만들 수 없습니다."
 
-#: dupeguru/core/app.py:47
+#: dupeguru/core/app.py:57
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
 msgstr "한 번에 많은 파일을 열려고 합니다. 시스템 설정에 따라 너무 많은 프로그램이 실행될 수도 있습니다. 진행할까요?"
 
-#: dupeguru/core/app.py:51
+#: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
 msgstr "표시된 파일 {}개 중 {}개가 참조 파일입니다!"
 
-#: dupeguru/core/app.py:52
+#: dupeguru/core/app.py:62
 msgid "{} of the {} selected files are reference files!"
 msgstr "선택된 파일 {}개 중 {}개가 참조 파일입니다!"
 
-#: dupeguru/core/app.py:53
+#: dupeguru/core/app.py:63
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
@@ -46,129 +46,129 @@ msgstr ""
 "참조 파일이 표시된 상태에서는 삭제된 파일을 링크로 대체할 수 없습니다. 링크가 삭제될 파일을 가리키게 됩니다. 아무것도 변경되지 "
 "않았습니다."
 
-#: dupeguru/core/app.py:96
+#: dupeguru/core/app.py:106
 msgid "Scanning for duplicates"
 msgstr "중복 파일 검색 중"
 
-#: dupeguru/core/app.py:97
+#: dupeguru/core/app.py:107
 msgid "Loading"
 msgstr "불러오는 중"
 
-#: dupeguru/core/app.py:98
+#: dupeguru/core/app.py:108
 msgid "Moving"
 msgstr "이동중"
 
-#: dupeguru/core/app.py:99
+#: dupeguru/core/app.py:109
 msgid "Copying"
 msgstr "복사중"
 
-#: dupeguru/core/app.py:100
+#: dupeguru/core/app.py:110
 msgid "Sending to Trash"
 msgstr "휴지통으로 보내기"
 
-#: dupeguru/core/app.py:317
+#: dupeguru/core/app.py:385
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr "이전 작업이 아직 진행 중이어서 새 작업을 시작할 수 없습니다. 몇 초 후에 다시 시도해 보세요."
 
-#: dupeguru/core/app.py:328
+#: dupeguru/core/app.py:396
 msgid "No duplicates found."
 msgstr "중복 파일이 없습니다."
 
-#: dupeguru/core/app.py:343
+#: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
 msgstr "마크된 모든 파일이 성공적으로 복사되었습니다."
 
-#: dupeguru/core/app.py:345
+#: dupeguru/core/app.py:413
 msgid "All marked files were moved successfully."
 msgstr "마크된 모든 파일이 성공적으로 이동되었습니다."
 
-#: dupeguru/core/app.py:347
+#: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
 msgstr "마크된 모든 파일이 성공적으로 삭제되었습니다."
 
-#: dupeguru/core/app.py:349
+#: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
 msgstr "마크된 모든 파일을 휴지통으로 보냈습니다."
 
-#: dupeguru/core/app.py:354
+#: dupeguru/core/app.py:422
 msgid "Could not load file: {}"
 msgstr "파일을 불러올 수 없습니다: {}"
 
-#: dupeguru/core/app.py:421
+#: dupeguru/core/app.py:489
 msgid "'{}' already is in the list."
 msgstr "'{}' 는 이미 목록에 있습니다."
 
-#: dupeguru/core/app.py:424
+#: dupeguru/core/app.py:492
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
 msgstr "'{}'을(를) 읽을 수 없습니다. 연결이 끊긴 네트워크 공유에 있거나 액세스 권한이 없을 수 있습니다."
 
-#: dupeguru/core/app.py:430
+#: dupeguru/core/app.py:498
 msgid "'{}' does not exist."
 msgstr "'{}' 가 존재하지 않습니다."
 
-#: dupeguru/core/app.py:438
+#: dupeguru/core/app.py:506
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr "선택한 %d개 항목을 검색에서 무시합니다. 진행하시겠습니까?"
 
-#: dupeguru/core/app.py:522
+#: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
 msgstr "마크하신 파일을 복사할 경로를 선택하세요:"
 
-#: dupeguru/core/app.py:524
+#: dupeguru/core/app.py:592
 msgid "Select a directory to move marked files to"
 msgstr "마크하신 파일을 이동할 경로를 선택하세요:"
 
-#: dupeguru/core/app.py:570
+#: dupeguru/core/app.py:638
 msgid "Select a destination for your exported CSV"
 msgstr "CSV 파일의 저장 경로를 지정해주세요"
 
-#: dupeguru/core/app.py:576 dupeguru/core/app.py:846 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
 msgstr "파일에 쓸 수 없습니다 : {}"
 
-#: dupeguru/core/app.py:600
+#: dupeguru/core/app.py:671
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "사용자 지정 명령을 설정하지 않았습니다. 기본 설정에서 설정하십시오."
 
-#: dupeguru/core/app.py:616
+#: dupeguru/core/app.py:687
 msgid "Invalid custom command syntax: {}"
 msgstr "잘못된 사용자 지정 명령 구문: {}"
 
-#: dupeguru/core/app.py:626
+#: dupeguru/core/app.py:697
 msgid "Failed to execute custom command: {}"
 msgstr "사용자 지정 명령 실행 실패: {}"
 
-#: dupeguru/core/app.py:769 dupeguru/core/app.py:781
+#: dupeguru/core/app.py:843 dupeguru/core/app.py:855
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "결과에서 %d 개의 파일을 제거하려고합니다. 실행하시겠습니까?"
 
-#: dupeguru/core/app.py:818
+#: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} 개의 중복 그룹이 우선 순위 재 지정으로 변경되었습니다."
 
-#: dupeguru/core/app.py:866
+#: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
 msgstr "선택한 경로에 스캔 가능한 파일이 없습니다."
 
-#: dupeguru/core/app.py:882
+#: dupeguru/core/app.py:956
 msgid "Collecting files to scan"
 msgstr "스캔 가능 파일 수집중"
 
-#: dupeguru/core/app.py:948
+#: dupeguru/core/app.py:1022
 msgid "%s (%d discarded)"
 msgstr "%s (%d 폐기)"
 
-#: dupeguru/core/directories.py:227
+#: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
 msgstr "파일 목록 생성 중: {}개 파일"
 
-#: dupeguru/core/directories.py:243
+#: dupeguru/core/directories.py:247
 msgid "Collected {} folders to scan"
 msgstr "폴더 목록 생성 중: {}개 폴더"
 
@@ -233,75 +233,75 @@ msgstr "사진 EXIF 읽는 중: %d/%d"
 msgid "EXIF Timestamp"
 msgstr "EXIF 타임 스탬프"
 
-#: dupeguru/core/prioritize.py:103
+#: dupeguru/core/prioritize.py:108
 msgid "None"
 msgstr "없음"
 
-#: dupeguru/core/prioritize.py:141
+#: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
 msgstr "숫자로 끝남"
 
-#: dupeguru/core/prioritize.py:142
+#: dupeguru/core/prioritize.py:166
 msgid "Doesn't end with number"
 msgstr "숫자로 끝나지 않음"
 
-#: dupeguru/core/prioritize.py:143
+#: dupeguru/core/prioritize.py:167
 msgid "Longest"
 msgstr "최장"
 
-#: dupeguru/core/prioritize.py:144
+#: dupeguru/core/prioritize.py:168
 msgid "Shortest"
 msgstr "최단"
 
-#: dupeguru/core/prioritize.py:145
+#: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
 msgstr "최장 경로"
 
-#: dupeguru/core/prioritize.py:146
+#: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
 msgstr "최단 경로"
 
-#: dupeguru/core/prioritize.py:147
+#: dupeguru/core/prioritize.py:171
 msgid "A to Z"
 msgstr "A부터 Z까지"
 
-#: dupeguru/core/prioritize.py:148
+#: dupeguru/core/prioritize.py:172
 msgid "Z to A"
 msgstr "Z부터 A까지"
 
-#: dupeguru/core/prioritize.py:149
+#: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
 msgstr "A부터 Z까지, 자연스러운 순서"
 
-#: dupeguru/core/prioritize.py:150
+#: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
 msgstr "Z부터 A까지, 자연순서"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Highest"
 msgstr "최고"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Lowest"
 msgstr "최저"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Newest"
 msgstr "최신"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Oldest"
 msgstr "가장 오래된"
 
-#: dupeguru/core/results.py:143
+#: dupeguru/core/results.py:145
 msgid "%d / %d (%s / %s) duplicates marked."
 msgstr "%d / %d (%s / %s) 개의 중복 파일을 마크했습니다."
 
-#: dupeguru/core/results.py:151
+#: dupeguru/core/results.py:153
 msgid " Reference files marked: %d (%s)."
 msgstr " 참조 파일 마크됨: %d (%s)."
 
-#: dupeguru/core/results.py:156
+#: dupeguru/core/results.py:158
 msgid " filter: %s"
 msgstr "필터: %s"
 
@@ -317,26 +317,26 @@ msgstr "거의 완료되었습니다! 결과를 취합하고 있습니다."
 msgid "Folders"
 msgstr "폴더"
 
-#: dupeguru/core/app.py:66
+#: dupeguru/core/app.py:76
 msgid "(X discarded)"
 msgstr ""
 
-#: dupeguru/core/app.py:69
+#: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
 msgstr ""
 
-#: dupeguru/core/app.py:70
+#: dupeguru/core/app.py:80
 msgid "Size (Highest)"
 msgstr ""
 
-#: dupeguru/core/app.py:71
+#: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
 msgstr ""
 
-#: dupeguru/core/app.py:73
+#: dupeguru/core/app.py:83
 msgid "Custom Command"
 msgstr ""
 
-#: dupeguru/core/app.py:67
+#: dupeguru/core/app.py:77
 msgid "EXIF"
 msgstr ""

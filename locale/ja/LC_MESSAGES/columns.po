@@ -33,12 +33,12 @@ msgid "Samplerate"
 msgstr "サンプルレート"
 
 #: dupeguru/core/me/result_table.py:19 dupeguru/core/pe/result_table.py:19
-#: dupeguru/core/prioritize.py:127 dupeguru/core/se/result_table.py:19
+#: dupeguru/core/prioritize.py:151 dupeguru/core/se/result_table.py:19
 msgid "Filename"
 msgstr "ファイル名"
 
 #: dupeguru/core/me/result_table.py:20 dupeguru/core/pe/result_table.py:20
-#: dupeguru/core/prioritize.py:108 dupeguru/core/se/result_table.py:20
+#: dupeguru/core/prioritize.py:113 dupeguru/core/se/result_table.py:20
 msgid "Folder"
 msgstr "フォルダ"
 
@@ -55,12 +55,12 @@ msgid "Sample Rate"
 msgstr "サンプルレート"
 
 #: dupeguru/core/me/result_table.py:25 dupeguru/core/pe/result_table.py:22
-#: dupeguru/core/prioritize.py:98 dupeguru/core/se/result_table.py:22
+#: dupeguru/core/prioritize.py:103 dupeguru/core/se/result_table.py:22
 msgid "Kind"
 msgstr "種類"
 
 #: dupeguru/core/me/result_table.py:26 dupeguru/core/pe/result_table.py:25
-#: dupeguru/core/prioritize.py:226 dupeguru/core/se/result_table.py:23
+#: dupeguru/core/prioritize.py:250 dupeguru/core/se/result_table.py:23
 msgid "Modification"
 msgstr "変更"
 
@@ -118,6 +118,16 @@ msgstr "サイズ（KB）"
 msgid "EXIF Timestamp"
 msgstr "EXIFタイムスタンプ"
 
-#: dupeguru/core/prioritize.py:219
+#: dupeguru/core/prioritize.py:243
 msgid "Size"
 msgstr "サイズ"
+
+#: dupeguru/core/me/result_table.py:37 dupeguru/core/pe/result_table.py:28
+#: dupeguru/core/se/result_table.py:27
+msgid "# of files in folder"
+msgstr ""
+
+#: dupeguru/core/me/result_table.py:40 dupeguru/core/pe/result_table.py:31
+#: dupeguru/core/se/result_table.py:30
+msgid "# of files in folder (inc. subfolders)"
+msgstr ""

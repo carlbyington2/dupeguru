@@ -136,20 +136,20 @@ class CriteriaTable(QAbstractTableModel):
             return 0
         return 2 if self.has_counts() else 1
 
-    def data(self, index, role=Qt.DisplayRole):
+    def data(self, index, role=Qt.ItemDataRole.DisplayRole):
         if not index.isValid():
             return None
         if index.column() == self._value_column():
-            if role == Qt.DisplayRole:
+            if role == Qt.ItemDataRole.DisplayRole:
                 return self.model[index.row()]
-        elif role == Qt.DisplayRole:
+        elif role == Qt.ItemDataRole.DisplayRole:
             return self.dialog_model.criteria_file_counts[index.row()]
         elif role == Qt.TextAlignmentRole:
             return int(Qt.AlignRight | Qt.AlignVCenter)
         return None
 
-    def headerData(self, section, orientation, role=Qt.DisplayRole):
-        if orientation != Qt.Horizontal or role != Qt.DisplayRole or not self.has_counts():
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
+        if orientation != Qt.Horizontal or role != Qt.ItemDataRole.DisplayRole or not self.has_counts():
             return None
         return tr("# of files") if section == self.COUNT_COLUMN else tr("Folder Path")
 

@@ -10,17 +10,17 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/core/app.py:44
+#: dupeguru/core/app.py:54
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr ""
 "Không có phần đánh dấu nào trùng nhau. Vẫn chưa thực hiện thao tác nào."
 
-#: dupeguru/core/app.py:45
+#: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr ""
 "Không có phần đánh dấu nào trùng nhau. Vẫn chưa thực hiện thao tác nào."
 
-#: dupeguru/core/app.py:46
+#: dupeguru/core/app.py:56
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
@@ -28,7 +28,7 @@ msgstr ""
 "Tập tin không thuộc thư mục nào trong bảng Thư mục. Không thể tạo lại đường "
 "dẫn tương đối."
 
-#: dupeguru/core/app.py:47
+#: dupeguru/core/app.py:57
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
@@ -36,15 +36,15 @@ msgstr ""
 "Bạn chuẩn bị mở nhiều tập tin cùng lúc. Dựa trên chương trình các tập tin "
 "được mở, thao tác này có thể gây ra trạng thái lộn xộn. Vẫn muốn tiếp tục?"
 
-#: dupeguru/core/app.py:51
+#: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
 msgstr "{} trong tổng số {} tệp đã đánh dấu là tệp tham chiếu!"
 
-#: dupeguru/core/app.py:52
+#: dupeguru/core/app.py:62
 msgid "{} of the {} selected files are reference files!"
 msgstr "{} trong số {} tệp đã chọn là tệp tham chiếu!"
 
-#: dupeguru/core/app.py:53
+#: dupeguru/core/app.py:63
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
@@ -53,27 +53,27 @@ msgstr ""
 "đánh dấu: các liên kết sẽ trỏ đến các tệp đang bị xóa. Không có gì được thực"
 " hiện."
 
-#: dupeguru/core/app.py:96
+#: dupeguru/core/app.py:106
 msgid "Scanning for duplicates"
 msgstr "Quét các phần trùng nhau"
 
-#: dupeguru/core/app.py:97
+#: dupeguru/core/app.py:107
 msgid "Loading"
 msgstr "Đang tải"
 
-#: dupeguru/core/app.py:98
+#: dupeguru/core/app.py:108
 msgid "Moving"
 msgstr "Đang di chuyển"
 
-#: dupeguru/core/app.py:99
+#: dupeguru/core/app.py:109
 msgid "Copying"
 msgstr "Đang sao chép"
 
-#: dupeguru/core/app.py:100
+#: dupeguru/core/app.py:110
 msgid "Sending to Trash"
 msgstr "Đang gửi vào thùng rác"
 
-#: dupeguru/core/app.py:317
+#: dupeguru/core/app.py:385
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -81,36 +81,36 @@ msgstr ""
 "Hiện đã có một tiến trình đang được tiến hành. Bạn không thể bắt đầu một "
 "phần khác. Hãy đợi trong vài giây, và sau đó thử lại lần nữa."
 
-#: dupeguru/core/app.py:328
+#: dupeguru/core/app.py:396
 msgid "No duplicates found."
 msgstr "Không tìm thấy thành phần trùng nhau."
 
-#: dupeguru/core/app.py:343
+#: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
 msgstr "Tất cả tập tin được đánh dấu đã được sao chép thành công."
 
-#: dupeguru/core/app.py:345
+#: dupeguru/core/app.py:413
 msgid "All marked files were moved successfully."
 msgstr "Tất cả các tập tin được đánh dấu đã được di chuyển thành công."
 
-#: dupeguru/core/app.py:347
+#: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
 msgstr "Tất cả các tập tin được đánh dấu đã được xóa thành công."
 
-#: dupeguru/core/app.py:349
+#: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
 msgstr ""
 "Tất cả các tập tin được đánh dấu đã được gửi đến Thùng Rác thành công."
 
-#: dupeguru/core/app.py:354
+#: dupeguru/core/app.py:422
 msgid "Could not load file: {}"
 msgstr "Không thể tải tệp: {}"
 
-#: dupeguru/core/app.py:421
+#: dupeguru/core/app.py:489
 msgid "'{}' already is in the list."
 msgstr "'{}' đã tồn tại trong danh sách."
 
-#: dupeguru/core/app.py:424
+#: dupeguru/core/app.py:492
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -118,11 +118,11 @@ msgstr ""
 "Không thể đọc được '{}'. Tệp có thể nằm trên một chia sẻ mạng đã ngắt kết "
 "nối hoặc bạn không có quyền truy cập vào tệp đó."
 
-#: dupeguru/core/app.py:430
+#: dupeguru/core/app.py:498
 msgid "'{}' does not exist."
 msgstr "'{}' không tồn tại."
 
-#: dupeguru/core/app.py:438
+#: dupeguru/core/app.py:506
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
@@ -130,63 +130,63 @@ msgstr ""
 "Các phần được chọn %d khớp với nhau sẽ được bỏ qua trong các lần quét sau. "
 "Tiếp tục?"
 
-#: dupeguru/core/app.py:522
+#: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
 msgstr ""
 "Vui lòng chọn một thư mục mà bạn muốn sao chép các tệp đã đánh dấu vào"
 
-#: dupeguru/core/app.py:524
+#: dupeguru/core/app.py:592
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Vui lòng chọn một thư mục mà bạn muốn di chuyển các tệp đã đánh dấu đến"
 
-#: dupeguru/core/app.py:570
+#: dupeguru/core/app.py:638
 msgid "Select a destination for your exported CSV"
 msgstr "Chọn một điểm xuất dữ liệu dạng CSV"
 
-#: dupeguru/core/app.py:576 dupeguru/core/app.py:846 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
 msgstr "Không thể ghi vào tệp: {}"
 
-#: dupeguru/core/app.py:600
+#: dupeguru/core/app.py:671
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Bạn vẫn chưa chỉnh sửa phần thiết lập dòng lệnh. Hãy sử dụng tính năng này "
 "trong phần tùy biến của bạn."
 
-#: dupeguru/core/app.py:616
+#: dupeguru/core/app.py:687
 msgid "Invalid custom command syntax: {}"
 msgstr "Cú pháp lệnh tùy chỉnh không hợp lệ: {}"
 
-#: dupeguru/core/app.py:626
+#: dupeguru/core/app.py:697
 msgid "Failed to execute custom command: {}"
 msgstr "Không thể thực thi lệnh tùy chỉnh: {}"
 
-#: dupeguru/core/app.py:769 dupeguru/core/app.py:781
+#: dupeguru/core/app.py:843 dupeguru/core/app.py:855
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Bạn chuẩn bị loại bỏ %d tập tin từ phần kết quả. Tiếp tục?"
 
-#: dupeguru/core/app.py:818
+#: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} các nhóm trùng nhau đã được thay đổi bởi thứ tự-tái ưu tiên."
 
-#: dupeguru/core/app.py:866
+#: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
 msgstr "Các thứ mục được chọn chứa các tập tin không thể quét được."
 
-#: dupeguru/core/app.py:882
+#: dupeguru/core/app.py:956
 msgid "Collecting files to scan"
 msgstr "Đang thu thập các tập tin để quét"
 
-#: dupeguru/core/app.py:948
+#: dupeguru/core/app.py:1022
 msgid "%s (%d discarded)"
 msgstr "%s (%d bị bỏ qua)"
 
-#: dupeguru/core/directories.py:227
+#: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
 msgstr "Đã thu thập {} tập tin để quét"
 
-#: dupeguru/core/directories.py:243
+#: dupeguru/core/directories.py:247
 msgid "Collected {} folders to scan"
 msgstr "Đã thu thập {} thư mục để quét"
 
@@ -251,75 +251,75 @@ msgstr "Đọc thông tin EXIF của %d/%d hình ảnh"
 msgid "EXIF Timestamp"
 msgstr "Dấu thời gian EXIF"
 
-#: dupeguru/core/prioritize.py:103
+#: dupeguru/core/prioritize.py:108
 msgid "None"
 msgstr "Không "
 
-#: dupeguru/core/prioritize.py:141
+#: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
 msgstr "Tận cùng là số"
 
-#: dupeguru/core/prioritize.py:142
+#: dupeguru/core/prioritize.py:166
 msgid "Doesn't end with number"
 msgstr "Tận cùng không chứa số"
 
-#: dupeguru/core/prioritize.py:143
+#: dupeguru/core/prioritize.py:167
 msgid "Longest"
 msgstr "Dài nhất"
 
-#: dupeguru/core/prioritize.py:144
+#: dupeguru/core/prioritize.py:168
 msgid "Shortest"
 msgstr "Ngắn nhất"
 
-#: dupeguru/core/prioritize.py:145
+#: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
 msgstr ""
 
-#: dupeguru/core/prioritize.py:146
+#: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
 msgstr ""
 
-#: dupeguru/core/prioritize.py:147
+#: dupeguru/core/prioritize.py:171
 msgid "A to Z"
 msgstr "Từ A đến Z"
 
-#: dupeguru/core/prioritize.py:148
+#: dupeguru/core/prioritize.py:172
 msgid "Z to A"
 msgstr "Z đến A"
 
-#: dupeguru/core/prioritize.py:149
+#: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
 msgstr "Từ A đến Z, theo thứ tự tự nhiên"
 
-#: dupeguru/core/prioritize.py:150
+#: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
 msgstr "Z đến A, theo thứ tự tự nhiên"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Highest"
 msgstr "Cao nhất"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Lowest"
 msgstr "Thấp nhất"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Newest"
 msgstr "Mới nhất"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Oldest"
 msgstr "Cũ nhất"
 
-#: dupeguru/core/results.py:143
+#: dupeguru/core/results.py:145
 msgid "%d / %d (%s / %s) duplicates marked."
 msgstr "%d / %d (%s / %s) phần trùng nhau đã được đánh dấu."
 
-#: dupeguru/core/results.py:151
+#: dupeguru/core/results.py:153
 msgid " Reference files marked: %d (%s)."
 msgstr " Các tệp tham chiếu được đánh dấu: %d (%s)."
 
-#: dupeguru/core/results.py:156
+#: dupeguru/core/results.py:158
 msgid " filter: %s"
 msgstr " bộ lọc: %s"
 
@@ -335,26 +335,26 @@ msgstr "Sắp xong! Loay hoay với kết quả..."
 msgid "Folders"
 msgstr "Thư mục"
 
-#: dupeguru/core/app.py:66
+#: dupeguru/core/app.py:76
 msgid "(X discarded)"
 msgstr ""
 
-#: dupeguru/core/app.py:69
+#: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
 msgstr ""
 
-#: dupeguru/core/app.py:70
+#: dupeguru/core/app.py:80
 msgid "Size (Highest)"
 msgstr ""
 
-#: dupeguru/core/app.py:71
+#: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
 msgstr ""
 
-#: dupeguru/core/app.py:73
+#: dupeguru/core/app.py:83
 msgid "Custom Command"
 msgstr ""
 
-#: dupeguru/core/app.py:67
+#: dupeguru/core/app.py:77
 msgid "EXIF"
 msgstr ""

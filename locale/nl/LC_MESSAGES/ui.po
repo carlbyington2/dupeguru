@@ -12,32 +12,32 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dupeguru/qt/app.py:118
+#: dupeguru/qt/app.py:127
 msgid "Quit"
 msgstr "Afsluiten"
 
-#: dupeguru/qt/app.py:123 dupeguru/qt/preferences_dialog.py:270
+#: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
 msgstr "Opties"
 
-#: dupeguru/qt/app.py:126 dupeguru/qt/app.py:347
+#: dupeguru/qt/app.py:135 dupeguru/qt/app.py:363
 #: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "Overslaan lijst"
 
-#: dupeguru/qt/app.py:148
+#: dupeguru/qt/app.py:164
 msgid "dupeGuru Help"
 msgstr "dupeGuru Help"
 
-#: dupeguru/qt/app.py:149
+#: dupeguru/qt/app.py:165
 msgid "About dupeGuru"
 msgstr "Over dupeGuru"
 
-#: dupeguru/qt/app.py:154
+#: dupeguru/qt/app.py:170
 msgid "Open Debug Log"
 msgstr "Debug Log openen"
 
-#: dupeguru/qt/app.py:458
+#: dupeguru/qt/app.py:483
 msgid "{} file (*.{})"
 msgstr "{} bestand (*.{})"
 
@@ -82,7 +82,7 @@ msgstr ""
 "verwijderd. Deze optie wordt normaal alleen gekozen als een oplossing als de"
 " normale verwijderings methode niet werkt."
 
-#: dupeguru/qt/app.py:421 dupeguru/qt/deletion_options.py:60
+#: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Doorgaan"
 
@@ -95,121 +95,121 @@ msgstr "Afbreken"
 msgid "Selected"
 msgstr "Geselecteerd"
 
-#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:28
 msgid "Reference"
 msgstr "Referentie"
 
-#: dupeguru/qt/directories_dialog.py:83
+#: dupeguru/qt/directories_dialog.py:84
 msgid "Load Results..."
 msgstr "Resultaten inlezen..."
 
-#: dupeguru/qt/directories_dialog.py:93
+#: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "Folder toevoegen..."
 
-#: dupeguru/qt/directories_dialog.py:109 dupeguru/qt/result_window.py:222
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:241
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Bestand"
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:230
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:249
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Beeld"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:232 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
+#: dupeguru/qt/result_window.py:251 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Help"
 
-#: dupeguru/qt/directories_dialog.py:124
+#: dupeguru/qt/directories_dialog.py:126
 msgid "Load Recent Results"
 msgstr "Recente resultaten inlezen"
 
-#: dupeguru/qt/directories_dialog.py:169
+#: dupeguru/qt/directories_dialog.py:174
 msgid "Application Mode:"
 msgstr "Toepassingsmodus:"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Music"
 msgstr "Muziek"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Picture"
 msgstr "Beeld"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Standard"
 msgstr "Standaard"
 
-#: dupeguru/qt/directories_dialog.py:177
+#: dupeguru/qt/directories_dialog.py:182
 msgid "Scan Type:"
 msgstr "Onderzoeks type"
 
-#: dupeguru/qt/directories_dialog.py:184
+#: dupeguru/qt/directories_dialog.py:189
 msgid "More Options"
 msgstr "Meer Opties"
 
-#: dupeguru/qt/directories_dialog.py:188
+#: dupeguru/qt/directories_dialog.py:193
 msgid "Select folders to scan and press \"Scan\"."
 msgstr ""
 "Selecteer de folders die onderzocht moeten worden en druk op \"onderzoeken\""
 
-#: dupeguru/qt/directories_dialog.py:215
+#: dupeguru/qt/directories_dialog.py:220
 msgid "Load Results"
 msgstr "Resultaten laden"
 
-#: dupeguru/qt/directories_dialog.py:218
+#: dupeguru/qt/directories_dialog.py:223
 msgid "Scan"
 msgstr "onderzoeken"
 
-#: dupeguru/qt/directories_dialog.py:282
+#: dupeguru/qt/directories_dialog.py:287
 msgid "Unsaved results"
 msgstr "niet opgeslagen resultaten"
 
-#: dupeguru/qt/directories_dialog.py:283
+#: dupeguru/qt/directories_dialog.py:288
 msgid "You have unsaved results, do you really want to quit?"
 msgstr ""
 "Je hebt nog niet opgeslagen resultaten, weet je zeker dat je wilt afsluiten?"
 
-#: dupeguru/qt/directories_dialog.py:292
+#: dupeguru/qt/directories_dialog.py:297
 msgid "Select a folder to add to the scanning list"
 msgstr "Selecteer een folder die wil toevoegen aan de onderzoekslijst"
 
-#: dupeguru/qt/directories_dialog.py:329
+#: dupeguru/qt/directories_dialog.py:340
 msgid "Select a results file to load"
 msgstr "Selecteer een resultaat bestand om te openen"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/directories_dialog.py:338
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/directories_dialog.py:349
 msgid "All Files (*.*)"
 msgstr "Alle bestanden (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/result_window.py:470
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru resultaten (*.dupeguru)"
 
-#: dupeguru/qt/directories_dialog.py:357
+#: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "Nieuw onderzoek starten"
 
-#: dupeguru/qt/directories_dialog.py:358
+#: dupeguru/qt/directories_dialog.py:369
 msgid "You have unsaved results, do you really want to continue?"
 msgstr ""
 "Je hebt nog niet opgeslagen resultaten, weet je zeker dat je verder wilt?"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "Name"
 msgstr "Naam"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "State"
 msgstr "Status"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Excluded"
 msgstr "Uitgesloten"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Normal"
 msgstr "Normaal"
 
@@ -227,7 +227,7 @@ msgid "Close"
 msgstr "sluiten"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:69 dupeguru/qt/result_window.py:334
+#: dupeguru/qt/result_window.py:79 dupeguru/qt/result_window.py:355
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "details"
@@ -342,15 +342,15 @@ msgstr "Creer volledige bestands locatie"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "Aangepaste opdracht (opties: %d voor dubbeling, %r voor referentie):"
 
-#: dupeguru/qt/preferences_dialog.py:406
+#: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "dupeGuru moet herstart worden om de taal wijziging door te voeren"
 
-#: dupeguru/qt/prioritize_dialog.py:97
+#: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
 msgstr "Her-priotarisatie van dubbelingen"
 
-#: dupeguru/qt/prioritize_dialog.py:101
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -378,121 +378,121 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Toon selectie"
 
-#: dupeguru/qt/result_window.py:70 dupeguru/qt/result_window.py:226
-#: dupeguru/qt/result_window.py:309 dupeguru/qt/result_window.py:333
+#: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
+#: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Acties"
 
-#: dupeguru/qt/result_window.py:75
+#: dupeguru/qt/result_window.py:85
 msgid "Show Dupes Only"
 msgstr "Alleen dubbelingen tonen"
 
-#: dupeguru/qt/result_window.py:78
+#: dupeguru/qt/result_window.py:88
 msgid "Show Delta Values"
 msgstr "Alleen het verschil tonen"
 
-#: dupeguru/qt/result_window.py:83
+#: dupeguru/qt/result_window.py:100
 msgid "Send Marked to Recycle Bin..."
 msgstr "Verplaats de gemarkeerde bestanden naar de prullenbak"
 
-#: dupeguru/qt/result_window.py:90
+#: dupeguru/qt/result_window.py:107
 msgid "Move Marked to..."
 msgstr "Verplaats gemarkeerde naar ..."
 
-#: dupeguru/qt/result_window.py:97
+#: dupeguru/qt/result_window.py:114
 msgid "Copy Marked to..."
 msgstr "Kopieer gemarkeerde naar ..."
 
-#: dupeguru/qt/result_window.py:104
+#: dupeguru/qt/result_window.py:121
 msgid "Remove Marked from Results"
 msgstr "Verwijder gemarkeerde regels uit het resultaat"
 
-#: dupeguru/qt/result_window.py:111
+#: dupeguru/qt/result_window.py:128
 msgid "Re-Prioritize Results..."
 msgstr "Resultaat her-priotariseren"
 
-#: dupeguru/qt/result_window.py:118
+#: dupeguru/qt/result_window.py:135
 msgid "Remove Selected from Results"
 msgstr "Verwijder geselecteerde uit het resultaat"
 
-#: dupeguru/qt/result_window.py:125
+#: dupeguru/qt/result_window.py:142
 msgid "Add Selected to Ignore List"
 msgstr "Voeg geselecteerde toe aan de overslaan lijst"
 
-#: dupeguru/qt/result_window.py:132
+#: dupeguru/qt/result_window.py:149
 msgid "Make Selected into Reference"
 msgstr "Maak van de selectie een referentie"
 
-#: dupeguru/qt/result_window.py:139
+#: dupeguru/qt/result_window.py:156
 msgid "Open Selected with Default Application"
 msgstr "Open de selectie met de standaard toepassing"
 
-#: dupeguru/qt/result_window.py:146
+#: dupeguru/qt/result_window.py:163
 msgid "Open Containing Folder of Selected"
 msgstr "Open de folder van de selectie"
 
-#: dupeguru/qt/result_window.py:153
+#: dupeguru/qt/result_window.py:170
 msgid "Rename Selected"
 msgstr "Hernoem de selectie"
 
-#: dupeguru/qt/result_window.py:156
+#: dupeguru/qt/result_window.py:173
 msgid "Mark All"
 msgstr "Alles markeren"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:178
 msgid "Mark None"
 msgstr "Niks markeren"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:185
 msgid "Invert Marking"
 msgstr "Markering omdraaien"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:192
 msgid "Mark Selected"
 msgstr "Geselecteerde markeren"
 
-#: dupeguru/qt/result_window.py:182
+#: dupeguru/qt/result_window.py:199
 msgid "Export To HTML"
 msgstr "Exporteer naar HTML"
 
-#: dupeguru/qt/result_window.py:189
+#: dupeguru/qt/result_window.py:206
 msgid "Export To CSV"
 msgstr "Exporteer naar CSV"
 
-#: dupeguru/qt/result_window.py:196
+#: dupeguru/qt/result_window.py:213
 msgid "Save Results..."
 msgstr "Resultaten opslaan..."
 
-#: dupeguru/qt/result_window.py:203
+#: dupeguru/qt/result_window.py:220
 msgid "Invoke Custom Command"
 msgstr "Voer aangepaste opdracht uit"
 
-#: dupeguru/qt/result_window.py:224 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Markeer"
 
-#: dupeguru/qt/result_window.py:228 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Kolommen"
 
-#: dupeguru/qt/result_window.py:305
+#: dupeguru/qt/result_window.py:326
 msgid "Reset to Defaults"
 msgstr "Terug naar standaard instellingen"
 
-#: dupeguru/qt/result_window.py:327
+#: dupeguru/qt/result_window.py:348
 msgid "{} Results"
 msgstr "{} resultaten"
 
-#: dupeguru/qt/result_window.py:335
+#: dupeguru/qt/result_window.py:356
 msgid "Dupes Only"
 msgstr "Alleen dubbelingen"
 
-#: dupeguru/qt/result_window.py:336
+#: dupeguru/qt/result_window.py:357
 msgid "Delta Values"
 msgstr "Verschillen"
 
-#: dupeguru/qt/result_window.py:469
+#: dupeguru/qt/result_window.py:504
 msgid "Select a file to save your results to"
 msgstr "Selecteerd een bestand om het resultaat op te slaan"
 
@@ -504,39 +504,39 @@ msgstr "Negeer bestanden kleiner dan"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:304
+#: dupeguru/qt/preferences_dialog.py:297
 msgid "Advanced"
 msgstr "Geavanceerd"
 
-#: dupeguru/qt/app.py:74 dupeguru/qt/app.py:131
+#: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
 msgid "Directories"
 msgstr "Folders"
 
-#: dupeguru/qt/app.py:145 dupeguru/qt/app.py:353
+#: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
 msgid "Exclusion Filters"
 msgstr "Uitsluitingsfilters"
 
-#: dupeguru/qt/directories_dialog.py:90
+#: dupeguru/qt/directories_dialog.py:91
 msgid "Scan Results"
 msgstr "Scanresultaten"
 
-#: dupeguru/qt/directories_dialog.py:94
+#: dupeguru/qt/directories_dialog.py:95
 msgid "Load Directories..."
 msgstr "Mappen laden ..."
 
-#: dupeguru/qt/directories_dialog.py:95
+#: dupeguru/qt/directories_dialog.py:96
 msgid "Save Directories..."
 msgstr "Mappen opslaan ..."
 
-#: dupeguru/qt/directories_dialog.py:337
+#: dupeguru/qt/directories_dialog.py:348
 msgid "Select a directories file to load"
 msgstr "Selecteer een directory-bestand om te laden"
 
-#: dupeguru/qt/directories_dialog.py:347
+#: dupeguru/qt/directories_dialog.py:358
 msgid "Select a file to save your directories to"
 msgstr "Selecteer een bestand om uw mappen in op te slaan"
 
-#: dupeguru/qt/directories_dialog.py:338 dupeguru/qt/directories_dialog.py:348
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
 msgstr "dupeGuru-mappen (*.dupegurudirs)"
 
@@ -670,7 +670,7 @@ msgstr "Wijzig de titelbalk van horizontaal geplaatst, verticale links"
 msgid "Show tab bar"
 msgstr "Tabbladbalk weergeven"
 
-#: dupeguru/qt/app.py:288
+#: dupeguru/qt/app.py:304
 msgid "Results"
 msgstr "Resultaten"
 
@@ -686,11 +686,11 @@ msgstr "Resultaattabel"
 msgid "Details Window"
 msgstr "Details Venster"
 
-#: dupeguru/qt/preferences_dialog.py:302
+#: dupeguru/qt/preferences_dialog.py:295
 msgid "General"
 msgstr "Algemeen"
 
-#: dupeguru/qt/preferences_dialog.py:303
+#: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
 msgstr "Scherm"
 
@@ -717,17 +717,17 @@ msgstr ""
 msgid "Ignore files larger than"
 msgstr ""
 
-#: dupeguru/qt/app.py:138 dupeguru/qt/app.py:337
+#: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
 msgstr ""
 
-#: dupeguru/qt/app.py:338
+#: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr ""
 
-#: dupeguru/qt/app.py:343
+#: dupeguru/qt/app.py:359
 msgid "Cache cleared."
 msgstr ""
 
@@ -747,7 +747,7 @@ msgstr ""
 msgid "Logs located in: <a href=\"{}\">{}</a>"
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:305
+#: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr ""
 
@@ -805,79 +805,79 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "Ga naar GitHub"
 
-#: dupeguru/qt/preferences.py:23
+#: dupeguru/qt/preferences.py:24
 msgid "Czech"
 msgstr "Tsjechisch"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:25
 msgid "German"
 msgstr "Duits"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:26
 msgid "Greek"
 msgstr "Grieks"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:27
 msgid "English"
 msgstr "Engels"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:28
 msgid "Spanish"
 msgstr "Spaans"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:29
 msgid "French"
 msgstr "Frans"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:30
 msgid "Armenian"
 msgstr "Armeens"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:31
 msgid "Italian"
 msgstr "Italiaans"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:32
 msgid "Japanese"
 msgstr "Japans"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:33
 msgid "Korean"
 msgstr "Koreaans"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:34
 msgid "Malay"
 msgstr "Maleis"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:35
 msgid "Dutch"
 msgstr "Nederlands"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:36
 msgid "Polish"
 msgstr "Pools"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:37
 msgid "Brazilian"
 msgstr "Braziliaans"
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "Russisch"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:39
 msgid "Turkish"
 msgstr "Turks"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
 msgstr "Oekraïens"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:41
 msgid "Vietnamese"
 msgstr "Vietnamees"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:42
 msgid "Chinese (Simplified)"
 msgstr "(Versimpeld) Chinees"
 
@@ -938,15 +938,86 @@ msgstr ""
 msgid "Turbo"
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:261
-msgid "Allow marking reference files"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:263
+#: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "Actie"
+
+#: dupeguru/qt/app.py:161
+msgid "Keyboard Shortcuts..."
+msgstr ""
+
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
+msgid "Allow Marking References"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:42
+msgid ""
+"Click a shortcut and press the keys to give the action. Clear Selected "
+"leaves an action without one."
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Default"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Shortcut"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:72
+msgid "Clear Selected"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:74
+msgid "Reset All to Defaults"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:106
+msgid "{keys}: {actions}"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:114
+msgid "These shortcuts are given to more than one action:"
+msgstr ""
+
+#~ msgid "Allow marking reference files"
+#~ msgstr ""
 
 #~ msgid "Clear Picture Cache"
 #~ msgstr "Afbeelding cache leegmaken"
@@ -965,9 +1036,6 @@ msgstr ""
 
 #~ msgid "%@ Results"
 #~ msgstr "%@ resultaten"
-
-#~ msgid "Action"
-#~ msgstr "Actie"
 
 #~ msgid "Add New Folder..."
 #~ msgstr "Nieuwe folder toevoegen..."

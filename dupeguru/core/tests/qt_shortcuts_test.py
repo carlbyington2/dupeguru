@@ -1,10 +1,8 @@
 import pytest
 
-pytest.importorskip("PyQt6.QtWidgets")  # the Linux CI installs no PyQt6
-
-from PyQt6.QtWidgets import QAction, QApplication  # noqa: E402
-
-from dupeguru.qt import shortcuts  # noqa: E402
+from PyQt6.QtGui import QAction
+from PyQt6.QtWidgets import QApplication
+from dupeguru.qt import shortcuts
 
 
 @pytest.fixture(scope="module")

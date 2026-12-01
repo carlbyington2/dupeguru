@@ -33,12 +33,12 @@ msgid "Samplerate"
 msgstr "Örnek Hızı"
 
 #: dupeguru/core/me/result_table.py:19 dupeguru/core/pe/result_table.py:19
-#: dupeguru/core/prioritize.py:127 dupeguru/core/se/result_table.py:19
+#: dupeguru/core/prioritize.py:151 dupeguru/core/se/result_table.py:19
 msgid "Filename"
 msgstr "Dosya Adı"
 
 #: dupeguru/core/me/result_table.py:20 dupeguru/core/pe/result_table.py:20
-#: dupeguru/core/prioritize.py:108 dupeguru/core/se/result_table.py:20
+#: dupeguru/core/prioritize.py:113 dupeguru/core/se/result_table.py:20
 msgid "Folder"
 msgstr "Klasör"
 
@@ -55,12 +55,12 @@ msgid "Sample Rate"
 msgstr "Örnek Hızı"
 
 #: dupeguru/core/me/result_table.py:25 dupeguru/core/pe/result_table.py:22
-#: dupeguru/core/prioritize.py:98 dupeguru/core/se/result_table.py:22
+#: dupeguru/core/prioritize.py:103 dupeguru/core/se/result_table.py:22
 msgid "Kind"
 msgstr "Tür"
 
 #: dupeguru/core/me/result_table.py:26 dupeguru/core/pe/result_table.py:25
-#: dupeguru/core/prioritize.py:226 dupeguru/core/se/result_table.py:23
+#: dupeguru/core/prioritize.py:250 dupeguru/core/se/result_table.py:23
 msgid "Modification"
 msgstr "Değişiklik"
 
@@ -118,6 +118,16 @@ msgstr "Boyut (KB)"
 msgid "EXIF Timestamp"
 msgstr "EXIF Zaman Damgası"
 
-#: dupeguru/core/prioritize.py:219
+#: dupeguru/core/prioritize.py:243
 msgid "Size"
 msgstr "Boyut"
+
+#: dupeguru/core/me/result_table.py:37 dupeguru/core/pe/result_table.py:28
+#: dupeguru/core/se/result_table.py:27
+msgid "# of files in folder"
+msgstr ""
+
+#: dupeguru/core/me/result_table.py:40 dupeguru/core/pe/result_table.py:31
+#: dupeguru/core/se/result_table.py:30
+msgid "# of files in folder (inc. subfolders)"
+msgstr ""

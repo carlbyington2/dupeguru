@@ -12,32 +12,32 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/qt/app.py:118
+#: dupeguru/qt/app.py:127
 msgid "Quit"
 msgstr "나가기"
 
-#: dupeguru/qt/app.py:123 dupeguru/qt/preferences_dialog.py:270
+#: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
 msgstr "설정"
 
-#: dupeguru/qt/app.py:126 dupeguru/qt/app.py:347
+#: dupeguru/qt/app.py:135 dupeguru/qt/app.py:363
 #: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "무시 목록"
 
-#: dupeguru/qt/app.py:148
+#: dupeguru/qt/app.py:164
 msgid "dupeGuru Help"
 msgstr "dupeGuru 도움말"
 
-#: dupeguru/qt/app.py:149
+#: dupeguru/qt/app.py:165
 msgid "About dupeGuru"
 msgstr "dupeGuru에 대하여"
 
-#: dupeguru/qt/app.py:154
+#: dupeguru/qt/app.py:170
 msgid "Open Debug Log"
 msgstr "디버그 로그 열기"
 
-#: dupeguru/qt/app.py:458
+#: dupeguru/qt/app.py:483
 msgid "{} file (*.{})"
 msgstr "{} 파일 (*.{})"
 
@@ -77,7 +77,7 @@ msgid ""
 "usually used as a workaround when the normal deletion method doesn't work."
 msgstr "파일을 휴지통으로 보내지 않고 바로 삭제합니다. 파일을 휴지통으로 보낼 수 없는 경우 등에 사용할 수 있습니다."
 
-#: dupeguru/qt/app.py:421 dupeguru/qt/deletion_options.py:60
+#: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "실행"
 
@@ -90,118 +90,118 @@ msgstr "취소"
 msgid "Selected"
 msgstr "선택한 파일"
 
-#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:28
 msgid "Reference"
 msgstr "기준 파일"
 
-#: dupeguru/qt/directories_dialog.py:83
+#: dupeguru/qt/directories_dialog.py:84
 msgid "Load Results..."
 msgstr "결과 불러오기..."
 
-#: dupeguru/qt/directories_dialog.py:93
+#: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "폴더 추가하기..."
 
-#: dupeguru/qt/directories_dialog.py:109 dupeguru/qt/result_window.py:222
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:241
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "파일"
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:230
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:249
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "보기"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:232 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
+#: dupeguru/qt/result_window.py:251 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "도움말"
 
-#: dupeguru/qt/directories_dialog.py:124
+#: dupeguru/qt/directories_dialog.py:126
 msgid "Load Recent Results"
 msgstr "최근 결과 불러오기"
 
-#: dupeguru/qt/directories_dialog.py:169
+#: dupeguru/qt/directories_dialog.py:174
 msgid "Application Mode:"
 msgstr "애플리케이션 모드 :"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Music"
 msgstr "음악"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Picture"
 msgstr "그림"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Standard"
 msgstr "표준"
 
-#: dupeguru/qt/directories_dialog.py:177
+#: dupeguru/qt/directories_dialog.py:182
 msgid "Scan Type:"
 msgstr "스캔 방식:"
 
-#: dupeguru/qt/directories_dialog.py:184
+#: dupeguru/qt/directories_dialog.py:189
 msgid "More Options"
 msgstr "설정"
 
-#: dupeguru/qt/directories_dialog.py:188
+#: dupeguru/qt/directories_dialog.py:193
 msgid "Select folders to scan and press \"Scan\"."
 msgstr "스캔할 폴더들을 목록에 추가하고 오른쪽 아래의 \"스캔\" 버튼을 누르십시오."
 
-#: dupeguru/qt/directories_dialog.py:215
+#: dupeguru/qt/directories_dialog.py:220
 msgid "Load Results"
 msgstr "결과 불러오기"
 
-#: dupeguru/qt/directories_dialog.py:218
+#: dupeguru/qt/directories_dialog.py:223
 msgid "Scan"
 msgstr "스캔"
 
-#: dupeguru/qt/directories_dialog.py:282
+#: dupeguru/qt/directories_dialog.py:287
 msgid "Unsaved results"
 msgstr "저장되지 않은 결과"
 
-#: dupeguru/qt/directories_dialog.py:283
+#: dupeguru/qt/directories_dialog.py:288
 msgid "You have unsaved results, do you really want to quit?"
 msgstr "결과를 저장하지않고 종료하시겠습니까?"
 
-#: dupeguru/qt/directories_dialog.py:292
+#: dupeguru/qt/directories_dialog.py:297
 msgid "Select a folder to add to the scanning list"
 msgstr "스캔 목록에 추가 할 폴더를 선택하십시오"
 
-#: dupeguru/qt/directories_dialog.py:329
+#: dupeguru/qt/directories_dialog.py:340
 msgid "Select a results file to load"
 msgstr "불러올 결과 파일을 선택하십시오"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/directories_dialog.py:338
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/directories_dialog.py:349
 msgid "All Files (*.*)"
 msgstr "모든 파일 (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/result_window.py:470
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru 결과 (*.dupeguru)"
 
-#: dupeguru/qt/directories_dialog.py:357
+#: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "새 스캔 시작"
 
-#: dupeguru/qt/directories_dialog.py:358
+#: dupeguru/qt/directories_dialog.py:369
 msgid "You have unsaved results, do you really want to continue?"
 msgstr "결과를 저장하지않고 진행하시겠습니까?"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "Name"
 msgstr "이름"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "State"
 msgstr "상태"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Excluded"
 msgstr "제외"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Normal"
 msgstr "일반"
 
@@ -219,7 +219,7 @@ msgid "Close"
 msgstr "닫기"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:69 dupeguru/qt/result_window.py:334
+#: dupeguru/qt/result_window.py:79 dupeguru/qt/result_window.py:355
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "파일 속성"
@@ -334,15 +334,15 @@ msgstr "대상 폴더를 시작으로 절대 경로를 재생성"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "사용자 지정 명령 (인수: %d 은 중복, %r 은 참조):"
 
-#: dupeguru/qt/preferences_dialog.py:406
+#: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "언어 변경은 dupeGuru의 재시작이 필요합니다."
 
-#: dupeguru/qt/prioritize_dialog.py:97
+#: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
 msgstr "중복 우선 순위 재 지정"
 
-#: dupeguru/qt/prioritize_dialog.py:101
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -368,121 +368,121 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "선택 항목 표시"
 
-#: dupeguru/qt/result_window.py:70 dupeguru/qt/result_window.py:226
-#: dupeguru/qt/result_window.py:309 dupeguru/qt/result_window.py:333
+#: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
+#: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "작업"
 
-#: dupeguru/qt/result_window.py:75
+#: dupeguru/qt/result_window.py:85
 msgid "Show Dupes Only"
 msgstr "중복파일만 보기"
 
-#: dupeguru/qt/result_window.py:78
+#: dupeguru/qt/result_window.py:88
 msgid "Show Delta Values"
 msgstr "델타 값 표시"
 
-#: dupeguru/qt/result_window.py:83
+#: dupeguru/qt/result_window.py:100
 msgid "Send Marked to Recycle Bin..."
 msgstr "마크된 모든 파일을 휴지통으로 보내기"
 
-#: dupeguru/qt/result_window.py:90
+#: dupeguru/qt/result_window.py:107
 msgid "Move Marked to..."
 msgstr "마크된 모든 파일을 이동..."
 
-#: dupeguru/qt/result_window.py:97
+#: dupeguru/qt/result_window.py:114
 msgid "Copy Marked to..."
 msgstr "마크된 모든 파일을 복사..."
 
-#: dupeguru/qt/result_window.py:104
+#: dupeguru/qt/result_window.py:121
 msgid "Remove Marked from Results"
 msgstr "결과 목록에서 마크된 모든 파일을 제외"
 
-#: dupeguru/qt/result_window.py:111
+#: dupeguru/qt/result_window.py:128
 msgid "Re-Prioritize Results..."
 msgstr "기준 파일 규칙 재설정"
 
-#: dupeguru/qt/result_window.py:118
+#: dupeguru/qt/result_window.py:135
 msgid "Remove Selected from Results"
 msgstr "결과 목록에서 선택한 파일을 제외"
 
-#: dupeguru/qt/result_window.py:125
+#: dupeguru/qt/result_window.py:142
 msgid "Add Selected to Ignore List"
 msgstr "무시 목록에 선택 항목 추가"
 
-#: dupeguru/qt/result_window.py:132
+#: dupeguru/qt/result_window.py:149
 msgid "Make Selected into Reference"
 msgstr "선택한 파일을 기준 파일로 설정"
 
-#: dupeguru/qt/result_window.py:139
+#: dupeguru/qt/result_window.py:156
 msgid "Open Selected with Default Application"
 msgstr "선택한 파일을 기본 앱으로 열기"
 
-#: dupeguru/qt/result_window.py:146
+#: dupeguru/qt/result_window.py:163
 msgid "Open Containing Folder of Selected"
 msgstr "선택한 파일의 폴더 열기"
 
-#: dupeguru/qt/result_window.py:153
+#: dupeguru/qt/result_window.py:170
 msgid "Rename Selected"
 msgstr "선택한 파일의 이름 변경"
 
-#: dupeguru/qt/result_window.py:156
+#: dupeguru/qt/result_window.py:173
 msgid "Mark All"
 msgstr "모든 파일 마크"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:178
 msgid "Mark None"
 msgstr "모든 파일의 마크 해제"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:185
 msgid "Invert Marking"
 msgstr "마크 목록 반전"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:192
 msgid "Mark Selected"
 msgstr "선택한 파일 마크"
 
-#: dupeguru/qt/result_window.py:182
+#: dupeguru/qt/result_window.py:199
 msgid "Export To HTML"
 msgstr "HTML로 내보내기"
 
-#: dupeguru/qt/result_window.py:189
+#: dupeguru/qt/result_window.py:206
 msgid "Export To CSV"
 msgstr "CSV로 내보내기"
 
-#: dupeguru/qt/result_window.py:196
+#: dupeguru/qt/result_window.py:213
 msgid "Save Results..."
 msgstr "결과 저장 ..."
 
-#: dupeguru/qt/result_window.py:203
+#: dupeguru/qt/result_window.py:220
 msgid "Invoke Custom Command"
 msgstr "사용자 지정 명령 호출"
 
-#: dupeguru/qt/result_window.py:224 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "마크"
 
-#: dupeguru/qt/result_window.py:228 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "열"
 
-#: dupeguru/qt/result_window.py:305
+#: dupeguru/qt/result_window.py:326
 msgid "Reset to Defaults"
 msgstr "기본값으로 재설정"
 
-#: dupeguru/qt/result_window.py:327
+#: dupeguru/qt/result_window.py:348
 msgid "{} Results"
 msgstr "{} 결과"
 
-#: dupeguru/qt/result_window.py:335
+#: dupeguru/qt/result_window.py:356
 msgid "Dupes Only"
 msgstr "기준 파일 숨기기"
 
-#: dupeguru/qt/result_window.py:336
+#: dupeguru/qt/result_window.py:357
 msgid "Delta Values"
 msgstr "델타 값"
 
-#: dupeguru/qt/result_window.py:469
+#: dupeguru/qt/result_window.py:504
 msgid "Select a file to save your results to"
 msgstr "결과를 저장할 파일을 선택하십시오."
 
@@ -494,39 +494,39 @@ msgstr "다음보다 작은 파일 무시"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:304
+#: dupeguru/qt/preferences_dialog.py:297
 msgid "Advanced"
 msgstr "고급"
 
-#: dupeguru/qt/app.py:74 dupeguru/qt/app.py:131
+#: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
 msgid "Directories"
 msgstr "경로"
 
-#: dupeguru/qt/app.py:145 dupeguru/qt/app.py:353
+#: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
 msgid "Exclusion Filters"
 msgstr "제외 필터"
 
-#: dupeguru/qt/directories_dialog.py:90
+#: dupeguru/qt/directories_dialog.py:91
 msgid "Scan Results"
 msgstr "스캔 결과"
 
-#: dupeguru/qt/directories_dialog.py:94
+#: dupeguru/qt/directories_dialog.py:95
 msgid "Load Directories..."
 msgstr "경로 불러오는중 ..."
 
-#: dupeguru/qt/directories_dialog.py:95
+#: dupeguru/qt/directories_dialog.py:96
 msgid "Save Directories..."
 msgstr "경로 저장중 ..."
 
-#: dupeguru/qt/directories_dialog.py:337
+#: dupeguru/qt/directories_dialog.py:348
 msgid "Select a directories file to load"
 msgstr "불러올 경로를 선택하십시오"
 
-#: dupeguru/qt/directories_dialog.py:347
+#: dupeguru/qt/directories_dialog.py:358
 msgid "Select a file to save your directories to"
 msgstr "경로를 저장할 파일을 선택하십시오"
 
-#: dupeguru/qt/directories_dialog.py:338 dupeguru/qt/directories_dialog.py:348
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
 msgstr "dupeguru 경로 파일 (*.dupegurudirs)"
 
@@ -652,7 +652,7 @@ msgstr "제목 표시 줄을 상단 가로에서 왼쪽 세로로 변경"
 msgid "Show tab bar"
 msgstr "탭 표시 줄 표시"
 
-#: dupeguru/qt/app.py:288
+#: dupeguru/qt/app.py:304
 msgid "Results"
 msgstr "결과"
 
@@ -668,11 +668,11 @@ msgstr "검색 결과"
 msgid "Details Window"
 msgstr "세부 정보 창"
 
-#: dupeguru/qt/preferences_dialog.py:302
+#: dupeguru/qt/preferences_dialog.py:295
 msgid "General"
 msgstr "일반"
 
-#: dupeguru/qt/preferences_dialog.py:303
+#: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
 msgstr "디스플레이"
 
@@ -699,17 +699,17 @@ msgstr "파일 및 폴더 선택에 OS 자체 인터페이스를 사용합니다
 msgid "Ignore files larger than"
 msgstr "다음보다 큰 파일 무시"
 
-#: dupeguru/qt/app.py:138 dupeguru/qt/app.py:337
+#: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
 msgstr "캐시 제거"
 
-#: dupeguru/qt/app.py:338
+#: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr "캐시를 제거하시겠습니까? 캐시에는 파일 해시 및 이미지 분석 결과가 포함되어 있습니다."
 
-#: dupeguru/qt/app.py:343
+#: dupeguru/qt/app.py:359
 msgid "Cache cleared."
 msgstr "캐시를 제거했습니다."
 
@@ -729,7 +729,7 @@ msgstr "최적화를 위해 스캔 프로파일 작업과 로그를 저장합니
 msgid "Logs located in: <a href=\"{}\">{}</a>"
 msgstr "로그 저장 경로: <a href=\"{}\">{}</a>"
 
-#: dupeguru/qt/preferences_dialog.py:305
+#: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "디버그"
 
@@ -787,79 +787,79 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "GitHub로 이동"
 
-#: dupeguru/qt/preferences.py:23
+#: dupeguru/qt/preferences.py:24
 msgid "Czech"
 msgstr "체코어"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:25
 msgid "German"
 msgstr "독일어"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:26
 msgid "Greek"
 msgstr "그리스어"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:27
 msgid "English"
 msgstr "영어"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:28
 msgid "Spanish"
 msgstr "스페인어"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:29
 msgid "French"
 msgstr "프랑스어"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:30
 msgid "Armenian"
 msgstr "아르메니아어"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:31
 msgid "Italian"
 msgstr "이탈리아어"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:32
 msgid "Japanese"
 msgstr "일본어"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:33
 msgid "Korean"
 msgstr "한국어"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:34
 msgid "Malay"
 msgstr "말레이어"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:35
 msgid "Dutch"
 msgstr "네덜란드어"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:36
 msgid "Polish"
 msgstr "폴란드어"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:37
 msgid "Brazilian"
 msgstr "브라질 언어"
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "러시아어"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:39
 msgid "Turkish"
 msgstr "터키어"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
 msgstr "우크라이나어"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:41
 msgid "Vietnamese"
 msgstr "베트남어"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:42
 msgid "Chinese (Simplified)"
 msgstr "중국어 (간체)"
 
@@ -920,15 +920,86 @@ msgstr ""
 msgid "Turbo"
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:261
-msgid "Allow marking reference files"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:263
+#: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "동작"
+
+#: dupeguru/qt/app.py:161
+msgid "Keyboard Shortcuts..."
+msgstr ""
+
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
+msgid "Allow Marking References"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:42
+msgid ""
+"Click a shortcut and press the keys to give the action. Clear Selected "
+"leaves an action without one."
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Default"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Shortcut"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:72
+msgid "Clear Selected"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:74
+msgid "Reset All to Defaults"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:106
+msgid "{keys}: {actions}"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:114
+msgid "These shortcuts are given to more than one action:"
+msgstr ""
+
+#~ msgid "Allow marking reference files"
+#~ msgstr ""
 
 #~ msgid "Clear Picture Cache"
 #~ msgstr "사진 캐시 지우기"
@@ -947,9 +1018,6 @@ msgstr ""
 
 #~ msgid "%@ Results"
 #~ msgstr "%@ 결과"
-
-#~ msgid "Action"
-#~ msgstr "동작"
 
 #~ msgid "Add New Folder..."
 #~ msgstr "새 폴더 추가..."

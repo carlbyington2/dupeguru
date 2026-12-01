@@ -12,32 +12,32 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: dupeguru/qt/app.py:118
+#: dupeguru/qt/app.py:127
 msgid "Quit"
 msgstr "Çık"
 
-#: dupeguru/qt/app.py:123 dupeguru/qt/preferences_dialog.py:270
+#: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
 msgstr "Seçenekler"
 
-#: dupeguru/qt/app.py:126 dupeguru/qt/app.py:347
+#: dupeguru/qt/app.py:135 dupeguru/qt/app.py:363
 #: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "Göz Ardı Edilenler Listesi"
 
-#: dupeguru/qt/app.py:148
+#: dupeguru/qt/app.py:164
 msgid "dupeGuru Help"
 msgstr "dupeGuru Yardımı"
 
-#: dupeguru/qt/app.py:149
+#: dupeguru/qt/app.py:165
 msgid "About dupeGuru"
 msgstr "dupeGuru Hakkında"
 
-#: dupeguru/qt/app.py:154
+#: dupeguru/qt/app.py:170
 msgid "Open Debug Log"
 msgstr "Hata Ayıklama Günlüğünü Aç"
 
-#: dupeguru/qt/app.py:458
+#: dupeguru/qt/app.py:483
 msgid "{} file (*.{})"
 msgstr "{} dosyası (*.{})"
 
@@ -81,7 +81,7 @@ msgstr ""
 "Dosyaları çöpe göndermek yerine doğrudan sil. Bu seçenek, olağan silme "
 "yöntemi çalışmadığında geçici çözüm olarak kullanılır."
 
-#: dupeguru/qt/app.py:421 dupeguru/qt/deletion_options.py:60
+#: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Sürdür"
 
@@ -94,119 +94,119 @@ msgstr "İptal"
 msgid "Selected"
 msgstr "Seçili"
 
-#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:28
 msgid "Reference"
 msgstr "Kaynak"
 
-#: dupeguru/qt/directories_dialog.py:83
+#: dupeguru/qt/directories_dialog.py:84
 msgid "Load Results..."
 msgstr "Sonuçları Yükle..."
 
-#: dupeguru/qt/directories_dialog.py:93
+#: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "Klasör Ekle..."
 
-#: dupeguru/qt/directories_dialog.py:109 dupeguru/qt/result_window.py:222
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:241
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Dosya"
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:230
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:249
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Görünüm"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:232 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
+#: dupeguru/qt/result_window.py:251 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Yardım"
 
-#: dupeguru/qt/directories_dialog.py:124
+#: dupeguru/qt/directories_dialog.py:126
 msgid "Load Recent Results"
 msgstr "Son Sonuçları Yükle"
 
-#: dupeguru/qt/directories_dialog.py:169
+#: dupeguru/qt/directories_dialog.py:174
 msgid "Application Mode:"
 msgstr "Uygulama Kipi:"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Music"
 msgstr "Müzik"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Picture"
 msgstr "Resim"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Standard"
 msgstr "Standart"
 
-#: dupeguru/qt/directories_dialog.py:177
+#: dupeguru/qt/directories_dialog.py:182
 msgid "Scan Type:"
 msgstr "Tarama Türü:"
 
-#: dupeguru/qt/directories_dialog.py:184
+#: dupeguru/qt/directories_dialog.py:189
 msgid "More Options"
 msgstr "Daha Çok Seçenek"
 
-#: dupeguru/qt/directories_dialog.py:188
+#: dupeguru/qt/directories_dialog.py:193
 msgid "Select folders to scan and press \"Scan\"."
 msgstr "Taranacak klasörleri seç ve \"Tara\"ya bas."
 
-#: dupeguru/qt/directories_dialog.py:215
+#: dupeguru/qt/directories_dialog.py:220
 msgid "Load Results"
 msgstr "Sonuçları Yükle"
 
-#: dupeguru/qt/directories_dialog.py:218
+#: dupeguru/qt/directories_dialog.py:223
 msgid "Scan"
 msgstr "Tara"
 
-#: dupeguru/qt/directories_dialog.py:282
+#: dupeguru/qt/directories_dialog.py:287
 msgid "Unsaved results"
 msgstr "Kaydedilmemiş sonuçlar"
 
-#: dupeguru/qt/directories_dialog.py:283
+#: dupeguru/qt/directories_dialog.py:288
 msgid "You have unsaved results, do you really want to quit?"
 msgstr "Kaydedilmemiş sonuçlarınız var, çıkmak istediğinizden emin misiniz?"
 
-#: dupeguru/qt/directories_dialog.py:292
+#: dupeguru/qt/directories_dialog.py:297
 msgid "Select a folder to add to the scanning list"
 msgstr "Tarama listesine eklenecek klasör seç"
 
-#: dupeguru/qt/directories_dialog.py:329
+#: dupeguru/qt/directories_dialog.py:340
 msgid "Select a results file to load"
 msgstr "Yüklenecek sonuç dosyası seç"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/directories_dialog.py:338
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/directories_dialog.py:349
 msgid "All Files (*.*)"
 msgstr "Tüm Dosyalar (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/result_window.py:470
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru Sonuçları (*.dupeguru)"
 
-#: dupeguru/qt/directories_dialog.py:357
+#: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "Yeni tarama başlat"
 
-#: dupeguru/qt/directories_dialog.py:358
+#: dupeguru/qt/directories_dialog.py:369
 msgid "You have unsaved results, do you really want to continue?"
 msgstr ""
 "Kaydedilmemiş sonuçlarınız var, sürdürmek istediğinizden emin misiniz?"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "Name"
 msgstr "Ad"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "State"
 msgstr "Durum"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Excluded"
 msgstr "Dışlandı"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Normal"
 msgstr "Olağan"
 
@@ -224,7 +224,7 @@ msgid "Close"
 msgstr "Kapat"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:69 dupeguru/qt/result_window.py:334
+#: dupeguru/qt/result_window.py:79 dupeguru/qt/result_window.py:355
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Ayrıntılar"
@@ -339,15 +339,15 @@ msgstr "Mutlak yolu yeniden yarat"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "Özel Komut (argümanlar: dupe için %d, ref için %r):"
 
-#: dupeguru/qt/preferences_dialog.py:406
+#: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "Dil değişimlerinin gerçekleşmesi için dupeGuru yeniden başlamalıdır."
 
-#: dupeguru/qt/prioritize_dialog.py:97
+#: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
 msgstr "Kopyaları yeniden önceliklendir"
 
-#: dupeguru/qt/prioritize_dialog.py:101
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -375,121 +375,121 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Seçiliyi Göster"
 
-#: dupeguru/qt/result_window.py:70 dupeguru/qt/result_window.py:226
-#: dupeguru/qt/result_window.py:309 dupeguru/qt/result_window.py:333
+#: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
+#: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Eylemler"
 
-#: dupeguru/qt/result_window.py:75
+#: dupeguru/qt/result_window.py:85
 msgid "Show Dupes Only"
 msgstr "Yalnızca Kopyaları Göster"
 
-#: dupeguru/qt/result_window.py:78
+#: dupeguru/qt/result_window.py:88
 msgid "Show Delta Values"
 msgstr "Delta Değerleri Göster"
 
-#: dupeguru/qt/result_window.py:83
+#: dupeguru/qt/result_window.py:100
 msgid "Send Marked to Recycle Bin..."
 msgstr "İmliyi Geri Dönüşüm Kutusuna Gönder..."
 
-#: dupeguru/qt/result_window.py:90
+#: dupeguru/qt/result_window.py:107
 msgid "Move Marked to..."
 msgstr "İmliyi Şuraya Taşı..."
 
-#: dupeguru/qt/result_window.py:97
+#: dupeguru/qt/result_window.py:114
 msgid "Copy Marked to..."
 msgstr "İmliyi Şuraya Kopyala..."
 
-#: dupeguru/qt/result_window.py:104
+#: dupeguru/qt/result_window.py:121
 msgid "Remove Marked from Results"
 msgstr "İmliyi Sonuçlardan Kaldır"
 
-#: dupeguru/qt/result_window.py:111
+#: dupeguru/qt/result_window.py:128
 msgid "Re-Prioritize Results..."
 msgstr "Sonuçları Yeniden Önceliklendir..."
 
-#: dupeguru/qt/result_window.py:118
+#: dupeguru/qt/result_window.py:135
 msgid "Remove Selected from Results"
 msgstr "Seçiliyi Sonuçlardan Kaldır"
 
-#: dupeguru/qt/result_window.py:125
+#: dupeguru/qt/result_window.py:142
 msgid "Add Selected to Ignore List"
 msgstr "Seçiliyi Göz Ardı Edilenler Listesine Ekle"
 
-#: dupeguru/qt/result_window.py:132
+#: dupeguru/qt/result_window.py:149
 msgid "Make Selected into Reference"
 msgstr "İmliyi Kaynak Yap"
 
-#: dupeguru/qt/result_window.py:139
+#: dupeguru/qt/result_window.py:156
 msgid "Open Selected with Default Application"
 msgstr "Seçiliyi Öntanımlı Uygulamayla Aç"
 
-#: dupeguru/qt/result_window.py:146
+#: dupeguru/qt/result_window.py:163
 msgid "Open Containing Folder of Selected"
 msgstr "Seçiliyi İçeren Klasörü Aç"
 
-#: dupeguru/qt/result_window.py:153
+#: dupeguru/qt/result_window.py:170
 msgid "Rename Selected"
 msgstr "Seçiliyi Yeniden Adlandır"
 
-#: dupeguru/qt/result_window.py:156
+#: dupeguru/qt/result_window.py:173
 msgid "Mark All"
 msgstr "Tümünü İmle"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:178
 msgid "Mark None"
 msgstr "Hiçbirini İmleme"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:185
 msgid "Invert Marking"
 msgstr "İmlemeyi Ters Çevir"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:192
 msgid "Mark Selected"
 msgstr "Seçiliyi İmle"
 
-#: dupeguru/qt/result_window.py:182
+#: dupeguru/qt/result_window.py:199
 msgid "Export To HTML"
 msgstr "HTML'ye Aktar"
 
-#: dupeguru/qt/result_window.py:189
+#: dupeguru/qt/result_window.py:206
 msgid "Export To CSV"
 msgstr "CSV'ye Aktar"
 
-#: dupeguru/qt/result_window.py:196
+#: dupeguru/qt/result_window.py:213
 msgid "Save Results..."
 msgstr "Sonuçları Kaydet..."
 
-#: dupeguru/qt/result_window.py:203
+#: dupeguru/qt/result_window.py:220
 msgid "Invoke Custom Command"
 msgstr "Özel Komut Çalıştır"
 
-#: dupeguru/qt/result_window.py:224 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "İmle"
 
-#: dupeguru/qt/result_window.py:228 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Sütunlar"
 
-#: dupeguru/qt/result_window.py:305
+#: dupeguru/qt/result_window.py:326
 msgid "Reset to Defaults"
 msgstr "Öntanımlılara Sıfırla"
 
-#: dupeguru/qt/result_window.py:327
+#: dupeguru/qt/result_window.py:348
 msgid "{} Results"
 msgstr "{} Sonuçları"
 
-#: dupeguru/qt/result_window.py:335
+#: dupeguru/qt/result_window.py:356
 msgid "Dupes Only"
 msgstr "Yalnızca Kopyalar"
 
-#: dupeguru/qt/result_window.py:336
+#: dupeguru/qt/result_window.py:357
 msgid "Delta Values"
 msgstr "Delta Değerler"
 
-#: dupeguru/qt/result_window.py:469
+#: dupeguru/qt/result_window.py:504
 msgid "Select a file to save your results to"
 msgstr "Sonuçlarınızın kaydedileceği dosyayı seçin"
 
@@ -501,39 +501,39 @@ msgstr "Şundan küçük dosyaları göz ardı et:"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:304
+#: dupeguru/qt/preferences_dialog.py:297
 msgid "Advanced"
 msgstr "Gelişmiş"
 
-#: dupeguru/qt/app.py:74 dupeguru/qt/app.py:131
+#: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
 msgid "Directories"
 msgstr "Dizinler"
 
-#: dupeguru/qt/app.py:145 dupeguru/qt/app.py:353
+#: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
 msgid "Exclusion Filters"
 msgstr "Dışlama Süzgeçleri"
 
-#: dupeguru/qt/directories_dialog.py:90
+#: dupeguru/qt/directories_dialog.py:91
 msgid "Scan Results"
 msgstr "Tarama Sonuçları"
 
-#: dupeguru/qt/directories_dialog.py:94
+#: dupeguru/qt/directories_dialog.py:95
 msgid "Load Directories..."
 msgstr "Dizinleri Yükle..."
 
-#: dupeguru/qt/directories_dialog.py:95
+#: dupeguru/qt/directories_dialog.py:96
 msgid "Save Directories..."
 msgstr "Dizinleri Kaydet..."
 
-#: dupeguru/qt/directories_dialog.py:337
+#: dupeguru/qt/directories_dialog.py:348
 msgid "Select a directories file to load"
 msgstr "Yüklenecek bir dizin dosyası seçin"
 
-#: dupeguru/qt/directories_dialog.py:347
+#: dupeguru/qt/directories_dialog.py:358
 msgid "Select a file to save your directories to"
 msgstr "Dizinlerinizi kaydetmek için bir dosya seçin"
 
-#: dupeguru/qt/directories_dialog.py:338 dupeguru/qt/directories_dialog.py:348
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
 msgstr "dupeGuru Dizinleri (*.dupegurudirs)"
 
@@ -665,7 +665,7 @@ msgstr "Başlık çubuğunu üstte yataydan sol tarafta dikey olarak değiştiri
 msgid "Show tab bar"
 msgstr "Sekme çubuğunu göster"
 
-#: dupeguru/qt/app.py:288
+#: dupeguru/qt/app.py:304
 msgid "Results"
 msgstr "Sonuçlar"
 
@@ -681,11 +681,11 @@ msgstr "Sonuç Tablosu"
 msgid "Details Window"
 msgstr "Ayrıntı Penceresi"
 
-#: dupeguru/qt/preferences_dialog.py:302
+#: dupeguru/qt/preferences_dialog.py:295
 msgid "General"
 msgstr "Genel"
 
-#: dupeguru/qt/preferences_dialog.py:303
+#: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
 msgstr "Görüntüle"
 
@@ -714,11 +714,11 @@ msgstr ""
 msgid "Ignore files larger than"
 msgstr "Şundan büyük dosyaları göz ardı et:"
 
-#: dupeguru/qt/app.py:138 dupeguru/qt/app.py:337
+#: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
 msgstr "Önbelleği Temizle"
 
-#: dupeguru/qt/app.py:338
+#: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
@@ -726,7 +726,7 @@ msgstr ""
 "Önbelleği gerçekten temizlemek istiyor musunuz? Bu, tüm önbelleklenen dosya "
 "özetleri ve resim incelemelerini kaldıracak."
 
-#: dupeguru/qt/app.py:343
+#: dupeguru/qt/app.py:359
 msgid "Cache cleared."
 msgstr "Önbellek temizlendi."
 
@@ -746,7 +746,7 @@ msgstr "Tarama işlemini profille ve iyileştirme için günlükleri kaydet."
 msgid "Logs located in: <a href=\"{}\">{}</a>"
 msgstr "Günlükler şuradadır: <a href=\"{}\">{}</a>"
 
-#: dupeguru/qt/preferences_dialog.py:305
+#: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "Hata ayıklama"
 
@@ -804,79 +804,79 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "GitHub'a Git"
 
-#: dupeguru/qt/preferences.py:23
+#: dupeguru/qt/preferences.py:24
 msgid "Czech"
 msgstr "Çekçe"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:25
 msgid "German"
 msgstr "Almanca"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:26
 msgid "Greek"
 msgstr "Yunanca"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:27
 msgid "English"
 msgstr "İngilizce"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:28
 msgid "Spanish"
 msgstr "İspanyolca"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:29
 msgid "French"
 msgstr "Fransızca"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:30
 msgid "Armenian"
 msgstr "Ermenice"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:31
 msgid "Italian"
 msgstr "İtalyanca"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:32
 msgid "Japanese"
 msgstr "Japonca"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:33
 msgid "Korean"
 msgstr "Korece"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:34
 msgid "Malay"
 msgstr "Malayca"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:35
 msgid "Dutch"
 msgstr "Felemenkçe"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:36
 msgid "Polish"
 msgstr "Lehçe"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:37
 msgid "Brazilian"
 msgstr "Brezilya Portekizcesi"
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "Rusça"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:39
 msgid "Turkish"
 msgstr "Türkçe"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
 msgstr "Ukraynaca"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:41
 msgid "Vietnamese"
 msgstr "Vietnamca"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:42
 msgid "Chinese (Simplified)"
 msgstr "Çince (Basitleştirilmiş)"
 
@@ -937,15 +937,86 @@ msgstr ""
 msgid "Turbo"
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:261
-msgid "Allow marking reference files"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:263
+#: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "Eylem"
+
+#: dupeguru/qt/app.py:161
+msgid "Keyboard Shortcuts..."
+msgstr ""
+
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
+msgid "Allow Marking References"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:42
+msgid ""
+"Click a shortcut and press the keys to give the action. Clear Selected "
+"leaves an action without one."
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Default"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Shortcut"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:72
+msgid "Clear Selected"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:74
+msgid "Reset All to Defaults"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:106
+msgid "{keys}: {actions}"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:114
+msgid "These shortcuts are given to more than one action:"
+msgstr ""
+
+#~ msgid "Allow marking reference files"
+#~ msgstr ""
 
 #~ msgid "Clear Picture Cache"
 #~ msgstr "Fotoğraf Önbelleğini Temizle"
@@ -965,9 +1036,6 @@ msgstr ""
 
 #~ msgid "%@ Results"
 #~ msgstr "%@ Sonuçları"
-
-#~ msgid "Action"
-#~ msgstr "Eylem"
 
 #~ msgid "Add New Folder..."
 #~ msgstr "Yeni Klasör Ekle..."

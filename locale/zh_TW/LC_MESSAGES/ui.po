@@ -13,32 +13,32 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/qt/app.py:118
+#: dupeguru/qt/app.py:127
 msgid "Quit"
 msgstr "退出"
 
-#: dupeguru/qt/app.py:123 dupeguru/qt/preferences_dialog.py:270
+#: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
 msgstr "选项"
 
-#: dupeguru/qt/app.py:126 dupeguru/qt/app.py:347
+#: dupeguru/qt/app.py:135 dupeguru/qt/app.py:363
 #: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "忽略列表"
 
-#: dupeguru/qt/app.py:148
+#: dupeguru/qt/app.py:164
 msgid "dupeGuru Help"
 msgstr "dupeGuru 帮助"
 
-#: dupeguru/qt/app.py:149
+#: dupeguru/qt/app.py:165
 msgid "About dupeGuru"
 msgstr "关于 dupeGuru"
 
-#: dupeguru/qt/app.py:154
+#: dupeguru/qt/app.py:170
 msgid "Open Debug Log"
 msgstr "打开调试记录"
 
-#: dupeguru/qt/app.py:458
+#: dupeguru/qt/app.py:483
 msgid "{} file (*.{})"
 msgstr "{} 文件 (*.{})"
 
@@ -78,7 +78,7 @@ msgid ""
 "usually used as a workaround when the normal deletion method doesn't work."
 msgstr "直接将文件删除，而不是将其移至回收站。此选项通常作为普通删除方法不能正常使用时替代方案。"
 
-#: dupeguru/qt/app.py:421 dupeguru/qt/deletion_options.py:60
+#: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "继续"
 
@@ -91,118 +91,118 @@ msgstr "取消"
 msgid "Selected"
 msgstr "已选择"
 
-#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:28
 msgid "Reference"
 msgstr "源文件"
 
-#: dupeguru/qt/directories_dialog.py:83
+#: dupeguru/qt/directories_dialog.py:84
 msgid "Load Results..."
 msgstr "载入结果..."
 
-#: dupeguru/qt/directories_dialog.py:93
+#: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "添加文件夹..."
 
-#: dupeguru/qt/directories_dialog.py:109 dupeguru/qt/result_window.py:222
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:241
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "文件"
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:230
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:249
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "视图"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:232 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
+#: dupeguru/qt/result_window.py:251 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "帮助"
 
-#: dupeguru/qt/directories_dialog.py:124
+#: dupeguru/qt/directories_dialog.py:126
 msgid "Load Recent Results"
 msgstr "载入最近的结果"
 
-#: dupeguru/qt/directories_dialog.py:169
+#: dupeguru/qt/directories_dialog.py:174
 msgid "Application Mode:"
 msgstr "程序模式："
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Music"
 msgstr "音乐"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Picture"
 msgstr "图片"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Standard"
 msgstr "标准"
 
-#: dupeguru/qt/directories_dialog.py:177
+#: dupeguru/qt/directories_dialog.py:182
 msgid "Scan Type:"
 msgstr "扫描类型:"
 
-#: dupeguru/qt/directories_dialog.py:184
+#: dupeguru/qt/directories_dialog.py:189
 msgid "More Options"
 msgstr "更多选项"
 
-#: dupeguru/qt/directories_dialog.py:188
+#: dupeguru/qt/directories_dialog.py:193
 msgid "Select folders to scan and press \"Scan\"."
 msgstr "请选择要扫描的文件夹，然后点击 \"扫描\"。"
 
-#: dupeguru/qt/directories_dialog.py:215
+#: dupeguru/qt/directories_dialog.py:220
 msgid "Load Results"
 msgstr "载入结果"
 
-#: dupeguru/qt/directories_dialog.py:218
+#: dupeguru/qt/directories_dialog.py:223
 msgid "Scan"
 msgstr "扫描"
 
-#: dupeguru/qt/directories_dialog.py:282
+#: dupeguru/qt/directories_dialog.py:287
 msgid "Unsaved results"
 msgstr "未保存的结果"
 
-#: dupeguru/qt/directories_dialog.py:283
+#: dupeguru/qt/directories_dialog.py:288
 msgid "You have unsaved results, do you really want to quit?"
 msgstr "您还没有保存扫描结果，确定要退出吗?"
 
-#: dupeguru/qt/directories_dialog.py:292
+#: dupeguru/qt/directories_dialog.py:297
 msgid "Select a folder to add to the scanning list"
 msgstr "请选择一个文件夹以加入到扫描列表中"
 
-#: dupeguru/qt/directories_dialog.py:329
+#: dupeguru/qt/directories_dialog.py:340
 msgid "Select a results file to load"
 msgstr "选择一个结果文件以载入"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/directories_dialog.py:338
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/directories_dialog.py:349
 msgid "All Files (*.*)"
 msgstr "所有文件 (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/result_window.py:470
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru 结果 (*.dupeguru)"
 
-#: dupeguru/qt/directories_dialog.py:357
+#: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "开始新的扫描"
 
-#: dupeguru/qt/directories_dialog.py:358
+#: dupeguru/qt/directories_dialog.py:369
 msgid "You have unsaved results, do you really want to continue?"
 msgstr "您还没有保存扫描结果，确定要继续吗？"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "Name"
 msgstr "名称"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "State"
 msgstr "状态"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Excluded"
 msgstr "不包含"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Normal"
 msgstr "正常"
 
@@ -220,7 +220,7 @@ msgid "Close"
 msgstr "关闭"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:69 dupeguru/qt/result_window.py:334
+#: dupeguru/qt/result_window.py:79 dupeguru/qt/result_window.py:355
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "详细信息"
@@ -335,15 +335,15 @@ msgstr "重建绝对路径"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "自定义命令 (参数: %d 指重复文件, %r 指源文件):"
 
-#: dupeguru/qt/preferences_dialog.py:406
+#: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "dupeGuru需要重新启动以使语言修改生效。"
 
-#: dupeguru/qt/prioritize_dialog.py:97
+#: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
 msgstr "重新排列重复文件"
 
-#: dupeguru/qt/prioritize_dialog.py:101
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -365,121 +365,121 @@ msgstr "在处理部分（或全部）文件时出现问题。产生问题的原
 msgid "Reveal Selected"
 msgstr "显示已选择的文件"
 
-#: dupeguru/qt/result_window.py:70 dupeguru/qt/result_window.py:226
-#: dupeguru/qt/result_window.py:309 dupeguru/qt/result_window.py:333
+#: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
+#: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "操作"
 
-#: dupeguru/qt/result_window.py:75
+#: dupeguru/qt/result_window.py:85
 msgid "Show Dupes Only"
 msgstr "仅显示重复文件"
 
-#: dupeguru/qt/result_window.py:78
+#: dupeguru/qt/result_window.py:88
 msgid "Show Delta Values"
 msgstr "显示 Delta 值"
 
-#: dupeguru/qt/result_window.py:83
+#: dupeguru/qt/result_window.py:100
 msgid "Send Marked to Recycle Bin..."
 msgstr "将已标记的文件移至回收站..."
 
-#: dupeguru/qt/result_window.py:90
+#: dupeguru/qt/result_window.py:107
 msgid "Move Marked to..."
 msgstr "将已标记的文件移动到..."
 
-#: dupeguru/qt/result_window.py:97
+#: dupeguru/qt/result_window.py:114
 msgid "Copy Marked to..."
 msgstr "将已标记的文件复制到..."
 
-#: dupeguru/qt/result_window.py:104
+#: dupeguru/qt/result_window.py:121
 msgid "Remove Marked from Results"
 msgstr "从结果中移除已标记的文件"
 
-#: dupeguru/qt/result_window.py:111
+#: dupeguru/qt/result_window.py:128
 msgid "Re-Prioritize Results..."
 msgstr "重新排列结果..."
 
-#: dupeguru/qt/result_window.py:118
+#: dupeguru/qt/result_window.py:135
 msgid "Remove Selected from Results"
 msgstr "从结果中移除所选文件"
 
-#: dupeguru/qt/result_window.py:125
+#: dupeguru/qt/result_window.py:142
 msgid "Add Selected to Ignore List"
 msgstr "将所选文件添加到忽略列表中"
 
-#: dupeguru/qt/result_window.py:132
+#: dupeguru/qt/result_window.py:149
 msgid "Make Selected into Reference"
 msgstr "将所选文件作为源文件"
 
-#: dupeguru/qt/result_window.py:139
+#: dupeguru/qt/result_window.py:156
 msgid "Open Selected with Default Application"
 msgstr "使用默认程序打开所选文件"
 
-#: dupeguru/qt/result_window.py:146
+#: dupeguru/qt/result_window.py:163
 msgid "Open Containing Folder of Selected"
 msgstr "打开所选文件所在的文件夹"
 
-#: dupeguru/qt/result_window.py:153
+#: dupeguru/qt/result_window.py:170
 msgid "Rename Selected"
 msgstr "重命名所选文件"
 
-#: dupeguru/qt/result_window.py:156
+#: dupeguru/qt/result_window.py:173
 msgid "Mark All"
 msgstr "全部标记"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:178
 msgid "Mark None"
 msgstr "全部取消标记"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:185
 msgid "Invert Marking"
 msgstr "反转文件标记"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:192
 msgid "Mark Selected"
 msgstr "标记所选文件"
 
-#: dupeguru/qt/result_window.py:182
+#: dupeguru/qt/result_window.py:199
 msgid "Export To HTML"
 msgstr "导出为 HTML"
 
-#: dupeguru/qt/result_window.py:189
+#: dupeguru/qt/result_window.py:206
 msgid "Export To CSV"
 msgstr "导出为 CSV"
 
-#: dupeguru/qt/result_window.py:196
+#: dupeguru/qt/result_window.py:213
 msgid "Save Results..."
 msgstr "保存结果..."
 
-#: dupeguru/qt/result_window.py:203
+#: dupeguru/qt/result_window.py:220
 msgid "Invoke Custom Command"
 msgstr "调用自定义命令"
 
-#: dupeguru/qt/result_window.py:224 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "标记"
 
-#: dupeguru/qt/result_window.py:228 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "显示列"
 
-#: dupeguru/qt/result_window.py:305
+#: dupeguru/qt/result_window.py:326
 msgid "Reset to Defaults"
 msgstr "重置为默认值"
 
-#: dupeguru/qt/result_window.py:327
+#: dupeguru/qt/result_window.py:348
 msgid "{} Results"
 msgstr "{} 个结果"
 
-#: dupeguru/qt/result_window.py:335
+#: dupeguru/qt/result_window.py:356
 msgid "Dupes Only"
 msgstr "仅 Dupes"
 
-#: dupeguru/qt/result_window.py:336
+#: dupeguru/qt/result_window.py:357
 msgid "Delta Values"
 msgstr "Delta 值"
 
-#: dupeguru/qt/result_window.py:469
+#: dupeguru/qt/result_window.py:504
 msgid "Select a file to save your results to"
 msgstr "选择一个文件来保存您的结果"
 
@@ -491,39 +491,39 @@ msgstr "忽略文件当其小于"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:304
+#: dupeguru/qt/preferences_dialog.py:297
 msgid "Advanced"
 msgstr "高级"
 
-#: dupeguru/qt/app.py:74 dupeguru/qt/app.py:131
+#: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
 msgid "Directories"
 msgstr "目录"
 
-#: dupeguru/qt/app.py:145 dupeguru/qt/app.py:353
+#: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
 msgid "Exclusion Filters"
 msgstr "排除过滤器"
 
-#: dupeguru/qt/directories_dialog.py:90
+#: dupeguru/qt/directories_dialog.py:91
 msgid "Scan Results"
 msgstr "扫描结果"
 
-#: dupeguru/qt/directories_dialog.py:94
+#: dupeguru/qt/directories_dialog.py:95
 msgid "Load Directories..."
 msgstr "载入目录..."
 
-#: dupeguru/qt/directories_dialog.py:95
+#: dupeguru/qt/directories_dialog.py:96
 msgid "Save Directories..."
 msgstr "保存目录..."
 
-#: dupeguru/qt/directories_dialog.py:337
+#: dupeguru/qt/directories_dialog.py:348
 msgid "Select a directories file to load"
 msgstr "选择一个目录文件以载入"
 
-#: dupeguru/qt/directories_dialog.py:347
+#: dupeguru/qt/directories_dialog.py:358
 msgid "Select a file to save your directories to"
 msgstr "选择一个文件来保存您的目录"
 
-#: dupeguru/qt/directories_dialog.py:338 dupeguru/qt/directories_dialog.py:348
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
 msgstr "dupeGuru 目录 （*.dupegurudirs）"
 
@@ -649,7 +649,7 @@ msgstr "把标题栏从顶部横向改为左侧竖直"
 msgid "Show tab bar"
 msgstr "显示 Tab Bar"
 
-#: dupeguru/qt/app.py:288
+#: dupeguru/qt/app.py:304
 msgid "Results"
 msgstr "结果"
 
@@ -665,11 +665,11 @@ msgstr "结果表"
 msgid "Details Window"
 msgstr "详细信息窗口"
 
-#: dupeguru/qt/preferences_dialog.py:302
+#: dupeguru/qt/preferences_dialog.py:295
 msgid "General"
 msgstr "一般"
 
-#: dupeguru/qt/preferences_dialog.py:303
+#: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
 msgstr "展示"
 
@@ -696,17 +696,17 @@ msgstr "使用操作系统原生对话窗口选择文件、文件夹。部分系
 msgid "Ignore files larger than"
 msgstr "忽略文件，如果大于"
 
-#: dupeguru/qt/app.py:138 dupeguru/qt/app.py:337
+#: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
 msgstr "清除缓存"
 
-#: dupeguru/qt/app.py:338
+#: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr "你确定要清除缓存吗？所有缓存的文件hash和图片分析都会被移除。"
 
-#: dupeguru/qt/app.py:343
+#: dupeguru/qt/app.py:359
 msgid "Cache cleared."
 msgstr "缓存已清除。"
 
@@ -726,7 +726,7 @@ msgstr "将扫描操作保存为配置，并保存日志用于优化。"
 msgid "Logs located in: <a href=\"{}\">{}</a>"
 msgstr "日志位于：<a href=\"{}\">{}"
 
-#: dupeguru/qt/preferences_dialog.py:305
+#: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "调试"
 
@@ -784,79 +784,79 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "前往GitHub"
 
-#: dupeguru/qt/preferences.py:23
+#: dupeguru/qt/preferences.py:24
 msgid "Czech"
 msgstr "捷克语"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:25
 msgid "German"
 msgstr "德语"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:26
 msgid "Greek"
 msgstr "希腊语"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:27
 msgid "English"
 msgstr "英语"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:28
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:29
 msgid "French"
 msgstr "法语"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:30
 msgid "Armenian"
 msgstr "亚美尼亚语"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:31
 msgid "Italian"
 msgstr "意大利语"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:32
 msgid "Japanese"
 msgstr "日语"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:33
 msgid "Korean"
 msgstr "韩语"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:34
 msgid "Malay"
 msgstr "马来语"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:35
 msgid "Dutch"
 msgstr "荷兰语"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:36
 msgid "Polish"
 msgstr "波兰语"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:37
 msgid "Brazilian"
 msgstr "巴西葡萄牙语"
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "俄语"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:39
 msgid "Turkish"
 msgstr "土耳其"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
 msgstr "乌克兰语"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:41
 msgid "Vietnamese"
 msgstr "越南语"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:42
 msgid "Chinese (Simplified)"
 msgstr "中文（简体）"
 
@@ -917,15 +917,86 @@ msgstr ""
 msgid "Turbo"
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:261
-msgid "Allow marking reference files"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:263
+#: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "操作"
+
+#: dupeguru/qt/app.py:161
+msgid "Keyboard Shortcuts..."
+msgstr ""
+
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
+msgid "Allow Marking References"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:42
+msgid ""
+"Click a shortcut and press the keys to give the action. Clear Selected "
+"leaves an action without one."
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Default"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Shortcut"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:72
+msgid "Clear Selected"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:74
+msgid "Reset All to Defaults"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:106
+msgid "{keys}: {actions}"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:114
+msgid "These shortcuts are given to more than one action:"
+msgstr ""
+
+#~ msgid "Allow marking reference files"
+#~ msgstr ""
 
 #~ msgid "Clear Picture Cache"
 #~ msgstr "清空图片缓存"
@@ -944,9 +1015,6 @@ msgstr ""
 
 #~ msgid "%@ Results"
 #~ msgstr "%@ 结果"
-
-#~ msgid "Action"
-#~ msgstr "操作"
 
 #~ msgid "Add New Folder..."
 #~ msgstr "添加新文件夹..."

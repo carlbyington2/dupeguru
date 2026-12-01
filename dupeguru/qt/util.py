@@ -33,7 +33,7 @@ class ShiftWheelScroll(QObject):
     """
 
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
-        if event.type() != QEvent.Wheel or event.modifiers() != Qt.ShiftModifier:
+        if event.type() != QEvent.Type.Wheel or event.modifiers() != Qt.KeyboardModifier.ShiftModifier:
             return False
         area = obj.parent()
         if not isinstance(area, QAbstractScrollArea) or obj is not area.viewport():
@@ -50,10 +50,11 @@ class ShiftWheelScroll(QObject):
             event.angleDelta().transposed(),
             event.buttons(),
             # Without Shift, which would make the scroll bar move a page at a time.
-            Qt.NoModifier,
+            Qt.KeyboardModifier.NoModifier,
             event.phase(),
             event.inverted(),
-            event.source(),
+            Qt.MouseEventSource.MouseEventNotSynthesized,
+            event.pointingDevice(),
         )
         QApplication.sendEvent(bar, sideways)
         return True

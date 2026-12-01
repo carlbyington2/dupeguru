@@ -106,6 +106,12 @@ jobs:
       - name: Build application
         run: python build.py --clean
 
+      - name: Run core and Qt regression tests
+        run: |
+          echo "*** Run core and Qt regression tests"
+          export QT_QPA_PLATFORM=offscreen
+          python -m pytest dupeguru
+
       - name: Package to Ubuntu .deb file
         run: python3 -X faulthandler -u package.py
 

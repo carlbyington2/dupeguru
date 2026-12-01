@@ -10,15 +10,15 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/core/app.py:44
+#: dupeguru/core/app.py:54
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr "Tiada duplikasi yang ditandai. Tiada apa yang dilakukan."
 
-#: dupeguru/core/app.py:45
+#: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "Tiada duplikasi yang dipilih. Tiada apa yang dilakukan."
 
-#: dupeguru/core/app.py:46
+#: dupeguru/core/app.py:56
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
@@ -26,7 +26,7 @@ msgstr ""
 "Fail tersebut tidak berada di bawah mana-mana folder dalam panel Direktori. "
 "Tidak dapat mencipta semula laluan relatif."
 
-#: dupeguru/core/app.py:47
+#: dupeguru/core/app.py:57
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
@@ -35,15 +35,15 @@ msgstr ""
 "digunakan untuk membuka fail tersebut, ia mungkin menyebabkan sepah. Ingin "
 "teruskan?"
 
-#: dupeguru/core/app.py:51
+#: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
 msgstr "{} daripada {} fail yang ditanda adalah fail rujukan!"
 
-#: dupeguru/core/app.py:52
+#: dupeguru/core/app.py:62
 msgid "{} of the {} selected files are reference files!"
 msgstr "{} daripada {} fail yang dipilih adalah fail rujukan!"
 
-#: dupeguru/core/app.py:53
+#: dupeguru/core/app.py:63
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
@@ -52,27 +52,27 @@ msgstr ""
 "rujukan ditanda: pautan tersebut akan merujuk kepada fail yang sedang "
 "dipadamkan. Tiada apa-apa yang dilakukan."
 
-#: dupeguru/core/app.py:96
+#: dupeguru/core/app.py:106
 msgid "Scanning for duplicates"
 msgstr "Mengimbas untuk duplikasi"
 
-#: dupeguru/core/app.py:97
+#: dupeguru/core/app.py:107
 msgid "Loading"
 msgstr "Memuatkan"
 
-#: dupeguru/core/app.py:98
+#: dupeguru/core/app.py:108
 msgid "Moving"
 msgstr "Memindahkan"
 
-#: dupeguru/core/app.py:99
+#: dupeguru/core/app.py:109
 msgid "Copying"
 msgstr "Menyalinkan"
 
-#: dupeguru/core/app.py:100
+#: dupeguru/core/app.py:110
 msgid "Sending to Trash"
 msgstr "Menghantarkan ke Tong Sampah"
 
-#: dupeguru/core/app.py:317
+#: dupeguru/core/app.py:385
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -80,35 +80,35 @@ msgstr ""
 "Tindakan sebelum ini masih tergantung. Anda tidak boleh mulakan yang baharu "
 "lagi. Tunggu beberapa saat, kemudian cuba lagi."
 
-#: dupeguru/core/app.py:328
+#: dupeguru/core/app.py:396
 msgid "No duplicates found."
 msgstr "Tiada duplikasi dijumpai."
 
-#: dupeguru/core/app.py:343
+#: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
 msgstr "Semua fail yang ditandai telah berjaya disalin."
 
-#: dupeguru/core/app.py:345
+#: dupeguru/core/app.py:413
 msgid "All marked files were moved successfully."
 msgstr "Semua fail yang ditandai telah berjaya dipindah."
 
-#: dupeguru/core/app.py:347
+#: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
 msgstr "Semua fail yang ditandai telah berjaya dipadam."
 
-#: dupeguru/core/app.py:349
+#: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
 msgstr "Semua fail yang ditandai telah berjaya dihantar ke Tong Sampah."
 
-#: dupeguru/core/app.py:354
+#: dupeguru/core/app.py:422
 msgid "Could not load file: {}"
 msgstr "Tidak mampu memuatkan fail: {}"
 
-#: dupeguru/core/app.py:421
+#: dupeguru/core/app.py:489
 msgid "'{}' already is in the list."
 msgstr "'{}' sudah ada dalam senarai."
 
-#: dupeguru/core/app.py:424
+#: dupeguru/core/app.py:492
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -116,11 +116,11 @@ msgstr ""
 "'{}' tidak dapat dibaca. Ia mungkin berada pada perkongsian rangkaian yang "
 "terputus, atau anda mungkin tidak mempunyai kebenaran untuk mengaksesnya."
 
-#: dupeguru/core/app.py:430
+#: dupeguru/core/app.py:498
 msgid "'{}' does not exist."
 msgstr "'{}' tidak wujud."
 
-#: dupeguru/core/app.py:438
+#: dupeguru/core/app.py:506
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
@@ -128,61 +128,61 @@ msgstr ""
 "Kesemua %d padanan yang dipilih akan diabaikan dalam semua imbasan "
 "terkemudian. Ingin teruskan?"
 
-#: dupeguru/core/app.py:522
+#: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
 msgstr "Pilih direktori dituju untuk salin fail yang ditandai"
 
-#: dupeguru/core/app.py:524
+#: dupeguru/core/app.py:592
 msgid "Select a directory to move marked files to"
 msgstr "Pilih direktori dituju untuk pindah fail yang ditandai"
 
-#: dupeguru/core/app.py:570
+#: dupeguru/core/app.py:638
 msgid "Select a destination for your exported CSV"
 msgstr "Pilih tempat tujuan untuk eksport CSV anda"
 
-#: dupeguru/core/app.py:576 dupeguru/core/app.py:846 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
 msgstr "Tidak mampu menulis ke fail: {}"
 
-#: dupeguru/core/app.py:600
+#: dupeguru/core/app.py:671
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Anda tidak ada perintah tersuai ditetapkan. Tetapkannya melalui menu "
 "keutamaan anda."
 
-#: dupeguru/core/app.py:616
+#: dupeguru/core/app.py:687
 msgid "Invalid custom command syntax: {}"
 msgstr "Sintaks perintah tersuai tidak sah: {}"
 
-#: dupeguru/core/app.py:626
+#: dupeguru/core/app.py:697
 msgid "Failed to execute custom command: {}"
 msgstr "Gagal melaksanakan perintah tersuai: {}"
 
-#: dupeguru/core/app.py:769 dupeguru/core/app.py:781
+#: dupeguru/core/app.py:843 dupeguru/core/app.py:855
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Anda bakal mengalih keluar %d fail dari keputusan. Ingin teruskan?"
 
-#: dupeguru/core/app.py:818
+#: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} kumpulan duplikasi telah diubah oleh pengutamaan semula."
 
-#: dupeguru/core/app.py:866
+#: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
 msgstr "Direktori yang dipilih tidak mempunyai fail yang boleh diimbas."
 
-#: dupeguru/core/app.py:882
+#: dupeguru/core/app.py:956
 msgid "Collecting files to scan"
 msgstr "Mengumpulkan fail untuk diimbas"
 
-#: dupeguru/core/app.py:948
+#: dupeguru/core/app.py:1022
 msgid "%s (%d discarded)"
 msgstr "%s (%d dibuang)"
 
-#: dupeguru/core/directories.py:227
+#: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
 msgstr "{} fail dikumpulkan untuk diimbas"
 
-#: dupeguru/core/directories.py:243
+#: dupeguru/core/directories.py:247
 msgid "Collected {} folders to scan"
 msgstr "{} folder dikumpulkan untuk diimbas"
 
@@ -248,75 +248,75 @@ msgstr "EXIF bagi %d / %d gambar dibaca"
 msgid "EXIF Timestamp"
 msgstr "Cap masa EXIF"
 
-#: dupeguru/core/prioritize.py:103
+#: dupeguru/core/prioritize.py:108
 msgid "None"
 msgstr "Tiada"
 
-#: dupeguru/core/prioritize.py:141
+#: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
 msgstr "Tamat dengan nombor"
 
-#: dupeguru/core/prioritize.py:142
+#: dupeguru/core/prioritize.py:166
 msgid "Doesn't end with number"
 msgstr "Tidak tamat dengan nombor"
 
-#: dupeguru/core/prioritize.py:143
+#: dupeguru/core/prioritize.py:167
 msgid "Longest"
 msgstr "Terpanjang"
 
-#: dupeguru/core/prioritize.py:144
+#: dupeguru/core/prioritize.py:168
 msgid "Shortest"
 msgstr "Terpendek"
 
-#: dupeguru/core/prioritize.py:145
+#: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
 msgstr "Laluan Terpanjang"
 
-#: dupeguru/core/prioritize.py:146
+#: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
 msgstr "Laluan Terpendek"
 
-#: dupeguru/core/prioritize.py:147
+#: dupeguru/core/prioritize.py:171
 msgid "A to Z"
 msgstr "A hingga Z"
 
-#: dupeguru/core/prioritize.py:148
+#: dupeguru/core/prioritize.py:172
 msgid "Z to A"
 msgstr "Z ke A"
 
-#: dupeguru/core/prioritize.py:149
+#: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
 msgstr "A hingga Z, susunan semula jadi"
 
-#: dupeguru/core/prioritize.py:150
+#: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
 msgstr "Z hingga A, susunan asli"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Highest"
 msgstr "Tertinggi"
 
-#: dupeguru/core/prioritize.py:203
+#: dupeguru/core/prioritize.py:227
 msgid "Lowest"
 msgstr "Terendah"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Newest"
 msgstr "Terbaru"
 
-#: dupeguru/core/prioritize.py:232
+#: dupeguru/core/prioritize.py:256
 msgid "Oldest"
 msgstr "Terlama"
 
-#: dupeguru/core/results.py:143
+#: dupeguru/core/results.py:145
 msgid "%d / %d (%s / %s) duplicates marked."
 msgstr "%d / %d (%s / %s) duplikasi ditandai."
 
-#: dupeguru/core/results.py:151
+#: dupeguru/core/results.py:153
 msgid " Reference files marked: %d (%s)."
 msgstr " Fail rujukan ditandakan: %d (%s)."
 
-#: dupeguru/core/results.py:156
+#: dupeguru/core/results.py:158
 msgid " filter: %s"
 msgstr "penapis: %s"
 
@@ -332,26 +332,26 @@ msgstr "Hampir selesai! Menyusun keputusan..."
 msgid "Folders"
 msgstr "Folder"
 
-#: dupeguru/core/app.py:66
+#: dupeguru/core/app.py:76
 msgid "(X discarded)"
 msgstr ""
 
-#: dupeguru/core/app.py:69
+#: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
 msgstr ""
 
-#: dupeguru/core/app.py:70
+#: dupeguru/core/app.py:80
 msgid "Size (Highest)"
 msgstr ""
 
-#: dupeguru/core/app.py:71
+#: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
 msgstr ""
 
-#: dupeguru/core/app.py:73
+#: dupeguru/core/app.py:83
 msgid "Custom Command"
 msgstr ""
 
-#: dupeguru/core/app.py:67
+#: dupeguru/core/app.py:77
 msgid "EXIF"
 msgstr ""

@@ -93,7 +93,7 @@ def build_localizations():
     locale_dest = Path("build", "locale")
     if locale_dest.exists():
         shutil.rmtree(locale_dest)
-    shutil.copytree("locale", locale_dest, ignore=shutil.ignore_patterns("*.po", "*.pot"))
+    shutil.copytree("locale", locale_dest, ignore=shutil.ignore_patterns("translate", "*.po", "*.pot"))
 
 
 def build_updatepot():

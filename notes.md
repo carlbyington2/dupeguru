@@ -39,6 +39,15 @@ the following pull requests merged:
 * git 85c382c - gunnerman1/dupeguru - feat: Apply folder states to selected rows and add Windows release
 * git e42dd4e - gunnerman1/dupeguru - build: Enable portable settings
 * git 8c10eda - gunnerman1/dupeguru - build: Verify packaged Qt startup without visible window handles
+* PR1441 - feat: Show a folder with a state set below it in orange
+* PR1442 - feat: Pick several folders at once in Windows' folder dialog
+* PR1443 - feat: Let keyboard shortcuts be changed, and give Add Folder one
+* PR1444 - perf: Send marked files to the trash in batches when deleting
+* PR1445 - perf: Re-prioritize by many folders without an exception per check
+* PR1446 - feat: Count and sort the folders in the Re-Prioritize dialog
+* PR1447 - feat: Add columns counting the files in each result's folder
+* PR1448 - fix: Scroll lists and trees sideways with Shift and the mouse wheel
+* PR1449 - perf: Send marked references to the trash in the same batches
 
 ## Other changes
 

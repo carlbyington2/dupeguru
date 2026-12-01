@@ -11,32 +11,32 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/qt/app.py:118
+#: dupeguru/qt/app.py:127
 msgid "Quit"
 msgstr "Thoát"
 
-#: dupeguru/qt/app.py:123 dupeguru/qt/preferences_dialog.py:270
+#: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
 msgstr "Tùy chọn"
 
-#: dupeguru/qt/app.py:126 dupeguru/qt/app.py:347
+#: dupeguru/qt/app.py:135 dupeguru/qt/app.py:363
 #: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "Danh sách bỏ qua"
 
-#: dupeguru/qt/app.py:148
+#: dupeguru/qt/app.py:164
 msgid "dupeGuru Help"
 msgstr "Trợ giúp"
 
-#: dupeguru/qt/app.py:149
+#: dupeguru/qt/app.py:165
 msgid "About dupeGuru"
 msgstr "Dịch bởi Phan Anh"
 
-#: dupeguru/qt/app.py:154
+#: dupeguru/qt/app.py:170
 msgid "Open Debug Log"
 msgstr "Mở nhật trình gỡ rối"
 
-#: dupeguru/qt/app.py:458
+#: dupeguru/qt/app.py:483
 msgid "{} file (*.{})"
 msgstr "{} tập tin (*.{})"
 
@@ -81,7 +81,7 @@ msgstr ""
 " này thường được dùng trong các môi trường làm việc nơi mà các tác dụng xóa "
 "những tập tin theo cách thông thường không được áp dụng."
 
-#: dupeguru/qt/app.py:421 dupeguru/qt/deletion_options.py:60
+#: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Tiếp tục"
 
@@ -94,119 +94,119 @@ msgstr "Hủy bỏ"
 msgid "Selected"
 msgstr "Được chọn"
 
-#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/details_table.py:17 dupeguru/qt/directories_model.py:28
 msgid "Reference"
 msgstr "Tham chiếu"
 
-#: dupeguru/qt/directories_dialog.py:83
+#: dupeguru/qt/directories_dialog.py:84
 msgid "Load Results..."
 msgstr "Tải kết quả..."
 
-#: dupeguru/qt/directories_dialog.py:93
+#: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "Thêm thư mục..."
 
-#: dupeguru/qt/directories_dialog.py:109 dupeguru/qt/result_window.py:222
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:241
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Tập tin"
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:230
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:249
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Xem"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:232 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
+#: dupeguru/qt/result_window.py:251 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Trợ giúp"
 
-#: dupeguru/qt/directories_dialog.py:124
+#: dupeguru/qt/directories_dialog.py:126
 msgid "Load Recent Results"
 msgstr "Tải các kết quả gần đây"
 
-#: dupeguru/qt/directories_dialog.py:169
+#: dupeguru/qt/directories_dialog.py:174
 msgid "Application Mode:"
 msgstr "Chế độ ứng dụng:"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Music"
 msgstr "Âm nhạc"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Picture"
 msgstr "Hình ảnh"
 
-#: dupeguru/qt/directories_dialog.py:172
+#: dupeguru/qt/directories_dialog.py:177
 msgid "Standard"
 msgstr "Tiêu chuẩn"
 
-#: dupeguru/qt/directories_dialog.py:177
+#: dupeguru/qt/directories_dialog.py:182
 msgid "Scan Type:"
 msgstr "Loại thao tác quét:"
 
-#: dupeguru/qt/directories_dialog.py:184
+#: dupeguru/qt/directories_dialog.py:189
 msgid "More Options"
 msgstr "Các tùy chọn khác"
 
-#: dupeguru/qt/directories_dialog.py:188
+#: dupeguru/qt/directories_dialog.py:193
 msgid "Select folders to scan and press \"Scan\"."
 msgstr "Chọn thư mục để quét và nhấn \"Quét\"."
 
-#: dupeguru/qt/directories_dialog.py:215
+#: dupeguru/qt/directories_dialog.py:220
 msgid "Load Results"
 msgstr "Tải kết quả"
 
-#: dupeguru/qt/directories_dialog.py:218
+#: dupeguru/qt/directories_dialog.py:223
 msgid "Scan"
 msgstr "Quét"
 
-#: dupeguru/qt/directories_dialog.py:282
+#: dupeguru/qt/directories_dialog.py:287
 msgid "Unsaved results"
 msgstr "Các kết quả chưa lưu"
 
-#: dupeguru/qt/directories_dialog.py:283
+#: dupeguru/qt/directories_dialog.py:288
 msgid "You have unsaved results, do you really want to quit?"
 msgstr "Bạn vẫn chưa lưu các kết quả, bạn có thực sự muốn thoát?"
 
-#: dupeguru/qt/directories_dialog.py:292
+#: dupeguru/qt/directories_dialog.py:297
 msgid "Select a folder to add to the scanning list"
 msgstr "Chọn một thư mục để thêm vào danh sách quét"
 
-#: dupeguru/qt/directories_dialog.py:329
+#: dupeguru/qt/directories_dialog.py:340
 msgid "Select a results file to load"
 msgstr "Chọn một tập tin kết quả để tải"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/directories_dialog.py:338
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/directories_dialog.py:349
 msgid "All Files (*.*)"
 msgstr "Tất cả tập tin (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:330 dupeguru/qt/result_window.py:470
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "tập tin kết quả của dupeGuru (*.dupeguru)"
 
-#: dupeguru/qt/directories_dialog.py:357
+#: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "Bắt đầu quá trình quét mới"
 
-#: dupeguru/qt/directories_dialog.py:358
+#: dupeguru/qt/directories_dialog.py:369
 msgid "You have unsaved results, do you really want to continue?"
 msgstr ""
 "Bạn vẫn chưa lưu các kết quả vừa quét, bạn có muốn tiếp tục hay không?"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "Name"
 msgstr "Tên"
 
-#: dupeguru/qt/directories_model.py:26
+#: dupeguru/qt/directories_model.py:27
 msgid "State"
 msgstr "Trạng thái"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Excluded"
 msgstr "Bao gồm"
 
-#: dupeguru/qt/directories_model.py:27
+#: dupeguru/qt/directories_model.py:28
 msgid "Normal"
 msgstr "Bình thường"
 
@@ -224,7 +224,7 @@ msgid "Close"
 msgstr "Đóng lại"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:69 dupeguru/qt/result_window.py:334
+#: dupeguru/qt/result_window.py:79 dupeguru/qt/result_window.py:355
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Chi tiết"
@@ -339,17 +339,17 @@ msgstr "Tạo lại đường dẫn xác thực"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "Lệnh tùy chọn (đối số: %d cho trùng nhau, %r cho tham số):"
 
-#: dupeguru/qt/preferences_dialog.py:406
+#: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr ""
 "dupeGure phải khởi động lại để việc thay đổi ngôn ngữ giao diện được áp "
 "dụng."
 
-#: dupeguru/qt/prioritize_dialog.py:97
+#: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
 msgstr "Tái-Ưu tiên phần trùng nhau"
 
-#: dupeguru/qt/prioritize_dialog.py:101
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -377,121 +377,121 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Biểu hiện các phần được chọn"
 
-#: dupeguru/qt/result_window.py:70 dupeguru/qt/result_window.py:226
-#: dupeguru/qt/result_window.py:309 dupeguru/qt/result_window.py:333
+#: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
+#: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Thao tác"
 
-#: dupeguru/qt/result_window.py:75
+#: dupeguru/qt/result_window.py:85
 msgid "Show Dupes Only"
 msgstr "Chỉ hiển thị trùng"
 
-#: dupeguru/qt/result_window.py:78
+#: dupeguru/qt/result_window.py:88
 msgid "Show Delta Values"
 msgstr "Hiển thị giá trị Delta"
 
-#: dupeguru/qt/result_window.py:83
+#: dupeguru/qt/result_window.py:100
 msgid "Send Marked to Recycle Bin..."
 msgstr "Gửi các phần đánh dấu vào Thùng Rác..."
 
-#: dupeguru/qt/result_window.py:90
+#: dupeguru/qt/result_window.py:107
 msgid "Move Marked to..."
 msgstr "Di chuyển phần đánh dấu đến..."
 
-#: dupeguru/qt/result_window.py:97
+#: dupeguru/qt/result_window.py:114
 msgid "Copy Marked to..."
 msgstr "Sao chép phần đánh dấu đến..."
 
-#: dupeguru/qt/result_window.py:104
+#: dupeguru/qt/result_window.py:121
 msgid "Remove Marked from Results"
 msgstr "Loại bỏ phần được đánh dấu khỏi kết quả"
 
-#: dupeguru/qt/result_window.py:111
+#: dupeguru/qt/result_window.py:128
 msgid "Re-Prioritize Results..."
 msgstr "Tái-ưu tiên kết quả..."
 
-#: dupeguru/qt/result_window.py:118
+#: dupeguru/qt/result_window.py:135
 msgid "Remove Selected from Results"
 msgstr "Loại bỏ các phần được chọn khỏi kết quả"
 
-#: dupeguru/qt/result_window.py:125
+#: dupeguru/qt/result_window.py:142
 msgid "Add Selected to Ignore List"
 msgstr "Thêm phần được chọn vào danh sách bỏ qua"
 
-#: dupeguru/qt/result_window.py:132
+#: dupeguru/qt/result_window.py:149
 msgid "Make Selected into Reference"
 msgstr "Đem các phần được đánh dấu vào mục Tham Chiếu"
 
-#: dupeguru/qt/result_window.py:139
+#: dupeguru/qt/result_window.py:156
 msgid "Open Selected with Default Application"
 msgstr "Mở phần được chọn với ứng dụng mặc định"
 
-#: dupeguru/qt/result_window.py:146
+#: dupeguru/qt/result_window.py:163
 msgid "Open Containing Folder of Selected"
 msgstr "Mở thư mục chứa phần được lựa chọn"
 
-#: dupeguru/qt/result_window.py:153
+#: dupeguru/qt/result_window.py:170
 msgid "Rename Selected"
 msgstr "Lựa chọn được đổi tên"
 
-#: dupeguru/qt/result_window.py:156
+#: dupeguru/qt/result_window.py:173
 msgid "Mark All"
 msgstr "Đánh dấu tất cả"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:178
 msgid "Mark None"
 msgstr "Không đánh dấu đối tượng nào"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:185
 msgid "Invert Marking"
 msgstr "Chuyển đổi phần đánh dấu"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:192
 msgid "Mark Selected"
 msgstr "Đánh dấu phần được chọn"
 
-#: dupeguru/qt/result_window.py:182
+#: dupeguru/qt/result_window.py:199
 msgid "Export To HTML"
 msgstr "Xuất sang định dạng HTML"
 
-#: dupeguru/qt/result_window.py:189
+#: dupeguru/qt/result_window.py:206
 msgid "Export To CSV"
 msgstr "Xuất sang định dạng CSV"
 
-#: dupeguru/qt/result_window.py:196
+#: dupeguru/qt/result_window.py:213
 msgid "Save Results..."
 msgstr "Lưu kết quả..."
 
-#: dupeguru/qt/result_window.py:203
+#: dupeguru/qt/result_window.py:220
 msgid "Invoke Custom Command"
 msgstr "Dòng lệnh tùy chọn khẩn cấp"
 
-#: dupeguru/qt/result_window.py:224 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Đánh dấu"
 
-#: dupeguru/qt/result_window.py:228 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Cột"
 
-#: dupeguru/qt/result_window.py:305
+#: dupeguru/qt/result_window.py:326
 msgid "Reset to Defaults"
 msgstr "Thiết đặt lại về mặc định"
 
-#: dupeguru/qt/result_window.py:327
+#: dupeguru/qt/result_window.py:348
 msgid "{} Results"
 msgstr "{} Kết quả"
 
-#: dupeguru/qt/result_window.py:335
+#: dupeguru/qt/result_window.py:356
 msgid "Dupes Only"
 msgstr "Chỉ trùng nhau"
 
-#: dupeguru/qt/result_window.py:336
+#: dupeguru/qt/result_window.py:357
 msgid "Delta Values"
 msgstr "Giá trị Delta"
 
-#: dupeguru/qt/result_window.py:469
+#: dupeguru/qt/result_window.py:504
 msgid "Select a file to save your results to"
 msgstr "Chọn một tập tin để lưu kết quả vào"
 
@@ -503,39 +503,39 @@ msgstr "Bỏ qua các tập tin có kích thước nhỏ hơn"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:304
+#: dupeguru/qt/preferences_dialog.py:297
 msgid "Advanced"
 msgstr "nâng cao"
 
-#: dupeguru/qt/app.py:74 dupeguru/qt/app.py:131
+#: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
 msgid "Directories"
 msgstr "Thư mục"
 
-#: dupeguru/qt/app.py:145 dupeguru/qt/app.py:353
+#: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
 msgid "Exclusion Filters"
 msgstr "Bộ lọc Loại trừ"
 
-#: dupeguru/qt/directories_dialog.py:90
+#: dupeguru/qt/directories_dialog.py:91
 msgid "Scan Results"
 msgstr "Quét kết quả"
 
-#: dupeguru/qt/directories_dialog.py:94
+#: dupeguru/qt/directories_dialog.py:95
 msgid "Load Directories..."
 msgstr "Nạp Thư mục..."
 
-#: dupeguru/qt/directories_dialog.py:95
+#: dupeguru/qt/directories_dialog.py:96
 msgid "Save Directories..."
 msgstr "Lưu các thư mục..."
 
-#: dupeguru/qt/directories_dialog.py:337
+#: dupeguru/qt/directories_dialog.py:348
 msgid "Select a directories file to load"
 msgstr "Chọn một tập tin thư mục để tải"
 
-#: dupeguru/qt/directories_dialog.py:347
+#: dupeguru/qt/directories_dialog.py:358
 msgid "Select a file to save your directories to"
 msgstr "Chọn một tệp để lưu các thư mục của bạn vào"
 
-#: dupeguru/qt/directories_dialog.py:338 dupeguru/qt/directories_dialog.py:348
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
 msgstr "dupeGuru Thư mục (*.dupegurudirs)"
 
@@ -667,7 +667,7 @@ msgstr "Thay đổi thanh tiêu đề từ ngang ở trên, sang dọc ở bên 
 msgid "Show tab bar"
 msgstr "Hiển thị thanh tab"
 
-#: dupeguru/qt/app.py:288
+#: dupeguru/qt/app.py:304
 msgid "Results"
 msgstr "Kết quả"
 
@@ -683,11 +683,11 @@ msgstr "Kết quả Bảng"
 msgid "Details Window"
 msgstr "Cửa sổ chi tiết"
 
-#: dupeguru/qt/preferences_dialog.py:302
+#: dupeguru/qt/preferences_dialog.py:295
 msgid "General"
 msgstr "Chung"
 
-#: dupeguru/qt/preferences_dialog.py:303
+#: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
 msgstr "Trưng bày"
 
@@ -714,17 +714,17 @@ msgstr ""
 msgid "Ignore files larger than"
 msgstr ""
 
-#: dupeguru/qt/app.py:138 dupeguru/qt/app.py:337
+#: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
 msgstr ""
 
-#: dupeguru/qt/app.py:338
+#: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr ""
 
-#: dupeguru/qt/app.py:343
+#: dupeguru/qt/app.py:359
 msgid "Cache cleared."
 msgstr ""
 
@@ -744,7 +744,7 @@ msgstr ""
 msgid "Logs located in: <a href=\"{}\">{}</a>"
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:305
+#: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr ""
 
@@ -802,79 +802,79 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "Truy cập GitHub"
 
-#: dupeguru/qt/preferences.py:23
+#: dupeguru/qt/preferences.py:24
 msgid "Czech"
 msgstr "Tiếng Séc"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:25
 msgid "German"
 msgstr "Tiếng Đức"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:26
 msgid "Greek"
 msgstr "Ngôn ngữ Hy lạp"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:27
 msgid "English"
 msgstr "Ngôn ngữ tiếng anh"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:28
 msgid "Spanish"
 msgstr "Tiếng Tây Ban Nha"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:29
 msgid "French"
 msgstr "ngôn ngữ Pháp"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:30
 msgid "Armenian"
 msgstr "ngôn ngữ Armenia"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:31
 msgid "Italian"
 msgstr "Ngôn ngữ Ý"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:32
 msgid "Japanese"
 msgstr "tiếng Nhật"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:33
 msgid "Korean"
 msgstr "Ngôn ngữ Hàn Quốc"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:34
 msgid "Malay"
 msgstr "Tiếng Mã lai"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:35
 msgid "Dutch"
 msgstr "Tiếng Hà Lan"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:36
 msgid "Polish"
 msgstr "Ngôn ngữ Ba Lan"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:37
 msgid "Brazilian"
 msgstr "Ngôn ngữ Brazil"
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "Ngôn ngữ Nga"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:39
 msgid "Turkish"
 msgstr "Tiếng Thổ Nhĩ Kỳ"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
 msgstr "Tiếng Ukraina"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:41
 msgid "Vietnamese"
 msgstr "Ngôn ngữ tiếng Việt"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:42
 msgid "Chinese (Simplified)"
 msgstr "Ngôn ngữ Trung Quốc (giản thể)"
 
@@ -935,15 +935,86 @@ msgstr ""
 msgid "Turbo"
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:261
-msgid "Allow marking reference files"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:263
+#: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "Thao tác"
+
+#: dupeguru/qt/app.py:161
+msgid "Keyboard Shortcuts..."
+msgstr ""
+
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
+msgid "Allow Marking References"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:42
+msgid ""
+"Click a shortcut and press the keys to give the action. Clear Selected "
+"leaves an action without one."
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Default"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Shortcut"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:72
+msgid "Clear Selected"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:74
+msgid "Reset All to Defaults"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:106
+msgid "{keys}: {actions}"
+msgstr ""
+
+#: dupeguru/qt/shortcuts_dialog.py:114
+msgid "These shortcuts are given to more than one action:"
+msgstr ""
+
+#~ msgid "Allow marking reference files"
+#~ msgstr ""
 
 #~ msgid "Clear Picture Cache"
 #~ msgstr "Dọn dẹp bộ nhớ đệm của hình ảnh"
@@ -964,9 +1035,6 @@ msgstr ""
 
 #~ msgid "%@ Results"
 #~ msgstr "%@ Kết quả"
-
-#~ msgid "Action"
-#~ msgstr "Thao tác"
 
 #~ msgid "Add New Folder..."
 #~ msgstr "Thêm thư mục mới..."
