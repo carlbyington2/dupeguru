@@ -1,11 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Czech (https://app.transifex.com/voltaicideas/teams/116153/cs/)\n"
 "Language: cs\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -53,8 +48,8 @@ msgid ""
 "After having deleted a duplicate, place a link targeting the reference file "
 "to replace the deleted file."
 msgstr ""
-"Po smazán duplikát, umístit odkaz cílení referenční soubor nahradit "
-"odstraněný soubor."
+"Po smazání duplikátu umístit na jeho místo odkaz směřující na referenční "
+"soubor."
 
 #: dupeguru/qt/deletion_options.py:45
 msgid "Hardlink"
@@ -70,7 +65,7 @@ msgstr " (nepodporovaný)"
 
 #: dupeguru/qt/deletion_options.py:50
 msgid "Directly delete files"
-msgstr "Přímo smazání souborů"
+msgstr "Mazat soubory přímo"
 
 #: dupeguru/qt/deletion_options.py:52
 msgid ""
@@ -130,7 +125,7 @@ msgstr "Aplikační režim:"
 
 #: dupeguru/qt/directories_dialog.py:177
 msgid "Music"
-msgstr "Muzika"
+msgstr "Hudba"
 
 #: dupeguru/qt/directories_dialog.py:177
 msgid "Picture"
@@ -182,7 +177,7 @@ msgstr "Všechny soubory (*.*)"
 
 #: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
 msgid "dupeGuru Results (*.dupeguru)"
-msgstr "dupeGuru Výsledek (*.dupeguru)"
+msgstr "Výsledky dupeGuru (*.dupeguru)"
 
 #: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
@@ -245,7 +240,7 @@ msgstr "Album"
 
 #: dupeguru/qt/me/preferences_dialog.py:43
 msgid "Title"
-msgstr "Titul"
+msgstr "Název"
 
 #: dupeguru/qt/me/preferences_dialog.py:45
 msgid "Genre"
@@ -339,7 +334,7 @@ msgstr "Uživatelský příkaz (argumenty: %d pro duplicity, %r pro odkazy):"
 
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
-msgstr "dupeGuru has to restart for language changes to take effect."
+msgstr "Aby se změny jazyka projevily, je nutné dupeGuru restartovat."
 
 #: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
@@ -366,7 +361,7 @@ msgid ""
 "removed from your results."
 msgstr ""
 "Při zpracování některých (nebo všech) souborů se vyskytly problémy. Jejich "
-"příčina je popsána v tabulce dole. Dotčené soubory nebyli odstraněny z "
+"příčina je popsána v tabulce dole. Dotčené soubory nebyly odstraněny z "
 "výsledků."
 
 #: dupeguru/qt/problem_dialog.py:66
@@ -509,7 +504,7 @@ msgstr "Adresáře"
 
 #: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
 msgid "Exclusion Filters"
-msgstr "Vyloučení Filtry"
+msgstr "Vylučovací filtry"
 
 #: dupeguru/qt/directories_dialog.py:91
 msgid "Scan Results"
@@ -533,7 +528,7 @@ msgstr "Vyberte soubor, do kterého chcete uložit své složky"
 
 #: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "dupeGuru Složky (*.dupegurudirs)"
+msgstr "Složky dupeGuru (*.dupegurudirs)"
 
 #: dupeguru/qt/exclude_list_dialog.py:53
 msgid "Add"
@@ -541,7 +536,7 @@ msgstr "Přidat"
 
 #: dupeguru/qt/exclude_list_dialog.py:55
 msgid "Restore defaults"
-msgstr "obnovit výchozí"
+msgstr "Obnovit výchozí"
 
 #: dupeguru/qt/exclude_list_dialog.py:56
 msgid "Test string"
@@ -549,7 +544,7 @@ msgstr "Testovací řetězec"
 
 #: dupeguru/qt/exclude_list_dialog.py:92
 msgid "Type a python regular expression here..."
-msgstr "Zadejte python regulární výraz zde..."
+msgstr "Zadejte zde regulární výraz Pythonu..."
 
 #: dupeguru/qt/exclude_list_dialog.py:94
 msgid "Type a file system path or filename here..."
@@ -557,15 +552,15 @@ msgstr "Sem zadejte cestu k systému souborů nebo název souboru..."
 
 #: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
-msgstr "Chyba kompilace:"
+msgstr "Chyba kompilace: "
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
-msgstr "zvýšení zoom"
+msgstr "Zvětšit zoom"
 
 #: dupeguru/qt/pe/image_viewer.py:76
 msgid "Decrease zoom"
-msgstr "zmenšit zoom"
+msgstr "Zmenšit zoom"
 
 #: dupeguru/qt/pe/image_viewer.py:81
 msgid "Ctrl+/"
@@ -581,7 +576,7 @@ msgstr "Ctrl+*"
 
 #: dupeguru/qt/pe/image_viewer.py:98
 msgid "Best fit"
-msgstr "Nejlépe fit"
+msgstr "Nejlepší přizpůsobení"
 
 #: dupeguru/qt/pe/preferences_dialog.py:56
 msgid "Override theme icons in viewer toolbar"
@@ -591,7 +586,7 @@ msgstr "Přepsat ikony motivů na panelu nástrojů prohlížeče obrázků"
 msgid ""
 "Use our own internal icons instead of those provided by the theme engine"
 msgstr ""
-"Využít naše vlastní vnitřní ikony namísto ty, které poskytují téma motorem"
+"Používat vlastní interní ikony namísto ikon poskytovaných enginem motivů"
 
 #: dupeguru/qt/pe/preferences_dialog.py:65
 msgid "Show scrollbars in image viewers"
@@ -684,64 +679,68 @@ msgstr "Všeobecné"
 
 #: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
-msgstr "Zobrazit"
+msgstr "Zobrazení"
 
 #: dupeguru/qt/se/preferences_dialog.py:79
 msgid "Partially hash files bigger than"
-msgstr ""
+msgstr "Částečně hashovat soubory větší než"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #: dupeguru/qt/preferences_dialog.py:154
 msgid "Use native OS dialogs"
-msgstr ""
+msgstr "Používat nativní dialogy operačního systému"
 
 #: dupeguru/qt/preferences_dialog.py:156
 msgid ""
 "For actions such as file/folder selection use the OS native dialogs.\n"
 "Some native dialogs have limited functionality."
 msgstr ""
+"Pro akce, jako je výběr souboru či složky, použít nativní dialogy operačního systému.\n"
+"Některé nativní dialogy mají omezenou funkčnost."
 
 #: dupeguru/qt/se/preferences_dialog.py:62
 msgid "Ignore files larger than"
-msgstr ""
+msgstr "Ignorovat soubory větší než"
 
 #: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
-msgstr ""
+msgstr "Vymazat mezipaměť"
 
 #: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr ""
+"Opravdu chcete vymazat mezipaměť? Tím se odstraní všechny hashe souborů a "
+"analýzy obrázků uložené v mezipaměti."
 
 #: dupeguru/qt/app.py:359
 msgid "Cache cleared."
-msgstr ""
+msgstr "Mezipaměť byla vymazána."
 
 #: dupeguru/qt/preferences_dialog.py:160
 msgid "Use dark style"
-msgstr ""
+msgstr "Použít tmavý styl"
 
 #: dupeguru/qt/preferences_dialog.py:223
 msgid "Profile scan operation"
-msgstr ""
+msgstr "Profilovat operaci skenování"
 
 #: dupeguru/qt/preferences_dialog.py:224
 msgid "Profile the scan operation and save logs for optimization."
-msgstr ""
+msgstr "Profilovat operaci skenování a uložit protokoly pro optimalizaci."
 
 #: dupeguru/qt/preferences_dialog.py:228
 msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr ""
+msgstr "Protokoly se nacházejí v: <a href=\"{}\">{}</a>"
 
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
-msgstr ""
+msgstr "Ladění"
 
 #: dupeguru/qt/about_box.py:38
 msgid "About {}"
@@ -753,7 +752,7 @@ msgstr "Verze {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
-msgstr ""
+msgstr "Kontroluji aktualizace..."
 
 #: dupeguru/qt/about_box.py:67
 msgid "Licensed under GPLv3"
@@ -761,11 +760,11 @@ msgstr "Licencován pod GPLv3"
 
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
-msgstr ""
+msgstr "Není k dispozici žádná aktualizace."
 
 #: dupeguru/qt/about_box.py:90
 msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr ""
+msgstr "K dispozici je nová verze {}, stáhnout ji můžete <a href=\"{}\">zde</a>."
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -785,13 +784,13 @@ msgid ""
 "\n"
 "Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
 msgstr ""
-"Chybové zprávy by měly být vykázáno jako emise GitHub. Můžete zkopírovat chybovou TraceBack výše a vložit ji do nové emise.\n"
+"Chyby by měly být hlášeny jako issues na GitHubu. Výše uvedený traceback chyby můžete zkopírovat a vložit do nového issue.\n"
 "\n"
-"Prosím, ujistěte se, že ke spuštění hledání jakýchkoli již existujících otázek předem. Také se ujistěte, vyzkoušet nejnovější dostupnou verzi z úložiště, protože chyba jste se setkali již mohla být oprava.\n"
+"Předem si prosím ověřte, zda již neexistují podobná hlášení. Zároveň vyzkoušejte nejnovější verzi dostupnou v repozitáři, protože chyba, na kterou narážíte, již mohla být opravena.\n"
 "\n"
-"To, co obvykle opravdu pomáhá, je přidat popis toho, jak jste se dostali k chybě. Dík!\n"
+"Obvykle opravdu pomáhá, když přidáte popis toho, jak k chybě došlo. Děkujeme!\n"
 "\n"
-"Přestože by aplikace měla po této chybě pokračovat, může být v nestabilním stavu, proto se doporučuje aplikaci restartovat."
+"Ačkoli by aplikace měla po této chybě dál běžet, může být v nestabilním stavu, proto doporučujeme aplikaci restartovat."
 
 #: dupeguru/qt/error_report_dialog.py:83
 msgid "Go to GitHub"
@@ -803,7 +802,7 @@ msgstr "česky"
 
 #: dupeguru/qt/preferences.py:25
 msgid "German"
-msgstr "Německy"
+msgstr "německy"
 
 #: dupeguru/qt/preferences.py:26
 msgid "Greek"
@@ -811,7 +810,7 @@ msgstr "řecky"
 
 #: dupeguru/qt/preferences.py:27
 msgid "English"
-msgstr "Anglicky."
+msgstr "anglicky"
 
 #: dupeguru/qt/preferences.py:28
 msgid "Spanish"
@@ -819,7 +818,7 @@ msgstr "španělsky"
 
 #: dupeguru/qt/preferences.py:29
 msgid "French"
-msgstr "Francouzsky"
+msgstr "francouzsky"
 
 #: dupeguru/qt/preferences.py:30
 msgid "Armenian"
@@ -831,7 +830,7 @@ msgstr "italsky"
 
 #: dupeguru/qt/preferences.py:32
 msgid "Japanese"
-msgstr "Japonština"
+msgstr "japonsky"
 
 #: dupeguru/qt/preferences.py:33
 msgid "Korean"
@@ -839,7 +838,7 @@ msgstr "korejsky"
 
 #: dupeguru/qt/preferences.py:34
 msgid "Malay"
-msgstr "Malajština"
+msgstr "malajsky"
 
 #: dupeguru/qt/preferences.py:35
 msgid "Dutch"
@@ -859,7 +858,7 @@ msgstr "rusky"
 
 #: dupeguru/qt/preferences.py:39
 msgid "Turkish"
-msgstr "Turečtina"
+msgstr "turecky"
 
 #: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
@@ -875,7 +874,7 @@ msgstr "čínsky (zjednodušeně)"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"
-msgstr "Vymazání seznamu"
+msgstr "Vymazat seznam"
 
 #: dupeguru/qt/search_edit.py:78
 msgid "Search..."
@@ -886,22 +885,24 @@ msgid ""
 "These options are for advanced users or for very specific situations, most "
 "users should not have to modify these."
 msgstr ""
+"Tyto možnosti jsou určeny pro pokročilé uživatele nebo pro velmi specifické "
+"situace; většina uživatelů by je upravovat nemusela."
 
 #: dupeguru/qt/preferences_dialog.py:258
 msgid "Include existence check after scan completion"
-msgstr ""
+msgstr "Zahrnout kontrolu existence po dokončení skenování"
 
 #: dupeguru/qt/preferences_dialog.py:253
 msgid "Ignore difference in mtime when loading cached digests"
-msgstr ""
+msgstr "Ignorovat rozdíl v mtime při načítání digestů z mezipaměti"
 
 #: dupeguru/qt/progress_window.py:64
 msgid "Cancel?"
-msgstr ""
+msgstr "Zrušit?"
 
 #: dupeguru/qt/progress_window.py:65
 msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr ""
+msgstr "Opravdu chcete zrušit? Veškerý průběh bude ztracen."
 
 #: dupeguru/qt/exclude_list_dialog.py:162
 msgid ""
@@ -909,32 +910,37 @@ msgid ""
 "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
 "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
 msgstr ""
+"Tyto regulární výrazy Pythonu (rozlišující velikost písmen) budou při skenování vyřazovat soubory.<br>Adresáře, jejichž název odpovídá jednomu z vybraných regulárních výrazů, budou mít na kartě Adresáře také <strong>výchozí stav</strong> nastaven na Vyjmuto.<br>Pro každý shromážděný soubor se provedou dva testy, které určí, zda jej zcela ignorovat:<br><li>1. Regulární výrazy, které neobsahují oddělovač cesty, se porovnávají pouze s názvem souboru.</li>\n"
+"<li>2. Regulární výrazy, které obsahují alespoň jeden oddělovač cesty, se porovnávají s úplnou cestou k souboru.</li><br>Příklad: pokud chcete vyřadit soubory .PNG pouze z adresáře „My Pictures“:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Regulární výraz můžete otestovat tlačítkem „Testovací řetězec“ po vložení fiktivní cesty do testovacího pole:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Odpovídající regulární výrazy budou zvýrazněny.<br>Pokud existuje alespoň jedno zvýraznění, bude testovaná cesta nebo název souboru při skenování ignorován.<br><br>Adresáře a soubory začínající tečkou '.' jsou ve výchozím nastavení vyřazeny.<br><br>"
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "Porovnávat snímky s různou rotací"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "Rychlost skenování:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "Přesná (pomalá)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "Vyvážená (doporučeno)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Turbo"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"Referenční soubory mají také zaškrtávací pole pro označení, takže lze smazat celou skupinu.\n"
+"„Označit vše“ a „Invertovat označení“ je stále nechávají být, soubory v referenčních složkách nelze nikdy označit a před akcí s označenými referencemi se program nejprve zeptá."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
@@ -942,264 +948,72 @@ msgstr "Akce"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Klávesové zkratky..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
+msgstr "Složka pod touto je nastavena jako Referenční nebo Vyjmuto."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Počet souborů"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Cesta ke složce"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Zahrnout soubory v podsložkách"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Počítat i soubory v podsložkách každé složky: kritérium složky se vztahuje i"
+" na ně."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "Automaticky upravit velikost okna při výběru složky"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Povolit označování referencí"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klávesové zkratky"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Klepněte na zkratku a stiskněte klávesy, které chcete akci přiřadit. Volba "
+"„Vymazat vybrané“ ponechá akci bez zkratky."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "Výchozí"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Zkratka"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Vymazat vybrané"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Obnovit vše na výchozí"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Vyčistit cache snímků"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr "Opravdu chcete odstranit veškeré uložené analýzy snímků?"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Picture cache cleared."
-
-#~ msgid "Attribute"
-#~ msgstr "Atribut"
-
-#~ msgid "Results Window"
-#~ msgstr "Okno s výsledky"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Výsledky"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Přidat novou složku..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Automaticky kontrolovat aktualizace"
-
-#~ msgid "Basic"
-#~ msgstr "Základní"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Vše do popředí"
-
-#~ msgid "Check for update..."
-#~ msgstr "Zkontrolovat aktualizace..."
-
-#~ msgid "Close Window"
-#~ msgstr "Zavřít okno"
-
-#~ msgid "Copy"
-#~ msgstr "Kopírovat"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "Uživatelský příkaz (argumenty: %d pro duplicity, %r pro odkazy):"
-
-#~ msgid "Cut"
-#~ msgstr "Vyjmout"
-
-#~ msgid "Delta"
-#~ msgstr "Delta"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Detaily vybraného souboru"
-
-#~ msgid "Details Panel"
-#~ msgstr "Detaily"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "Předvolby dupeGuru"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "Výsledky dupeGuru"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "dupeGuru Website"
-
-#~ msgid "Edit"
-#~ msgstr "Upravit"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Export výsledků do CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Exportovat výsledky do XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "Méně výsledků"
-
-#~ msgid "Filter"
-#~ msgstr "Filtr"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Tvrdost filtru:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Filtrovat výsledky..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Výběr složky"
-
-#~ msgid "Font Size:"
-#~ msgstr "Velikost písma:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Skrýt dupeGuru"
-
-#~ msgid "Hide Others"
-#~ msgstr "Skrýt ostatní"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Ignorovat soubory menší než:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Nahrát ze souboru..."
-
-#~ msgid "Minimize"
-#~ msgstr "Minimalizovat"
-
-#~ msgid "Mode"
-#~ msgstr "Režim"
-
-#~ msgid "More results"
-#~ msgstr "Více výsledků"
-
-#~ msgid "Ok"
-#~ msgstr "Ok"
-
-#~ msgid "Paste"
-#~ msgstr "Vložit"
-
-#~ msgid "Preferences..."
-#~ msgstr "Předvolby..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Rychlý pohled"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Ukončit dupeGuru"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Výchozí nastavení"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Obnovit výchozí"
-
-#~ msgid "Reveal"
-#~ msgstr "Odhalit"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Vybrané otevřít ve Finderu"
-
-#~ msgid "Select All"
-#~ msgstr "Vybrat vše"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Vyhodit označené do koše..."
-
-#~ msgid "Services"
-#~ msgstr "Služby"
-
-#~ msgid "Show All"
-#~ msgstr "Zobrazit vše"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Spustit hledání duplicit"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "The name '%@' already exists."
-
-#~ msgid "Window"
-#~ msgstr "Okno"
-
-#~ msgid "Zoom"
-#~ msgstr "Zoom"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "dupeGuru Složky (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Tyto regulární výrazy pythonů (rozlišují velká a malá písmena) odfiltrují soubory během skenování.<br>Pokud se jejich název shoduje s jedním z vybraných regulárních výrazů, bude mít jejich <strong>výchozí stav</strong> na kartě „Složky“ nastaven na „Vyloučeno“.<br>U každého shromážděného souboru se provedou dva testy, aby se zjistilo, zda jej zcela ignorovat nebo ne:<br><li>1. Regulární výrazy bez oddělovače cesty budou porovnávány pouze s názvem souboru.</li>\n"
-#~ "<li>2. Regulární výrazy s alespoň jedním oddělovačem cesty budou porovnány s úplnou cestou k souboru.</li><br>\n"
-#~ "Příklad: pokud chcete odfiltrovat soubory PNG pouze z složky „My Pictures“:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Regulární výraz můžete vyzkoušet pomocí tlačítka „testovací řetězec“ po vložení falešné cesty do testovacího pole:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Odpovídající regulární výrazy budou zvýrazněny.<br>Pokud existuje alespoň jedno zvýraznění, bude testovaná cesta nebo název souboru během skenování ignorována.<br><br>Složky a soubory začínající tečkou \".\" jsou ve výchozím nastavení odfiltrovány.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Režim mezipaměti obrázků:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Tyto regulární výrazy pythonů (rozlišují velká a malá písmena) odfiltrují soubory během skenování.<br>Pokud se jejich název shoduje s jedním z vybraných regulárních výrazů, bude mít jejich <strong>výchozí stav</strong> na kartě „Složky“ nastaven na „Vyloučeno“.<br>U každého shromážděného souboru se provedou dva testy, aby se zjistilo, zda jej zcela ignorovat nebo ne:<br><li>1. Regulární výrazy bez oddělovače cesty budou porovnávány pouze s názvem souboru.</li>\n"
-#~ "<li>2. Regulární výrazy s alespoň jedním oddělovačem cesty budou porovnány s úplnou cestou k souboru.</li><br>\n"
-#~ "Příklad: pokud chcete odfiltrovat soubory PNG pouze z složky „My Pictures“:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Regulární výraz můžete vyzkoušet pomocí tlačítka „testovací řetězec“ po vložení falešné cesty do testovacího pole:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Odpovídající regulární výrazy budou zvýrazněny.<br>Pokud existuje alespoň jedno zvýraznění, bude testovaná cesta nebo název souboru během skenování ignorována.<br><br>Složky a soubory začínající tečkou \".\" jsou ve výchozím nastavení odfiltrovány.<br><br>"
+msgstr "Tyto zkratky jsou přiřazeny více než jedné akci:"

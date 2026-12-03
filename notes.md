@@ -56,9 +56,8 @@ documentation cleanup. There are now github workflows to build
 (debian, macos, windows) packages, and also standalone native scripts
 to do the same.
 
-I am working on updating the locale translations using transifex and
-Claude.  When that is finished, the help files will be translated by
-Claude Sonnet 5.5.
+All the locale translations and help files have been updated and
+reviewed by Claude Opus 5.5.
 
 The Ubuntu/debian changelog, created by
 `dupeguru/hscommon/build.py/build_debian_changelog()`, needs an author
@@ -85,7 +84,7 @@ think of merging here:
 
 * manrajidevi91/dupeguru - A web/server based project, not a desktop app.
 
-* marcmy/dupeguru - 56 commits ahead, needs to be considered.
+* marcmy/dupeguru - 70 commits ahead, needs to be considered.
 
 * nedy13/dupeguru - 43 commits ahead, another one that was frustrated with arsenetar. Renamed to dupegurux and released as 4.4.3
 

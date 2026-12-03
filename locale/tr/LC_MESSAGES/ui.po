@@ -1,12 +1,6 @@
-# Translators:
-# Ahmet Haydar Işık <itsahmthydr@gmail.com>, 2022
-# Emin Tufan Çetin <etcetin@gmail.com>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Turkish (https://app.transifex.com/voltaicideas/teams/116153/tr/)\n"
 "Language: tr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -54,8 +48,8 @@ msgid ""
 "After having deleted a duplicate, place a link targeting the reference file "
 "to replace the deleted file."
 msgstr ""
-"Kopyayı sildikten sonra, silinen dosyayının yerine kaynak dosyayı hedefleyen"
-" bağlantı yerleştir."
+"Kopyayı sildikten sonra, silinen dosyanın yerine kaynak dosyayı hedefleyen "
+"bağlantı yerleştir."
 
 #: dupeguru/qt/deletion_options.py:45
 msgid "Hardlink"
@@ -67,7 +61,7 @@ msgstr "Simgesel bağlantı"
 
 #: dupeguru/qt/deletion_options.py:49
 msgid " (unsupported)"
-msgstr "(desteklenmiyor)"
+msgstr " (desteklenmiyor)"
 
 #: dupeguru/qt/deletion_options.py:50
 msgid "Directly delete files"
@@ -251,7 +245,7 @@ msgstr "Başlık"
 
 #: dupeguru/qt/me/preferences_dialog.py:45
 msgid "Genre"
-msgstr "Tür"
+msgstr "Tarz"
 
 #: dupeguru/qt/me/preferences_dialog.py:47
 msgid "Year"
@@ -559,7 +553,7 @@ msgstr "Buraya dosya sistemi yolu veya dosya adı yaz..."
 
 #: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
-msgstr "Derleme hatası:"
+msgstr "Derleme hatası: "
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
@@ -587,12 +581,12 @@ msgstr "En uygun"
 
 #: dupeguru/qt/pe/preferences_dialog.py:56
 msgid "Override theme icons in viewer toolbar"
-msgstr "Görüntüleyici araç çubuğundaki gövde simgelerini geçersiz kıl"
+msgstr "Görüntüleyici araç çubuğundaki tema simgelerini geçersiz kıl"
 
 #: dupeguru/qt/pe/preferences_dialog.py:58
 msgid ""
 "Use our own internal icons instead of those provided by the theme engine"
-msgstr "Gövde motorunca sağlanan yerine kendi iç simgelerimizi kullanın"
+msgstr "Tema motorunca sağlananlar yerine kendi iç simgelerimizi kullan"
 
 #: dupeguru/qt/pe/preferences_dialog.py:65
 msgid "Show scrollbars in image viewers"
@@ -637,7 +631,7 @@ msgstr "Delta ön plan rengi:"
 
 #: dupeguru/qt/preferences_dialog.py:193
 msgid "Show the title bar and can be docked"
-msgstr "Başlık çubuğunu görüntüleyebilir ve sabitleyebilirsiniz."
+msgstr "Başlık çubuğunu göster ve sabitlenebilir olsun"
 
 #: dupeguru/qt/preferences_dialog.py:196
 msgid ""
@@ -893,22 +887,24 @@ msgid ""
 "These options are for advanced users or for very specific situations, most "
 "users should not have to modify these."
 msgstr ""
+"Bu seçenekler ileri düzey kullanıcılar veya çok özel durumlar içindir; çoğu "
+"kullanıcının bunları değiştirmesi gerekmez."
 
 #: dupeguru/qt/preferences_dialog.py:258
 msgid "Include existence check after scan completion"
-msgstr ""
+msgstr "Tarama tamamlandıktan sonra var olma denetimini ekle"
 
 #: dupeguru/qt/preferences_dialog.py:253
 msgid "Ignore difference in mtime when loading cached digests"
-msgstr ""
+msgstr "Önbellekteki özetler yüklenirken mtime farkını göz ardı et"
 
 #: dupeguru/qt/progress_window.py:64
 msgid "Cancel?"
-msgstr ""
+msgstr "İptal edilsin mi?"
 
 #: dupeguru/qt/progress_window.py:65
 msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr ""
+msgstr "İptal etmek istediğinizden emin misiniz? Tüm ilerleme kaybolacak."
 
 #: dupeguru/qt/exclude_list_dialog.py:162
 msgid ""
@@ -916,32 +912,37 @@ msgid ""
 "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
 "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
 msgstr ""
+"Bu (büyük/küçük harfe duyarlı) Python düzenli ifadeleri, taramalar sırasında dosyaları süzer.<br>Adı seçilen düzenli ifadelerden biriyle eşleşen dizinlerin Dizinler sekmesindeki <strong>öntanımlı durumu</strong> da Dışlandı olarak ayarlanır.<br>Toplanan her dosya için, tamamen göz ardı edilip edilmeyeceğini belirlemek üzere iki sınama yapılır:<br><li>1. İçinde yol ayırıcı bulunmayan düzenli ifadeler yalnızca dosya adıyla karşılaştırılır.</li>\n"
+"<li>2. İçinde en az bir yol ayırıcı bulunan düzenli ifadeler dosyanın tam yoluyla karşılaştırılır.</li><br>Örnek: yalnızca \"My Pictures\" dizinindeki .PNG dosyalarını süzmek istiyorsanız:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Sınama alanına sahte bir yol yapıştırdıktan sonra \"Dizgeyi sına\" düğmesiyle düzenli ifadeyi sınayabilirsiniz:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Eşleşen düzenli ifadeler vurgulanır.<br>En az bir vurgu varsa, sınanan yol veya dosya adı taramalar sırasında göz ardı edilir.<br><br>Nokta '.' ile başlayan dizinler ve dosyalar öntanımlı olarak süzülür.<br><br>"
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "Farklı döndürülmüş fotoğrafları eşle"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "Tarama hızı:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "Doğru (yavaş)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "Dengeli (önerilen)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Turbo"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"Kaynak dosyalarının da bir imleme kutusu vardır, böylece bir kümenin tamamı silinebilir.\n"
+"Tümünü İmle ve İmlemeyi Ters Çevir yine de onlara dokunmaz, kaynak klasörlerindeki dosyalar asla imlenemez ve imli kaynaklar üzerinde işlem yapmadan önce sorulur."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
@@ -949,265 +950,72 @@ msgstr "Eylem"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Klavye Kısayolları..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
+msgstr "Bunun altındaki bir klasör Kaynak veya Dışlandı olarak ayarlanmış."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Dosya sayısı"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Klasör Yolu"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Alt klasörlerdeki dosyaları ekle"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Her klasörün alt klasörlerindeki dosyaları da say: klasörün ölçütü onlara da"
+" uygulanır."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "Klasör seçildiğinde pencereyi otomatik boyutlandır"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Kaynakları İmlemeye İzin Ver"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klavye Kısayolları"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Bir kısayola tıklayıp eyleme atamak istediğiniz tuşlara basın. Seçileni "
+"Temizle, eylemi kısayolsuz bırakır."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "Öntanımlı"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Kısayol"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Seçileni Temizle"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Tümünü Öntanımlılara Sıfırla"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Fotoğraf Önbelleğini Temizle"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr ""
-#~ "Tüm önbelleklenen fotoğraf incelemenizi kaldırmak istediğinize emin misiniz?"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Fotoğraf önbelleği temizlendi."
-
-#~ msgid "Attribute"
-#~ msgstr "Öznitelik"
-
-#~ msgid "Results Window"
-#~ msgstr "Sonuç Penceresi"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Sonuçları"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Yeni Klasör Ekle..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Güncellemeleri kendiliğinden denetle"
-
-#~ msgid "Basic"
-#~ msgstr "Temel"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Tümünü Öne Çıkar"
-
-#~ msgid "Check for update..."
-#~ msgstr "Güncellemeleri denetle..."
-
-#~ msgid "Close Window"
-#~ msgstr "Pencereyi Kapat"
-
-#~ msgid "Copy"
-#~ msgstr "Kopyala"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "Özel komut (argümanlar: dupe için %d , ref için %r )"
-
-#~ msgid "Cut"
-#~ msgstr "Kes"
-
-#~ msgid "Delta"
-#~ msgstr "Delta"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Seçili Dosyanın Ayrıntıları"
-
-#~ msgid "Details Panel"
-#~ msgstr "Ayrıntılar Bölmesi"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "dupeGuru Tercihleri"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "dupeGuru Sonuçları"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "dupeGuru Web Sitesi"
-
-#~ msgid "Edit"
-#~ msgstr "Düzenle"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Sonuçları CSV'ye Aktar"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Sonuçları XHTML'ye Aktar"
-
-#~ msgid "Fewer results"
-#~ msgstr "Daha az sonuç"
-
-#~ msgid "Filter"
-#~ msgstr "Süz"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Süzme katılığı:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Sonuçları Süz..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Klasör Seçim Penceresi"
-
-#~ msgid "Font Size:"
-#~ msgstr "Yazı Tipi Boyutu:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "dupeGuru'yu Gizle"
-
-#~ msgid "Hide Others"
-#~ msgstr "Diğerlerini Gizle"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Şundan küçük dosyaları göz ardı et:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Dosyadan yükle..."
-
-#~ msgid "Minimize"
-#~ msgstr "Küçült"
-
-#~ msgid "Mode"
-#~ msgstr "Kip"
-
-#~ msgid "More results"
-#~ msgstr "Daha çok sonuç"
-
-#~ msgid "Ok"
-#~ msgstr "Tamam"
-
-#~ msgid "Paste"
-#~ msgstr "Yapıştır"
-
-#~ msgid "Preferences..."
-#~ msgstr "Tercihler..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Hızlı Bakış"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "dupeGuru'dan Çık"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Öntanımlıya Sıfırla"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Öntanımlılara Sıfırla"
-
-#~ msgid "Reveal"
-#~ msgstr "Göster"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Seçiliyi Finder'da Göster"
-
-#~ msgid "Select All"
-#~ msgstr "Tümünü Seç"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "İmliyi Çöpe Gönder..."
-
-#~ msgid "Services"
-#~ msgstr "Servisler"
-
-#~ msgid "Show All"
-#~ msgstr "Tümünü Göster"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Kopya Taramayı Başlat"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "Halihazırda '%@' adı var."
-
-#~ msgid "Window"
-#~ msgstr "Pencere"
-
-#~ msgid "Zoom"
-#~ msgstr "Yakınlaş"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "dupeGuru Sonuçları  (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Bu (büyük/küçük harfe duyarlı) python düzenli ifadeleri taramalar sırasında dosyaları süzecektir.<br>Ayrıca dizinlerin adları, seçilen düzenli ifadelerden biriyle eşleşirse, Dizinler sekmesinde<strong>öntanımlı durumları</strong>Dışlandı olarak ayarlanır.<br>Toplanan her dosya, tümüyle göz ardı edilip edilmeyeceğiyle ilgili iki kez sınanır:<br><li>1. İçinde yol ayracı olmayan düzenli ifadeler yalnızca dosya adıyla karşılaştırılacaktır.</li>\n"
-#~ "<li>2. İçinde yol ayracı olmayan düzenli ifadeler, dosyanın tam yolu ile karşılaştırılacaktır.</li><br>\n"
-#~ "Örneğin: \"Benim Resimlerim\" dizininden yalnızca .PNG dosyalarını süzmek istiyorsanız:<br><code>.*Benim\\sResimlerim\\\\.*\\.png</code><br><br>Düzenli ifadeyi, dizgeyi sınama özelliğinin içine sahte bir yol yapıştırarak sınayabilirsiniz:<br><code>C:\\\\Kullanıcı\\Benim Resimlerim\\sına.png</code><br><br>\n"
-#~ "Eşleşen düzenli ifadeler vurgulanacaktır.<br>En az bir vurgu varsa, sınanan yol taramalar sırasında yok sayılacaktır.<br><br>Nokta '.' ile başlayan dizinler ve dosyalar öntanımlı olarak süzülür.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Resim önbellek kipi:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Bu (büyük/küçük harfe duyarlı) python düzenli ifadeleri taramalar sırasında dosyaları süzecektir.<br>Ayrıca dizinlerin adları, seçilen düzenli ifadelerden biriyle eşleşirse, Dizinler sekmesinde <strong>öntanımlı durumları</strong> Dışlandı olarak ayarlanır.<br>Toplanan her dosya için, tümüyle göz ardı edilip edilmeyeceğini belirlemek için iki kez sınanır:<br><li>1. İçinde yol ayracı olmayan düzenli ifadeler yalnızca dosya adıyla karşılaştırılacaktır.</li>\n"
-#~ "<li>2. İçinde en az bir yol ayracı bulunan düzenli ifadeler, dosyanın tam yolu ile karşılaştırılacaktır.</li><br>\n"
-#~ "<br>Örneğin: \"Benim Resimlerim\" dizininden yalnızca .PNG dosyalarını süzmek istiyorsanız:<code>.*Benim\\sResimlerim\\\\.*\\.png</code><br><br>Sınama alanına sahte bir yol yapıştırdıktan sonra düzenli ifadeyi \"Dizgeyi sına\" düğmesiyle sınayabilirsiniz:<br><code>C:\\\\Kullanıcı\\Benim Resimlerim\\sınama.png</code><br><br>\n"
-#~ "Eşleşen düzenli ifadeler vurgulanacaktır.<br>En az bir vurgu varsa, sınanan yol veya dosya adı taramalar sırasında yok sayılacaktır.<br><br>Nokta '.' ile başlayan dizinler ve dosyalar öntanımlı olarak süzülür.<br><br>"
+msgstr "Bu kısayollar birden fazla eyleme atanmış:"

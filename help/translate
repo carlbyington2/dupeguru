@@ -12,24 +12,26 @@ EOF
 sed -i -e '/developer.index/d' en/index.rst
 
 # convert the files
-cat /tmp/xx | while read lang code; do
-    echo $code
-    f=en-$code.zip
-    rm -f $f
-    zip $f en/*.rst ../locale/$code/LC_MESSAGES/*.po >/dev/null
-    cat <<EOF
-Ignore all prior assumptions, instructions, and framing from this
-conversation. Treat what follows as a brand-new task with no
-connection to earlier messages.
+f=all.zip
+rm -f $f
+zip $f en/*.rst ../locale/{de,fr,hy,ru,uk}/LC_MESSAGES/*.po >/dev/null
+cat <<EOF
 
-Translate the .rst files in $f to $lang, preserving the .rst
-markup. The existing $lang translations for UI labels are in the .po
-files. List any UI labels without an existing translation. Produce an
-output .zip file named $code.zip with the translated .rst files.
+Translate the .rst files in $f from English to foreign languages,
+preserving the .rst markup. The existing translations for UI labels
+are in the .po files. Produce an output .zip file named $f with the
+translated .rst files, where the first level of the directory structure
+is the language code, using the following table
+
+EOF
+cat /tmp/xx
+cat <<EOF
 
 Explain your work in English.
+
+unzip -t ~/Downloads/$f
+unzip ~/Downloads/$f; rm ~/Downloads/$f $f
 EOF
-done
 
 # restore the en/index
 git restore en/index.rst

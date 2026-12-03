@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Vietnamese (https://app.transifex.com/five-ten-sg/teams/311749/vi/)\n"
 "Language: vi\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -18,7 +14,7 @@ msgstr ""
 #: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr ""
-"Không có phần đánh dấu nào trùng nhau. Vẫn chưa thực hiện thao tác nào."
+"Không có mục trùng nhau nào được chọn. Vẫn chưa thực hiện thao tác nào."
 
 #: dupeguru/core/app.py:56
 msgid ""
@@ -55,7 +51,7 @@ msgstr ""
 
 #: dupeguru/core/app.py:106
 msgid "Scanning for duplicates"
-msgstr "Quét các phần trùng nhau"
+msgstr "Đang quét các phần trùng nhau"
 
 #: dupeguru/core/app.py:107
 msgid "Loading"
@@ -127,8 +123,8 @@ msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr ""
-"Các phần được chọn %d khớp với nhau sẽ được bỏ qua trong các lần quét sau. "
-"Tiếp tục?"
+"Tất cả %d kết quả khớp đã chọn sẽ bị bỏ qua trong mọi lần quét sau này. Tiếp"
+" tục?"
 
 #: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
@@ -142,7 +138,7 @@ msgstr ""
 
 #: dupeguru/core/app.py:638
 msgid "Select a destination for your exported CSV"
-msgstr "Chọn một điểm xuất dữ liệu dạng CSV"
+msgstr "Chọn nơi lưu tệp CSV xuất ra"
 
 #: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
@@ -168,11 +164,11 @@ msgstr "Bạn chuẩn bị loại bỏ %d tập tin từ phần kết quả. Ti�
 
 #: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr "{} các nhóm trùng nhau đã được thay đổi bởi thứ tự-tái ưu tiên."
+msgstr "{} nhóm trùng nhau đã được thay đổi do việc sắp xếp lại mức ưu tiên."
 
 #: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
-msgstr "Các thứ mục được chọn chứa các tập tin không thể quét được."
+msgstr "Các thư mục được chọn không chứa tập tin nào có thể quét."
 
 #: dupeguru/core/app.py:956
 msgid "Collecting files to scan"
@@ -192,7 +188,7 @@ msgstr "Đã thu thập {} thư mục để quét"
 
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
-msgstr "Tìm thấy %d trận đấu từ %d nhóm"
+msgstr "Tìm thấy %d kết quả khớp từ %d nhóm"
 
 #: dupeguru/core/gui/deletion_options.py:71
 msgid "You are sending {} file(s) to the Trash."
@@ -220,7 +216,7 @@ msgstr "Tên tệp - Trường (Không có thứ tự)"
 
 #: dupeguru/core/me/scanner.py:23
 msgid "Tags"
-msgstr "Tags"
+msgstr "Thẻ"
 
 #: dupeguru/core/me/scanner.py:24 dupeguru/core/pe/scanner.py:23
 #: dupeguru/core/se/scanner.py:17
@@ -233,7 +229,7 @@ msgstr "Đã phân tích %d/%d hình ảnh"
 
 #: dupeguru/core/pe/matchblock.py:217
 msgid "Performed %d/%d chunk matches"
-msgstr "Đã thể thiện %d/%d các phần khớp nhau"
+msgstr "Đã thực hiện %d/%d phần khớp nhau"
 
 #: dupeguru/core/pe/matchblock.py:225
 msgid "Preparing for matching"
@@ -253,7 +249,7 @@ msgstr "Dấu thời gian EXIF"
 
 #: dupeguru/core/prioritize.py:108
 msgid "None"
-msgstr "Không "
+msgstr "Không"
 
 #: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
@@ -273,11 +269,11 @@ msgstr "Ngắn nhất"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
-msgstr ""
+msgstr "Đường dẫn dài nhất"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
-msgstr ""
+msgstr "Đường dẫn ngắn nhất"
 
 #: dupeguru/core/prioritize.py:171
 msgid "A to Z"
@@ -337,24 +333,24 @@ msgstr "Thư mục"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X bị bỏ qua)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Thư mục (/some/folder)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Kích thước (Cao nhất)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Tên tệp (Tận cùng không chứa số)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Lệnh tùy chỉnh"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

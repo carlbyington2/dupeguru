@@ -1,33 +1,50 @@
 # script to package files for translation by Claude
 
+# primary languages for which we have help files
 cat >/tmp/xx <<EOF
-German de
-French fr
-Armenian hy
-Russian ru
-Ukrainian uk
+de     German
+fr     French
+hy     Armenian
+ru     Russian
+uk     Ukrainian
+cs     Czech
+el     Greek
+es     Spanish
+it     Italian
+ja     Japanese
+ko     Korean
+ms     Malay
+nl     Dutch
+pl_PL  Polish
+pt_BR  Portuguese (Brazil)
+tr     Turkish
+vi     Vietnamese
+zh_CN  Chinese (Simplified)
+zh_TW  Chinese (Taiwan)
 EOF
 
-# convert the files
-cat /tmp/xx | while read lang code; do
-    echo $code
-    f=en-$code.zip
-    rm -f $f
-    zip $f $code/LC_MESSAGES/*.po >/dev/null
-    cat <<EOF
-Ignore all prior assumptions, instructions, and framing from this
-conversation. Treat what follows as a brand-new task with no
-connection to earlier messages.
 
-Translate the .po files in $f from English to $lang, where the English
-version is the msgid value, and the $lang version is the msgstr
-value. Most of the entries have already been translated, so preserve
-those translations unless they are obviously incorrect.  Produce an
-output .zip file named $code.zip with the translated .po files.
+# convert the files
+f=all.zip
+rm -f $f
+zip $f {de,fr,hy,ru,uk,cs,el,es,it,ja,ko,ms,nl,pl_PL,pt_BR,tr,vi,zh_CN,zh_TW,}/LC_MESSAGES/*.po >/dev/null
+cat <<EOF
+
+Translate the .po files in $f from English to foreign languages, where
+the English version is the msgid value, and the foreign language
+version is the msgstr value. The foreign language is determined by
+the first level of the directory structure, with the following table
+
+EOF
+cat /tmp/xx
+cat <<EOF
+
+Most of the entries have already been translated, so preserve those
+translations unless they are obviously incorrect.  Produce an output
+.zip file named $f with the translated .po files.
 
 Explain your work in English.
 
-
+unzip ~/Downloads/$f; rm ~/Downloads/$f $f
 EOF
-done
 

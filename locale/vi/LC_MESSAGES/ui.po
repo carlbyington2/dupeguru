@@ -1,11 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Vietnamese (https://app.transifex.com/voltaicideas/teams/116153/vi/)\n"
 "Language: vi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -30,7 +25,7 @@ msgstr "Trợ giúp"
 
 #: dupeguru/qt/app.py:165
 msgid "About dupeGuru"
-msgstr "Dịch bởi Phan Anh"
+msgstr "Giới thiệu về dupeGuru"
 
 #: dupeguru/qt/app.py:170
 msgid "Open Debug Log"
@@ -42,7 +37,7 @@ msgstr "{} tập tin (*.{})"
 
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
-msgstr "Xóa tùy chọn"
+msgstr "Tùy chọn xóa"
 
 #: dupeguru/qt/deletion_options.py:36
 msgid "Link deleted files"
@@ -62,7 +57,7 @@ msgstr "Liên kết cứng"
 
 #: dupeguru/qt/deletion_options.py:45
 msgid "Symlink"
-msgstr "Liên kết biểu tượng"
+msgstr "Liên kết tượng trưng"
 
 #: dupeguru/qt/deletion_options.py:49
 msgid " (unsupported)"
@@ -204,7 +199,7 @@ msgstr "Trạng thái"
 
 #: dupeguru/qt/directories_model.py:28
 msgid "Excluded"
-msgstr "Bao gồm"
+msgstr "Loại trừ"
 
 #: dupeguru/qt/directories_model.py:28
 msgid "Normal"
@@ -260,7 +255,7 @@ msgstr "Năm"
 #: dupeguru/qt/me/preferences_dialog.py:51
 #: dupeguru/qt/se/preferences_dialog.py:29
 msgid "Word weighting"
-msgstr "Độ rộng của từ"
+msgstr "Trọng số của từ"
 
 #: dupeguru/qt/me/preferences_dialog.py:53
 #: dupeguru/qt/se/preferences_dialog.py:31
@@ -297,11 +292,11 @@ msgstr "Chế độ gỡ rối (yêu cầu khởi động lại)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
-msgstr "Chỉ các hình ảnh khớp nhau với các chiều khác nhau"
+msgstr "Khớp các hình ảnh có kích thước khác nhau"
 
 #: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
-msgstr "Lọc theo nguyên tắc:"
+msgstr "Độ nghiêm ngặt của bộ lọc:"
 
 #: dupeguru/qt/preferences_dialog.py:104
 msgid "More Results"
@@ -329,11 +324,11 @@ msgstr "Ngay tại đích đến"
 
 #: dupeguru/qt/preferences_dialog.py:128
 msgid "Recreate relative path"
-msgstr "Tạo lại các đường dẫn liên hệ lẫn nhau"
+msgstr "Tạo lại đường dẫn tương đối"
 
 #: dupeguru/qt/preferences_dialog.py:129
 msgid "Recreate absolute path"
-msgstr "Tạo lại đường dẫn xác thực"
+msgstr "Tạo lại đường dẫn tuyệt đối"
 
 #: dupeguru/qt/preferences_dialog.py:132
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
@@ -342,7 +337,7 @@ msgstr "Lệnh tùy chọn (đối số: %d cho trùng nhau, %r cho tham số):"
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr ""
-"dupeGure phải khởi động lại để việc thay đổi ngôn ngữ giao diện được áp "
+"dupeGuru phải khởi động lại để việc thay đổi ngôn ngữ giao diện được áp "
 "dụng."
 
 #: dupeguru/qt/prioritize_dialog.py:233
@@ -355,9 +350,9 @@ msgid ""
 " the best to these criteria to their respective group's reference position. "
 "Read the help file for more information."
 msgstr ""
-"Add criteria to the right box and click OK to send the dupes that correspond"
-" the best to these criteria to their respective group's reference position. "
-"Read the help file for more information."
+"Thêm tiêu chí vào ô bên phải và nhấp OK để chuyển các mục trùng khớp nhất "
+"với các tiêu chí này đến vị trí tham chiếu của nhóm tương ứng. Đọc tệp trợ "
+"giúp để biết thêm thông tin."
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -369,13 +364,13 @@ msgid ""
 "these problems are described in the table below. Those files were not "
 "removed from your results."
 msgstr ""
-"There were problems processing some (or all) of the files. The cause of "
-"these problems are described in the table below. Those files were not "
-"removed from your results."
+"Đã xảy ra sự cố khi xử lý một số (hoặc tất cả) tệp. Nguyên nhân của các sự "
+"cố này được mô tả trong bảng bên dưới. Những tệp đó không bị loại khỏi kết "
+"quả của bạn."
 
 #: dupeguru/qt/problem_dialog.py:66
 msgid "Reveal Selected"
-msgstr "Biểu hiện các phần được chọn"
+msgstr "Hiển thị phần được chọn"
 
 #: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
 #: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
@@ -421,7 +416,7 @@ msgstr "Thêm phần được chọn vào danh sách bỏ qua"
 
 #: dupeguru/qt/result_window.py:149
 msgid "Make Selected into Reference"
-msgstr "Đem các phần được đánh dấu vào mục Tham Chiếu"
+msgstr "Đặt phần được chọn làm Tham chiếu"
 
 #: dupeguru/qt/result_window.py:156
 msgid "Open Selected with Default Application"
@@ -433,7 +428,7 @@ msgstr "Mở thư mục chứa phần được lựa chọn"
 
 #: dupeguru/qt/result_window.py:170
 msgid "Rename Selected"
-msgstr "Lựa chọn được đổi tên"
+msgstr "Đổi tên phần được chọn"
 
 #: dupeguru/qt/result_window.py:173
 msgid "Mark All"
@@ -465,7 +460,7 @@ msgstr "Lưu kết quả..."
 
 #: dupeguru/qt/result_window.py:220
 msgid "Invoke Custom Command"
-msgstr "Dòng lệnh tùy chọn khẩn cấp"
+msgstr "Thực thi lệnh tùy chọn"
 
 #: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
@@ -505,7 +500,7 @@ msgstr "KB"
 
 #: dupeguru/qt/preferences_dialog.py:297
 msgid "Advanced"
-msgstr "nâng cao"
+msgstr "Nâng cao"
 
 #: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
 msgid "Directories"
@@ -561,7 +556,7 @@ msgstr "Nhập đường dẫn hệ thống tệp hoặc tên tệp tại đây.
 
 #: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
-msgstr "Lỗi biên dịch"
+msgstr "Lỗi biên dịch: "
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
@@ -624,15 +619,15 @@ msgstr ""
 
 #: dupeguru/qt/preferences_dialog.py:172
 msgid "Use bold font for references"
-msgstr "Sử dụng phông chữ đậm cho tài liệu tham khảo"
+msgstr "Sử dụng phông chữ đậm cho các tệp tham chiếu"
 
 #: dupeguru/qt/preferences_dialog.py:176
 msgid "Reference foreground color:"
-msgstr "Màu nền trước tham khảo:"
+msgstr "Màu nền trước tham chiếu:"
 
 #: dupeguru/qt/preferences_dialog.py:178
 msgid "Reference background color:"
-msgstr "Màu nền tham chiếu"
+msgstr "Màu nền tham chiếu:"
 
 #: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
 msgid "Delta foreground color:"
@@ -640,7 +635,7 @@ msgstr "Màu nền trước Delta:"
 
 #: dupeguru/qt/preferences_dialog.py:193
 msgid "Show the title bar and can be docked"
-msgstr "Hiển thị thanh tiêu đề và có thể được cập cảng"
+msgstr "Hiển thị thanh tiêu đề và có thể được gắn vào đế"
 
 #: dupeguru/qt/preferences_dialog.py:196
 msgid ""
@@ -677,7 +672,7 @@ msgstr "Giao diện chung"
 
 #: dupeguru/qt/preferences_dialog.py:168
 msgid "Result Table"
-msgstr "Kết quả Bảng"
+msgstr "Bảng kết quả"
 
 #: dupeguru/qt/preferences_dialog.py:189
 msgid "Details Window"
@@ -689,64 +684,68 @@ msgstr "Chung"
 
 #: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
-msgstr "Trưng bày"
+msgstr "Hiển thị"
 
 #: dupeguru/qt/se/preferences_dialog.py:79
 msgid "Partially hash files bigger than"
-msgstr ""
+msgstr "Băm một phần các tệp lớn hơn"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #: dupeguru/qt/preferences_dialog.py:154
 msgid "Use native OS dialogs"
-msgstr ""
+msgstr "Sử dụng hộp thoại gốc của hệ điều hành"
 
 #: dupeguru/qt/preferences_dialog.py:156
 msgid ""
 "For actions such as file/folder selection use the OS native dialogs.\n"
 "Some native dialogs have limited functionality."
 msgstr ""
+"Đối với các thao tác như chọn tệp/thư mục, hãy dùng hộp thoại gốc của hệ điều hành.\n"
+"Một số hộp thoại gốc có chức năng hạn chế."
 
 #: dupeguru/qt/se/preferences_dialog.py:62
 msgid "Ignore files larger than"
-msgstr ""
+msgstr "Bỏ qua các tệp lớn hơn"
 
 #: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
-msgstr ""
+msgstr "Xóa bộ nhớ đệm"
 
 #: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr ""
+"Bạn có thực sự muốn xóa bộ nhớ đệm không? Thao tác này sẽ loại bỏ toàn bộ mã"
+" băm tệp và kết quả phân tích hình ảnh đã được lưu."
 
 #: dupeguru/qt/app.py:359
 msgid "Cache cleared."
-msgstr ""
+msgstr "Đã xóa bộ nhớ đệm."
 
 #: dupeguru/qt/preferences_dialog.py:160
 msgid "Use dark style"
-msgstr ""
+msgstr "Sử dụng kiểu giao diện tối"
 
 #: dupeguru/qt/preferences_dialog.py:223
 msgid "Profile scan operation"
-msgstr ""
+msgstr "Phân tích hiệu năng thao tác quét"
 
 #: dupeguru/qt/preferences_dialog.py:224
 msgid "Profile the scan operation and save logs for optimization."
-msgstr ""
+msgstr "Phân tích hiệu năng thao tác quét và lưu nhật trình để tối ưu hóa."
 
 #: dupeguru/qt/preferences_dialog.py:228
 msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr ""
+msgstr "Nhật trình nằm tại: <a href=\"{}\">{}</a>"
 
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
-msgstr ""
+msgstr "Gỡ rối"
 
 #: dupeguru/qt/about_box.py:38
 msgid "About {}"
@@ -758,7 +757,7 @@ msgstr "Phiên bản {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
-msgstr ""
+msgstr "Đang kiểm tra bản cập nhật..."
 
 #: dupeguru/qt/about_box.py:67
 msgid "Licensed under GPLv3"
@@ -766,11 +765,11 @@ msgstr "Được cấp phép theo GPLv3"
 
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
-msgstr ""
+msgstr "Không có bản cập nhật nào."
 
 #: dupeguru/qt/about_box.py:90
 msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr ""
+msgstr "Đã có phiên bản mới {}, tải xuống <a href=\"{}\">tại đây</a>."
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -778,7 +777,7 @@ msgstr "Báo cáo lỗi"
 
 #: dupeguru/qt/error_report_dialog.py:52
 msgid "Something went wrong. How about reporting the error?"
-msgstr "Đã xảy ra lỗi. Làm thế nào về việc báo cáo lỗi?"
+msgstr "Đã xảy ra lỗi. Bạn có muốn báo cáo lỗi này không?"
 
 #: dupeguru/qt/error_report_dialog.py:60
 msgid ""
@@ -816,7 +815,7 @@ msgstr "Ngôn ngữ Hy lạp"
 
 #: dupeguru/qt/preferences.py:27
 msgid "English"
-msgstr "Ngôn ngữ tiếng anh"
+msgstr "Tiếng Anh"
 
 #: dupeguru/qt/preferences.py:28
 msgid "Spanish"
@@ -824,11 +823,11 @@ msgstr "Tiếng Tây Ban Nha"
 
 #: dupeguru/qt/preferences.py:29
 msgid "French"
-msgstr "ngôn ngữ Pháp"
+msgstr "Tiếng Pháp"
 
 #: dupeguru/qt/preferences.py:30
 msgid "Armenian"
-msgstr "ngôn ngữ Armenia"
+msgstr "Tiếng Armenia"
 
 #: dupeguru/qt/preferences.py:31
 msgid "Italian"
@@ -836,7 +835,7 @@ msgstr "Ngôn ngữ Ý"
 
 #: dupeguru/qt/preferences.py:32
 msgid "Japanese"
-msgstr "tiếng Nhật"
+msgstr "Tiếng Nhật"
 
 #: dupeguru/qt/preferences.py:33
 msgid "Korean"
@@ -872,7 +871,7 @@ msgstr "Tiếng Ukraina"
 
 #: dupeguru/qt/preferences.py:41
 msgid "Vietnamese"
-msgstr "Ngôn ngữ tiếng Việt"
+msgstr "Tiếng Việt"
 
 #: dupeguru/qt/preferences.py:42
 msgid "Chinese (Simplified)"
@@ -891,22 +890,25 @@ msgid ""
 "These options are for advanced users or for very specific situations, most "
 "users should not have to modify these."
 msgstr ""
+"Các tùy chọn này dành cho người dùng nâng cao hoặc cho những trường hợp rất "
+"đặc biệt, hầu hết người dùng không cần phải thay đổi chúng."
 
 #: dupeguru/qt/preferences_dialog.py:258
 msgid "Include existence check after scan completion"
-msgstr ""
+msgstr "Bao gồm bước kiểm tra sự tồn tại của tệp sau khi quét xong"
 
 #: dupeguru/qt/preferences_dialog.py:253
 msgid "Ignore difference in mtime when loading cached digests"
 msgstr ""
+"Bỏ qua sự khác biệt về mtime khi tải các mã băm đã lưu trong bộ nhớ đệm"
 
 #: dupeguru/qt/progress_window.py:64
 msgid "Cancel?"
-msgstr ""
+msgstr "Hủy bỏ?"
 
 #: dupeguru/qt/progress_window.py:65
 msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr ""
+msgstr "Bạn có chắc chắn muốn hủy bỏ không? Toàn bộ tiến trình sẽ bị mất."
 
 #: dupeguru/qt/exclude_list_dialog.py:162
 msgid ""
@@ -914,32 +916,37 @@ msgid ""
 "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
 "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
 msgstr ""
+"Các biểu thức chính quy python (phân biệt chữ hoa chữ thường) này sẽ lọc ra các tệp trong quá trình quét.<br>Các thư mục cũng sẽ có <strong>trạng thái mặc định</strong> được đặt thành Loại trừ trong tab Thư mục nếu tên của chúng khớp với một trong các biểu thức chính quy đã chọn.<br>Đối với mỗi tệp được thu thập, hai bài kiểm tra được thực hiện để xác định xem có bỏ qua hoàn toàn tệp đó hay không:<br><li>1. Biểu thức chính quy không có dấu phân tách đường dẫn sẽ chỉ được so sánh với tên tệp.</li>\n"
+"<li>2. Biểu thức chính quy có ít nhất một dấu phân tách đường dẫn sẽ được so sánh với đường dẫn đầy đủ đến tệp.</li><br>Ví dụ: nếu bạn chỉ muốn lọc các tệp .PNG khỏi thư mục \"My Pictures\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Bạn có thể kiểm tra biểu thức chính quy bằng nút \"Thử nghiệm chuỗi ký tự\" sau khi dán một đường dẫn giả vào trường kiểm tra:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Các biểu thức chính quy khớp sẽ được tô sáng.<br>Nếu có ít nhất một phần được tô sáng, đường dẫn hoặc tên tệp được kiểm tra sẽ bị bỏ qua trong quá trình quét.<br><br>Các thư mục và tệp bắt đầu bằng dấu chấm '.' mặc định sẽ bị lọc ra.<br><br>"
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "Khớp các hình ảnh có góc xoay khác nhau"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "Tốc độ quét:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "Chính xác (chậm)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "Cân bằng (khuyên dùng)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Turbo"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"Các tệp tham chiếu cũng có ô đánh dấu, để có thể xóa cả một nhóm.\n"
+"Đánh dấu tất cả và Chuyển đổi phần đánh dấu vẫn không đụng đến chúng, các tệp trong thư mục tham chiếu không bao giờ có thể được đánh dấu, và thao tác trên các tệp tham chiếu đã đánh dấu sẽ hỏi xác nhận trước."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
@@ -947,266 +954,73 @@ msgstr "Thao tác"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Phím tắt..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
 msgstr ""
+"Một thư mục bên dưới thư mục này được đặt là Tham chiếu hoặc Loại trừ."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Số tệp"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Đường dẫn thư mục"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Bao gồm các tệp trong thư mục con"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Cũng đếm các tệp trong thư mục con của mỗi thư mục: tiêu chí của một thư mục"
+" cũng áp dụng cho chúng."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "Tự động điều chỉnh kích thước cửa sổ khi chọn Thư mục"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Cho phép đánh dấu tệp tham chiếu"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Phím tắt"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Nhấp vào một phím tắt rồi nhấn tổ hợp phím để gán cho thao tác. Xóa phần đã "
+"chọn sẽ để thao tác không có phím tắt."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "Mặc định"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Phím tắt"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Xóa phần đã chọn"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Đặt lại tất cả về mặc định"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Dọn dẹp bộ nhớ đệm của hình ảnh"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr ""
-#~ "Bạn có muốn loại bỏ toàn bộ các phân tích trong bộ nhớ đệm về hình ảnh hay "
-#~ "không?"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Đã dọn dẹp bộ nhớ đệm xử lý hình ảnh."
-
-#~ msgid "Attribute"
-#~ msgstr "Thuộc tính"
-
-#~ msgid "Results Window"
-#~ msgstr "Cửa sổ hiển thị kết quả"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Kết quả"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Thêm thư mục mới..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Tự động kiểm tra cập nhật"
-
-#~ msgid "Basic"
-#~ msgstr "Cơ bản"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Đem tất cả lên phía trước"
-
-#~ msgid "Check for update..."
-#~ msgstr "Kiểm tra cập nhật..."
-
-#~ msgid "Close Window"
-#~ msgstr "Đóng lại cửa sổ"
-
-#~ msgid "Copy"
-#~ msgstr "Sao chép"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "Lệnh tùy chọn (đối số: %d cho phần trùng, %r cho phần đối chiếu):"
-
-#~ msgid "Cut"
-#~ msgstr "Cắt"
-
-#~ msgid "Delta"
-#~ msgstr "Delta"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Chi tiết tập tin được chọn"
-
-#~ msgid "Details Panel"
-#~ msgstr "Khung cửa sổ chi tiết"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "Tùy biến"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "Kết quả"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "Website"
-
-#~ msgid "Edit"
-#~ msgstr "Chỉnh sửa"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Xuất kết quả sang dạng CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Xuất kết quả sang dạng XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "Ít kết quả hơn"
-
-#~ msgid "Filter"
-#~ msgstr "Lọc dữ liệu"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Lọc dữ liệu theo quy luật:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Kết quả dữ liệu được lọc..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Cửa sổ chọn thư mục"
-
-#~ msgid "Font Size:"
-#~ msgstr "Kích thước kiểu chữ:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Ẩn chương trình"
-
-#~ msgid "Hide Others"
-#~ msgstr "Ẩn các phần khác"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Bỏ qua các tập tin nhỏ hơn:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Tải từ tập tin..."
-
-#~ msgid "Minimize"
-#~ msgstr "Thu nhỏ"
-
-#~ msgid "Mode"
-#~ msgstr "Chế độ"
-
-#~ msgid "More results"
-#~ msgstr "Thêm các kết quả"
-
-#~ msgid "Ok"
-#~ msgstr "Đồng ý"
-
-#~ msgid "Paste"
-#~ msgstr "Dán"
-
-#~ msgid "Preferences..."
-#~ msgstr "Tùy biến..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Xem sơ lược"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Thoát chương trình"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Thiết đặt lại về chế độ mặc định"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Thiết đặt lại về chế độ mặc định"
-
-#~ msgid "Reveal"
-#~ msgstr "Biểu hiện"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Biểu hiện các phần được chọn trong phần Tìm Kiếm"
-
-#~ msgid "Select All"
-#~ msgstr "Chọn tất cả"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Gửi phần được đánh dấu vào Thùng Rác..."
-
-#~ msgid "Services"
-#~ msgstr "Dịch vụ"
-
-#~ msgid "Show All"
-#~ msgstr "Hiển thị tất cả"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Bắt đầu quét phần trùng nhau"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "Tên '%@' đã tồn tại."
-
-#~ msgid "Window"
-#~ msgstr "Cửa sổ"
-
-#~ msgid "Zoom"
-#~ msgstr "Phóng to"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "dupeGuru Thư mục (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Các biểu thức chính quy python (phân biệt chữ hoa chữ thường) này sẽ lọc ra các tệp trong quá trình quét.<br>Các thư mục cũng sẽ có <strong>trạng thái mặc định</strong> được đặt thành \"Bị loại trừ\" trong tab \"Thư mục\" nếu tên của chúng khớp với một trong các biểu thức chính quy đã chọn.<br>Đối với mỗi tệp được thu thập, hai bài kiểm tra được thực hiện để xác định xem có bỏ qua hoàn toàn tệp đó hay không:<br><li>1. Biểu thức chính quy không có dấu phân tách đường dẫn sẽ chỉ được so sánh với tên tệp.</li>\n"
-#~ "<li>2. Biểu thức chính quy có ít nhất một dấu phân cách đường dẫn sẽ được so sánh với đường dẫn đầy đủ đến tệp.</li><br>\n"
-#~ "Ví dụ: nếu bạn chỉ muốn lọc các tệp PNG từ thư mục \"Ảnh của tôi\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Bạn có thể kiểm tra biểu thức chính quy bằng nút \"chuỗi kiểm tra\" sau khi dán đường dẫn giả vào trường kiểm tra:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Các cụm từ thông dụng phù hợp sẽ được đánh dấu.<br>Nếu có ít nhất một điểm đánh dấu, đường dẫn hoặc tên tệp được kiểm tra sẽ bị bỏ qua trong quá trình quét.<br><br>Các thư mục và tệp bắt đầu bằng dấu chấm '.' được lọc ra theo mặc định.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Chế độ bộ nhớ cache hình ảnh:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Các biểu thức chính quy python (phân biệt chữ hoa chữ thường) này sẽ lọc ra các tệp trong quá trình quét.<br>Các thư mục cũng sẽ có <strong>trạng thái mặc định</strong> được đặt thành \"Bị loại trừ\" trong tab \"Thư mục\" nếu tên của chúng khớp với một trong các biểu thức chính quy đã chọn.<br>Đối với mỗi tệp được thu thập, hai bài kiểm tra được thực hiện để xác định xem có bỏ qua hoàn toàn tệp đó hay không:<br><li>1. Biểu thức chính quy không có dấu phân tách đường dẫn sẽ chỉ được so sánh với tên tệp.</li>\n"
-#~ "<li>2. Biểu thức chính quy có ít nhất một dấu phân cách đường dẫn sẽ được so sánh với đường dẫn đầy đủ đến tệp.</li><br>\n"
-#~ "Ví dụ: nếu bạn chỉ muốn lọc các tệp PNG từ thư mục \"Ảnh của tôi\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Bạn có thể kiểm tra biểu thức chính quy bằng nút \"chuỗi kiểm tra\" sau khi dán đường dẫn giả vào trường kiểm tra:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Các cụm từ thông dụng phù hợp sẽ được đánh dấu.<br>Nếu có ít nhất một điểm đánh dấu, đường dẫn hoặc tên tệp được kiểm tra sẽ bị bỏ qua trong quá trình quét.<br><br>Các thư mục và tệp bắt đầu bằng dấu chấm '.' được lọc ra theo mặc định.<br><br>"
+msgstr "Các phím tắt này được gán cho nhiều hơn một thao tác:"

@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Italian (https://app.transifex.com/five-ten-sg/teams/311749/it/)\n"
 "Language: it\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -143,7 +139,7 @@ msgstr "Seleziona una destinazione per il file CSV"
 
 #: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
-msgstr "Impossibile modificare il file: {}"
+msgstr "Impossibile scrivere sul file: {}"
 
 #: dupeguru/core/app.py:671
 msgid "You have no custom command set up. Set it up in your preferences."
@@ -165,7 +161,7 @@ msgstr "Stai per rimuovere %d file dai risultati. Continuare?"
 
 #: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr "{} gruppi duplicati sono stati cambiati dalla nuova priorirità"
+msgstr "{} gruppi di duplicati sono stati modificati dal cambio di priorità."
 
 #: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
@@ -244,7 +240,7 @@ msgstr "Verificate %d/%d somiglianze"
 
 #: dupeguru/core/pe/matchexif.py:19
 msgid "Read EXIF of %d/%d pictures"
-msgstr "Leggi dati EXIF da %d/%d immagini"
+msgstr "Lettura dei dati EXIF da %d/%d immagini"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -324,7 +320,7 @@ msgstr " filtro: %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
-msgstr "Lettura metadata di %d/%d files"
+msgstr "Lettura dei metadata di %d/%d file"
 
 #: dupeguru/core/scanner.py:152
 msgid "Almost done! Fiddling with results..."
@@ -336,24 +332,24 @@ msgstr "Cartelle"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X scartati)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Cartella (/qualche/cartella)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Dimensione (maggiore)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Nome del file (non termina con un numero)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Comando personalizzato"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

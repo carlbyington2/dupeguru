@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Dutch (https://app.transifex.com/five-ten-sg/teams/311749/nl/)\n"
 "Language: nl\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -12,11 +8,11 @@ msgstr ""
 
 #: dupeguru/core/app.py:54
 msgid "There are no marked duplicates. Nothing has been done."
-msgstr "Er zijn geen gemarkeerde dubbelingen. Er is niks gedaam"
+msgstr "Er zijn geen gemarkeerde dubbelingen. Er is niks gedaan."
 
 #: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
-msgstr "Er zijn geen dubelingen geselecteerd. Er is niks gedaan"
+msgstr "Er zijn geen dubbelingen geselecteerd. Er is niks gedaan."
 
 #: dupeguru/core/app.py:56
 msgid ""
@@ -32,8 +28,8 @@ msgid ""
 "opened with, doing so can create quite a mess. Continue?"
 msgstr ""
 "Je staat op het punt om zeer veel bestanden tegelijkertijd te openen. "
-"Afhankelijk met welke applicaties die bestanden worden geopened kan het best"
-" een rommeltje worden. Doorgaan?"
+"Afhankelijk met welke applicaties die bestanden worden geopend kan het best "
+"een rommeltje worden. Doorgaan?"
 
 #: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
@@ -49,7 +45,7 @@ msgid ""
 " the links would point to files being deleted. Nothing has been done."
 msgstr ""
 "Verwijderde bestanden kunnen niet worden vervangen door links zolang er "
-"referentiebestanden zijn geselecteerd: de links zouden verwijzen naar "
+"referentiebestanden zijn gemarkeerd: de links zouden verwijzen naar "
 "bestanden die worden verwijderd. Er is niets gedaan."
 
 #: dupeguru/core/app.py:106
@@ -70,7 +66,7 @@ msgstr "Kopiëren"
 
 #: dupeguru/core/app.py:110
 msgid "Sending to Trash"
-msgstr "Naar de prullebak verplaatsen"
+msgstr "Naar de prullenbak verplaatsen"
 
 #: dupeguru/core/app.py:385
 msgid ""
@@ -82,7 +78,7 @@ msgstr ""
 
 #: dupeguru/core/app.py:396
 msgid "No duplicates found."
-msgstr "Geen dubbelingen gevonden"
+msgstr "Geen dubbelingen gevonden."
 
 #: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
@@ -126,7 +122,7 @@ msgid ""
 "Continue?"
 msgstr ""
 "Alle geselecteerde %d overeenkomsten zullen in toekomstige onderzoeken "
-"worden overgslagen. Doorgaan?"
+"worden overgeslagen. Doorgaan?"
 
 #: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
@@ -169,7 +165,7 @@ msgstr ""
 #: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr ""
-"{} dubbelingen groepen waren veranderd door de prioriteits verschuiving."
+"{} groepen met dubbelingen zijn gewijzigd door het opnieuw prioriteren."
 
 #: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
@@ -203,7 +199,7 @@ msgstr "Je verplaatst {} bestand(en) naar de prullenbak"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
-msgstr "Normale Uitdrukkingen"
+msgstr "Reguliere expressies"
 
 #: dupeguru/core/gui/ignore_list_dialog.py:25
 msgid "Do you really want to remove all %d items from the ignore list?"
@@ -269,19 +265,19 @@ msgstr "Eindigt niet met een nummer"
 
 #: dupeguru/core/prioritize.py:167
 msgid "Longest"
-msgstr "langste"
+msgstr "Langste"
 
 #: dupeguru/core/prioritize.py:168
 msgid "Shortest"
-msgstr "kortste"
+msgstr "Kortste"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
-msgstr "langste pad"
+msgstr "Langste pad"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
-msgstr "kortste pad"
+msgstr "Kortste pad"
 
 #: dupeguru/core/prioritize.py:171
 msgid "A to Z"
@@ -297,27 +293,27 @@ msgstr "A tot Z, natuurlijke volgorde"
 
 #: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
-msgstr "Z naar A, natuurlijke volgorde"
+msgstr "Z tot A, natuurlijke volgorde"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Highest"
-msgstr "hoogste"
+msgstr "Hoogste"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Lowest"
-msgstr "laagste"
+msgstr "Laagste"
 
 #: dupeguru/core/prioritize.py:256
 msgid "Newest"
-msgstr "nieuwste"
+msgstr "Nieuwste"
 
 #: dupeguru/core/prioritize.py:256
 msgid "Oldest"
-msgstr "oudste"
+msgstr "Oudste"
 
 #: dupeguru/core/results.py:145
 msgid "%d / %d (%s / %s) duplicates marked."
-msgstr "%d / %d (%s /%s) dubbelingen gemarkeerd"
+msgstr "%d / %d (%s / %s) dubbelingen gemarkeerd."
 
 #: dupeguru/core/results.py:153
 msgid " Reference files marked: %d (%s)."
@@ -325,7 +321,7 @@ msgstr " Gemarkeerde referentiebestanden: %d (%s)."
 
 #: dupeguru/core/results.py:158
 msgid " filter: %s"
-msgstr "filter: %s"
+msgstr " filter: %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
@@ -341,24 +337,24 @@ msgstr "Mappen"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X weggelaten)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Map (/some/folder)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Grootte (Hoogste)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Bestandsnaam (Eindigt niet met een nummer)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Aangepaste opdracht"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

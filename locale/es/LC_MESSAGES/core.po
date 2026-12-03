@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Spanish (https://app.transifex.com/five-ten-sg/teams/311749/es/)\n"
 "Language: es\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -31,8 +27,8 @@ msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
 msgstr ""
-"Está a punto de abrir muchas imágenes. Dependiendo de los ficheros que se "
-"abran, abrirlos puede colgar la máquina. ¿Continuar?"
+"Está a punto de abrir muchos ficheros a la vez. Dependiendo de con qué se "
+"abran esos ficheros, hacerlo puede causar bastante desorden. ¿Continuar?"
 
 #: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
@@ -85,20 +81,20 @@ msgstr "No se han encontrado duplicados."
 
 #: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
-msgstr ""
-"Todos los ficheros seleccionados han sido copiados satisfactoriamente."
+msgstr "Todos los ficheros marcados han sido copiados satisfactoriamente."
 
 #: dupeguru/core/app.py:413
 msgid "All marked files were moved successfully."
-msgstr "Todos los ficheros seleccionados se han movidos satisfactoriamente."
+msgstr "Todos los ficheros marcados se han movido satisfactoriamente."
 
 #: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
-msgstr "Todos los ficheros seleccionados se han eliminado satisfactoriamente."
+msgstr "Todos los ficheros marcados se han eliminado satisfactoriamente."
 
 #: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
-msgstr "Todo los ficheros marcados se han enviado a la papelera exitosamente."
+msgstr ""
+"Todos los ficheros marcados se han enviado a la papelera exitosamente."
 
 #: dupeguru/core/app.py:422
 msgid "Could not load file: {}"
@@ -138,7 +134,7 @@ msgstr "Seleccione un directorio al que desee mover los archivos marcados"
 
 #: dupeguru/core/app.py:638
 msgid "Select a destination for your exported CSV"
-msgstr "Seleccionar un destino para el CSV seleccionado"
+msgstr "Seleccionar un destino para el CSV exportado"
 
 #: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
@@ -260,19 +256,19 @@ msgstr "No termina con un número"
 
 #: dupeguru/core/prioritize.py:167
 msgid "Longest"
-msgstr ""
+msgstr "El más largo"
 
 #: dupeguru/core/prioritize.py:168
 msgid "Shortest"
-msgstr ""
+msgstr "El más corto"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
-msgstr ""
+msgstr "Ruta más larga"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
-msgstr ""
+msgstr "Ruta más corta"
 
 #: dupeguru/core/prioritize.py:171
 msgid "A to Z"
@@ -316,7 +312,7 @@ msgstr " Archivos de referencia marcados: %d (%s)."
 
 #: dupeguru/core/results.py:158
 msgid " filter: %s"
-msgstr "filtro: %s"
+msgstr " filtro: %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
@@ -324,7 +320,7 @@ msgstr "Leyendo metadatos de %d/%d ficheros"
 
 #: dupeguru/core/scanner.py:152
 msgid "Almost done! Fiddling with results..."
-msgstr "¡Casi termino! Jugando con los resultados..."
+msgstr "¡Casi terminado! Jugando con los resultados..."
 
 #: dupeguru/core/se/scanner.py:18
 msgid "Folders"
@@ -332,24 +328,24 @@ msgstr "Carpetas"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X descartados)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Carpeta (/alguna/carpeta)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Tamaño (mayor)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Nombre de fichero (no termina con un número)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Comando de Usuario"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

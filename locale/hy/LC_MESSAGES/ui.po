@@ -1,11 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Armenian (https://app.transifex.com/voltaicideas/teams/116153/hy/)\n"
 "Language: hy\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -13,7 +8,7 @@ msgstr ""
 
 #: dupeguru/qt/app.py:127
 msgid "Quit"
-msgstr "Փակել"
+msgstr "Ելք"
 
 #: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
@@ -958,256 +953,74 @@ msgstr "Գործողությունը"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Ստեղնաշարի դյուրանցումներ..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
 msgstr ""
+"Սրանից ցածր գտնվող թղթապանակը սահմանված է որպես \"Հղումային\" կամ "
+"\"Բացառված\":"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Ֆայլերի քանակը"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Թղթապանակի ուղին"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Ներառել ենթաթղթապանակների ֆայլերը"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Հաշվել նաև յուրաքանչյուր թղթապանակի ենթաթղթապանակների ֆայլերը՝ թղթապանակի "
+"չափանիշը վերաբերում է նաև դրանց:"
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "\"Թղթապանակ\" ընտրվելիս ավտոմատ կարգավորել պատուհանի չափը"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Թույլատրել հղումների նշումը"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Ստեղնաշարի դյուրանցումներ"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Կտտացրեք դյուրանցման վրա և սեղմեք ստեղները՝ այն գործողությանը վերագրելու "
+"համար: \"Մաքրել ընտրվածը\" գործողությանը թողնում է առանց դյուրանցման:"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "Նախնական"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Դյուրանցում"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Մաքրել ընտրվածը"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Վերականգնել բոլորի նախնականը"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}՝ {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr "Թույլատրել հղումային ֆայլերի նշումը"
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Մաքրել նկարի պահոցը"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr "Ցանկանու՞մ եք հեռացնել բոլոր պահված նկարները ստուգելուց:"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Նկարի պահոցը մաքրվել է:"
-
-#~ msgid "Attribute"
-#~ msgstr "Հատկանիշը"
-
-#~ msgid "Results Window"
-#~ msgstr "Արդյունքի պատուհանը"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Արդյունքներ"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Ավելացնել նոր թղթապանակ..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Ինքնաշխատ ստուգել թարմացումները"
-
-#~ msgid "Basic"
-#~ msgstr "Բազային"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Բոլորի առջևում"
-
-#~ msgid "Check for update..."
-#~ msgstr "Ստուգել թարմացումները..."
-
-#~ msgid "Close Window"
-#~ msgstr "Փակել պատուհանը"
-
-#~ msgid "Copy"
-#~ msgstr "Պատճենել"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "Հրամանի կատարում (փաստարկները. %d խաբկանքի զոհ, %r հղման համար)."
-
-#~ msgid "Cut"
-#~ msgstr "Կտրել"
-
-#~ msgid "Delta"
-#~ msgstr "Դելտա"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Ընտրված ֆայլի մանրամասները"
-
-#~ msgid "Details Panel"
-#~ msgstr "Մանրամասների վահանակը"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "dupeGuru-ի կարգավորումները"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "dupeGuru-ի արդյունքները"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "dupeGuru-ի վեբ կայքը"
-
-#~ msgid "Edit"
-#~ msgstr "Խմբագրել"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Արտահանել արդյունքները CSV ձևաչափով:"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Արտածել արդյունքները XHTML-ով"
-
-#~ msgid "Fewer results"
-#~ msgstr "Քիչ արդյունքներ"
-
-#~ msgid "Filter"
-#~ msgstr "Ֆիլտրը"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Ֆիլտրի կարգը."
-
-#~ msgid "Filter Results..."
-#~ msgstr "Զտել արդյունքները:"
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Թղթապանակը ընտրելու պատուհանը"
-
-#~ msgid "Font Size:"
-#~ msgstr "Տառատեսակի չափը ՝"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Թաքցնել dupeGuru-ին"
-
-#~ msgid "Hide Others"
-#~ msgstr "Թաքցնել մյուսները"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Անտեսել նմանատիպ ֆայլերը."
-
-#~ msgid "Load from file..."
-#~ msgstr "Բացել ֆայլից..."
-
-#~ msgid "Minimize"
-#~ msgstr "Թաքցնել"
-
-#~ msgid "Mode"
-#~ msgstr "Եղանակը"
-
-#~ msgid "More results"
-#~ msgstr "Լր. արդյունքներ"
-
-#~ msgid "Ok"
-#~ msgstr "ԼԱՎ"
-
-#~ msgid "Paste"
-#~ msgstr "Տեղադրել"
-
-#~ msgid "Preferences..."
-#~ msgstr "Կարգավորումներ..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Quick Look"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Փակել dupeGuru-ը"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Ետարկել ծրագրայինի"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Զրոյացնել լռելյայն"
-
-#~ msgid "Reveal"
-#~ msgstr "Բացահայտել"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Ցուցադրել ընտրվածը Գտնվածում"
-
-#~ msgid "Select All"
-#~ msgstr "Ընտրել բոլորը"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Ուղարկել նշվածները Աղբարկղ..."
-
-#~ msgid "Services"
-#~ msgstr "Առայություններ"
-
-#~ msgid "Show All"
-#~ msgstr "Ցուցադրել բոլորը"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Սկսել կրկնօրինակների ստուգումը"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "'%@' անունը արդեն առկա է:"
-
-#~ msgid "Window"
-#~ msgstr "Պատուհանը"
-
-#~ msgid "Zoom"
-#~ msgstr "Չափը"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "dupeGuru տեղեկատուներ (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Նկարի քեշի ռեժիմ:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
+msgstr "Այս դյուրանցումները վերագրված են մեկից ավելի գործողությունների."

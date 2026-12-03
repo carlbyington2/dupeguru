@@ -1,14 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# 太子 VC <taiziccf@gmail.com>, 2022
-# Chris Ocelot, 2023
-# Andrew Senetar <arsenetar@gmail.com>, 2023
-# Mèng yáo, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Mèng yáo, 2023\n"
-"Language-Team: Chinese (China) (https://app.transifex.com/voltaicideas/teams/116153/zh_CN/)\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -474,7 +466,7 @@ msgstr "{} 个结果"
 
 #: dupeguru/qt/result_window.py:356
 msgid "Dupes Only"
-msgstr "仅 Dupes"
+msgstr "仅重复文件"
 
 #: dupeguru/qt/result_window.py:357
 msgid "Delta Values"
@@ -550,7 +542,7 @@ msgstr "在此输入一个系统路径或者文件名..."
 
 #: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
-msgstr "编译错误："
+msgstr "编译错误： "
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
@@ -574,7 +566,7 @@ msgstr "Ctrl+*"
 
 #: dupeguru/qt/pe/image_viewer.py:98
 msgid "Best fit"
-msgstr "最佳结果"
+msgstr "最适大小"
 
 #: dupeguru/qt/pe/preferences_dialog.py:56
 msgid "Override theme icons in viewer toolbar"
@@ -850,7 +842,7 @@ msgstr "俄语"
 
 #: dupeguru/qt/preferences.py:39
 msgid "Turkish"
-msgstr "土耳其"
+msgstr "土耳其语"
 
 #: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
@@ -906,29 +898,31 @@ msgstr ""
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "匹配不同旋转角度的图像"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "扫描速度："
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "精确（慢）"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "平衡（推荐）"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Turbo"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"源文件也有标记框，因此可以删除整个组。\n"
+"“全部标记”和“反转文件标记”仍然不会处理它们，状态为“源文件”的文件夹中的文件永远无法被标记，对已标记的源文件执行操作前会先询问。"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
@@ -936,264 +930,68 @@ msgstr "操作"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "键盘快捷键..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
+msgstr "此文件夹下方有文件夹被设置为“源文件”或“不包含”。"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "文件数"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "文件夹路径"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "包含子文件夹中的文件"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
-msgstr ""
+msgstr "同时统计每个文件夹的子文件夹中的文件：文件夹的条件也适用于这些文件。"
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "选择“文件夹”时自动调整窗口大小"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "允许标记源文件"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "键盘快捷键"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
-msgstr ""
+msgstr "点击快捷键并按下按键，即可将其指定给该操作。“清除所选”将使该操作没有快捷键。"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "默认"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "快捷键"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "清除所选"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "全部重置为默认值"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}：{actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "清空图片缓存"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr "确定要移除所有缓存的图片分析吗？"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "图片缓存已清空。"
-
-#~ msgid "Attribute"
-#~ msgstr "属性"
-
-#~ msgid "Results Window"
-#~ msgstr "结果窗口"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ 结果"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "添加新文件夹..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "自动检查更新"
-
-#~ msgid "Basic"
-#~ msgstr "基本"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "全部前置"
-
-#~ msgid "Check for update..."
-#~ msgstr "检查更新..."
-
-#~ msgid "Close Window"
-#~ msgstr "关闭窗口"
-
-#~ msgid "Copy"
-#~ msgstr "复制"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "自定义命令（参数：%d 指重复文件，%r 指源文件）："
-
-#~ msgid "Cut"
-#~ msgstr "剪切"
-
-#~ msgid "Delta"
-#~ msgstr "Delta"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "所选文件的详细信息"
-
-#~ msgid "Details Panel"
-#~ msgstr "详细信息面板"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "dupeGuru 设置"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "dupeGuru 结果"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "dupeGuru 网站"
-
-#~ msgid "Edit"
-#~ msgstr "编辑"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "导出结果到 CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "导出结果到 XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "较少结果"
-
-#~ msgid "Filter"
-#~ msgstr "过滤器"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "过滤强度："
-
-#~ msgid "Filter Results..."
-#~ msgstr "过滤结果..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "文件夹选择窗口"
-
-#~ msgid "Font Size:"
-#~ msgstr "字体大小："
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "隐藏 dupeGuru"
-
-#~ msgid "Hide Others"
-#~ msgstr "隐藏其他"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "忽略文件，当其小于："
-
-#~ msgid "Load from file..."
-#~ msgstr "从文件载入..."
-
-#~ msgid "Minimize"
-#~ msgstr "最小化"
-
-#~ msgid "Mode"
-#~ msgstr "模式"
-
-#~ msgid "More results"
-#~ msgstr "更多结果"
-
-#~ msgid "Ok"
-#~ msgstr "确定"
-
-#~ msgid "Paste"
-#~ msgstr "粘贴"
-
-#~ msgid "Preferences..."
-#~ msgstr "设置..."
-
-#~ msgid "Quick Look"
-#~ msgstr "快速查找"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "退出 dupeGuru"
-
-#~ msgid "Reset to Default"
-#~ msgstr "重置为默认值"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "重置为默认值"
-
-#~ msgid "Reveal"
-#~ msgstr "显示"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "在 Finder 中显示所选项"
-
-#~ msgid "Select All"
-#~ msgstr "全选"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "将已标记的文件移至回收站..."
-
-#~ msgid "Services"
-#~ msgstr "服务"
-
-#~ msgid "Show All"
-#~ msgstr "全部显示"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "开始重复内容扫描"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "名称“%@”已存在。"
-
-#~ msgid "Window"
-#~ msgstr "窗口"
-
-#~ msgid "Zoom"
-#~ msgstr "缩放"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "dupeGuru 结果 (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "这些（大小写敏感）的 python 正则表达式会在扫描过程中筛选文件。<br>如果目录的名称和某一个正则表达式匹配的话，它们的<strong>默认状态</strong>将为被设为排除状态。<br>每一个被采集的文件都会被进行两种不同的测试来决定它是否会被排除掉：<br><li>1. 没有路径分隔符的正则表达式只会和文件名作比较。</li>\n"
-#~ "<li>2. 有路径分隔符的正则表达式，会和文件的完整路径作比较。</li><br>\n"
-#~ "如：假如您想要仅从“我的图片”目录排除掉 .PNG 文件的话：<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>您可以使用测试字符串功能来测试正则表达式，只需要在其中粘贴一个假的路径：<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "匹配的正则表达式会被高亮。<br>假如至少有一个高亮的话，在扫描中这个路径将会被忽略。<br><br>以“.”开头的目录和文件默认就会被忽略。<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "图片缓存模式："
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "这些 python 正则表达式（区分大小写）将在扫描期间过滤掉文件。<br>如果目录的名称恰好与某个选定的正则表达式匹配，则目录的<strong>默认状态</strong>也将在“目录”选项卡中设置为“已排除”。<br>对于收集的每个文件，将执行以下两个测试以确定是否完全忽略它：<br><li>1、没有路径分隔符的正则表达式将仅与文件名进行比较。</li>\n"
-#~ "<li>2、包含至少一个路径分隔符的正则表达式将与文件的完整路径进行比较。</li><br>\n"
-#~ "示例：如果只想从“我的图片”目录中过滤掉 .PNG 文件：<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>那么在测试框中粘贴如下虚拟路径后，可以使用“测试字符串”按钮测试正则表达式：<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "匹配的正则表达式将突出显示。<br>如果至少有一个突出显示，则在扫描过程中将忽略测试的路径或文件名。<br><br>默认情况下，以英文句点“.”开头的目录和文件将被过滤掉。<br><br>"
+msgstr "这些快捷键被分配给多个操作："

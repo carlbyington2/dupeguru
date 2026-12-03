@@ -1,14 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2022
-# AHOHNMYC <lqwh2h2cwa@protonmail.com>, 2023
-# Captain Quake <elizabeth-keen.gardy@simplelogin.co>, 2023
-# Eugene Morozov <transifex@emorozov.net>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Eugene Morozov <transifex@emorozov.net>, 2023\n"
-"Language-Team: Russian (https://app.transifex.com/voltaicideas/teams/116153/ru/)\n"
 "Language: ru\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -958,265 +950,72 @@ msgstr "Действие"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Сочетания клавиш…"
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
+msgstr "Вложенный каталог имеет статус \"Эталон\" или \"Исключён\"."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Количество файлов"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Путь к каталогу"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Включать файлы из подкаталогов"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Учитывать также файлы в подкаталогах каждого каталога: критерий каталога "
+"применяется и к ним."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "Автоматически подбирать размер окна при выборе \"Каталог\""
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Разрешить отмечать эталоны"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Сочетания клавиш"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Щёлкните сочетание клавиш и нажмите клавиши, чтобы назначить его действию. "
+"\"Очистить выбранное\" оставляет действие без сочетания."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "По умолчанию"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Сочетание клавиш"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Очистить выбранное"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Сбросить всё по умолчанию"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr "Разрешить отмечать эталонные файлы"
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Очистить кэш изображений"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr "Вы действительно хотите удалить все кэшированные данные изображений?"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Кэш изображений очищен."
-
-#~ msgid "Attribute"
-#~ msgstr "Атрибут"
-
-#~ msgid "Results Window"
-#~ msgstr "Окно результатов"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Результаты"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Добавить новый каталог…"
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Автоматически проверять наличие обновлений"
-
-#~ msgid "Basic"
-#~ msgstr "Основной"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Все на передний план"
-
-#~ msgid "Check for update..."
-#~ msgstr "Проверка обновлений..."
-
-#~ msgid "Close Window"
-#~ msgstr "Закрыть окно"
-
-#~ msgid "Copy"
-#~ msgstr "Копировать"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr ""
-#~ "Пользовательская команда (аргументы: %d для дубликата, %r для эталона):"
-
-#~ msgid "Cut"
-#~ msgstr "Вырезать"
-
-#~ msgid "Delta"
-#~ msgstr "Разница"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Информация о выбранном файле"
-
-#~ msgid "Details Panel"
-#~ msgstr "Панель деталей"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "Настройки dupeGuru"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "Результаты dupeGuru"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "Вебсайт dupeGuru"
-
-#~ msgid "Edit"
-#~ msgstr "Редактировать"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Экспорт результатов в CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Экспорт результатов в XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "Меньше результатов"
-
-#~ msgid "Filter"
-#~ msgstr "Фильтр"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Уровень фильтрации:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Отфильтровать результаты..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Окно выбора каталога"
-
-#~ msgid "Font Size:"
-#~ msgstr "Размер шрифта:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Скрыть dupeGuru"
-
-#~ msgid "Hide Others"
-#~ msgstr "Скрыть остальные"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Пропускать файлы меньше, чем:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Загрузить из файла..."
-
-#~ msgid "Minimize"
-#~ msgstr "Свернуть"
-
-#~ msgid "Mode"
-#~ msgstr "Режим"
-
-#~ msgid "More results"
-#~ msgstr "Доп. результаты"
-
-#~ msgid "Ok"
-#~ msgstr "OK"
-
-#~ msgid "Paste"
-#~ msgstr "Вставить"
-
-#~ msgid "Preferences..."
-#~ msgstr "Настройки..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Быстрый просмотр"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Выйти из dupeGuru"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Восстановить значение по умолчанию"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Восстановить значения по умолчанию"
-
-#~ msgid "Reveal"
-#~ msgstr "Показать"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Показать выбранное в Finder-е"
-
-#~ msgid "Select All"
-#~ msgstr "Выбрать все"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Переместить отмеченные в Корзину..."
-
-#~ msgid "Services"
-#~ msgstr "Сервисы"
-
-#~ msgid "Show All"
-#~ msgstr "Показать все"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Начать поиск дубликатов"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "Имя '%@' уже существует."
-
-#~ msgid "Window"
-#~ msgstr "Окно"
-
-#~ msgid "Zoom"
-#~ msgstr "Увеличить"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "Результаты dupeGuru (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключено».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
-#~ "<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>\n"
-#~ "Пример: отфильтровать .PNG из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», указав, например, такой путь:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
-#~ "Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки \".\" по умолчанию будут отфильтрованы.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Режим кеширования изображений:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключено».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
-#~ "<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>\n"
-#~ "Пример: отфильтровать .PNG из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», указав, например, такой путь:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
-#~ "Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки \".\" по умолчанию будут отфильтрованы.<br><br>"
+msgstr "Эти сочетания клавиш назначены нескольким действиям:"

@@ -1,11 +1,6 @@
-# Translators:
-# Andrew Senetar <arsenetar@gmail.com>, 2021
-# Fuan <jcfrt@posteo.net>, 2021
 #
 msgid ""
 msgstr ""
-"Last-Translator: Fuan <jcfrt@posteo.net>, 2021\n"
-"Language-Team: Polish (Poland) (https://app.transifex.com/voltaicideas/teams/116153/pl_PL/)\n"
 "Language: pl_PL\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -13,7 +8,7 @@ msgstr ""
 
 #: dupeguru/core/app.py:54
 msgid "There are no marked duplicates. Nothing has been done."
-msgstr "Brak wykrytych duplikatów. Nic nie zrobiono."
+msgstr "Brak zaznaczonych duplikatów. Nic nie zrobiono."
 
 #: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
@@ -53,8 +48,8 @@ msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr ""
-"Wciąż wisi tam poprzednia akcja. Nie możesz jeszcze rozpocząć nowego. "
-"Poczekaj kilka sekund i spróbuj ponownie."
+"Poprzednia akcja wciąż trwa. Nie możesz jeszcze rozpocząć nowej. Poczekaj "
+"kilka sekund i spróbuj ponownie."
 
 #: dupeguru/core/app.py:396
 msgid "No duplicates found."
@@ -70,7 +65,7 @@ msgstr "Wszystkie zaznaczone pliki zostały pomyślnie przeniesione."
 
 #: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
-msgstr ""
+msgstr "Wszystkie zaznaczone pliki zostały pomyślnie usunięte."
 
 #: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
@@ -93,7 +88,7 @@ msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr ""
-"Wszystkie zaznaczone %d duplikaty będą ignorowane w kolejnych skanach. "
+"Wszystkie wybrane dopasowania (%d) będą ignorowane w kolejnych skanach. "
 "Kontynuować?"
 
 #: dupeguru/core/app.py:590
@@ -120,7 +115,7 @@ msgstr ""
 
 #: dupeguru/core/app.py:843 dupeguru/core/app.py:855
 msgid "You are about to remove %d files from results. Continue?"
-msgstr "Zamierzasz usunąć %d plików z wyników. Kontyntynuj?"
+msgstr "Zamierzasz usunąć %d plików z wyników. Kontynuować?"
 
 #: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
@@ -128,7 +123,7 @@ msgstr "{} zduplikowanych grup zmieniono przez ponowne ustalenie priorytetów."
 
 #: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
-msgstr "Wybrane katalogi nie zawierają plik skanowalną."
+msgstr "Wybrane katalogi nie zawierają plików, które można przeskanować."
 
 #: dupeguru/core/app.py:956
 msgid "Collecting files to scan"
@@ -136,19 +131,19 @@ msgstr "Zbieranie plików do skanowania"
 
 #: dupeguru/core/app.py:1022
 msgid "%s (%d discarded)"
-msgstr "%s(%d odrzucone)"
+msgstr "%s (%d odrzuconych)"
 
 #: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
-msgstr ""
+msgstr "Zebrano {} plików do skanowania"
 
 #: dupeguru/core/directories.py:247
 msgid "Collected {} folders to scan"
-msgstr ""
+msgstr "Zebrano {} folderów do skanowania"
 
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
-msgstr ""
+msgstr "Znaleziono %d dopasowań z %d grup"
 
 #: dupeguru/core/gui/deletion_options.py:71
 msgid "You are sending {} file(s) to the Trash."
@@ -185,7 +180,7 @@ msgstr "Treść"
 
 #: dupeguru/core/pe/matchblock.py:119
 msgid "Analyzed %d/%d pictures"
-msgstr "Analizowane %d/%d zdjęć"
+msgstr "Przeanalizowano %d/%d zdjęć"
 
 #: dupeguru/core/pe/matchblock.py:217
 msgid "Performed %d/%d chunk matches"
@@ -201,7 +196,7 @@ msgstr "Zweryfikowane %d/%d dopasowań"
 
 #: dupeguru/core/pe/matchexif.py:19
 msgid "Read EXIF of %d/%d pictures"
-msgstr "Przeczytaj EXIF z %d/%d zdjęć"
+msgstr "Odczytano EXIF z %d/%d zdjęć"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -209,7 +204,7 @@ msgstr "Sygnatura czasowa EXIF"
 
 #: dupeguru/core/prioritize.py:108
 msgid "None"
-msgstr "Nie"
+msgstr "Brak"
 
 #: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
@@ -221,23 +216,23 @@ msgstr "Nie kończy się liczbą"
 
 #: dupeguru/core/prioritize.py:167
 msgid "Longest"
-msgstr "Najdłużej"
+msgstr "Najdłuższy"
 
 #: dupeguru/core/prioritize.py:168
 msgid "Shortest"
-msgstr "Najkrótsza"
+msgstr "Najkrótszy"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Highest"
-msgstr "Najwyższa"
+msgstr "Najwyższy"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Lowest"
-msgstr "Najniższa"
+msgstr "Najniższy"
 
 #: dupeguru/core/prioritize.py:256
 msgid "Newest"
-msgstr "Najnowsza"
+msgstr "Najnowszy"
 
 #: dupeguru/core/prioritize.py:256
 msgid "Oldest"
@@ -245,7 +240,7 @@ msgstr "Najstarszy"
 
 #: dupeguru/core/results.py:145
 msgid "%d / %d (%s / %s) duplicates marked."
-msgstr "%d / %d (%s / %s) duplikaty oznakowane."
+msgstr "%d / %d (%s / %s) duplikatów zaznaczono."
 
 #: dupeguru/core/results.py:158
 msgid " filter: %s"
@@ -253,7 +248,7 @@ msgstr " filtr: %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
-msgstr "Przeczytaj metadane %d/%d plików"
+msgstr "Odczytano metadane %d/%d plików"
 
 #: dupeguru/core/scanner.py:152
 msgid "Almost done! Fiddling with results..."
@@ -268,83 +263,89 @@ msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
 msgstr ""
+"Plik nie znajduje się w żadnym katalogu w panelu Katalogi. Nie można "
+"odtworzyć ścieżki względnej."
 
 #: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
-msgstr ""
+msgstr "{} z {} zaznaczonych plików to pliki referencyjne!"
 
 #: dupeguru/core/app.py:62
 msgid "{} of the {} selected files are reference files!"
-msgstr ""
+msgstr "{} z {} wybranych plików to pliki referencyjne!"
 
 #: dupeguru/core/app.py:63
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
 msgstr ""
+"Usuniętych plików nie można zastąpić dowiązaniami, gdy zaznaczone są pliki "
+"referencyjne: dowiązania wskazywałyby na usuwane pliki. Nic nie zrobiono."
 
 #: dupeguru/core/app.py:492
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
 msgstr ""
+"Nie można odczytać '{}'. Plik może znajdować się na odłączonym udziale "
+"sieciowym lub możesz nie mieć uprawnień dostępu do niego."
 
 #: dupeguru/core/app.py:687
 msgid "Invalid custom command syntax: {}"
-msgstr ""
+msgstr "Nieprawidłowa składnia polecenia niestandardowego: {}"
 
 #: dupeguru/core/app.py:697
 msgid "Failed to execute custom command: {}"
-msgstr ""
+msgstr "Nie udało się wykonać polecenia niestandardowego: {}"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
-msgstr ""
+msgstr "Najdłuższa ścieżka"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
-msgstr ""
+msgstr "Najkrótsza ścieżka"
 
 #: dupeguru/core/prioritize.py:171
 msgid "A to Z"
-msgstr ""
+msgstr "Od A do Z"
 
 #: dupeguru/core/prioritize.py:172
 msgid "Z to A"
-msgstr ""
+msgstr "Od Z do A"
 
 #: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
-msgstr ""
+msgstr "Od A do Z, kolejność naturalna"
 
 #: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
-msgstr ""
+msgstr "Od Z do A, kolejność naturalna"
 
 #: dupeguru/core/results.py:153
 msgid " Reference files marked: %d (%s)."
-msgstr ""
+msgstr " Zaznaczone pliki referencyjne: %d (%s)."
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X odrzuconych)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Folder (/some/folder)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Rozmiar (Największy)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Nazwa pliku (Nie kończy się liczbą)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Polecenie niestandardowe"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

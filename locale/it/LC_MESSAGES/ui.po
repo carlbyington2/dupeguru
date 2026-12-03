@@ -1,13 +1,6 @@
-# Translators:
-# Emanuele, 2022
-# Fuan <jcfrt@posteo.net>, 2022
-# Giovanni Donisi, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Italian (https://app.transifex.com/voltaicideas/teams/116153/it/)\n"
 "Language: it\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -40,7 +33,7 @@ msgstr "Apri registro eventi"
 
 #: dupeguru/qt/app.py:483
 msgid "{} file (*.{})"
-msgstr "{} file (*.{})"
+msgstr "File {} (*.{})"
 
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
@@ -55,8 +48,8 @@ msgid ""
 "After having deleted a duplicate, place a link targeting the reference file "
 "to replace the deleted file."
 msgstr ""
-"Dopo aver selezionato un duplicato, per sostituire il file eliminato "
-"posiziona un collegamento che ha come destinazione i file di referenza."
+"Dopo aver eliminato un duplicato, inserisce al posto del file eliminato un "
+"collegamento che punta al file di riferimento."
 
 #: dupeguru/qt/deletion_options.py:45
 msgid "Hardlink"
@@ -102,7 +95,7 @@ msgstr "Riferimento"
 
 #: dupeguru/qt/directories_dialog.py:84
 msgid "Load Results..."
-msgstr "Caricamento risultati..."
+msgstr "Carica risultati..."
 
 #: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
@@ -341,7 +334,8 @@ msgstr "Ricrea il percorso assoluto"
 #: dupeguru/qt/preferences_dialog.py:132
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr ""
-"Comando personalizzato (argomenti: %d per duplicare, %r per riferimento):"
+"Comando personalizzato (argomenti: %d per il duplicato, %r per il "
+"riferimento):"
 
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
@@ -358,8 +352,9 @@ msgid ""
 "Read the help file for more information."
 msgstr ""
 "Aggiungi dei criteri di selezione nel riquadro a destra e clicca su 'OK' per"
-" inviare i duplicati che meglio corrispondono a questi criteri al loro "
-"gruppo di appartenenza. Per maggiori informazioni leggere il file di 'help'."
+" inviare i duplicati che meglio corrispondono a questi criteri alla "
+"posizione di riferimento del rispettivo gruppo. Per maggiori informazioni "
+"leggere il file di 'help'."
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -373,7 +368,7 @@ msgid ""
 msgstr ""
 "Sono stati riscontrati dei problemi elaborando alcuni (o tutti) i file. La "
 "causa di questi problemi è descritta nella tabella sottostante. Questi file "
-"non stati rimossi dai vostri risultati."
+"non sono stati rimossi dai tuoi risultati."
 
 #: dupeguru/qt/problem_dialog.py:66
 msgid "Reveal Selected"
@@ -399,11 +394,11 @@ msgstr "Sposta elementi marcati nel Cestino..."
 
 #: dupeguru/qt/result_window.py:107
 msgid "Move Marked to..."
-msgstr "Sposta elementi marcati nel..."
+msgstr "Sposta elementi marcati in..."
 
 #: dupeguru/qt/result_window.py:114
 msgid "Copy Marked to..."
-msgstr "Copia elementi evidenziati nel..."
+msgstr "Copia elementi marcati in..."
 
 #: dupeguru/qt/result_window.py:121
 msgid "Remove Marked from Results"
@@ -483,7 +478,7 @@ msgstr "Ripristina impostazioni predefinite"
 
 #: dupeguru/qt/result_window.py:348
 msgid "{} Results"
-msgstr "{} Resultati"
+msgstr "{} Risultati"
 
 #: dupeguru/qt/result_window.py:356
 msgid "Dupes Only"
@@ -539,11 +534,11 @@ msgstr "Seleziona un file in cui salvare le cartelle"
 
 #: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "cartelle di dupeGuru (*.dupegurudirs)"
+msgstr "Cartelle di dupeGuru (*.dupegurudirs)"
 
 #: dupeguru/qt/exclude_list_dialog.py:53
 msgid "Add"
-msgstr "Addizionare"
+msgstr "Aggiungi"
 
 #: dupeguru/qt/exclude_list_dialog.py:55
 msgid "Restore defaults"
@@ -563,7 +558,7 @@ msgstr "Digitare un percorso del file system o un nome file qui..."
 
 #: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
-msgstr "Errore di compilazione:"
+msgstr "Errore di compilazione: "
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
@@ -587,7 +582,7 @@ msgstr "Ctrl+*"
 
 #: dupeguru/qt/pe/image_viewer.py:98
 msgid "Best fit"
-msgstr "Il più adatto"
+msgstr "Adatta alla finestra"
 
 #: dupeguru/qt/pe/preferences_dialog.py:56
 msgid "Override theme icons in viewer toolbar"
@@ -640,7 +635,7 @@ msgstr "Colore di sfondo per i riferimenti:"
 
 #: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
 msgid "Delta foreground color:"
-msgstr "colore di primo piano per i delta:"
+msgstr "Colore di primo piano per i delta:"
 
 #: dupeguru/qt/preferences_dialog.py:193
 msgid "Show the title bar and can be docked"
@@ -763,7 +758,7 @@ msgstr "Debug"
 
 #: dupeguru/qt/about_box.py:38
 msgid "About {}"
-msgstr "A proposito di {}"
+msgstr "Informazioni su {}"
 
 #: dupeguru/qt/about_box.py:58
 msgid "Version {}"
@@ -803,9 +798,9 @@ msgid ""
 "\n"
 "Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
 msgstr ""
-"I rapporti di errore dovrebbero essere segnalati come problemi di GitHub. Puoi copiare il traceback degli errori sopra e incollarlo in un nuovo numero.\n"
+"I rapporti di errore dovrebbero essere segnalati come issue di GitHub. Puoi copiare il traceback degli errori sopra e incollarlo in una nuova issue.\n"
 "\n"
-"Assicurati di eseguire prima una ricerca per eventuali problemi già esistenti. Assicurati anche di testare l'ultima versione disponibile dal repository, poiché il bug che stai riscontrando potrebbe essere già stato corretto.\n"
+"Assicurati di eseguire prima una ricerca per eventuali issue già esistenti. Assicurati anche di testare l'ultima versione disponibile dal repository, poiché il bug che stai riscontrando potrebbe essere già stato corretto.\n"
 "\n"
 "Ciò che di solito aiuta davvero è aggiungere una descrizione di come hai ottenuto l'errore. Grazie!\n"
 "\n"
@@ -893,7 +888,7 @@ msgstr "Cinese (semplificato)"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"
-msgstr "Cancellare l'elenco"
+msgstr "Cancella l'elenco"
 
 #: dupeguru/qt/search_edit.py:78
 msgid "Search..."
@@ -904,22 +899,26 @@ msgid ""
 "These options are for advanced users or for very specific situations, most "
 "users should not have to modify these."
 msgstr ""
+"Queste opzioni sono pensate per utenti esperti o per situazioni molto "
+"particolari: la maggior parte degli utenti non dovrebbe doverle modificare."
 
 #: dupeguru/qt/preferences_dialog.py:258
 msgid "Include existence check after scan completion"
-msgstr ""
+msgstr "Includi il controllo di esistenza al termine della scansione"
 
 #: dupeguru/qt/preferences_dialog.py:253
 msgid "Ignore difference in mtime when loading cached digests"
 msgstr ""
+"Ignora la differenza di mtime quando si caricano i digest memorizzati nella "
+"cache"
 
 #: dupeguru/qt/progress_window.py:64
 msgid "Cancel?"
-msgstr ""
+msgstr "Annullare?"
 
 #: dupeguru/qt/progress_window.py:65
 msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr ""
+msgstr "Vuoi davvero annullare? Tutti i progressi andranno persi."
 
 #: dupeguru/qt/exclude_list_dialog.py:162
 msgid ""
@@ -927,32 +926,37 @@ msgid ""
 "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
 "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
 msgstr ""
+"Queste espressioni regolari Python (con distinzione tra maiuscole e minuscole) escluderanno i file durante le scansioni.<br>Anche le cartelle il cui nome corrisponde a una delle espressioni regolari selezionate avranno lo <strong>stato predefinito</strong> impostato su Escluso nella scheda Cartelle.<br>Per ogni file raccolto vengono eseguiti due controlli per stabilire se ignorarlo completamente oppure no:<br><li>1. Le espressioni regolari che non contengono separatori di percorso verranno confrontate solo con il nome del file.</li>\n"
+"<li>2. Le espressioni regolari che contengono almeno un separatore di percorso verranno confrontate con il percorso completo del file.</li><br>Esempio: se vuoi escludere i file .PNG solo dalla cartella \"My Pictures\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Puoi provare l'espressione regolare con il pulsante \"Stringa di prova\" dopo aver incollato un percorso fittizio nel campo di prova:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Le espressioni regolari corrispondenti verranno evidenziate.<br>Se c'è almeno un'evidenziazione, il percorso o il nome file provato verrà ignorato durante le scansioni.<br><br>Le cartelle e i file il cui nome inizia con un punto '.' sono esclusi per impostazione predefinita.<br><br>"
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "Includi immagini con rotazioni differenti"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "Velocità di scansione:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "Accurata (lenta)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "Bilanciata (consigliata)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Turbo"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"Anche i file di riferimento hanno una casella di marcatura, in modo da poter eliminare un intero gruppo.\n"
+"\"Marca tutti\" e \"Inverti la selezione\" continuano a non toccarli, i file nelle cartelle di riferimento non possono mai essere marcati e agire sui riferimenti marcati richiede prima una conferma."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
@@ -960,267 +964,74 @@ msgstr "Azione"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Scorciatoie da tastiera..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
 msgstr ""
+"Una cartella sottostante a questa è impostata su Riferimento o Escluso."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "N. di file"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Percorso della cartella"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Includi i file nelle sottocartelle"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Conta anche i file nelle sottocartelle di ciascuna cartella: il criterio di "
+"una cartella si applica anche a essi."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
 msgstr ""
+"Ridimensiona automaticamente la finestra quando è selezionata una cartella"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Consenti di marcare i riferimenti"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Scorciatoie da tastiera"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Clicca su una scorciatoia e premi i tasti da assegnare all'azione. "
+"\"Cancella selezionata\" lascia l'azione senza scorciatoia."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "Predefinita"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Scorciatoia"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Cancella selezionata"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Ripristina tutto ai valori predefiniti"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Cancella la cache delle immagini"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr ""
-#~ "Vuoi veramente rimuovere tutte le analisi delle immagini memorizzate nella "
-#~ "cache?"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "La cache delle immagini è stata cancellata."
-
-#~ msgid "Attribute"
-#~ msgstr "Attributo"
-
-#~ msgid "Results Window"
-#~ msgstr "Finestra dei risultati"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Resultati"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Aggiungi una nuova cartella..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Controlla gli aggiornamenti automaticamente"
-
-#~ msgid "Basic"
-#~ msgstr "Base"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Porta tutto in primo piano"
-
-#~ msgid "Check for update..."
-#~ msgstr "Controlla gli aggiornamenti..."
-
-#~ msgid "Close Window"
-#~ msgstr "Chiudi la finestra"
-
-#~ msgid "Copy"
-#~ msgstr "Copia"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr ""
-#~ "Comando personalizzato (argumenti: %d per duplicare, %r per riferimento):"
-
-#~ msgid "Cut"
-#~ msgstr "Taglia"
-
-#~ msgid "Delta"
-#~ msgstr "Delta"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Dettagli del file selezionato"
-
-#~ msgid "Details Panel"
-#~ msgstr "Scheda dettagliata"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "Preferenze di dupeGuru"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "Risultati di dupeGuru"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "Sito Web di dupeGuru"
-
-#~ msgid "Edit"
-#~ msgstr "Modifica"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Esporta risultati in CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Esporta i risultati in formato XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "Meno risultati"
-
-#~ msgid "Filter"
-#~ msgstr "Filtro"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Durezza del filtro:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Filtra Risultati..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Finestra di selezione della cartella"
-
-#~ msgid "Font Size:"
-#~ msgstr "Dimensione Carattere:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Nascondi dupeGuru"
-
-#~ msgid "Hide Others"
-#~ msgstr "Nascondi gli altri"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Ignora file più piccoli di:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Carica dal file..."
-
-#~ msgid "Minimize"
-#~ msgstr "Minimizza"
-
-#~ msgid "Mode"
-#~ msgstr "Modo"
-
-#~ msgid "More results"
-#~ msgstr "Più risultati"
-
-#~ msgid "Ok"
-#~ msgstr "Ok"
-
-#~ msgid "Paste"
-#~ msgstr "Incolla"
-
-#~ msgid "Preferences..."
-#~ msgstr "Preferenze..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Sguardo rapido"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Chiudi dupeGuru"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Ripristina le impostazioni predefinite"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Imposta prefefinite"
-
-#~ msgid "Reveal"
-#~ msgstr "Rivelare"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Mostra gli elementi selezionati nel Finder"
-
-#~ msgid "Select All"
-#~ msgstr "Seleziona tutto"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Sposta gli elementi marcati nel cestino..."
-
-#~ msgid "Services"
-#~ msgstr "Servizi"
-
-#~ msgid "Show All"
-#~ msgstr "Mostra tutto"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Inizia la scansione dei duplicati"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "Il nome '%@' è già esistente."
-
-#~ msgid "Window"
-#~ msgstr "Finestra"
-
-#~ msgid "Zoom"
-#~ msgstr "Zoom"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "cartelle di dupeGuru (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>I direttori avranno anche il loro <strong>stato predefinito</strong> impostato su Escluso nella scheda Directory se il loro nome corrisponde a una delle espressioni regolari selezionate.<br>Per ogni file raccolto vengono eseguiti due test per determinare se ignorarlo o meno completamente:<br><li>1. Le espressioni regolari prive di separatori di percorso verranno confrontate solo con il nome del file.</li>\n"
-#~ "<li>2. Le espressioni regolari contenenti almeno un separatore di percorso verranno confrontate con il percorso completo del file.</li><br>\n"
-#~ "Esempio: se desideri filtrare i file .PNG solo dalla directory \"Mie Immagini\":<br><code>.*Mie\\sImmagini\\\\.*\\.png</code><br><br>Puoi testare l'espressione regolare con il pulsante \"stringa di prova\" dopo aver incollato un percorso falso nel campo di prova:<br><code>C:\\\\Utente\\Mie Immagini\\test.png</code><br><br>\n"
-#~ "Verranno evidenziate le espressioni regolari corrispondenti.<br>Se è presente almeno un'evidenziazione, il percorso o il nome del file testato verrà ignorato durante le scansioni.<br><br>Directory e file che iniziano con un punto \".\" vengono filtrati per impostazione predefinita.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Modalità cache immagini:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>I direttori avranno anche il loro <strong>stato predefinito</strong> impostato su Escluso nella scheda Directory se il loro nome corrisponde a una delle espressioni regolari selezionate.<br>Per ogni file raccolto vengono eseguiti due test per determinare se ignorarlo o meno completamente:<br><li>1. Le espressioni regolari prive di separatori di percorso verranno confrontate solo con il nome del file.</li>\n"
-#~ "<li>2. Le espressioni regolari contenenti almeno un separatore di percorso verranno confrontate con il percorso completo del file.</li><br>\n"
-#~ "Esempio: se desideri filtrare i file .PNG solo dalla directory \"Mie Immagini\":<br><code>.*Mie\\sImmagini\\\\.*\\.png</code><br><br>Puoi testare l'espressione regolare con il pulsante \"stringa di prova\" dopo aver incollato un percorso falso nel campo di prova:<br><code>C:\\\\Utente\\Mie Immagini\\test.png</code><br><br>\n"
-#~ "Verranno evidenziate le espressioni regolari corrispondenti.<br>Se è presente almeno un'evidenziazione, il percorso o il nome del file testato verrà ignorato durante le scansioni.<br><br>Directory e file che iniziano con un punto \".\" vengono filtrati per impostazione predefinita.<br><br>"
+msgstr "Queste scorciatoie sono assegnate a più di un'azione:"

@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Turkish (https://app.transifex.com/five-ten-sg/teams/311749/tr/)\n"
 "Language: tr\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -184,7 +180,7 @@ msgstr "Taranacak {} klasör toplandı"
 
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
-msgstr "%d eşleşme, %d kümeden"
+msgstr "%d kümeden %d eşleşme bulundu"
 
 #: dupeguru/core/gui/deletion_options.py:71
 msgid "You are sending {} file(s) to the Trash."
@@ -238,7 +234,7 @@ msgstr "%d/%d eşleşme doğrulandı"
 
 #: dupeguru/core/pe/matchexif.py:19
 msgid "Read EXIF of %d/%d pictures"
-msgstr "%d/%d fotorğafın EXIF'i okundu"
+msgstr "%d/%d fotoğrafın EXIF'i okundu"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -266,7 +262,7 @@ msgstr "En kısa"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
-msgstr "En Uzun Yol"
+msgstr "En uzun yol"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
@@ -314,7 +310,7 @@ msgstr " Referans dosyaları işaretlendi: %d (%s)."
 
 #: dupeguru/core/results.py:158
 msgid " filter: %s"
-msgstr "süz: %s"
+msgstr " süzgeç: %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
@@ -326,28 +322,28 @@ msgstr "Neredeyse bitti! Sonuçlarla uğraşılıyor..."
 
 #: dupeguru/core/se/scanner.py:18
 msgid "Folders"
-msgstr "Dizinler"
+msgstr "Klasörler"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X göz ardı edilen)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Klasör (/bir/klasör)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Boyut (En yüksek)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Dosya adı (Sayıyla bitmeyenler)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Özel Komut"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Malay (https://app.transifex.com/five-ten-sg/teams/311749/ms/)\n"
 "Language: ms\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -282,7 +278,7 @@ msgstr "A hingga Z"
 
 #: dupeguru/core/prioritize.py:172
 msgid "Z to A"
-msgstr "Z ke A"
+msgstr "Z hingga A"
 
 #: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
@@ -290,7 +286,7 @@ msgstr "A hingga Z, susunan semula jadi"
 
 #: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
-msgstr "Z hingga A, susunan asli"
+msgstr "Z hingga A, susunan semula jadi"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Highest"
@@ -318,11 +314,11 @@ msgstr " Fail rujukan ditandakan: %d (%s)."
 
 #: dupeguru/core/results.py:158
 msgid " filter: %s"
-msgstr "penapis: %s"
+msgstr " penapis: %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
-msgstr "Metadata bagi %d / %d gambar dibaca"
+msgstr "Metadata bagi %d / %d fail dibaca"
 
 #: dupeguru/core/scanner.py:152
 msgid "Almost done! Fiddling with results..."
@@ -334,24 +330,24 @@ msgstr "Folder"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X dibuang)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Folder (/some/folder)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Saiz (Tertinggi)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Nama Fail (Tidak tamat dengan nombor)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Perintah Tersuai"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

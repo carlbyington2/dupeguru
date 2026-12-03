@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Russian (https://app.transifex.com/five-ten-sg/teams/311749/ru/)\n"
 "Language: ru\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -227,7 +223,7 @@ msgstr "Проанализировано %d из %d изображений"
 
 #: dupeguru/core/pe/matchblock.py:217
 msgid "Performed %d/%d chunk matches"
-msgstr "Проверено %d/%d совпадений"
+msgstr "Выполнено %d/%d сопоставлений фрагментов"
 
 #: dupeguru/core/pe/matchblock.py:225
 msgid "Preparing for matching"

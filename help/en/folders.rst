@@ -11,7 +11,7 @@ contains the basic input dupeGuru needs to start a scan:
 Application Mode
 ----------------
 
-dupeGuru had three main modes: Standard, Music and Picture.
+dupeGuru has three main modes: Standard, Music and Picture.
 
 Standard is for any type of files. This makes this mode the most polyvalent, but it lacks
 specialized features other modes have.

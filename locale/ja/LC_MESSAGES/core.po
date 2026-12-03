@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Japanese (https://app.transifex.com/five-ten-sg/teams/311749/ja/)\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -28,7 +24,8 @@ msgstr "ファイルはディレクトリパネルのどのフォルダーにも
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
-msgstr "一度に多くのファイルを開こうとしています。 これらのファイルを開く対象によっては、これを行うとかなり混乱する可能性があります。 継続する？"
+msgstr ""
+"一度に多くのファイルを開こうとしています。 これらのファイルを開く対象によっては、これを行うとかなり混乱する可能性があります。 続行しますか？"
 
 #: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
@@ -55,7 +52,7 @@ msgstr "読み込み中"
 
 #: dupeguru/core/app.py:108
 msgid "Moving"
-msgstr "移動します"
+msgstr "移動中"
 
 #: dupeguru/core/app.py:109
 msgid "Copying"
@@ -63,13 +60,13 @@ msgstr "コピー中"
 
 #: dupeguru/core/app.py:110
 msgid "Sending to Trash"
-msgstr "ごみ箱に送信します"
+msgstr "ごみ箱に移動中"
 
 #: dupeguru/core/app.py:385
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
-msgstr "前のアクションはまだそこにぶら下がっています。 まだ新しいものを始めることはできません。 数秒待ってから、再試行してください。"
+msgstr "前の操作がまだ実行中です。まだ新しい操作を開始できません。数秒待ってから、もう一度お試しください。"
 
 #: dupeguru/core/app.py:396
 msgid "No duplicates found."
@@ -97,7 +94,7 @@ msgstr "ファイルを読み込めませんでした：{}"
 
 #: dupeguru/core/app.py:489
 msgid "'{}' already is in the list."
-msgstr "「{}」既にリストに含まれています。"
+msgstr "「{}」は既にリストに含まれています。"
 
 #: dupeguru/core/app.py:492
 msgid ""
@@ -107,13 +104,13 @@ msgstr "「{}」を読み込めませんでした。接続されていないネ�
 
 #: dupeguru/core/app.py:498
 msgid "'{}' does not exist."
-msgstr "'{}' 存在しません。"
+msgstr "「{}」は存在しません。"
 
 #: dupeguru/core/app.py:506
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
-msgstr "選択した%d個の一致は、以降のすべてのスキャンで無視されます。 継続する？"
+msgstr "選択した%d個の一致は、以降のすべてのスキャンで無視されます。 続行しますか？"
 
 #: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
@@ -145,11 +142,11 @@ msgstr "カスタムコマンドの実行に失敗しました：{}"
 
 #: dupeguru/core/app.py:843 dupeguru/core/app.py:855
 msgid "You are about to remove %d files from results. Continue?"
-msgstr "結果から%d個のファイルを削除しようとしています。 継続する？"
+msgstr "結果から%d個のファイルを削除しようとしています。 続行しますか？"
 
 #: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr "{}重複するグループは、再優先順位付けによって変更されました。"
+msgstr "再優先順位付けにより、{}個の重複グループが変更されました。"
 
 #: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
@@ -161,7 +158,7 @@ msgstr "スキャンするファイルを収集しています"
 
 #: dupeguru/core/app.py:1022
 msgid "%s (%d discarded)"
-msgstr "%s (%d 廃棄)"
+msgstr "%s (%d 破棄)"
 
 #: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
@@ -258,7 +255,7 @@ msgstr "最長パス"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
-msgstr ""
+msgstr "最短パス"
 
 #: dupeguru/core/prioritize.py:171
 msgid "A to Z"
@@ -318,24 +315,24 @@ msgstr "フォルダー"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "（X 件破棄）"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "フォルダー (/some/folder)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "サイズ（最大）"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "ファイル名（数字で終わっていない）"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "カスタムコマンド"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

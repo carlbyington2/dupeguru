@@ -1,11 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Ukrainian (https://app.transifex.com/voltaicideas/teams/116153/uk/)\n"
 "Language: uk\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -959,264 +954,72 @@ msgstr "Дія"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Комбінації клавіш..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
+msgstr "Вкладена папка має статус \"Опорний\" або \"Виключений\"."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Кількість файлів"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Шлях до папки"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Включати файли з підпапок"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Враховувати також файли в підпапках кожної папки: критерій папки "
+"застосовується і до них."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "Автоматично підбирати розмір вікна, коли вибрано \"Папка\""
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Дозволити позначати опорні файли"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Комбінації клавіш"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Клацніть комбінацію клавіш і натисніть клавіші, щоб призначити її дії. "
+"\"Очистити обране\" залишає дію без комбінації."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "За замовчуванням"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Комбінація клавіш"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Очистити обране"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Скинути все до значень за замовчуванням"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr "Дозволити позначати опорні файли"
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Очистити кеш зображень"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr "Ви дійсно хочете видалити всі кешовані результати аналізу зображень?"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Кеш зображень очищено."
-
-#~ msgid "Attribute"
-#~ msgstr "Атрибут"
-
-#~ msgid "Results Window"
-#~ msgstr "Вікно результатів"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Результати"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Додати нову папку ..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Автоматично перевіряти наявність оновлень"
-
-#~ msgid "Basic"
-#~ msgstr "Основні"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Всі на передній план"
-
-#~ msgid "Check for update..."
-#~ msgstr "Перевірити оновлення ..."
-
-#~ msgid "Close Window"
-#~ msgstr "Закрити вікно"
-
-#~ msgid "Copy"
-#~ msgstr "Копіювати"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "Власна комада (аргументи: %d для дублікату, %r для посилання):"
-
-#~ msgid "Cut"
-#~ msgstr "Вирізати"
-
-#~ msgid "Delta"
-#~ msgstr "Різниця"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Інформація про обраний файл"
-
-#~ msgid "Details Panel"
-#~ msgstr "Панель інформації"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "Налаштування dupeGuru"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "Результати dupeGuru"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "Веб-сайт dupeGuru"
-
-#~ msgid "Edit"
-#~ msgstr "Редагувати"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Експортувати результати до CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Експорт результатів в XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "Менше результатів"
-
-#~ msgid "Filter"
-#~ msgstr "Фільтр"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Жорсткість фільтру:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Фільтрувати результати ..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Вікно вибору папок"
-
-#~ msgid "Font Size:"
-#~ msgstr "Розмір шрифту:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Приховати dupeGuru"
-
-#~ msgid "Hide Others"
-#~ msgstr "Сховати інші"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Ігнорувати файли менші ніж:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Завантажити з файлу ..."
-
-#~ msgid "Minimize"
-#~ msgstr "Мінімізувати"
-
-#~ msgid "Mode"
-#~ msgstr "Режим"
-
-#~ msgid "More results"
-#~ msgstr "Більше результатів"
-
-#~ msgid "Ok"
-#~ msgstr "Ok"
-
-#~ msgid "Paste"
-#~ msgstr "Вставити"
-
-#~ msgid "Preferences..."
-#~ msgstr "Налаштування ..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Швидкий перегляд"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Вийти з dupeGuru"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Відновити налаштування за замовчуванням"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Скинути до значень за замовчуванням"
-
-#~ msgid "Reveal"
-#~ msgstr "показувати"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Показати вибране у Finder"
-
-#~ msgid "Select All"
-#~ msgstr "Виберіть Усі"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Надіслати позначене до кошику..."
-
-#~ msgid "Services"
-#~ msgstr "Послуги"
-
-#~ msgid "Show All"
-#~ msgstr "Показати всі"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Почати пошук дублікатів"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "Ім’я '%@' вже існує."
-
-#~ msgid "Window"
-#~ msgstr "Вікно"
-
-#~ msgid "Zoom"
-#~ msgstr "Збільшити"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "dupeGuru довідники (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Ці регулярні вирази python (чутливі до регістру) фільтруватимуть файли під час сканування.<br>Також для каталогів буде встановлено <strong>статус за замовчуванням</strong> \"Виключено\" на вкладці \"Каталоги\", якщо їх ім'я збігається з одним із вибраних регулярних виразів.<br>Для кожного зібраного файлу проводяться два тести, щоб визначити, чи повністю його ігнорувати:<br><li>1. Регулярні вирази, у яких немає роздільника шляху, будуть порівнюватися лише з назвою файлу.</li>\n"
-#~ "<li>2. Регулярні вирази, що містять принаймні один роздільник шляхів, будуть порівняні з повним шляхом до файлу.</li><br>\n"
-#~ "Приклад: якщо ви хочете відфільтрувати файли PNG лише з каталогу \"Мої фотографії\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Ви можете перевірити регулярний вираз за допомогою кнопки \"тестовий рядок\" після вставки підробленого шляху в тестове поле:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Відповідні регулярні вирази будуть виділені. <br>Якщо є хоча б одне виділення, тестований шлях або ім’я файлу буде проігноровано під час сканування.<br><br>Каталоги та файли, що починаються з крапки '.' за замовчуванням відфільтровуються.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Режим кешування зображення:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Ці регулярні вирази python (чутливі до регістру) фільтруватимуть файли під час сканування.<br>Також для каталогів буде встановлено <strong>статус за замовчуванням</strong> \"Виключено\" на вкладці \"Каталоги\", якщо їх ім'я збігається з одним із вибраних регулярних виразів.<br>Для кожного зібраного файлу проводяться два тести, щоб визначити, чи повністю його ігнорувати:<br><li>1. Регулярні вирази, у яких немає роздільника шляху, будуть порівнюватися лише з назвою файлу.</li>\n"
-#~ "<li>2. Регулярні вирази, що містять принаймні один роздільник шляхів, будуть порівняні з повним шляхом до файлу.</li><br>\n"
-#~ "Приклад: якщо ви хочете відфільтрувати файли PNG лише з каталогу \"Мої фотографії\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Ви можете перевірити регулярний вираз за допомогою кнопки \"тестовий рядок\" після вставки підробленого шляху в тестове поле:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Відповідні регулярні вирази будуть виділені. <br>Якщо є хоча б одне виділення, тестований шлях або ім’я файлу буде проігноровано під час сканування.<br><br>Каталоги та файли, що починаються з крапки '.' за замовчуванням відфільтровуються.<br><br>"
+msgstr "Ці комбінації клавіш призначено кільком діям:"

@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Portuguese (Brazil) (https://app.transifex.com/five-ten-sg/teams/311749/pt_BR/)\n"
 "Language: pt_BR\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -44,7 +40,7 @@ msgstr "Pasta"
 
 #: dupeguru/core/me/result_table.py:21
 msgid "Size (MB)"
-msgstr "Tamanho"
+msgstr "Tamanho (MB)"
 
 #: dupeguru/core/me/result_table.py:22
 msgid "Time"
@@ -52,7 +48,7 @@ msgstr "Duração"
 
 #: dupeguru/core/me/result_table.py:24
 msgid "Sample Rate"
-msgstr "Tamanho da Amostra"
+msgstr "Taxa de Amostragem"
 
 #: dupeguru/core/me/result_table.py:25 dupeguru/core/pe/result_table.py:22
 #: dupeguru/core/prioritize.py:103 dupeguru/core/se/result_table.py:22
@@ -66,7 +62,7 @@ msgstr "Modificado"
 
 #: dupeguru/core/me/result_table.py:27
 msgid "Title"
-msgstr "Nome"
+msgstr "Título"
 
 #: dupeguru/core/me/result_table.py:28
 msgid "Artist"
@@ -112,7 +108,7 @@ msgstr "Dimensões"
 
 #: dupeguru/core/pe/result_table.py:21 dupeguru/core/se/result_table.py:21
 msgid "Size (KB)"
-msgstr "Tamanho"
+msgstr "Tamanho (KB)"
 
 #: dupeguru/core/pe/result_table.py:24
 msgid "EXIF Timestamp"
@@ -125,9 +121,9 @@ msgstr "Tamanho"
 #: dupeguru/core/me/result_table.py:37 dupeguru/core/pe/result_table.py:28
 #: dupeguru/core/se/result_table.py:27
 msgid "# of files in folder"
-msgstr ""
+msgstr "Nº de arquivos na pasta"
 
 #: dupeguru/core/me/result_table.py:40 dupeguru/core/pe/result_table.py:31
 #: dupeguru/core/se/result_table.py:30
 msgid "# of files in folder (inc. subfolders)"
-msgstr ""
+msgstr "Nº de arquivos na pasta (incl. subpastas)"

@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Chinese (China) (https://app.transifex.com/five-ten-sg/teams/311749/zh_CN/)\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -32,11 +28,11 @@ msgstr "您即将一次性打开多个文件。取决于这些文件的默认打
 
 #: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
-msgstr "{}个已标记文件中的{}个是参考文件！"
+msgstr "{} 个（共 {} 个已标记的文件）是参考文件！"
 
 #: dupeguru/core/app.py:62
 msgid "{} of the {} selected files are reference files!"
-msgstr "已选定的 {} 个文件中有 {} 个是参考文件！"
+msgstr "{} 个（共 {} 个已选定的文件）是参考文件！"
 
 #: dupeguru/core/app.py:63
 msgid ""
@@ -84,7 +80,7 @@ msgstr "所有已标记的文件已移动成功。"
 
 #: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
-msgstr "已复制所有标记文件"
+msgstr "所有已标记的文件已删除成功。"
 
 #: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
@@ -317,24 +313,24 @@ msgstr "文件夹"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X 项已丢弃)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "文件夹 (/some/folder)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "大小 (最高)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "文件名 (不以数字结尾)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "自定义命令"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

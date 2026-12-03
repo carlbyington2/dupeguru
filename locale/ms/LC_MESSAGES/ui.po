@@ -1,11 +1,6 @@
-# Translators:
-# Andrew Senetar <arsenetar@gmail.com>, 2022
-# Yaya - Nurul Azeera Hidayah @ Muhammad Nur Hidayat Yasuyoshi (MNH48) <admin@mnh48.moe>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Yaya - Nurul Azeera Hidayah @ Muhammad Nur Hidayat Yasuyoshi (MNH48) <admin@mnh48.moe>, 2023\n"
-"Language-Team: Malay (https://app.transifex.com/voltaicideas/teams/116153/ms/)\n"
 "Language: ms\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -442,7 +437,7 @@ msgstr "Tanda Semua"
 
 #: dupeguru/qt/result_window.py:178
 msgid "Mark None"
-msgstr "Tanda Kosong"
+msgstr "Nyahtanda Semua"
 
 #: dupeguru/qt/result_window.py:185
 msgid "Invert Marking"
@@ -562,7 +557,7 @@ msgstr "Taipkan laluan sistem fail atau nama fail di sini..."
 
 #: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
-msgstr "Ralat pengkompilan:"
+msgstr "Ralat pengkompilan: "
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
@@ -590,7 +585,7 @@ msgstr "Suaian terbaik"
 
 #: dupeguru/qt/pe/preferences_dialog.py:56
 msgid "Override theme icons in viewer toolbar"
-msgstr "Mengataskan ikon tema dalam bar alat pemidang"
+msgstr "Ganti ikon tema dalam bar alat pemidang"
 
 #: dupeguru/qt/pe/preferences_dialog.py:58
 msgid ""
@@ -695,7 +690,7 @@ msgstr "Paparan"
 
 #: dupeguru/qt/se/preferences_dialog.py:79
 msgid "Partially hash files bigger than"
-msgstr "Fail cincang separa lebih besar dari"
+msgstr "Cincang separa fail lebih besar dari"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
@@ -740,11 +735,11 @@ msgstr "Guna gaya gelap"
 
 #: dupeguru/qt/preferences_dialog.py:223
 msgid "Profile scan operation"
-msgstr "Bukah operasi imbasan"
+msgstr "Profilkan operasi imbasan"
 
 #: dupeguru/qt/preferences_dialog.py:224
 msgid "Profile the scan operation and save logs for optimization."
-msgstr "Membukah operasi imbasan dan simpan log untuk pengoptimuman."
+msgstr "Profilkan operasi imbasan dan simpan log untuk pengoptimuman."
 
 #: dupeguru/qt/preferences_dialog.py:228
 msgid "Logs located in: <a href=\"{}\">{}</a>"
@@ -928,29 +923,31 @@ msgstr ""
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "Padan gambar dengan putaran berlainan"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "Kelajuan imbasan:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "Tepat (perlahan)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "Seimbang (disyorkan)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Turbo"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"Fail rujukan turut mempunyai kotak tanda, supaya satu kumpulan penuh boleh dipadam.\n"
+"Tanda Semua dan Terbalikkan Penandaan masih tidak menyentuhnya, fail dalam folder rujukan tidak boleh ditandai sama sekali, dan bertindak ke atas rujukan yang ditandai akan meminta pengesahan dahulu."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
@@ -958,265 +955,73 @@ msgstr "Tindakan"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Pintasan Papan Kekunci..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
 msgstr ""
+"Folder di bawah folder ini ditetapkan sebagai Rujukan atau Dikecualikan."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Bilangan fail"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Laluan Folder"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Sertakan fail dalam subfolder"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Kira juga fail dalam subfolder bagi setiap folder: kriteria sesebuah folder "
+"turut terpakai kepada fail tersebut."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "Saiz tetingkap automatik apabila Folder dipilih"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Benarkan Penandaan Rujukan"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Pintasan Papan Kekunci"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Klik pada pintasan dan tekan kekunci untuk memberikannya kepada tindakan. "
+"Kosongkan yang Dipilih membiarkan tindakan tanpa pintasan."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "Lalai"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Pintasan"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Kosongkan yang Dipilih"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Tetap Semula Semua ke Lalai"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Kosongkan Cache Gambar"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr ""
-#~ "Adakah anda pasti anda ingin alih keluar kesemua analisis gambar cache anda?"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Cache gambar dikosongkan."
-
-#~ msgid "Attribute"
-#~ msgstr "Atribut"
-
-#~ msgid "Results Window"
-#~ msgstr "Tetingkap Keputusan"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Keputusan"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Tambah Folder Baharu..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Periksa kemas kini secara automatik"
-
-#~ msgid "Basic"
-#~ msgstr "Asas"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Bawa Semua ke Hadapan"
-
-#~ msgid "Check for update..."
-#~ msgstr "Periksa kemas kini..."
-
-#~ msgid "Close Window"
-#~ msgstr "Tutup Tetingkap"
-
-#~ msgid "Copy"
-#~ msgstr "Salin"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "Perintah tersuai (argumen: %d untuk duplikasi, %r untuk rujukan):"
-
-#~ msgid "Cut"
-#~ msgstr "Potong"
-
-#~ msgid "Delta"
-#~ msgstr "Delta"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Maklumat Fail yang Dipilih"
-
-#~ msgid "Details Panel"
-#~ msgstr "Panel Maklumat"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "Keutamaan dupeGuru"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "Keputusan dupeGuru"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "Laman Sesawang dupeGuru"
-
-#~ msgid "Edit"
-#~ msgstr "Sunting"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Eksport Keputusan ke CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Eksport Keputusan ke XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "Kurangkan keputusan"
-
-#~ msgid "Filter"
-#~ msgstr "Penapis"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Kekuatan penapisan:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Tapis Keputusan..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Tetingkap Pemilihan Folder"
-
-#~ msgid "Font Size:"
-#~ msgstr "Saiz Fon:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Sembunyikan dupeGuru"
-
-#~ msgid "Hide Others"
-#~ msgstr "Sembunyikan yang Lain"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Abaikan fail lebih kecil dari:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Muatkan dari fail..."
-
-#~ msgid "Minimize"
-#~ msgstr "Meminimumkan"
-
-#~ msgid "Mode"
-#~ msgstr "Mod"
-
-#~ msgid "More results"
-#~ msgstr "Lebihkan keputusan"
-
-#~ msgid "Ok"
-#~ msgstr "Ok"
-
-#~ msgid "Paste"
-#~ msgstr "Tampal"
-
-#~ msgid "Preferences..."
-#~ msgstr "Keutamaan..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Lihat Segera"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Keluar dupeGuru"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Tetap Semula ke Lalai"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Tetap Semula ke Lalai"
-
-#~ msgid "Reveal"
-#~ msgstr "Dedah"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Dedah yang Dipilih dalam Pencari"
-
-#~ msgid "Select All"
-#~ msgstr "Pilih Semua"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Hantar yang Ditandai ke Tong Sampah..."
-
-#~ msgid "Services"
-#~ msgstr "Perkhidmatan"
-
-#~ msgid "Show All"
-#~ msgstr "Tunjuk Semua"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Mulakan Imbasan Duplikasi"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "Nama '%@' sudah wujud."
-
-#~ msgid "Window"
-#~ msgstr "Tetingkap"
-
-#~ msgid "Zoom"
-#~ msgstr "Zum"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "Keputusan dupeGuru (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Ungkapan nalar python (sensitif huruf) ini akan menapis keluar fail ketika imbasan.<br>Direktori juga akan ada <strong>keadaan lalai</strong>sendiri ditetapkan kepada  Dikecualikan dalam tab Direktori jika nama tersebut sepadan dengan salah satu ungkapan nalar.<br>Untuk setiap fail yang terhimpun, dua percubaan akan dilaksanakan bagi setiap satu fail tersebut untuk menentukan sama ada fail tersebut perlu ditapis keluar:<br><li>1. Ungkapan nalar tanpa pemisah laluan di dalamnya akan dibandingkan dengan nama fail sahaja.</li>\n"
-#~ "<li>2. Ungkapan nalar tanpa pemisah laluan di dalamnya akan dibandingkan dengan laluan penuh ke fail.</li><br>\n"
-#~ "Contoh: jika anda ingin tapis keluar fail .PNG dari direktori \"My Pictures\" sahaja:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Anda boleh cuba ungkapan nalar dengan fungsi cuba rentetan dengan menampal laluan palsu di dalamnya:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Ungkapan nalar yang terpadan akan ditonjolkan.<br>Sekiranya ada sekurang-kurangnya satu tonjolan, laluan yang dicuba akan diabaikan ketika imbasan.<br><br>Direktori dan fail yang bermula dengan tanda titik '.' ditapis keluar secara lalainya.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Mod cache gambar:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Ungkapan nalar python (sensitif huruf) ini akan menapis keluar fail ketika imbasan.<br>Direktori juga akan ada <strong>keadaan lalai</strong> sendiri ditetapkan kepada Dikecualikan dalam tab Direktori jika nama tersebut sepadan dengan salah satu daripada ungkapan nalar yang dipilih.<br>Untuk setiap fail yang terhimpun, dua percubaan akan dilaksanakan untuk menentukan sama ada fail tersebut perlu diabaikan sepenuhnya:<br><li>1. Ungkapan nalar tanpa pemisah laluan di dalamnya akan dibandingkan dengan nama fail sahaja.</li>\n"
-#~ "<li>2. Ungkapan nalar dengan sekurang-kurangnya satu pemisah laluan di dalamnya akan dibandingkan dengan laluan penuh ke fail.</li><br>\n"
-#~ "Contoh: jika anda ingin tapis keluar fail .PNG dari direktori \"My Pictures\" sahaja:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Anda boleh cuba ungkapan nalar dengan butang \"cuba rentetan\" selepas menampal laluan palsi dalam medan percubaan:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Ungkapan nalar yang terpadan akan ditonjolkan.<br>Sekiranya ada sekurang-kurangnya satu tonjolan, laluan atau nama fail yang dicuba akan diabaikan ketika imbasan.<br><br>Direktori dan fail yang bermula dengan tanda titik '.' ditapis keluar secara lalainya.<br><br>"
+msgstr "Pintasan ini diberikan kepada lebih daripada satu tindakan:"

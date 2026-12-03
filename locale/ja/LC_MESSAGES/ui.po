@@ -1,11 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Japanese (https://app.transifex.com/voltaicideas/teams/116153/ja/)\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -30,7 +25,7 @@ msgstr "dupeGuruヘルプ"
 
 #: dupeguru/qt/app.py:165
 msgid "About dupeGuru"
-msgstr "dupeGuruついて"
+msgstr "dupeGuruについて"
 
 #: dupeguru/qt/app.py:170
 msgid "Open Debug Log"
@@ -74,8 +69,7 @@ msgstr "ファイルを完全に削除"
 msgid ""
 "Instead of sending files to trash, delete them directly. This option is "
 "usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"ファイルを直接削除するファイルをゴミ箱に送る代わりに、直接削除します。 このオプションは通常、通常の削除方法が機能しない場合の回避策として使用されます。"
+msgstr "ファイルをごみ箱に送る代わりに、直接削除します。このオプションは通常、通常の削除方法が機能しない場合の回避策として使用されます。"
 
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
@@ -191,7 +185,7 @@ msgstr "保存されていない結果がありますが、本当に続行しま
 
 #: dupeguru/qt/directories_model.py:27
 msgid "Name"
-msgstr "名"
+msgstr "名前"
 
 #: dupeguru/qt/directories_model.py:27
 msgid "State"
@@ -332,7 +326,7 @@ msgstr "絶対パスを再作成"
 
 #: dupeguru/qt/preferences_dialog.py:132
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
-msgstr "カスタムコマンド (引数: ％dは重複・％rは参照）:"
+msgstr "カスタムコマンド (引数: %d は重複、%r は参照):"
 
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
@@ -365,13 +359,13 @@ msgstr ""
 
 #: dupeguru/qt/problem_dialog.py:66
 msgid "Reveal Selected"
-msgstr "選択したものを明らかにする"
+msgstr "選択したアイテムを表示"
 
 #: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
 #: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
-msgstr "作用"
+msgstr "アクション"
 
 #: dupeguru/qt/result_window.py:85
 msgid "Show Dupes Only"
@@ -463,7 +457,7 @@ msgstr "マーク"
 
 #: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
-msgstr "コラム"
+msgstr "列"
 
 #: dupeguru/qt/result_window.py:326
 msgid "Reset to Defaults"
@@ -543,7 +537,7 @@ msgstr "テスト文字列"
 
 #: dupeguru/qt/exclude_list_dialog.py:92
 msgid "Type a python regular expression here..."
-msgstr "ここではPythonの正規表現を入力して..."
+msgstr "ここにPythonの正規表現を入力..."
 
 #: dupeguru/qt/exclude_list_dialog.py:94
 msgid "Type a file system path or filename here..."
@@ -555,7 +549,7 @@ msgstr "コンパイルエラー:"
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
-msgstr "ズーム増やす"
+msgstr "ズームを大きく"
 
 #: dupeguru/qt/pe/image_viewer.py:76
 msgid "Decrease zoom"
@@ -677,60 +671,62 @@ msgstr "表示"
 
 #: dupeguru/qt/se/preferences_dialog.py:79
 msgid "Partially hash files bigger than"
-msgstr ""
+msgstr "より大きいファイルは部分的にハッシュ化"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #: dupeguru/qt/preferences_dialog.py:154
 msgid "Use native OS dialogs"
-msgstr ""
+msgstr "OS標準のダイアログを使用"
 
 #: dupeguru/qt/preferences_dialog.py:156
 msgid ""
 "For actions such as file/folder selection use the OS native dialogs.\n"
 "Some native dialogs have limited functionality."
 msgstr ""
+"ファイル/フォルダの選択などの操作にOS標準のダイアログを使用します。\n"
+"一部の標準ダイアログは機能が限られています。"
 
 #: dupeguru/qt/se/preferences_dialog.py:62
 msgid "Ignore files larger than"
-msgstr ""
+msgstr "より大きいファイルは無視"
 
 #: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
-msgstr ""
+msgstr "キャッシュをクリア"
 
 #: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
-msgstr ""
+msgstr "本当にキャッシュをクリアしますか？ キャッシュされたファイルのハッシュと画像解析の結果がすべて削除されます。"
 
 #: dupeguru/qt/app.py:359
 msgid "Cache cleared."
-msgstr ""
+msgstr "キャッシュをクリアしました。"
 
 #: dupeguru/qt/preferences_dialog.py:160
 msgid "Use dark style"
-msgstr ""
+msgstr "ダークスタイルを使用"
 
 #: dupeguru/qt/preferences_dialog.py:223
 msgid "Profile scan operation"
-msgstr ""
+msgstr "スキャン処理をプロファイル"
 
 #: dupeguru/qt/preferences_dialog.py:224
 msgid "Profile the scan operation and save logs for optimization."
-msgstr ""
+msgstr "スキャン処理をプロファイルし、最適化用のログを保存します。"
 
 #: dupeguru/qt/preferences_dialog.py:228
 msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr ""
+msgstr "ログの場所: <a href=\"{}\">{}</a>"
 
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
-msgstr ""
+msgstr "デバッグ"
 
 #: dupeguru/qt/about_box.py:38
 msgid "About {}"
@@ -742,7 +738,7 @@ msgstr "バージョン {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
-msgstr ""
+msgstr "更新を確認しています..."
 
 #: dupeguru/qt/about_box.py:67
 msgid "Licensed under GPLv3"
@@ -750,11 +746,11 @@ msgstr "GPLv3のもとでライセンスされています"
 
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
-msgstr ""
+msgstr "利用可能な更新はありません。"
 
 #: dupeguru/qt/about_box.py:90
 msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr ""
+msgstr "新しいバージョン {} が利用可能です。<a href=\"{}\">こちら</a>からダウンロードしてください。"
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -840,7 +836,7 @@ msgstr "ポーランド語"
 
 #: dupeguru/qt/preferences.py:37
 msgid "Brazilian"
-msgstr "ブラジル語"
+msgstr "ブラジル・ポルトガル語"
 
 #: dupeguru/qt/preferences.py:38
 msgid "Russian"
@@ -868,29 +864,29 @@ msgstr "リストをクリア"
 
 #: dupeguru/qt/search_edit.py:78
 msgid "Search..."
-msgstr "探索..."
+msgstr "検索..."
 
 #: dupeguru/qt/preferences_dialog.py:246
 msgid ""
 "These options are for advanced users or for very specific situations, most "
 "users should not have to modify these."
-msgstr ""
+msgstr "これらのオプションは上級ユーザー向け、または非常に特殊な状況向けです。ほとんどのユーザーは変更する必要はありません。"
 
 #: dupeguru/qt/preferences_dialog.py:258
 msgid "Include existence check after scan completion"
-msgstr ""
+msgstr "スキャン完了後に存在確認を含める"
 
 #: dupeguru/qt/preferences_dialog.py:253
 msgid "Ignore difference in mtime when loading cached digests"
-msgstr ""
+msgstr "キャッシュされたダイジェストの読み込み時に更新日時の違いを無視"
 
 #: dupeguru/qt/progress_window.py:64
 msgid "Cancel?"
-msgstr ""
+msgstr "キャンセルしますか？"
 
 #: dupeguru/qt/progress_window.py:65
 msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr ""
+msgstr "本当にキャンセルしますか？ 進行状況はすべて失われます。"
 
 #: dupeguru/qt/exclude_list_dialog.py:162
 msgid ""
@@ -898,297 +894,107 @@ msgid ""
 "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
 "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
 msgstr ""
+"これらの（大文字と小文字を区別する）Python正規表現は、スキャン中にファイルを除外します。<br>名前が選択した正規表現のいずれかに一致するディレクトリは、ディレクトリタブでも<strong>デフォルトの状態</strong>が「除外」に設定されます。<br>収集された各ファイルについて、完全に無視するかどうかを判断するために2つのテストが行われます:<br><li>1. パス区切り文字を含まない正規表現は、ファイル名のみと比較されます。</li>\n"
+"<li>2. パス区切り文字を1つ以上含む正規表現は、ファイルのフルパスと比較されます。</li><br>例: 「My Pictures」ディレクトリの.PNGファイルだけを除外したい場合:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>テストフィールドに仮のパスを貼り付けた後、「テスト文字列」ボタンで正規表現をテストできます:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"一致した正規表現はハイライト表示されます。<br>ハイライトが1つでもあれば、テストしたパスまたはファイル名はスキャン中に無視されます。<br><br>ピリオド '.' で始まるディレクトリとファイルは、デフォルトで除外されます。<br><br>"
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "異なる回転の写真を一致"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "スキャン速度:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "高精度（低速）"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "バランス（推奨）"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "ターボ"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"参照ファイルにもマーク用のチェックボックスが付き、グループ全体を削除できます。\n"
+"「すべてのアイテムをマークする」と「マーキングを反転」では、引き続き参照ファイルは対象外です。参照フォルダ内のファイルは決してマークできず、マークされた参照ファイルを操作する際は事前に確認が表示されます。"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
-msgstr "作用"
+msgstr "アクション"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "キーボードショートカット..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
+msgstr "このフォルダの下位のフォルダが「参照」または「除外」に設定されています。"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "ファイル数"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "フォルダのパス"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "サブフォルダ内のファイルを含める"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
-msgstr ""
+msgstr "各フォルダのサブフォルダ内のファイルも数えます。フォルダの基準はそれらにも適用されます。"
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "フォルダ選択時にウィンドウサイズを自動調整"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "参照ファイルのマークを許可"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "キーボードショートカット"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"ショートカットをクリックし、アクションに割り当てるキーを押してください。「選択をクリア」を押すと、そのアクションにはショートカットが設定されなくなります。"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "ショートカット"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "選択をクリア"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "すべて既定値にリセット"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
-msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "画像キャッシュをクリア"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr "キャッシュされた画像分析をすべて削除しますか？"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "画像キャッシュがクリアされました。"
-
-#~ msgid "Attribute"
-#~ msgstr "属性"
-
-#~ msgid "Results Window"
-#~ msgstr "結果ウィンドウ"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ 結果"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "新しいフォルダを追加..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "更新を自動的にチェック"
-
-#~ msgid "Basic"
-#~ msgstr "基本"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "すべてを前面に出す"
-
-#~ msgid "Check for update..."
-#~ msgstr "更新を確認..."
-
-#~ msgid "Close Window"
-#~ msgstr "ウィンドウを閉じる"
-
-#~ msgid "Copy"
-#~ msgstr "コピー"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr "カスタムコマンド (引数：重複の場合は％d、参照の場合は％r）:"
-
-#~ msgid "Cut"
-#~ msgstr "カット"
-
-#~ msgid "Delta"
-#~ msgstr "デルタ"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "選択したファイルの詳細"
-
-#~ msgid "Details Panel"
-#~ msgstr "詳細パネル"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "dupeGuruの設定"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "dupeGuruの結果"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "dupeGuruウェブサイト"
-
-#~ msgid "Edit"
-#~ msgstr "編集"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "結果をCSVにエクスポート"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "結果をXHTMLにエクスポート"
-
-#~ msgid "Fewer results"
-#~ msgstr "より少ない結果"
-
-#~ msgid "Filter"
-#~ msgstr "フィルタ"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "フィルター硬度:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "結果のフィルタリング"
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "フォルダ選択ウィンドウ"
-
-#~ msgid "Font Size:"
-#~ msgstr "フォントサイズ"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "dupeGuruを隠す"
-
-#~ msgid "Hide Others"
-#~ msgstr "他を隠す"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "以下よりも小さいファイルは無視:"
-
-#~ msgid "Load from file..."
-#~ msgstr "ファイルからロード..."
-
-#~ msgid "Minimize"
-#~ msgstr "最小化する"
-
-#~ msgid "Mode"
-#~ msgstr "モード"
-
-#~ msgid "More results"
-#~ msgstr "より多くの結果"
-
-#~ msgid "Ok"
-#~ msgstr "Ok"
-
-#~ msgid "Paste"
-#~ msgstr "ペースト"
-
-#~ msgid "Preferences..."
-#~ msgstr "環境設定"
-
-#~ msgid "Quick Look"
-#~ msgstr "クイックルック"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "dupeGuruを終了"
-
-#~ msgid "Reset to Default"
-#~ msgstr "デフォルトにリセット"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "既定値にリセット"
-
-#~ msgid "Reveal"
-#~ msgstr "表す"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Finderで選択したものを表示"
-
-#~ msgid "Select All"
-#~ msgstr "すべて選択"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "マークされたアイテムをゴミ箱に送る..."
-
-#~ msgid "Services"
-#~ msgstr "サービス"
-
-#~ msgid "Show All"
-#~ msgstr "すべて表示"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "重複スキャンを開始"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "'％@'名はすでに存在します。"
-
-#~ msgid "Window"
-#~ msgstr "ウィンドウ"
-
-#~ msgid "Zoom"
-#~ msgstr "拡大"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "dupeGuruのディレクトリファイル (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "これらの（大文字と小文字を区別する）Python正規表現は、スキャン中にファイルを除外します。 <br>ディレクターの名前が正規表現の1つと一致する場合、ディレクトリの<strong>デフォルト状態</strong>は[ディレクトリ]タブで[除外]に設定されます。 <br>収集されたファイルごとに、2つのテストがそれぞれに対して実行され、それらをフィルターで除外するかどうかが決定されます:<br><li>1.パス区切り文字が含まれていない正規表現は、ファイル名のみと比較されます。</li>\n"
-#~ "<li>2.パス区切り文字が含まれていない正規表現は、ファイルへのフルパスと比較されます。</li>\n"
-#~ "例：「My Pictures」ディレクトリからのみ.PNGファイルを除外する場合：<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>偽のパスを貼り付けることで、テスト文字列機能を使用して正規表現をテストできます:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "一致する正規表現が強調表示されます。<br>ハイライトが少なくとも1つある場合、テストされたパスはスキャン中に無視されます。<br><br>ピリオド「。」で始まるディレクトリとファイル デフォルトでは除外されます。<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "画像キャッシュモード："
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "これらの（大文字と小文字を区別する）Python正規表現は、スキャン中にファイルを除外します。 <br>また、ディレクトリの名前が選択した正規表現の1つと一致する場合、ディレクトリの<strong>デフォルト状態</strong>は[ディレクトリ]タブで「除外」に設定されます。<br>収集された各ファイルのために、二つの試験は完全にそれを無視するか否かを決定するために実行される：<br><li>1.パス区切り文字が含まれていない正規表現は、ファイル名のみと比較されます。</li>\n"
-#~ "<li>2.少なくとも1つのパス区切り文字を含む正規表現は、ファイルへのフルパスと比較されます。</li>\n"
-#~ "<br>例：「My Pictures」ディレクトリからのみ.PNGファイルを除外する場合：<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>テストフィールドに偽のパスを貼り付けた後、[テスト文字列]ボタンを使用して正規表現をテストできます:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "一致する正規表現が強調表示されます。<br>ハイライトが少なくとも1つある場合、テストされたパスまたはファイル名はスキャン中に無視されます。<br><br>ピリオド「.」で始まるディレクトリとファイル デフォルトでは除外されます。<br><br>"
+msgstr "これらのショートカットは複数のアクションに割り当てられています:"

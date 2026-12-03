@@ -1,13 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# YaNing Lu, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2022
-# Chris Ocelot, 2022
 #
 msgid ""
 msgstr ""
-"Last-Translator: Chris Ocelot, 2022\n"
-"Language-Team: Chinese (Taiwan) (https://app.transifex.com/voltaicideas/teams/116153/zh_TW/)\n"
 "Language: zh_TW\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -15,71 +8,71 @@ msgstr ""
 
 #: dupeguru/core/app.py:54
 msgid "There are no marked duplicates. Nothing has been done."
-msgstr "没有已标记的重复项。无需任何操作。"
+msgstr "沒有已標記的重複項目。無需任何操作。"
 
 #: dupeguru/core/app.py:55
 msgid "There are no selected duplicates. Nothing has been done."
-msgstr "没有已选定的重复项。无需任何操作。"
+msgstr "沒有已選定的重複項目。無需任何操作。"
 
 #: dupeguru/core/app.py:57
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
-msgstr "您即将一次性打开多个文件。取决于这些文件的默认打开方式，此项操作可能导致非常混乱的状况。是否继续？"
+msgstr "您即將一次開啟多個檔案。取決於這些檔案的預設開啟方式，此項操作可能導致非常混亂的狀況。是否繼續？"
 
 #: dupeguru/core/app.py:106
 msgid "Scanning for duplicates"
-msgstr "正在扫描重复内容"
+msgstr "正在掃描重複內容"
 
 #: dupeguru/core/app.py:107
 msgid "Loading"
-msgstr "载入中"
+msgstr "載入中"
 
 #: dupeguru/core/app.py:108
 msgid "Moving"
-msgstr "移动中"
+msgstr "移動中"
 
 #: dupeguru/core/app.py:109
 msgid "Copying"
-msgstr "复制中"
+msgstr "複製中"
 
 #: dupeguru/core/app.py:110
 msgid "Sending to Trash"
-msgstr "正在移至回收站"
+msgstr "正在移至資源回收筒"
 
 #: dupeguru/core/app.py:385
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
-msgstr "前一项操作还在执行，无法启动新操作。请等待几秒钟后再重试一次。"
+msgstr "前一項操作仍在執行，無法啟動新操作。請等待幾秒鐘後再重試一次。"
 
 #: dupeguru/core/app.py:396
 msgid "No duplicates found."
-msgstr "没有找到重复文件。"
+msgstr "沒有找到重複檔案。"
 
 #: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
-msgstr "所有已标记的文件已复制成功。"
+msgstr "所有已標記的檔案已複製成功。"
 
 #: dupeguru/core/app.py:413
 msgid "All marked files were moved successfully."
-msgstr "所有已标记的文件已移动成功。"
+msgstr "所有已標記的檔案已移動成功。"
 
 #: dupeguru/core/app.py:415
 msgid "All marked files were deleted successfully."
-msgstr "已复制所有标记文件"
+msgstr "所有已標記的檔案已刪除成功。"
 
 #: dupeguru/core/app.py:417
 msgid "All marked files were successfully sent to Trash."
-msgstr "所有已标记的文件已成功移至回收站。"
+msgstr "所有已標記的檔案已成功移至資源回收筒。"
 
 #: dupeguru/core/app.py:422
 msgid "Could not load file: {}"
-msgstr "无法加载文件: {}"
+msgstr "無法載入檔案: {}"
 
 #: dupeguru/core/app.py:489
 msgid "'{}' already is in the list."
-msgstr "'{}' 已在列表中。"
+msgstr "'{}' 已在清單中。"
 
 #: dupeguru/core/app.py:498
 msgid "'{}' does not exist."
@@ -89,132 +82,132 @@ msgstr "'{}' 不存在。"
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
-msgstr "目前已选的 %d 个匹配项将在后续的扫描中被忽略。是否继续？"
+msgstr "目前已選的 %d 個符合項目將在後續的掃描中被忽略。是否繼續？"
 
 #: dupeguru/core/app.py:590
 msgid "Select a directory to copy marked files to"
-msgstr "请选择要将标记文件复制到的目录"
+msgstr "請選擇要將標記檔案複製到的目錄"
 
 #: dupeguru/core/app.py:592
 msgid "Select a directory to move marked files to"
-msgstr "请选择要将标记文件移动到的目录"
+msgstr "請選擇要將標記檔案移動到的目錄"
 
 #: dupeguru/core/app.py:638
 msgid "Select a destination for your exported CSV"
-msgstr "选择您导出 CSV 的目标文件夹"
+msgstr "選擇您匯出 CSV 的目標資料夾"
 
 #: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
 msgid "Couldn't write to file: {}"
-msgstr "不能写入文件: {}"
+msgstr "無法寫入檔案: {}"
 
 #: dupeguru/core/app.py:671
 msgid "You have no custom command set up. Set it up in your preferences."
-msgstr "您没有设定自定义命令。请在设置中进行设定。"
+msgstr "您沒有設定自訂命令。請在偏好設定中進行設定。"
 
 #: dupeguru/core/app.py:843 dupeguru/core/app.py:855
 msgid "You are about to remove %d files from results. Continue?"
-msgstr "您将从结果中移除 %d 个文件。是否继续?"
+msgstr "您將從結果中移除 %d 個檔案。是否繼續?"
 
 #: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr "{}个重复的组已被重新排列。"
+msgstr "{} 個重複群組已被重新排列。"
 
 #: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
-msgstr "所选目录中不包含可供扫描的文件。"
+msgstr "所選目錄中不包含可供掃描的檔案。"
 
 #: dupeguru/core/app.py:956
 msgid "Collecting files to scan"
-msgstr "收集文件以供扫描"
+msgstr "收集檔案以供掃描"
 
 #: dupeguru/core/app.py:1022
 msgid "%s (%d discarded)"
-msgstr "%s (%d 项已丢弃)"
+msgstr "%s (%d 項已捨棄)"
 
 #: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
-msgstr "收集要扫描的{}文件"
+msgstr "已收集 {} 個要掃描的檔案"
 
 #: dupeguru/core/directories.py:247
 msgid "Collected {} folders to scan"
-msgstr "收集要扫描的{}文件夹"
+msgstr "已收集 {} 個要掃描的資料夾"
 
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
-msgstr "从1%d组中找到1%d个匹配"
+msgstr "找到 %d 個符合項目，來自 %d 個群組"
 
 #: dupeguru/core/gui/deletion_options.py:71
 msgid "You are sending {} file(s) to the Trash."
-msgstr "您正在移动 {} 个文件至回收站。"
+msgstr "您正在移動 {} 個檔案至資源回收筒。"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
-msgstr "正则表达式"
+msgstr "正規表示式"
 
 #: dupeguru/core/gui/ignore_list_dialog.py:25
 msgid "Do you really want to remove all %d items from the ignore list?"
-msgstr "确定要从忽略列表中移除所有 %d 项吗?"
+msgstr "確定要從忽略清單中移除所有 %d 項嗎?"
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"
-msgstr "文件名"
+msgstr "檔案名稱"
 
 #: dupeguru/core/me/scanner.py:21
 msgid "Filename - Fields"
-msgstr "分组比较文件名（如作者-歌曲名）"
+msgstr "分組比較檔案名稱（如作者-歌曲名）"
 
 #: dupeguru/core/me/scanner.py:22
 msgid "Filename - Fields (No Order)"
-msgstr "分组比较文件名（不固定顺序（如作者-歌曲名或者歌曲名-作者））"
+msgstr "分組比較檔案名稱（不固定順序（如作者-歌曲名或者歌曲名-作者））"
 
 #: dupeguru/core/me/scanner.py:23
 msgid "Tags"
-msgstr "标签"
+msgstr "標籤"
 
 #: dupeguru/core/me/scanner.py:24 dupeguru/core/pe/scanner.py:23
 #: dupeguru/core/se/scanner.py:17
 msgid "Contents"
-msgstr "内容"
+msgstr "內容"
 
 #: dupeguru/core/pe/matchblock.py:119
 msgid "Analyzed %d/%d pictures"
-msgstr "已分析 %d/%d 图像"
+msgstr "已分析 %d/%d 張圖片"
 
 #: dupeguru/core/pe/matchblock.py:217
 msgid "Performed %d/%d chunk matches"
-msgstr "已执行 %d/%d 个区块匹配"
+msgstr "已執行 %d/%d 個區塊比對"
 
 #: dupeguru/core/pe/matchblock.py:225
 msgid "Preparing for matching"
-msgstr "准备进行匹配"
+msgstr "準備進行比對"
 
 #: dupeguru/core/pe/matchblock.py:274
 msgid "Verified %d/%d matches"
-msgstr "已验证 %d/%d 匹配项"
+msgstr "已驗證 %d/%d 個符合項目"
 
 #: dupeguru/core/pe/matchexif.py:19
 msgid "Read EXIF of %d/%d pictures"
-msgstr "已读取 %d/%d 张图片的 EXIF"
+msgstr "已讀取 %d/%d 張圖片的 EXIF"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
-msgstr "EXIF 时间戳"
+msgstr "EXIF 時間戳記"
 
 #: dupeguru/core/prioritize.py:108
 msgid "None"
-msgstr "无"
+msgstr "無"
 
 #: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
-msgstr "以数字结尾"
+msgstr "以數字結尾"
 
 #: dupeguru/core/prioritize.py:166
 msgid "Doesn't end with number"
-msgstr "不以数字结尾"
+msgstr "不以數字結尾"
 
 #: dupeguru/core/prioritize.py:167
 msgid "Longest"
-msgstr "最长"
+msgstr "最長"
 
 #: dupeguru/core/prioritize.py:168
 msgid "Shortest"
@@ -234,110 +227,110 @@ msgstr "最新"
 
 #: dupeguru/core/prioritize.py:256
 msgid "Oldest"
-msgstr "最旧"
+msgstr "最舊"
 
 #: dupeguru/core/results.py:145
 msgid "%d / %d (%s / %s) duplicates marked."
-msgstr "已标记 %d / %d (%s / %s) 个重复项。"
+msgstr "已標記 %d / %d (%s / %s) 個重複項目。"
 
 #: dupeguru/core/results.py:158
 msgid " filter: %s"
-msgstr " 过滤: %s"
+msgstr " 過濾: %s"
 
 #: dupeguru/core/scanner.py:114
 msgid "Read metadata of %d/%d files"
-msgstr "已读取 %d/%d 文件元数据"
+msgstr "已讀取 %d/%d 個檔案的中繼資料"
 
 #: dupeguru/core/scanner.py:152
 msgid "Almost done! Fiddling with results..."
-msgstr "即将完成！整理结果中..."
+msgstr "即將完成！整理結果中..."
 
 #: dupeguru/core/se/scanner.py:18
 msgid "Folders"
-msgstr "文件夹"
+msgstr "資料夾"
 
 #: dupeguru/core/app.py:56
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
-msgstr ""
+msgstr "此檔案不在「目錄」面板中的任何資料夾之下，無法重建相對路徑。"
 
 #: dupeguru/core/app.py:61
 msgid "{} of the {} marked files are reference files!"
-msgstr ""
+msgstr "{} 個（共 {} 個已標記的檔案）為來源檔案！"
 
 #: dupeguru/core/app.py:62
 msgid "{} of the {} selected files are reference files!"
-msgstr ""
+msgstr "{} 個（共 {} 個已選擇的檔案）為來源檔案！"
 
 #: dupeguru/core/app.py:63
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
-msgstr ""
+msgstr "標記了來源檔案時，無法以連結取代已刪除的檔案：這些連結將指向即將被刪除的檔案。未執行任何操作。"
 
 #: dupeguru/core/app.py:492
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
-msgstr ""
+msgstr "'{}' 無法讀取。它可能位於已中斷連線的網路共用上，或是您沒有存取它的權限。"
 
 #: dupeguru/core/app.py:687
 msgid "Invalid custom command syntax: {}"
-msgstr ""
+msgstr "自訂命令語法無效: {}"
 
 #: dupeguru/core/app.py:697
 msgid "Failed to execute custom command: {}"
-msgstr ""
+msgstr "執行自訂命令失敗: {}"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
-msgstr ""
+msgstr "最長路徑"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
-msgstr ""
+msgstr "最短路徑"
 
 #: dupeguru/core/prioritize.py:171
 msgid "A to Z"
-msgstr ""
+msgstr "A 到 Z"
 
 #: dupeguru/core/prioritize.py:172
 msgid "Z to A"
-msgstr ""
+msgstr "Z 到 A"
 
 #: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
-msgstr ""
+msgstr "A 到 Z，自然排序"
 
 #: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
-msgstr ""
+msgstr "Z 到 A，自然排序"
 
 #: dupeguru/core/results.py:153
 msgid " Reference files marked: %d (%s)."
-msgstr ""
+msgstr " 已標記的來源檔案: %d (%s)。"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X 項已捨棄)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "資料夾 (/某個/資料夾)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "大小 (最高)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "檔案名稱 (不以數字結尾)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "自訂命令"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"

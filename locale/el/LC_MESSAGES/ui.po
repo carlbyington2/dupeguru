@@ -1,11 +1,6 @@
-# Translators:
-# Fuan <jcfrt@posteo.net>, 2022
-# Andrew Senetar <arsenetar@gmail.com>, 2023
 #
 msgid ""
 msgstr ""
-"Last-Translator: Andrew Senetar <arsenetar@gmail.com>, 2023\n"
-"Language-Team: Greek (https://app.transifex.com/voltaicideas/teams/116153/el/)\n"
 "Language: el\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -53,8 +48,8 @@ msgid ""
 "After having deleted a duplicate, place a link targeting the reference file "
 "to replace the deleted file."
 msgstr ""
-"Μετά την αντιγραφή ενός διπλοτύπου, τοποθετήστε ένα σύνδεσμο που στοχεύει το"
-" αρχείοαναφοράς για να αντικαταστήσετε το διαγεγραμμένο αρχείο."
+"Μετά τη διαγραφή ενός διπλοτύπου, τοποθετήστε έναν σύνδεσμο που δείχνει στο "
+"αρχείο αναφοράς, ώστε να αντικαταστήσει το διαγεγραμμένο αρχείο."
 
 #: dupeguru/qt/deletion_options.py:45
 msgid "Hardlink"
@@ -62,7 +57,7 @@ msgstr "Σκληρός σύνδεσμος"
 
 #: dupeguru/qt/deletion_options.py:45
 msgid "Symlink"
-msgstr "συμβολικός σύνδεσμος"
+msgstr "Συμβολικός σύνδεσμος"
 
 #: dupeguru/qt/deletion_options.py:49
 msgid " (unsupported)"
@@ -77,9 +72,9 @@ msgid ""
 "Instead of sending files to trash, delete them directly. This option is "
 "usually used as a workaround when the normal deletion method doesn't work."
 msgstr ""
-"Αντί για την αποστολή αρχείων στα σκουπίδια, να διαγραφούν άμεσα. Αυτή η "
-"επιλογή είναι Συνήθως μια λύση, όταν η κανονική μέθοδο διαγραφής δεν "
-"λειτουργεί."
+"Αντί για την αποστολή αρχείων στον κάδο, διαγράψτε τα απευθείας. Αυτή η "
+"επιλογή χρησιμοποιείται συνήθως ως λύση όταν η κανονική μέθοδος διαγραφής "
+"δεν λειτουργεί."
 
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
@@ -131,7 +126,7 @@ msgstr "Λειτουργία εφαρμογής:"
 
 #: dupeguru/qt/directories_dialog.py:177
 msgid "Music"
-msgstr "μουσική"
+msgstr "Μουσική"
 
 #: dupeguru/qt/directories_dialog.py:177
 msgid "Picture"
@@ -139,11 +134,11 @@ msgstr "Εικόνα"
 
 #: dupeguru/qt/directories_dialog.py:177
 msgid "Standard"
-msgstr "πρότυπο"
+msgstr "Πρότυπο"
 
 #: dupeguru/qt/directories_dialog.py:182
 msgid "Scan Type:"
-msgstr "Είδος σάρωσης"
+msgstr "Είδος σάρωσης:"
 
 #: dupeguru/qt/directories_dialog.py:189
 msgid "More Options"
@@ -294,7 +289,7 @@ msgstr "Αγνόηση διπλοτύπων με hardlinking στο ίδιο α�
 
 #: dupeguru/qt/preferences_dialog.py:222
 msgid "Debug mode (restart required)"
-msgstr "Λειτουργία αποσφαλμάτωσης(απαιτείται επανεκκίνηση)"
+msgstr "Λειτουργία αποσφαλμάτωσης (απαιτείται επανεκκίνηση)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
@@ -302,7 +297,7 @@ msgstr "Ταίριασμα εικόνων διαφορετικών διαστά�
 
 #: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
-msgstr "Σκληρότητα φίλτρου"
+msgstr "Σκληρότητα φίλτρου:"
 
 #: dupeguru/qt/preferences_dialog.py:104
 msgid "More Results"
@@ -338,8 +333,7 @@ msgstr "Ανασύνθεση απόλυτης διαδρομής"
 
 #: dupeguru/qt/preferences_dialog.py:132
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
-msgstr ""
-"Προσωποποιημένη εντολή (παράμετροι: %d για διπλότυπο, %r για αναφορά):"
+msgstr "Προσαρμοσμένη εντολή (παράμετροι: %d για διπλότυπο, %r για αναφορά):"
 
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
@@ -372,9 +366,9 @@ msgid ""
 "these problems are described in the table below. Those files were not "
 "removed from your results."
 msgstr ""
-"Υπήρχαν προβλήματα επεξεργασίας για κάποιο (ή όλα) από τα αρχεία. Η αιτία "
-"τωνΠροβλημάτων περιγράφεται στον παρακάτω πίνακα. Τα εν λόγω αρχεία δεν "
-"Αφαιρέθηκαν από τα αποτελέσματα σας."
+"Υπήρξαν προβλήματα κατά την επεξεργασία κάποιων (ή όλων) από τα αρχεία. Η "
+"αιτία των προβλημάτων περιγράφεται στον παρακάτω πίνακα. Τα εν λόγω αρχεία "
+"δεν αφαιρέθηκαν από τα αποτελέσματά σας."
 
 #: dupeguru/qt/problem_dialog.py:66
 msgid "Reveal Selected"
@@ -540,7 +534,7 @@ msgstr "Επιλέξτε ένα αρχείο για να αποθηκεύσετ�
 
 #: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
 msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "καταλόγους του dupeguru (*.dupegurudirs)"
+msgstr "Κατάλογοι του dupeGuru (*.dupegurudirs)"
 
 #: dupeguru/qt/exclude_list_dialog.py:53
 msgid "Add"
@@ -552,7 +546,7 @@ msgstr "Επαναφέρετε τις προεπιλογές"
 
 #: dupeguru/qt/exclude_list_dialog.py:56
 msgid "Test string"
-msgstr "Σειρά δοκιμής"
+msgstr "Συμβολοσειρά δοκιμής"
 
 #: dupeguru/qt/exclude_list_dialog.py:92
 msgid "Type a python regular expression here..."
@@ -564,7 +558,7 @@ msgstr "Πληκτρολογήστε μια διαδρομή συστήματο�
 
 #: dupeguru/qt/exclude_list_table.py:34
 msgid "Compilation error: "
-msgstr "Σφάλμα συλλογής:"
+msgstr "Σφάλμα μεταγλώττισης: "
 
 #: dupeguru/qt/pe/image_viewer.py:65
 msgid "Increase zoom"
@@ -588,7 +582,7 @@ msgstr "Ctrl+*"
 
 #: dupeguru/qt/pe/image_viewer.py:98
 msgid "Best fit"
-msgstr "ταιριάζει καλύτερα"
+msgstr "Καλύτερη προσαρμογή"
 
 #: dupeguru/qt/pe/preferences_dialog.py:56
 msgid "Override theme icons in viewer toolbar"
@@ -638,7 +632,7 @@ msgstr "Χρώμα προσκηνίου αναφοράς:"
 
 #: dupeguru/qt/preferences_dialog.py:178
 msgid "Reference background color:"
-msgstr "Χρώμα προσκηνίου αναφοράς:"
+msgstr "Χρώμα φόντου αναφοράς:"
 
 #: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
 msgid "Delta foreground color:"
@@ -695,7 +689,7 @@ msgstr "Παράθυρο λεπτομερειών"
 
 #: dupeguru/qt/preferences_dialog.py:295
 msgid "General"
-msgstr "Γενικός"
+msgstr "Γενικά"
 
 #: dupeguru/qt/preferences_dialog.py:296
 msgid "Display"
@@ -703,64 +697,70 @@ msgstr "Απεικόνιση"
 
 #: dupeguru/qt/se/preferences_dialog.py:79
 msgid "Partially hash files bigger than"
-msgstr ""
+msgstr "Μερικό hashing αρχείων μεγαλύτερων από"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #: dupeguru/qt/preferences_dialog.py:154
 msgid "Use native OS dialogs"
-msgstr ""
+msgstr "Χρήση εγγενών διαλόγων του λειτουργικού συστήματος"
 
 #: dupeguru/qt/preferences_dialog.py:156
 msgid ""
 "For actions such as file/folder selection use the OS native dialogs.\n"
 "Some native dialogs have limited functionality."
 msgstr ""
+"Για ενέργειες όπως η επιλογή αρχείου/φακέλου, χρησιμοποιήστε τους εγγενείς διαλόγους του λειτουργικού συστήματος.\n"
+"Ορισμένοι εγγενείς διάλογοι έχουν περιορισμένη λειτουργικότητα."
 
 #: dupeguru/qt/se/preferences_dialog.py:62
 msgid "Ignore files larger than"
-msgstr ""
+msgstr "Αγνόηση αρχείων μεγαλύτερων από"
 
 #: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
 msgid "Clear Cache"
-msgstr ""
+msgstr "Εκκαθάριση προσωρινής μνήμης"
 
 #: dupeguru/qt/app.py:354
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr ""
+"Θέλετε πραγματικά να εκκαθαρίσετε την προσωρινή μνήμη; Θα αφαιρεθούν όλα τα "
+"αποθηκευμένα hashes αρχείων και οι αναλύσεις εικόνων."
 
 #: dupeguru/qt/app.py:359
 msgid "Cache cleared."
-msgstr ""
+msgstr "Η προσωρινή μνήμη εκκαθαρίστηκε."
 
 #: dupeguru/qt/preferences_dialog.py:160
 msgid "Use dark style"
-msgstr ""
+msgstr "Χρήση σκούρου στυλ"
 
 #: dupeguru/qt/preferences_dialog.py:223
 msgid "Profile scan operation"
-msgstr ""
+msgstr "Προφίλ λειτουργίας σάρωσης"
 
 #: dupeguru/qt/preferences_dialog.py:224
 msgid "Profile the scan operation and save logs for optimization."
 msgstr ""
+"Δημιουργία προφίλ της λειτουργίας σάρωσης και αποθήκευση αρχείων καταγραφής "
+"για βελτιστοποίηση."
 
 #: dupeguru/qt/preferences_dialog.py:228
 msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr ""
+msgstr "Τα αρχεία καταγραφής βρίσκονται στο: <a href=\"{}\">{}</a>"
 
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
-msgstr ""
+msgstr "Αποσφαλμάτωση"
 
 #: dupeguru/qt/about_box.py:38
 msgid "About {}"
-msgstr "Σχετικά {}"
+msgstr "Σχετικά με το {}"
 
 #: dupeguru/qt/about_box.py:58
 msgid "Version {}"
@@ -768,7 +768,7 @@ msgstr "Έκδοση {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
-msgstr ""
+msgstr "Έλεγχος για ενημερώσεις..."
 
 #: dupeguru/qt/about_box.py:67
 msgid "Licensed under GPLv3"
@@ -776,11 +776,11 @@ msgstr "Άδεια χρήσης βάσει GPLv3"
 
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
-msgstr ""
+msgstr "Δεν υπάρχει διαθέσιμη ενημέρωση."
 
 #: dupeguru/qt/about_box.py:90
 msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr ""
+msgstr "Διαθέσιμη νέα έκδοση {}, κάντε λήψη <a href=\"{}\">εδώ</a>."
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -858,7 +858,7 @@ msgstr "Μαλαϊκά"
 
 #: dupeguru/qt/preferences.py:35
 msgid "Dutch"
-msgstr "Γερμανικά"
+msgstr "Ολλανδικά"
 
 #: dupeguru/qt/preferences.py:36
 msgid "Polish"
@@ -878,7 +878,7 @@ msgstr "Τουρκικά"
 
 #: dupeguru/qt/preferences.py:40
 msgid "Ukrainian"
-msgstr "Ουκρανέζικα"
+msgstr "Ουκρανικά"
 
 #: dupeguru/qt/preferences.py:41
 msgid "Vietnamese"
@@ -901,22 +901,25 @@ msgid ""
 "These options are for advanced users or for very specific situations, most "
 "users should not have to modify these."
 msgstr ""
+"Αυτές οι επιλογές προορίζονται για προχωρημένους χρήστες ή για πολύ "
+"συγκεκριμένες περιπτώσεις· οι περισσότεροι χρήστες δεν χρειάζεται να τις "
+"τροποποιήσουν."
 
 #: dupeguru/qt/preferences_dialog.py:258
 msgid "Include existence check after scan completion"
-msgstr ""
+msgstr "Συμπερίληψη ελέγχου ύπαρξης μετά την ολοκλήρωση της σάρωσης"
 
 #: dupeguru/qt/preferences_dialog.py:253
 msgid "Ignore difference in mtime when loading cached digests"
-msgstr ""
+msgstr "Αγνόηση διαφοράς στο mtime κατά τη φόρτωση αποθηκευμένων digests"
 
 #: dupeguru/qt/progress_window.py:64
 msgid "Cancel?"
-msgstr ""
+msgstr "Ακύρωση;"
 
 #: dupeguru/qt/progress_window.py:65
 msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr ""
+msgstr "Είστε βέβαιοι ότι θέλετε να ακυρώσετε; Όλη η πρόοδος θα χαθεί."
 
 #: dupeguru/qt/exclude_list_dialog.py:162
 msgid ""
@@ -924,32 +927,37 @@ msgid ""
 "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
 "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
 msgstr ""
+"Αυτές οι (με διάκριση πεζών-κεφαλαίων) κανονικές εκφράσεις python θα φιλτράρουν αρχεία κατά τις σαρώσεις.<br>Οι φάκελοι των οποίων το όνομα ταιριάζει με μία από τις επιλεγμένες κανονικές εκφράσεις θα έχουν επίσης την <strong>προεπιλεγμένη κατάσταση</strong> Εξαιρούμενο στην καρτέλα Φάκελοι.<br>Για κάθε αρχείο που συλλέγεται, εκτελούνται δύο έλεγχοι για να καθοριστεί αν θα αγνοηθεί εντελώς ή όχι:<br><li>1. Οι κανονικές εκφράσεις που δεν περιέχουν διαχωριστικό διαδρομής θα συγκρίνονται μόνο με το όνομα του αρχείου.</li>\n"
+"<li>2. Οι κανονικές εκφράσεις που περιέχουν τουλάχιστον ένα διαχωριστικό διαδρομής θα συγκρίνονται με την πλήρη διαδρομή του αρχείου.</li><br>Παράδειγμα: αν θέλετε να φιλτράρετε αρχεία .PNG μόνο από τον φάκελο \"My Pictures\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Μπορείτε να δοκιμάσετε την κανονική έκφραση με το κουμπί «Συμβολοσειρά δοκιμής» αφού επικολλήσετε μια ψεύτικη διαδρομή στο πεδίο δοκιμής:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Οι κανονικές εκφράσεις που ταιριάζουν θα επισημανθούν.<br>Αν υπάρχει τουλάχιστον μία επισήμανση, η διαδρομή ή το όνομα αρχείου που δοκιμάστηκε θα αγνοηθεί κατά τις σαρώσεις.<br><br>Οι φάκελοι και τα αρχεία που ξεκινούν με τελεία '.' φιλτράρονται από προεπιλογή.<br><br>"
 
 #: dupeguru/qt/pe/preferences_dialog.py:31
 msgid "Match pictures of different rotations"
-msgstr ""
+msgstr "Ταίριασμα εικόνων διαφορετικών περιστροφών"
 
 #: dupeguru/qt/pe/preferences_dialog.py:33
 msgid "Scan speed:"
-msgstr ""
+msgstr "Ταχύτητα σάρωσης:"
 
 #: dupeguru/qt/pe/preferences_dialog.py:36
 msgid "Accurate (slow)"
-msgstr ""
+msgstr "Ακριβής (αργή)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:37
 msgid "Balanced (recommended)"
-msgstr ""
+msgstr "Ισορροπημένη (συνιστάται)"
 
 #: dupeguru/qt/pe/preferences_dialog.py:38
 msgid "Turbo"
-msgstr ""
+msgstr "Turbo"
 
 #: dupeguru/qt/result_window.py:40
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
+"Τα αρχεία αναφοράς διαθέτουν επίσης πλαίσιο μαρκαρίσματος, ώστε να μπορεί να διαγραφεί ολόκληρη ομάδα.\n"
+"Τα «Μαρκάρισμα όλων» και «Αντιστροφή μαρκαρίσματος» εξακολουθούν να τα αφήνουν ανεπηρέαστα, τα αρχεία σε φακέλους αναφοράς δεν μπορούν ποτέ να μαρκαριστούν και η ενέργεια σε μαρκαρισμένες αναφορές ζητά πρώτα επιβεβαίωση."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Action"
@@ -957,266 +965,75 @@ msgstr "Ενέργεια"
 
 #: dupeguru/qt/app.py:161
 msgid "Keyboard Shortcuts..."
-msgstr ""
+msgstr "Συντομεύσεις πληκτρολογίου..."
 
 #: dupeguru/qt/directories_model.py:31
 msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
+msgstr "Ένας φάκελος κάτω από αυτόν έχει οριστεί ως Αναφορά ή Εξαιρούμενο."
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "# of files"
-msgstr ""
+msgstr "Αρ. αρχείων"
 
 #: dupeguru/qt/prioritize_dialog.py:154
 msgid "Folder Path"
-msgstr ""
+msgstr "Διαδρομή φακέλου"
 
 #: dupeguru/qt/prioritize_dialog.py:258
 msgid "Include files in subfolders"
-msgstr ""
+msgstr "Συμπερίληψη αρχείων στους υποφακέλους"
 
 #: dupeguru/qt/prioritize_dialog.py:260
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr ""
+"Μέτρηση και των αρχείων στους υποφακέλους κάθε φακέλου: το κριτήριο ενός "
+"φακέλου ισχύει και για αυτά."
 
 #: dupeguru/qt/prioritize_dialog.py:262
 msgid "Auto-size window when Folder selected"
-msgstr ""
+msgstr "Αυτόματη αλλαγή μεγέθους παραθύρου κατά την επιλογή φακέλου"
 
 #: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
 msgid "Allow Marking References"
-msgstr ""
+msgstr "Να επιτρέπεται το μαρκάρισμα αναφορών"
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Συντομεύσεις πληκτρολογίου"
 
 #: dupeguru/qt/shortcuts_dialog.py:42
 msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr ""
+"Κάντε κλικ σε μια συντόμευση και πατήστε τα πλήκτρα που θέλετε να "
+"αντιστοιχίσετε στην ενέργεια. Το «Εκκαθάριση επιλεγμένης» αφήνει μια "
+"ενέργεια χωρίς συντόμευση."
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
-msgstr ""
+msgstr "Προεπιλογή"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Shortcut"
-msgstr ""
+msgstr "Συντόμευση"
 
 #: dupeguru/qt/shortcuts_dialog.py:72
 msgid "Clear Selected"
-msgstr ""
+msgstr "Εκκαθάριση επιλεγμένης"
 
 #: dupeguru/qt/shortcuts_dialog.py:74
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Επαναφορά όλων στις προεπιλογές"
 
 #: dupeguru/qt/shortcuts_dialog.py:106
 msgid "{keys}: {actions}"
-msgstr ""
+msgstr "{keys}: {actions}"
 
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
 msgstr ""
-
-#~ msgid "Allow marking reference files"
-#~ msgstr ""
-
-#~ msgid "Clear Picture Cache"
-#~ msgstr "Εκκαθάριση μνήμης cache εικόνων"
-
-#~ msgid "Do you really want to remove all your cached picture analysis?"
-#~ msgstr ""
-#~ "Θέλετε πραγματικά να αφαιρέσετε όλη την αποθηκευμένη ανάλυση εικόνων σας;"
-
-#~ msgid "Picture cache cleared."
-#~ msgstr "Μνήμη cache εικόνων εκκαθαρίστηκε."
-
-#~ msgid "Attribute"
-#~ msgstr "Χαρακτηριστικό"
-
-#~ msgid "Results Window"
-#~ msgstr "Παράθυρο αποτελεσμάτων"
-
-#~ msgid "%@ Results"
-#~ msgstr "%@ Αποτελέσματα"
-
-#~ msgid "Add New Folder..."
-#~ msgstr "Προσθήκη νέου φακέλου..."
-
-#~ msgid "Automatically check for updates"
-#~ msgstr "Αυτόματος έλεγχος για ενημερώσεις"
-
-#~ msgid "Basic"
-#~ msgstr "Βασική"
-
-#~ msgid "Bring All to Front"
-#~ msgstr "Μεταφορά όλων στο προσκήνιο"
-
-#~ msgid "Check for update..."
-#~ msgstr "Έλεγχος για αναβάθμιση..."
-
-#~ msgid "Close Window"
-#~ msgstr "Κλείσιμο παραθύρου"
-
-#~ msgid "Copy"
-#~ msgstr "Αντιγραφή"
-
-#~ msgid "Custom command (arguments: %d for dupe, %r for ref):"
-#~ msgstr ""
-#~ "Προσωποποιημένη εντολή (παράμετροι: %d για διπλότυπο, %r για αναφορά):"
-
-#~ msgid "Cut"
-#~ msgstr "Αποκοπή"
-
-#~ msgid "Delta"
-#~ msgstr "Delta"
-
-#~ msgid "Details of Selected File"
-#~ msgstr "Λεπτομέρειες επιλεγμένου αρχείου"
-
-#~ msgid "Details Panel"
-#~ msgstr "Πίνακας λεπτομερειών"
-
-#~ msgid "dupeGuru"
-#~ msgstr "dupeGuru"
-
-#~ msgid "dupeGuru Preferences"
-#~ msgstr "Προτιμήσεις dupeGuru"
-
-#~ msgid "dupeGuru Results"
-#~ msgstr "Αποτελέσματα dupeGuru"
-
-#~ msgid "dupeGuru Website"
-#~ msgstr "Ιστότοπος dupeGuru"
-
-#~ msgid "Edit"
-#~ msgstr "Επεξεργασία"
-
-#~ msgid "Export Results to CSV"
-#~ msgstr "Εξαγωγή αποτελεσμάτων σε CSV"
-
-#~ msgid "Export Results to XHTML"
-#~ msgstr "Εξαγωγή αποτελεσμάτων σε XHTML"
-
-#~ msgid "Fewer results"
-#~ msgstr "Λιγότερα αποτελέσματα"
-
-#~ msgid "Filter"
-#~ msgstr "Φίλτρο"
-
-#~ msgid "Filter hardness:"
-#~ msgstr "Σκληρότητα φίλτρου:"
-
-#~ msgid "Filter Results..."
-#~ msgstr "Φίλτρο αποτελεσμάτων..."
-
-#~ msgid "Folder Selection Window"
-#~ msgstr "Παράθυρο επιλογής φακέλου"
-
-#~ msgid "Font Size:"
-#~ msgstr "Μέγεθος γραμματοσειράς:"
-
-#~ msgid "Hide dupeGuru"
-#~ msgstr "Απόκρυψη dupeGuru"
-
-#~ msgid "Hide Others"
-#~ msgstr "Απόκρυψη υπολοίπων"
-
-#~ msgid "Ignore files smaller than:"
-#~ msgstr "Αγνόηση αρχείων μικρότερων από:"
-
-#~ msgid "Load from file..."
-#~ msgstr "Φόρτωση από αρχείο..."
-
-#~ msgid "Minimize"
-#~ msgstr "Ελαχιστοποίηση"
-
-#~ msgid "Mode"
-#~ msgstr "Λειτουργία"
-
-#~ msgid "More results"
-#~ msgstr "Περισσότερα αποτελέσματα"
-
-#~ msgid "Ok"
-#~ msgstr "Ok"
-
-#~ msgid "Paste"
-#~ msgstr "Επικόλληση"
-
-#~ msgid "Preferences..."
-#~ msgstr "Προτιμήσεις..."
-
-#~ msgid "Quick Look"
-#~ msgstr "Γρήγηορη προβολή"
-
-#~ msgid "Quit dupeGuru"
-#~ msgstr "Κλείσιμο dupeGuru"
-
-#~ msgid "Reset to Default"
-#~ msgstr "Επαναφορά προεπιλογής"
-
-#~ msgid "Reset To Defaults"
-#~ msgstr "Επαναφορά προεπιλογών"
-
-#~ msgid "Reveal"
-#~ msgstr "Εμφάνιση"
-
-#~ msgid "Reveal Selected in Finder"
-#~ msgstr "Εμφάνιση επιλεγμένων στην Εύρεση"
-
-#~ msgid "Select All"
-#~ msgstr "Επιλογή όλων"
-
-#~ msgid "Send Marked to Trash..."
-#~ msgstr "Αποστολή μαρκαρισμένων στα Σκουπίδια..."
-
-#~ msgid "Services"
-#~ msgstr "Υπηρεσίες"
-
-#~ msgid "Show All"
-#~ msgstr "Εμφάνιση όλων"
-
-#~ msgid "Start Duplicate Scan"
-#~ msgstr "Έναρξη σάρωσης διπλοτύπων"
-
-#~ msgid "The name '%@' already exists."
-#~ msgstr "Το όνομα'%@' υπάρχει ήδη."
-
-#~ msgid "Window"
-#~ msgstr "Παράθυρο"
-
-#~ msgid "Zoom"
-#~ msgstr "Ζουμ"
-
-#~ msgid "dupeGuru Results (*.dupegurudirs)"
-#~ msgstr "καταλόγους του dupeguru (*.dupegurudirs)"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happen to match one of the regular expressions.<br>For each file collected two tests are perfomed on each of them to determine whether or not to filter them out:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with no path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the test string feature by pasting a fake path in it:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Αυτές οι τυπικές εκφράσεις python (πεζών-κεφαλαίων) θα φιλτράρουν τα αρχεία κατά τη διάρκεια των σαρώσεων.<br>Οι διευθυντές θα έχουν επίσης την <strong>προεπιλεγμένη κατάστασή</strong> τους σε Εξαίρεση στην καρτέλα Κατάλογοι εάν το όνομά τους συμβαίνει να ταιριάζει με μία από τις επιλεγμένες κανονικές εκφράσεις.<br>Για κάθε αρχείο που συλλέγεται, εκτελούνται δύο δοκιμές για να προσδιοριστεί εάν θα το αγνοηθεί πλήρως ή όχι:<br><li>1. Οι κανονικές εκφράσεις χωρίς διαχωριστικό διαδρομών σε αυτές θα συγκρίνονται μόνο με το όνομα αρχείου.</li>\n"
-#~ "<li>2. Οι κανονικές εκφράσεις με τουλάχιστον ένα διαχωριστικό διαδρομών σε αυτές θα συγκριθούν με την πλήρη διαδρομή προς το αρχείο.</li><br>\n"
-#~ "Παράδειγμα: εάν θέλετε να φιλτράρετε αρχεία .PNG μόνο από τον κατάλογο \"Οι εικόνες μου\":<br><code>.*Οι\\sεικόνες\\sμου\\\\.*\\.png</code><br><br>Μπορείτε να δοκιμάσετε την κανονική έκφραση με το κουμπί \"δοκιμαστική συμβολοσειρά\" αφού επικολλήσετε μια ψεύτικη διαδρομή στο πεδίο δοκιμής:<br><code>C:\\\\χρήστης\\Οι εικόνες μου\\test.png</code><br><br>\n"
-#~ "Θα επισημανθεί η αντιστοίχιση των τυπικών εκφράσεων.<br>Εάν υπάρχει τουλάχιστον μία επισήμανση, η διαδρομή ή το όνομα αρχείου που δοκιμάστηκε θα αγνοηθεί κατά τη διάρκεια των σαρώσεων.<br><br>Κατάλογοι και αρχεία που ξεκινούν με τελεία \".\" φιλτράρονται από προεπιλογή.<br><br>"
-
-#~ msgid "Picture cache mode:"
-#~ msgstr "Λειτουργία προσωρινής μνήμης εικόνας:"
-
-#~ msgid ""
-#~ "These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-#~ "<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>\n"
-#~ "Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-#~ "Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-#~ msgstr ""
-#~ "Αυτές οι τυπικές εκφράσεις python (πεζών-κεφαλαίων) θα φιλτράρουν τα αρχεία κατά τη διάρκεια των σαρώσεων.<br>Οι διευθυντές θα έχουν επίσης την <strong>προεπιλεγμένη κατάστασή</strong> τους σε Εξαίρεση στην καρτέλα Κατάλογοι εάν το όνομά τους συμβαίνει να ταιριάζει με μία από τις επιλεγμένες κανονικές εκφράσεις.<br>Για κάθε αρχείο που συλλέγεται, εκτελούνται δύο δοκιμές για να προσδιοριστεί εάν θα το αγνοηθεί πλήρως ή όχι:<br><li>1. Οι κανονικές εκφράσεις χωρίς διαχωριστικό διαδρομών σε αυτές θα συγκρίνονται μόνο με το όνομα αρχείου.</li>\n"
-#~ "<li>2. Οι κανονικές εκφράσεις με τουλάχιστον ένα διαχωριστικό διαδρομών σε αυτές θα συγκριθούν με την πλήρη διαδρομή προς το αρχείο.</li><br>\n"
-#~ "Παράδειγμα: εάν θέλετε να φιλτράρετε αρχεία .PNG μόνο από τον κατάλογο \"Οι εικόνες μου\":<br><code>.*Οι\\sεικόνες\\sμου\\\\.*\\.png</code><br><br>Μπορείτε να δοκιμάσετε την κανονική έκφραση με το κουμπί \"δοκιμαστική συμβολοσειρά\" αφού επικολλήσετε μια ψεύτικη διαδρομή στο πεδίο δοκιμής:<br><code>C:\\\\χρήστης\\Οι εικόνες μου\\test.png</code><br><br>\n"
-#~ "Θα επισημανθεί η αντιστοίχιση των τυπικών εκφράσεων.<br>Εάν υπάρχει τουλάχιστον μία επισήμανση, η διαδρομή ή το όνομα αρχείου που δοκιμάστηκε θα αγνοηθεί κατά τη διάρκεια των σαρώσεων.<br><br>Κατάλογοι και αρχεία που ξεκινούν με τελεία \".\" φιλτράρονται από προεπιλογή.<br><br>"
+"Αυτές οι συντομεύσεις έχουν αντιστοιχιστεί σε περισσότερες από μία "
+"ενέργειες:"

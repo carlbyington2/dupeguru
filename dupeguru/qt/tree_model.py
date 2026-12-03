@@ -166,7 +166,7 @@ class TreeModel(QAbstractItemModel, NodeContainer):
     def refreshData(self):
         """Updates the data on all nodes, but without having to perform a full reset.
 
-        A full reset on a tree makes us lose selection and expansion states. When all we ant to do
+        A full reset on a tree makes us lose selection and expansion states. When all we want to do
         is to refresh the data on the nodes without adding or removing a node, a call on
         dataChanged() is better. But of course, Qt makes our life complicated by asking us topLeft
         and bottomRight indexes. This is a convenience method refreshing the whole tree.

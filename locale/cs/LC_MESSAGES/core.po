@@ -1,10 +1,6 @@
-# Translators:
-# carl byington, 2026
 #
 msgid ""
 msgstr ""
-"Last-Translator: carl byington, 2026\n"
-"Language-Team: Czech (https://app.transifex.com/five-ten-sg/teams/311749/cs/)\n"
 "Language: cs\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: utf-8\n"
@@ -80,7 +76,7 @@ msgstr ""
 
 #: dupeguru/core/app.py:396
 msgid "No duplicates found."
-msgstr "Nebyli nalezeny žádné duplicity."
+msgstr "Nebyly nalezeny žádné duplicity."
 
 #: dupeguru/core/app.py:411
 msgid "All marked files were copied successfully."
@@ -144,8 +140,7 @@ msgstr "Nelze zapisovat do souboru: {}"
 
 #: dupeguru/core/app.py:671
 msgid "You have no custom command set up. Set it up in your preferences."
-msgstr ""
-"Nedefinoval jste žádný uživatelský příkaz. Nadefinujete ho v předvolbách."
+msgstr "Nemáte nastaven žádný vlastní příkaz. Nastavte jej v předvolbách."
 
 #: dupeguru/core/app.py:687
 msgid "Invalid custom command syntax: {}"
@@ -161,7 +156,7 @@ msgstr "Chystáte se z výsledků odstranit %d souborů. Pokračovat?"
 
 #: dupeguru/core/app.py:892
 msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr "{} duplicitní skupiny byly změněny změně priorit."
+msgstr "{} duplicitních skupin bylo změněno změnou priorit."
 
 #: dupeguru/core/app.py:940
 msgid "The selected directories contain no scannable file."
@@ -189,7 +184,7 @@ msgstr "Nalezeno %d shod ze %d skupin"
 
 #: dupeguru/core/gui/deletion_options.py:71
 msgid "You are sending {} file(s) to the Trash."
-msgstr "Posíláte-{} soubory do koše."
+msgstr "Posíláte {} soubor(ů) do koše."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -209,7 +204,7 @@ msgstr "Název souboru - pole"
 
 #: dupeguru/core/me/scanner.py:22
 msgid "Filename - Fields (No Order)"
-msgstr "Název souboru - pole (bez objednávky)"
+msgstr "Název souboru - pole (bez pořadí)"
 
 #: dupeguru/core/me/scanner.py:23
 msgid "Tags"
@@ -238,7 +233,7 @@ msgstr "Ověřeno %d/%d shod"
 
 #: dupeguru/core/pe/matchexif.py:19
 msgid "Read EXIF of %d/%d pictures"
-msgstr "Přečetl EXIF %d/%d obrázků"
+msgstr "Načteno EXIF z %d/%d obrázků"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -246,7 +241,7 @@ msgstr "Časové razítko EXIF"
 
 #: dupeguru/core/prioritize.py:108
 msgid "None"
-msgstr "Zádný"
+msgstr "Žádný"
 
 #: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
@@ -286,7 +281,7 @@ msgstr "Od A do Z, přirozené řazení"
 
 #: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
-msgstr "Z až A, přirozené pořadí"
+msgstr "Od Z do A, přirozené řazení"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Highest"
@@ -330,24 +325,24 @@ msgstr "Složky"
 
 #: dupeguru/core/app.py:76
 msgid "(X discarded)"
-msgstr ""
+msgstr "(X vyřazeno)"
 
 #: dupeguru/core/app.py:79
 msgid "Folder (/some/folder)"
-msgstr ""
+msgstr "Složka (/nějaká/složka)"
 
 #: dupeguru/core/app.py:80
 msgid "Size (Highest)"
-msgstr ""
+msgstr "Velikost (největší)"
 
 #: dupeguru/core/app.py:81
 msgid "Filename (Doesn't end with a number)"
-msgstr ""
+msgstr "Název souboru (nekončí číslem)"
 
 #: dupeguru/core/app.py:83
 msgid "Custom Command"
-msgstr ""
+msgstr "Vlastní příkaz"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"
