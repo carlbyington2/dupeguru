@@ -796,75 +796,75 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "Přejít na GitHub"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:25
 msgid "Czech"
 msgstr "česky"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:26
 msgid "German"
 msgstr "německy"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:27
 msgid "Greek"
 msgstr "řecky"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:28
 msgid "English"
 msgstr "anglicky"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:29
 msgid "Spanish"
 msgstr "španělsky"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:30
 msgid "French"
 msgstr "francouzsky"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:31
 msgid "Armenian"
 msgstr "arménsky"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:32
 msgid "Italian"
 msgstr "italsky"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:33
 msgid "Japanese"
 msgstr "japonsky"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:34
 msgid "Korean"
 msgstr "korejsky"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:35
 msgid "Malay"
 msgstr "malajsky"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:36
 msgid "Dutch"
 msgstr "holandsky"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:37
 msgid "Polish"
 msgstr "polsky"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:39
 msgid "Russian"
 msgstr "rusky"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:40
 msgid "Turkish"
 msgstr "turecky"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:41
 msgid "Ukrainian"
 msgstr "ukrajinsky"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:42
 msgid "Vietnamese"
 msgstr "vietnamsky"
 
-#: dupeguru/qt/preferences.py:42
+#: dupeguru/qt/preferences.py:43
 msgid "Chinese (Simplified)"
 msgstr "čínsky (zjednodušeně)"
 
@@ -1014,11 +1014,11 @@ msgstr "{keys}: {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "Tyto zkratky jsou přiřazeny více než jedné akci:"
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:38
 msgid "Portuguese (Brazil)"
 msgstr "portugalsky (Brazílie)"
 
-#: dupeguru/qt/preferences.py:43
+#: dupeguru/qt/preferences.py:44
 msgid "Chinese (Taiwan)"
 msgstr "čínsky (Tchaj-wan)"
 

@@ -94,8 +94,8 @@ I want to make my latest modified files reference files. What can I do?
 I want to mark all duplicates containing the word "copy". How do I do that?
 ---------------------------------------------------------------------------
 
-* Type "copy" in the "Filter" field in the top-right corner of the result window.
-* Click on **Mark --> Mark All**.
+* Type "copy" in the "Filter" search field at the top-right corner of the result window.
+* Click on **Mark-->Mark All**.
 
 I want to remove all songs that are more than 3 seconds away from their reference file. What can I do?
 ------------------------------------------------------------------------------------------------------
@@ -128,8 +128,8 @@ filtering. If, for example, you want to remove every song with anything inside s
 []:
 
 * Type "[*]" in the "Filter" field in the top-right corner of the result window.
-* Click on **Mark --> Mark All**.
-* Click on **Actions --> Remove Selected from Results**.
+* Click on **Mark-->Mark All**.
+* Click on **Actions-->Remove Selected from Results**.
 
 The "Filter Hardness" slider in the preferences won't move!
 -----------------------------------------------------------
@@ -140,15 +140,15 @@ This slider is only relevant for scan types that support "fuzziness". Many scan 
 On some OS, the fact that it's disabled is harder to see than on others, but if you can't move the
 slider, it means that this preference is irrelevant in your current scan type.
 
-I've tried to send my duplicates to Trash, but dupeGuru is telling me it can't do it. Why? What can I do?
----------------------------------------------------------------------------------------------------------
+I've tried to send my duplicates to the Recycle Bin, but dupeGuru is telling me it can't do it. Why? What can I do?
+-------------------------------------------------------------------------------------------------------------------
 
-Most of the time, the reason why dupeGuru can't send files to Trash is because of file permissions.
-You need *write* permissions on files you want to send to Trash.
+Most of the time, the reason why dupeGuru can't send files to the Recycle Bin is because of file permissions.
+You need *write* permissions on files you want to send to the Recycle Bin.
 
 If dupeGuru still gives you troubles after fixing your permissions, try enabling the "Directly
-delete files" option that is offered to you when you activate Send to Trash. This will not send
-files to the Trash, but delete them immediately. In some cases, for example on network storage
+delete files" option that is offered to you when you activate **Send Marked to Recycle Bin...**. This will not send
+files to the Recycle Bin, but delete them immediately. In some cases, for example on network storage
 (NAS), this has been known to work when normal deletion didn't.
 
 Why is Picture mode's contents scan so slow?

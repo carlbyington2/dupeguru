@@ -780,75 +780,75 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "前往GitHub"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:25
 msgid "Czech"
 msgstr "捷克语"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:26
 msgid "German"
 msgstr "德语"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:27
 msgid "Greek"
 msgstr "希腊语"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:28
 msgid "English"
 msgstr "英语"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:29
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:30
 msgid "French"
 msgstr "法语"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:31
 msgid "Armenian"
 msgstr "亚美尼亚语"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:32
 msgid "Italian"
 msgstr "意大利语"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:33
 msgid "Japanese"
 msgstr "日语"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:34
 msgid "Korean"
 msgstr "韩语"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:35
 msgid "Malay"
 msgstr "马来语"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:36
 msgid "Dutch"
 msgstr "荷兰语"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:37
 msgid "Polish"
 msgstr "波兰语"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:39
 msgid "Russian"
 msgstr "俄语"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:40
 msgid "Turkish"
 msgstr "土耳其语"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:41
 msgid "Ukrainian"
 msgstr "乌克兰语"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:42
 msgid "Vietnamese"
 msgstr "越南语"
 
-#: dupeguru/qt/preferences.py:42
+#: dupeguru/qt/preferences.py:43
 msgid "Chinese (Simplified)"
 msgstr "中文（简体）"
 
@@ -992,11 +992,11 @@ msgstr "{keys}：{actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "这些快捷键被分配给多个操作："
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:38
 msgid "Portuguese (Brazil)"
 msgstr "葡萄牙语（巴西）"
 
-#: dupeguru/qt/preferences.py:43
+#: dupeguru/qt/preferences.py:44
 msgid "Chinese (Taiwan)"
 msgstr "中文（台湾）"
 

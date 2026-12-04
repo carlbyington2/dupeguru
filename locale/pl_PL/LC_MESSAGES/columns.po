@@ -26,7 +26,7 @@ msgstr "Szybkość transmisji"
 
 #: dupeguru/core/me/prioritize.py:37
 msgid "Samplerate"
-msgstr "Samplerate"
+msgstr "Częstotliwość próbkowania"
 
 #: dupeguru/core/me/result_table.py:19 dupeguru/core/pe/result_table.py:19
 #: dupeguru/core/prioritize.py:151 dupeguru/core/se/result_table.py:19

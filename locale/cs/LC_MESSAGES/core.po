@@ -46,27 +46,27 @@ msgstr ""
 "Odstraněné soubory nelze nahradit odkazy, dokud jsou označené referenční "
 "soubory: odkazy by směřovaly na mazané soubory. Nebylo nic provedeno."
 
-#: dupeguru/core/app.py:107
+#: dupeguru/core/app.py:108
 msgid "Scanning for duplicates"
 msgstr "Vyhledávám duplicity"
 
-#: dupeguru/core/app.py:108
+#: dupeguru/core/app.py:109
 msgid "Loading"
 msgstr "Nahrávám"
 
-#: dupeguru/core/app.py:109
+#: dupeguru/core/app.py:110
 msgid "Moving"
 msgstr "Přesouvám"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:111
 msgid "Copying"
 msgstr "Kopíruji"
 
-#: dupeguru/core/app.py:111
+#: dupeguru/core/app.py:112
 msgid "Sending to Trash"
 msgstr "Vyhazuji do koše"
 
-#: dupeguru/core/app.py:386
+#: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -74,35 +74,35 @@ msgstr ""
 "Předchozí akce stále nebyla ukončena. Novou zatím nemůžete spustit. Počkejte"
 " pár sekund a zkuste to znovu."
 
-#: dupeguru/core/app.py:397
+#: dupeguru/core/app.py:398
 msgid "No duplicates found."
 msgstr "Nebyly nalezeny žádné duplicity."
 
-#: dupeguru/core/app.py:412
+#: dupeguru/core/app.py:413
 msgid "All marked files were copied successfully."
 msgstr "Všechny označené soubory byly úspěšně zkopírovány."
 
-#: dupeguru/core/app.py:414
+#: dupeguru/core/app.py:415
 msgid "All marked files were moved successfully."
 msgstr "Všechny označené soubory byly úspěšně přesunuty."
 
-#: dupeguru/core/app.py:416
+#: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Všechny označené soubory byly úspěšně smazány."
 
-#: dupeguru/core/app.py:418
+#: dupeguru/core/app.py:419
 msgid "All marked files were successfully sent to Trash."
 msgstr "Všechny označené soubory byly úspěšně odeslány do koše."
 
-#: dupeguru/core/app.py:423
+#: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
 msgstr "Soubor se nepodařilo načíst: {}"
 
-#: dupeguru/core/app.py:490
+#: dupeguru/core/app.py:491
 msgid "'{}' already is in the list."
 msgstr "'{}' již je v seznamu."
 
-#: dupeguru/core/app.py:493
+#: dupeguru/core/app.py:494
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -110,11 +110,11 @@ msgstr ""
 "'{}' se nepodařilo přečíst. Je možné, že se nachází na odpojeném síťovém "
 "úložišti, nebo k němu nemáte oprávnění."
 
-#: dupeguru/core/app.py:499
+#: dupeguru/core/app.py:500
 msgid "'{}' does not exist."
 msgstr "'{}' neexistuje."
 
-#: dupeguru/core/app.py:507
+#: dupeguru/core/app.py:508
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
@@ -122,51 +122,51 @@ msgstr ""
 "Všech %d vybraných shod bude v následujících hledáních ignorováno. "
 "Pokračovat?"
 
-#: dupeguru/core/app.py:591
+#: dupeguru/core/app.py:592
 msgid "Select a directory to copy marked files to"
 msgstr "Vyberte adresář, do kterého chcete zkopírovat označené soubory"
 
-#: dupeguru/core/app.py:593
+#: dupeguru/core/app.py:594
 msgid "Select a directory to move marked files to"
 msgstr "Vyberte adresář, kam chcete přesunout označené soubory"
 
-#: dupeguru/core/app.py:639
+#: dupeguru/core/app.py:640
 msgid "Select a destination for your exported CSV"
 msgstr "Vyberte cíl pro exportovaný soubor CSV"
 
-#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
+#: dupeguru/core/app.py:646 dupeguru/core/app.py:922 dupeguru/core/app.py:932
 msgid "Couldn't write to file: {}"
 msgstr "Nelze zapisovat do souboru: {}"
 
-#: dupeguru/core/app.py:672
+#: dupeguru/core/app.py:673
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "Nemáte nastaven žádný vlastní příkaz. Nastavte jej v předvolbách."
 
-#: dupeguru/core/app.py:688
+#: dupeguru/core/app.py:689
 msgid "Invalid custom command syntax: {}"
 msgstr "Neplatná syntaxe vlastního příkazu: {}"
 
-#: dupeguru/core/app.py:698
+#: dupeguru/core/app.py:699
 msgid "Failed to execute custom command: {}"
 msgstr "Nepodařilo se spustit vlastní příkaz: {}"
 
-#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:845 dupeguru/core/app.py:857
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Chystáte se z výsledků odstranit %d souborů. Pokračovat?"
 
-#: dupeguru/core/app.py:893
+#: dupeguru/core/app.py:894
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} duplicitních skupin bylo změněno změnou priorit."
 
-#: dupeguru/core/app.py:941
+#: dupeguru/core/app.py:942
 msgid "The selected directories contain no scannable file."
 msgstr "Vybrané adresáře neobsahují žádné soubory vhodné k prohledávání."
 
-#: dupeguru/core/app.py:957
+#: dupeguru/core/app.py:958
 msgid "Collecting files to scan"
 msgstr "Shromažďuji prohlížené soubory"
 
-#: dupeguru/core/app.py:1023
+#: dupeguru/core/app.py:1024
 msgid "%s (%d discarded)"
 msgstr "%s (%d vyřazeno)"
 
@@ -327,22 +327,26 @@ msgstr "Složky"
 msgid "(X discarded)"
 msgstr "(X vyřazeno)"
 
-#: dupeguru/core/app.py:79
+#: dupeguru/core/app.py:80
 msgid "Folder (/some/folder)"
 msgstr "Složka (/nějaká/složka)"
 
-#: dupeguru/core/app.py:80
+#: dupeguru/core/app.py:81
 msgid "Size (Highest)"
 msgstr "Velikost (největší)"
 
-#: dupeguru/core/app.py:81
+#: dupeguru/core/app.py:82
 msgid "Filename (Doesn't end with a number)"
 msgstr "Název souboru (nekončí číslem)"
 
-#: dupeguru/core/app.py:83
+#: dupeguru/core/app.py:84
 msgid "Custom Command"
 msgstr "Vlastní příkaz"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
 msgstr "EXIF"
+
+#: dupeguru/core/app.py:78
+msgid "Filter"
+msgstr "Filtr"

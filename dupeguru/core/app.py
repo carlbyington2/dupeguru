@@ -69,12 +69,13 @@ MSG_NO_LINKS_TO_MARKED_REFERENCES = tr(
 #     python3 build.py --updatepot
 #     python3 build.py --mergepot
 #     python3 build.py --normpo
-# include localization for transifex to generate translations for
+# include localization strings to help Claude generate translations for
 # UI strings in the help files.
 
 # faq.rst
 MSG_D = tr("(X discarded)")
 MSG_D = tr("EXIF")
+MSG_D = tr("Filter")
 # reprioritize.rst
 MSG_D = tr("Folder (/some/folder)")
 MSG_D = tr("Size (Highest)")

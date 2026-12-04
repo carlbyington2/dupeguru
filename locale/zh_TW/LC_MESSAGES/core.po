@@ -20,107 +20,107 @@ msgid ""
 "opened with, doing so can create quite a mess. Continue?"
 msgstr "您即將一次開啟多個檔案。取決於這些檔案的預設開啟方式，此項操作可能導致非常混亂的狀況。是否繼續？"
 
-#: dupeguru/core/app.py:107
+#: dupeguru/core/app.py:108
 msgid "Scanning for duplicates"
 msgstr "正在掃描重複內容"
 
-#: dupeguru/core/app.py:108
+#: dupeguru/core/app.py:109
 msgid "Loading"
 msgstr "載入中"
 
-#: dupeguru/core/app.py:109
+#: dupeguru/core/app.py:110
 msgid "Moving"
 msgstr "移動中"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:111
 msgid "Copying"
 msgstr "複製中"
 
-#: dupeguru/core/app.py:111
+#: dupeguru/core/app.py:112
 msgid "Sending to Trash"
 msgstr "正在移至資源回收筒"
 
-#: dupeguru/core/app.py:386
+#: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr "前一項操作仍在執行，無法啟動新操作。請等待幾秒鐘後再重試一次。"
 
-#: dupeguru/core/app.py:397
+#: dupeguru/core/app.py:398
 msgid "No duplicates found."
 msgstr "沒有找到重複檔案。"
 
-#: dupeguru/core/app.py:412
+#: dupeguru/core/app.py:413
 msgid "All marked files were copied successfully."
 msgstr "所有已標記的檔案已複製成功。"
 
-#: dupeguru/core/app.py:414
+#: dupeguru/core/app.py:415
 msgid "All marked files were moved successfully."
 msgstr "所有已標記的檔案已移動成功。"
 
-#: dupeguru/core/app.py:416
+#: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "所有已標記的檔案已刪除成功。"
 
-#: dupeguru/core/app.py:418
+#: dupeguru/core/app.py:419
 msgid "All marked files were successfully sent to Trash."
 msgstr "所有已標記的檔案已成功移至資源回收筒。"
 
-#: dupeguru/core/app.py:423
+#: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
 msgstr "無法載入檔案: {}"
 
-#: dupeguru/core/app.py:490
+#: dupeguru/core/app.py:491
 msgid "'{}' already is in the list."
 msgstr "'{}' 已在清單中。"
 
-#: dupeguru/core/app.py:499
+#: dupeguru/core/app.py:500
 msgid "'{}' does not exist."
 msgstr "'{}' 不存在。"
 
-#: dupeguru/core/app.py:507
+#: dupeguru/core/app.py:508
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr "目前已選的 %d 個符合項目將在後續的掃描中被忽略。是否繼續？"
 
-#: dupeguru/core/app.py:591
+#: dupeguru/core/app.py:592
 msgid "Select a directory to copy marked files to"
 msgstr "請選擇要將標記檔案複製到的目錄"
 
-#: dupeguru/core/app.py:593
+#: dupeguru/core/app.py:594
 msgid "Select a directory to move marked files to"
 msgstr "請選擇要將標記檔案移動到的目錄"
 
-#: dupeguru/core/app.py:639
+#: dupeguru/core/app.py:640
 msgid "Select a destination for your exported CSV"
 msgstr "選擇您匯出 CSV 的目標資料夾"
 
-#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
+#: dupeguru/core/app.py:646 dupeguru/core/app.py:922 dupeguru/core/app.py:932
 msgid "Couldn't write to file: {}"
 msgstr "無法寫入檔案: {}"
 
-#: dupeguru/core/app.py:672
+#: dupeguru/core/app.py:673
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "您沒有設定自訂命令。請在偏好設定中進行設定。"
 
-#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:845 dupeguru/core/app.py:857
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "您將從結果中移除 %d 個檔案。是否繼續?"
 
-#: dupeguru/core/app.py:893
+#: dupeguru/core/app.py:894
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} 個重複群組已被重新排列。"
 
-#: dupeguru/core/app.py:941
+#: dupeguru/core/app.py:942
 msgid "The selected directories contain no scannable file."
 msgstr "所選目錄中不包含可供掃描的檔案。"
 
-#: dupeguru/core/app.py:957
+#: dupeguru/core/app.py:958
 msgid "Collecting files to scan"
 msgstr "收集檔案以供掃描"
 
-#: dupeguru/core/app.py:1023
+#: dupeguru/core/app.py:1024
 msgid "%s (%d discarded)"
 msgstr "%s (%d 項已捨棄)"
 
@@ -269,17 +269,17 @@ msgid ""
 " the links would point to files being deleted. Nothing has been done."
 msgstr "標記了來源檔案時，無法以連結取代已刪除的檔案：這些連結將指向即將被刪除的檔案。未執行任何操作。"
 
-#: dupeguru/core/app.py:493
+#: dupeguru/core/app.py:494
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
 msgstr "'{}' 無法讀取。它可能位於已中斷連線的網路共用上，或是您沒有存取它的權限。"
 
-#: dupeguru/core/app.py:688
+#: dupeguru/core/app.py:689
 msgid "Invalid custom command syntax: {}"
 msgstr "自訂命令語法無效: {}"
 
-#: dupeguru/core/app.py:698
+#: dupeguru/core/app.py:699
 msgid "Failed to execute custom command: {}"
 msgstr "執行自訂命令失敗: {}"
 
@@ -315,22 +315,26 @@ msgstr " 已標記的來源檔案: %d (%s)。"
 msgid "(X discarded)"
 msgstr "(X 項已捨棄)"
 
-#: dupeguru/core/app.py:79
+#: dupeguru/core/app.py:80
 msgid "Folder (/some/folder)"
 msgstr "資料夾 (/某個/資料夾)"
 
-#: dupeguru/core/app.py:80
+#: dupeguru/core/app.py:81
 msgid "Size (Highest)"
 msgstr "大小 (最高)"
 
-#: dupeguru/core/app.py:81
+#: dupeguru/core/app.py:82
 msgid "Filename (Doesn't end with a number)"
 msgstr "檔案名稱 (不以數字結尾)"
 
-#: dupeguru/core/app.py:83
+#: dupeguru/core/app.py:84
 msgid "Custom Command"
 msgstr "自訂命令"
 
 #: dupeguru/core/app.py:77
 msgid "EXIF"
 msgstr "EXIF"
+
+#: dupeguru/core/app.py:78
+msgid "Filter"
+msgstr "過濾器"

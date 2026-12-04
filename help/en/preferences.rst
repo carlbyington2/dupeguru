@@ -1,38 +1,15 @@
 Preferences
 ===========
 
-**Tags to scan:**
-    When using the **Tags** scan type, you can select the tags that will be used for comparison.
-
 **Word weighting:**
     See :ref:`word-weighting`.
 
 **Match similar words:**
     See :ref:`similarity-matching`.
 
-**Match pictures of different dimensions:**
-    If you check this box, pictures of different dimensions will be allowed in the same
-    duplicate group.
-
-**Match pictures of different rotations:**
-    If you check this box, pictures of different rotations will be allowed in the same
-    duplicate group.
-
-.. _filter-hardness:
-
-**Filter Hardness:**
-    The threshold needed for two files to be considered duplicates. A lower value means more
-    duplicates. The meaning of the threshold depends on the scanning type (see :doc:`scan`).
-    Only works for :ref:`worded <worded-scan>` and :ref:`picture blocks <picture-blocks-scan>`
-    scans.
-
 **Can mix file kind:**
     If you check this box, duplicate groups are allowed to have files with different extensions. If
     you don't check it, well, they aren't!
-
-**Ignore duplicates hardlinking to the same file:**
-    If this option is enabled, dupeGuru will verify duplicates to see if they refer to the same
-    `inode`_. If they do, they will not be considered duplicates. (Only for OS X and Linux)
 
 **Use regular expressions when filtering:**
     If you check this box, the filtering feature will treat your filter query as a
@@ -43,11 +20,21 @@ Preferences
     When this option is enabled, folders are deleted after a file is deleted or moved and the folder
     is empty.
 
+**Ignore files smaller than :**
+    When this option is enabled, files smaller than the limit are ignored.
+
+**Ignore files larger than :**
+    When this option is enabled, files larger than the limit are ignored.
+
 **Partially hash files bigger than:**
     Only used by the **Contents** and **Folders** scan types. Files bigger than this size are first
     compared by samples taken from a few places in them, so files that differ there are never read
     in full. This saves time on big files of the same size. Files whose samples match are still
     compared in full.
+
+**Ignore duplicates hardlinking to the same file:**
+    If this option is enabled, dupeGuru will verify duplicates to see if they refer to the same
+    `inode`_. If they do, they will not be considered duplicates. (Only for OS X and Linux)
 
 **Copy and Move:**
     Determines how the Copy and Move operations (in the Action menu) will behave.
@@ -83,6 +70,32 @@ should also enclose placeholders in quotes because it's very possible that paths
 will contain spaces. Here's an example custom command::
 
     "C:\Program Files\SuperDiffProg\SuperDiffProg.exe" "%d" "%r"
+
+.. _filter-hardness:
+
+**Filter Hardness:**
+    The threshold needed for two files to be considered duplicates. A lower value means more
+    duplicates. The meaning of the threshold depends on the scanning type (see :doc:`scan`).
+    Only works for :ref:`worded <worded-scan>` and :ref:`picture blocks <picture-blocks-scan>`
+    scans.
+
+**Tags to scan:**
+    When using the **Tags** scan type, you can select the tags that will be used for comparison.
+
+**Match pictures of different dimensions:**
+    If you check this box, pictures of different dimensions will be allowed in the same
+    duplicate group.
+
+**Match pictures of different rotations:**
+    If you check this box, pictures of different rotations will be allowed in the same
+    duplicate group.
+
+**Scan speed:**
+    This controls how aggressively images are pre-scaled before comparing them.
+
+* **Accurate (slow):** no pre-scaling, processes full-resolution images
+* **Balanced (recommended):** pre-scale to 450px — good accuracy/speed trade-off
+* **Turbo:** pre-scale to 150px — fastest, suitable for large collections
 
 Keyboard Shortcuts
 ------------------

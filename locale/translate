@@ -1,6 +1,5 @@
 # script to package files for translation by Claude
 
-# primary languages for which we have help files
 cat >/tmp/xx <<EOF
 de     German
 fr     French
@@ -45,6 +44,7 @@ translations unless they are obviously incorrect.  Produce an output
 
 Explain your work in English.
 
+unzip -t ~/Downloads/$f
 unzip ~/Downloads/$f; rm ~/Downloads/$f $f
 EOF
 

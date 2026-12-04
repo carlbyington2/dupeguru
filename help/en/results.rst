@@ -22,11 +22,11 @@ to promote to reference, and click on **Actions-->Make Selected into Reference**
 Reviewing results
 -----------------
 
-Although you can just click on **Edit-->Mark All** and then **Actions-->Send Marked to Recycle bin** to quickly delete all duplicate files in your results, it is always recommended to review all duplicates before deleting them.
+Although you can just click on **Mark-->Mark All** and then **Actions-->Send Marked to Recycle Bin...** to quickly delete all duplicate files in your results, it is always recommended to review all duplicates before deleting them.
 
-To help you reviewing the results, you can bring up the **Details panel**. This panel shows all the details of the currently selected file as well as its reference's details. This is very handy to quickly determine if a duplicate really is a duplicate. You can also double-click on a file to open it with its associated application.
+To help you reviewing the results, you can click on **Details** to bring up the **Details Window**. This panel shows all the details of the currently selected file as well as its reference's details. This is very handy to quickly determine if a duplicate really is a duplicate. You can also double-click on a file to open it with its associated application.
 
-If you have more false duplicates than true duplicates (If your filter hardness is very low), the best way to proceed would be to review duplicates, mark true duplicates and then click on **Actions-->Send Marked to Recycle bin**. If you have more true duplicates than false duplicates, you can instead mark all files that are false duplicates, and use **Actions-->Remove Marked from Results**.
+If you have more false duplicates than true duplicates (If your filter hardness is very low), the best way to proceed would be to review duplicates, mark true duplicates and then click on **Actions-->Send Marked to Recycle Bin...**. If you have more true duplicates than false duplicates, you can instead mark all files that are false duplicates, and use **Actions-->Remove Marked from Results**.
 
 Marking and Selecting
 ---------------------
@@ -128,13 +128,15 @@ have to contain a string matching the expression.
 
 File Menu
 -----------
+**Save Results...**
+    Save the current results to a local file.
 
-**Export to HTML:**
+**Export To HTML:**
     Take the current results, and create an HTML file out of it. The
     columns that are visible when you click on this button will be the columns present in the XHTML
     file. The file will automatically be opened in your default browser.
 
-**Export to CSV:**
+**Export To CSV:**
     Take the current results, and create a CSV file out of it. The
     columns that are visible when you click on this button will be the columns present in the XHTML
     file. The file will automatically be opened in your default browser.
