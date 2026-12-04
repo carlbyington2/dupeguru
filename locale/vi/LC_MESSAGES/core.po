@@ -49,27 +49,27 @@ msgstr ""
 "đánh dấu: các liên kết sẽ trỏ đến các tệp đang bị xóa. Không có gì được thực"
 " hiện."
 
-#: dupeguru/core/app.py:106
+#: dupeguru/core/app.py:107
 msgid "Scanning for duplicates"
 msgstr "Đang quét các phần trùng nhau"
 
-#: dupeguru/core/app.py:107
+#: dupeguru/core/app.py:108
 msgid "Loading"
 msgstr "Đang tải"
 
-#: dupeguru/core/app.py:108
+#: dupeguru/core/app.py:109
 msgid "Moving"
 msgstr "Đang di chuyển"
 
-#: dupeguru/core/app.py:109
+#: dupeguru/core/app.py:110
 msgid "Copying"
 msgstr "Đang sao chép"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:111
 msgid "Sending to Trash"
 msgstr "Đang gửi vào thùng rác"
 
-#: dupeguru/core/app.py:385
+#: dupeguru/core/app.py:386
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -77,36 +77,36 @@ msgstr ""
 "Hiện đã có một tiến trình đang được tiến hành. Bạn không thể bắt đầu một "
 "phần khác. Hãy đợi trong vài giây, và sau đó thử lại lần nữa."
 
-#: dupeguru/core/app.py:396
+#: dupeguru/core/app.py:397
 msgid "No duplicates found."
 msgstr "Không tìm thấy thành phần trùng nhau."
 
-#: dupeguru/core/app.py:411
+#: dupeguru/core/app.py:412
 msgid "All marked files were copied successfully."
 msgstr "Tất cả tập tin được đánh dấu đã được sao chép thành công."
 
-#: dupeguru/core/app.py:413
+#: dupeguru/core/app.py:414
 msgid "All marked files were moved successfully."
 msgstr "Tất cả các tập tin được đánh dấu đã được di chuyển thành công."
 
-#: dupeguru/core/app.py:415
+#: dupeguru/core/app.py:416
 msgid "All marked files were deleted successfully."
 msgstr "Tất cả các tập tin được đánh dấu đã được xóa thành công."
 
-#: dupeguru/core/app.py:417
+#: dupeguru/core/app.py:418
 msgid "All marked files were successfully sent to Trash."
 msgstr ""
 "Tất cả các tập tin được đánh dấu đã được gửi đến Thùng Rác thành công."
 
-#: dupeguru/core/app.py:422
+#: dupeguru/core/app.py:423
 msgid "Could not load file: {}"
 msgstr "Không thể tải tệp: {}"
 
-#: dupeguru/core/app.py:489
+#: dupeguru/core/app.py:490
 msgid "'{}' already is in the list."
 msgstr "'{}' đã tồn tại trong danh sách."
 
-#: dupeguru/core/app.py:492
+#: dupeguru/core/app.py:493
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -114,11 +114,11 @@ msgstr ""
 "Không thể đọc được '{}'. Tệp có thể nằm trên một chia sẻ mạng đã ngắt kết "
 "nối hoặc bạn không có quyền truy cập vào tệp đó."
 
-#: dupeguru/core/app.py:498
+#: dupeguru/core/app.py:499
 msgid "'{}' does not exist."
 msgstr "'{}' không tồn tại."
 
-#: dupeguru/core/app.py:506
+#: dupeguru/core/app.py:507
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
@@ -126,55 +126,55 @@ msgstr ""
 "Tất cả %d kết quả khớp đã chọn sẽ bị bỏ qua trong mọi lần quét sau này. Tiếp"
 " tục?"
 
-#: dupeguru/core/app.py:590
+#: dupeguru/core/app.py:591
 msgid "Select a directory to copy marked files to"
 msgstr ""
 "Vui lòng chọn một thư mục mà bạn muốn sao chép các tệp đã đánh dấu vào"
 
-#: dupeguru/core/app.py:592
+#: dupeguru/core/app.py:593
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Vui lòng chọn một thư mục mà bạn muốn di chuyển các tệp đã đánh dấu đến"
 
-#: dupeguru/core/app.py:638
+#: dupeguru/core/app.py:639
 msgid "Select a destination for your exported CSV"
 msgstr "Chọn nơi lưu tệp CSV xuất ra"
 
-#: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
+#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
 msgid "Couldn't write to file: {}"
 msgstr "Không thể ghi vào tệp: {}"
 
-#: dupeguru/core/app.py:671
+#: dupeguru/core/app.py:672
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Bạn vẫn chưa chỉnh sửa phần thiết lập dòng lệnh. Hãy sử dụng tính năng này "
 "trong phần tùy biến của bạn."
 
-#: dupeguru/core/app.py:687
+#: dupeguru/core/app.py:688
 msgid "Invalid custom command syntax: {}"
 msgstr "Cú pháp lệnh tùy chỉnh không hợp lệ: {}"
 
-#: dupeguru/core/app.py:697
+#: dupeguru/core/app.py:698
 msgid "Failed to execute custom command: {}"
 msgstr "Không thể thực thi lệnh tùy chỉnh: {}"
 
-#: dupeguru/core/app.py:843 dupeguru/core/app.py:855
+#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Bạn chuẩn bị loại bỏ %d tập tin từ phần kết quả. Tiếp tục?"
 
-#: dupeguru/core/app.py:892
+#: dupeguru/core/app.py:893
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} nhóm trùng nhau đã được thay đổi do việc sắp xếp lại mức ưu tiên."
 
-#: dupeguru/core/app.py:940
+#: dupeguru/core/app.py:941
 msgid "The selected directories contain no scannable file."
 msgstr "Các thư mục được chọn không chứa tập tin nào có thể quét."
 
-#: dupeguru/core/app.py:956
+#: dupeguru/core/app.py:957
 msgid "Collecting files to scan"
 msgstr "Đang thu thập các tập tin để quét"
 
-#: dupeguru/core/app.py:1022
+#: dupeguru/core/app.py:1023
 msgid "%s (%d discarded)"
 msgstr "%s (%d bị bỏ qua)"
 

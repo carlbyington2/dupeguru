@@ -525,7 +525,7 @@ msgid "Polish"
 msgstr ""
 
 #: dupeguru/qt/preferences.py:37
-msgid "Brazilian"
+msgid "Portuguese (Brazil)"
 msgstr ""
 
 #: dupeguru/qt/preferences.py:38
@@ -546,6 +546,10 @@ msgstr ""
 
 #: dupeguru/qt/preferences.py:42
 msgid "Chinese (Simplified)"
+msgstr ""
+
+#: dupeguru/qt/preferences.py:43
+msgid "Chinese (Taiwan)"
 msgstr ""
 
 #: dupeguru/qt/preferences_dialog.py:78

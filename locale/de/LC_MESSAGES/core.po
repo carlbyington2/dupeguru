@@ -47,27 +47,27 @@ msgstr ""
 "Referenzdateien markiert sind: Die Verknüpfungen würden auf Dateien "
 "verweisen, die gelöscht werden. Es wurde nichts unternommen."
 
-#: dupeguru/core/app.py:106
+#: dupeguru/core/app.py:107
 msgid "Scanning for duplicates"
 msgstr "Suche nach Duplikaten"
 
-#: dupeguru/core/app.py:107
+#: dupeguru/core/app.py:108
 msgid "Loading"
 msgstr "Lade"
 
-#: dupeguru/core/app.py:108
+#: dupeguru/core/app.py:109
 msgid "Moving"
 msgstr "Verschiebe"
 
-#: dupeguru/core/app.py:109
+#: dupeguru/core/app.py:110
 msgid "Copying"
 msgstr "Kopiere"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:111
 msgid "Sending to Trash"
 msgstr "Verschiebe in den Papierkorb"
 
-#: dupeguru/core/app.py:385
+#: dupeguru/core/app.py:386
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -75,36 +75,36 @@ msgstr ""
 "Eine vorherige Aktion ist noch in der Bearbeitung. Sie können noch keine "
 "neue starten. Warten Sie einige Sekunden und versuchen es erneut."
 
-#: dupeguru/core/app.py:396
+#: dupeguru/core/app.py:397
 msgid "No duplicates found."
 msgstr "Keine Duplikate gefunden."
 
-#: dupeguru/core/app.py:411
+#: dupeguru/core/app.py:412
 msgid "All marked files were copied successfully."
 msgstr "Alle markierten Dateien wurden erfolgreich kopiert."
 
-#: dupeguru/core/app.py:413
+#: dupeguru/core/app.py:414
 msgid "All marked files were moved successfully."
 msgstr "Alle markierten Dateien wurden erfolgreich verschoben."
 
-#: dupeguru/core/app.py:415
+#: dupeguru/core/app.py:416
 msgid "All marked files were deleted successfully."
 msgstr "Alle markierten Dateien wurden erfolgreich gelöscht."
 
-#: dupeguru/core/app.py:417
+#: dupeguru/core/app.py:418
 msgid "All marked files were successfully sent to Trash."
 msgstr ""
 "Alle markierten Dateien wurden erfolgreich in den Papierkorb verschoben."
 
-#: dupeguru/core/app.py:422
+#: dupeguru/core/app.py:423
 msgid "Could not load file: {}"
 msgstr "Konnte Datei {} nicht laden."
 
-#: dupeguru/core/app.py:489
+#: dupeguru/core/app.py:490
 msgid "'{}' already is in the list."
 msgstr "'{}' ist bereits in der Liste."
 
-#: dupeguru/core/app.py:492
+#: dupeguru/core/app.py:493
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -113,11 +113,11 @@ msgstr ""
 " einer getrennten Netzwerkfreigabe oder Sie besitzen nicht die "
 "erforderlichen Zugriffsrechte."
 
-#: dupeguru/core/app.py:498
+#: dupeguru/core/app.py:499
 msgid "'{}' does not exist."
 msgstr "'{}' existiert nicht."
 
-#: dupeguru/core/app.py:506
+#: dupeguru/core/app.py:507
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
@@ -125,57 +125,57 @@ msgstr ""
 "Alle %d ausgewählten Dateien werden in zukünftigen Scans ignoriert. "
 "Fortfahren?"
 
-#: dupeguru/core/app.py:590
+#: dupeguru/core/app.py:591
 msgid "Select a directory to copy marked files to"
 msgstr ""
 "Wählen Sie ein Verzeichnis aus, in das markierte Dateien kopiert werden "
 "sollen"
 
-#: dupeguru/core/app.py:592
+#: dupeguru/core/app.py:593
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Wählen Sie ein Verzeichnis aus, in das markierte Dateien verschoben werden "
 "sollen"
 
-#: dupeguru/core/app.py:638
+#: dupeguru/core/app.py:639
 msgid "Select a destination for your exported CSV"
 msgstr "Zielverzeichnis für den CSV Export angeben"
 
-#: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
+#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
 msgid "Couldn't write to file: {}"
 msgstr "Konnte Datei {} nicht schreiben."
 
-#: dupeguru/core/app.py:671
+#: dupeguru/core/app.py:672
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Sie haben noch keinen Befehl erstellt. Bitte dies in den Einstellungen vornehmen.\n"
 "Bsp.: \"C:\\Program Files\\Diff\\Diff.exe\" \"%d\" \"%r\""
 
-#: dupeguru/core/app.py:687
+#: dupeguru/core/app.py:688
 msgid "Invalid custom command syntax: {}"
 msgstr "Ungültige Syntax für benutzerdefinierten Befehl: {}"
 
-#: dupeguru/core/app.py:697
+#: dupeguru/core/app.py:698
 msgid "Failed to execute custom command: {}"
 msgstr "Benutzerdefinierter Befehl konnte nicht ausgeführt werden: {}"
 
-#: dupeguru/core/app.py:843 dupeguru/core/app.py:855
+#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "%d Dateien werden aus der Ergebnisliste entfernt. Fortfahren?"
 
-#: dupeguru/core/app.py:892
+#: dupeguru/core/app.py:893
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} Duplikat-Gruppen wurden durch die Neu-Priorisierung geändert."
 
-#: dupeguru/core/app.py:940
+#: dupeguru/core/app.py:941
 msgid "The selected directories contain no scannable file."
 msgstr "Ausgewählte Ordner enthalten keine scannbaren Dateien."
 
-#: dupeguru/core/app.py:956
+#: dupeguru/core/app.py:957
 msgid "Collecting files to scan"
 msgstr "Sammle zu scannende Dateien..."
 
-#: dupeguru/core/app.py:1022
+#: dupeguru/core/app.py:1023
 msgid "%s (%d discarded)"
 msgstr "%s (%d verworfen)"
 

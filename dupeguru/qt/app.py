@@ -386,7 +386,7 @@ class DupeGuru(QObject):
     def keyboardShortcutsTriggered(self):
         parent = self.main_window if self.main_window else self.directories_dialog
         dialog = ShortcutsDialog(parent)
-        if dialog.exec() == QDialog.Accepted:
+        if dialog.exec() == QDialog.DialogCode.Accepted:
             shortcuts.set_overrides(dialog.chosen())
             self.prefs.shortcuts = shortcuts.overrides()  # only those that differ from the default
             self.prefs.save()

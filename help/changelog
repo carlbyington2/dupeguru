@@ -1,4 +1,4 @@
-=== 4.3.1^20261130git (2026-11-30)
+=== 4.3.1^20261203git (2026-12-03)
 * cleanup packaging and documentation
 * update help files
 * change references to voltaicideas.net to github carlbyington2/dupeguru
@@ -11,6 +11,8 @@
 * Add columns counting the files in each result's folder
 * Scroll lists and trees sideways with Shift and the mouse wheel
 * Send marked references to the trash in the same batches
+* translate all locale and help files with Claude Opus 5.5
+* add localization for zh_TW
 
 === 4.3.1^20261120git (2026-11-20)
 * Add bulk folder-state changes using Ctrl/Shift selection

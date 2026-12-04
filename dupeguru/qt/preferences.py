@@ -20,6 +20,7 @@ from dupeguru.qt.util import create_qsettings
 
 def get_langnames():
     tr = trans.trget("ui")
+    # must match the table in dupeguru/hscommon/trans.py
     return {
         "cs": tr("Czech"),
         "de": tr("German"),
@@ -34,12 +35,13 @@ def get_langnames():
         "ms": tr("Malay"),
         "nl": tr("Dutch"),
         "pl_PL": tr("Polish"),
-        "pt_BR": tr("Brazilian"),
+        "pt_BR": tr("Portuguese (Brazil)"),
         "ru": tr("Russian"),
         "tr": tr("Turkish"),
         "uk": tr("Ukrainian"),
         "vi": tr("Vietnamese"),
         "zh_CN": tr("Chinese (Simplified)"),
+        "zh_TW": tr("Chinese (Taiwan)"),
     }
 
 

@@ -32,7 +32,7 @@ class ShortcutsDialog(QDialog):
     which is refused while two actions share a shortcut."""
 
     def __init__(self, parent=None):
-        super().__init__(parent, Qt.WindowTitleHint | Qt.WindowSystemMenuHint)
+        super().__init__(parent, Qt.WindowType.WindowTitleHint | Qt.WindowType.WindowSystemMenuHint)
         self.setWindowTitle(tr("Keyboard Shortcuts"))
         self.resize(560, 520)
         self._items = shortcuts.all_shortcuts()
@@ -48,24 +48,24 @@ class ShortcutsDialog(QDialog):
         self.table = QTableWidget(len(self._items), 3, self)
         self.table.setHorizontalHeaderLabels([tr("Action"), tr("Shortcut"), tr("Default")])
         self.table.verticalHeader().setVisible(False)
-        self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
-        self.table.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.editors = {}
         for row, item in enumerate(self._items):
             name_cell = QTableWidgetItem(item.text)
-            name_cell.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+            name_cell.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
             self.table.setItem(row, 0, name_cell)
             editor = QKeySequenceEdit(QKeySequence(shortcuts.current(item.name)), self.table)
             editor.keySequenceChanged.connect(self._limit_to_one_chord)
             self.table.setCellWidget(row, 1, editor)
             self.editors[item.name] = editor
-            default_cell = QTableWidgetItem(QKeySequence(item.default).toString(QKeySequence.NativeText))
-            default_cell.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+            default_cell = QTableWidgetItem(QKeySequence(item.default).toString(QKeySequence.SequenceFormat.NativeText))
+            default_cell.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
             self.table.setItem(row, 2, default_cell)
         header = self.table.horizontalHeader()
-        header.setSectionResizeMode(0, QHeaderView.Stretch)
-        header.setSectionResizeMode(1, QHeaderView.ResizeToContents)
-        header.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         layout.addWidget(self.table)
 
         row_buttons = QHBoxLayout()
@@ -76,7 +76,7 @@ class ShortcutsDialog(QDialog):
         row_buttons.addWidget(self.clearButton)
         row_buttons.addWidget(self.resetButton)
         row_buttons.addStretch()
-        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         row_buttons.addWidget(buttons)
@@ -104,7 +104,7 @@ class ShortcutsDialog(QDialog):
         if clashes:
             lines = [
                 tr("{keys}: {actions}").format(
-                    keys=QKeySequence(keys).toString(QKeySequence.NativeText), actions=", ".join(texts)
+                    keys=QKeySequence(keys).toString(QKeySequence.SequenceFormat.NativeText), actions=", ".join(texts)
                 )
                 for keys, texts in clashes.items()
             ]

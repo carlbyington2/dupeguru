@@ -864,10 +864,6 @@ msgstr "Ολλανδικά"
 msgid "Polish"
 msgstr "Πολωνικά"
 
-#: dupeguru/qt/preferences.py:37
-msgid "Brazilian"
-msgstr "Βραζιλιάνικα"
-
 #: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "Ρώσικα"
@@ -1037,3 +1033,14 @@ msgid "These shortcuts are given to more than one action:"
 msgstr ""
 "Αυτές οι συντομεύσεις έχουν αντιστοιχιστεί σε περισσότερες από μία "
 "ενέργειες:"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Portuguese (Brazil)"
+msgstr "Πορτογαλικά (Βραζιλίας)"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Chinese (Taiwan)"
+msgstr "Κινέζικα (Ταϊβάν)"
+
+#~ msgid "Brazilian"
+#~ msgstr "Βραζιλιάνικα"

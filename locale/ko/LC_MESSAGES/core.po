@@ -42,121 +42,121 @@ msgstr ""
 "참조 파일이 표시된 상태에서는 삭제된 파일을 링크로 대체할 수 없습니다. 링크가 삭제될 파일을 가리키게 됩니다. 아무것도 변경되지 "
 "않았습니다."
 
-#: dupeguru/core/app.py:106
+#: dupeguru/core/app.py:107
 msgid "Scanning for duplicates"
 msgstr "중복 파일 검색 중"
 
-#: dupeguru/core/app.py:107
+#: dupeguru/core/app.py:108
 msgid "Loading"
 msgstr "불러오는 중"
 
-#: dupeguru/core/app.py:108
+#: dupeguru/core/app.py:109
 msgid "Moving"
 msgstr "이동중"
 
-#: dupeguru/core/app.py:109
+#: dupeguru/core/app.py:110
 msgid "Copying"
 msgstr "복사중"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:111
 msgid "Sending to Trash"
 msgstr "휴지통으로 보내기"
 
-#: dupeguru/core/app.py:385
+#: dupeguru/core/app.py:386
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr "이전 작업이 아직 진행 중이어서 새 작업을 시작할 수 없습니다. 몇 초 후에 다시 시도해 보세요."
 
-#: dupeguru/core/app.py:396
+#: dupeguru/core/app.py:397
 msgid "No duplicates found."
 msgstr "중복 파일이 없습니다."
 
-#: dupeguru/core/app.py:411
+#: dupeguru/core/app.py:412
 msgid "All marked files were copied successfully."
 msgstr "마크된 모든 파일이 성공적으로 복사되었습니다."
 
-#: dupeguru/core/app.py:413
+#: dupeguru/core/app.py:414
 msgid "All marked files were moved successfully."
 msgstr "마크된 모든 파일이 성공적으로 이동되었습니다."
 
-#: dupeguru/core/app.py:415
+#: dupeguru/core/app.py:416
 msgid "All marked files were deleted successfully."
 msgstr "마크된 모든 파일이 성공적으로 삭제되었습니다."
 
-#: dupeguru/core/app.py:417
+#: dupeguru/core/app.py:418
 msgid "All marked files were successfully sent to Trash."
 msgstr "마크된 모든 파일을 휴지통으로 보냈습니다."
 
-#: dupeguru/core/app.py:422
+#: dupeguru/core/app.py:423
 msgid "Could not load file: {}"
 msgstr "파일을 불러올 수 없습니다: {}"
 
-#: dupeguru/core/app.py:489
+#: dupeguru/core/app.py:490
 msgid "'{}' already is in the list."
 msgstr "'{}' 는 이미 목록에 있습니다."
 
-#: dupeguru/core/app.py:492
+#: dupeguru/core/app.py:493
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
 msgstr "'{}'을(를) 읽을 수 없습니다. 연결이 끊긴 네트워크 공유에 있거나 액세스 권한이 없을 수 있습니다."
 
-#: dupeguru/core/app.py:498
+#: dupeguru/core/app.py:499
 msgid "'{}' does not exist."
 msgstr "'{}' 가 존재하지 않습니다."
 
-#: dupeguru/core/app.py:506
+#: dupeguru/core/app.py:507
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr "선택한 %d개 항목을 검색에서 무시합니다. 진행하시겠습니까?"
 
-#: dupeguru/core/app.py:590
+#: dupeguru/core/app.py:591
 msgid "Select a directory to copy marked files to"
 msgstr "마크하신 파일을 복사할 경로를 선택하세요:"
 
-#: dupeguru/core/app.py:592
+#: dupeguru/core/app.py:593
 msgid "Select a directory to move marked files to"
 msgstr "마크하신 파일을 이동할 경로를 선택하세요:"
 
-#: dupeguru/core/app.py:638
+#: dupeguru/core/app.py:639
 msgid "Select a destination for your exported CSV"
 msgstr "CSV 파일의 저장 경로를 지정해주세요"
 
-#: dupeguru/core/app.py:644 dupeguru/core/app.py:920 dupeguru/core/app.py:930
+#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
 msgid "Couldn't write to file: {}"
 msgstr "파일에 쓸 수 없습니다 : {}"
 
-#: dupeguru/core/app.py:671
+#: dupeguru/core/app.py:672
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "사용자 지정 명령을 설정하지 않았습니다. 기본 설정에서 설정하십시오."
 
-#: dupeguru/core/app.py:687
+#: dupeguru/core/app.py:688
 msgid "Invalid custom command syntax: {}"
 msgstr "잘못된 사용자 지정 명령 구문: {}"
 
-#: dupeguru/core/app.py:697
+#: dupeguru/core/app.py:698
 msgid "Failed to execute custom command: {}"
 msgstr "사용자 지정 명령 실행 실패: {}"
 
-#: dupeguru/core/app.py:843 dupeguru/core/app.py:855
+#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "결과에서 %d 개의 파일을 제거하려고합니다. 실행하시겠습니까?"
 
-#: dupeguru/core/app.py:892
+#: dupeguru/core/app.py:893
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} 개의 중복 그룹이 우선 순위 재 지정으로 변경되었습니다."
 
-#: dupeguru/core/app.py:940
+#: dupeguru/core/app.py:941
 msgid "The selected directories contain no scannable file."
 msgstr "선택한 경로에 스캔 가능한 파일이 없습니다."
 
-#: dupeguru/core/app.py:956
+#: dupeguru/core/app.py:957
 msgid "Collecting files to scan"
 msgstr "스캔 가능 파일 수집중"
 
-#: dupeguru/core/app.py:1022
+#: dupeguru/core/app.py:1023
 msgid "%s (%d discarded)"
 msgstr "%s (%d 폐기)"
 

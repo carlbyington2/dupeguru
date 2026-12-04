@@ -51,7 +51,7 @@ def set_tr(
 
 
 def get_locale_name(lang: str) -> Union[str, None]:
-    # Removed old conversion code as windows seems to support these
+    # must match the table in dupeguru/qt/preferences.py
     LANG2LOCALENAME = {
         "cs": "cs_CZ",
         "de": "de_DE",
@@ -72,6 +72,7 @@ def get_locale_name(lang: str) -> Union[str, None]:
         "uk": "uk_UA",
         "vi": "vi_VN",
         "zh_CN": "zh_CN",
+        "zh_TW": "zh_TW",
     }
     if lang not in LANG2LOCALENAME:
         return None

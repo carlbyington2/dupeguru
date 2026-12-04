@@ -853,10 +853,6 @@ msgstr "Tiếng Hà Lan"
 msgid "Polish"
 msgstr "Ngôn ngữ Ba Lan"
 
-#: dupeguru/qt/preferences.py:37
-msgid "Brazilian"
-msgstr "Ngôn ngữ Brazil"
-
 #: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "Ngôn ngữ Nga"
@@ -1024,3 +1020,14 @@ msgstr "{keys}: {actions}"
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
 msgstr "Các phím tắt này được gán cho nhiều hơn một thao tác:"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Portuguese (Brazil)"
+msgstr "Tiếng Bồ Đào Nha (Brazil)"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Chinese (Taiwan)"
+msgstr "Tiếng Trung (Đài Loan)"
+
+#~ msgid "Brazilian"
+#~ msgstr "Ngôn ngữ Brazil"

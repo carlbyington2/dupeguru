@@ -853,10 +853,6 @@ msgstr "Հոլանդերեն"
 msgid "Polish"
 msgstr "Լեհերեն"
 
-#: dupeguru/qt/preferences.py:37
-msgid "Brazilian"
-msgstr "Բրազիլական"
-
 #: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "ռուսերեն"
@@ -1024,3 +1020,14 @@ msgstr "{keys}՝ {actions}"
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
 msgstr "Այս դյուրանցումները վերագրված են մեկից ավելի գործողությունների."
+
+#: dupeguru/qt/preferences.py:37
+msgid "Portuguese (Brazil)"
+msgstr "Պորտուգալերեն (Բրազիլիա)"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Chinese (Taiwan)"
+msgstr "Չինարեն (Թայվան)"
+
+#~ msgid "Brazilian"
+#~ msgstr "Բրազիլական"

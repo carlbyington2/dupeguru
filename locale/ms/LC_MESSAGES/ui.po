@@ -855,10 +855,6 @@ msgstr "Belanda"
 msgid "Polish"
 msgstr "Poland"
 
-#: dupeguru/qt/preferences.py:37
-msgid "Brazilian"
-msgstr "Brazil"
-
 #: dupeguru/qt/preferences.py:38
 msgid "Russian"
 msgstr "Rusia"
@@ -1025,3 +1021,14 @@ msgstr "{keys}: {actions}"
 #: dupeguru/qt/shortcuts_dialog.py:114
 msgid "These shortcuts are given to more than one action:"
 msgstr "Pintasan ini diberikan kepada lebih daripada satu tindakan:"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Portuguese (Brazil)"
+msgstr "Portugis (Brazil)"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Chinese (Taiwan)"
+msgstr "Cina (Taiwan)"
+
+#~ msgid "Brazilian"
+#~ msgstr "Brazil"
