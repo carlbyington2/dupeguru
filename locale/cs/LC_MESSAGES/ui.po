@@ -67,14 +67,6 @@ msgstr " (nepodporovaný)"
 msgid "Directly delete files"
 msgstr "Mazat soubory přímo"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Místo odesílání souborů do koše je přímo odstraňte. Tato možnost se obvykle "
-"používá jako řešení, když nefunguje normální metoda odstranění."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Pokračovat"
@@ -1022,5 +1014,11 @@ msgstr "portugalsky (Brazílie)"
 msgid "Chinese (Taiwan)"
 msgstr "čínsky (Tchaj-wan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "brazilsky"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Místo odesílání souborů do koše je přímo odstraňte. Tato možnost se obvykle "
+"používá jako řešení, když nefunguje normální metoda odstranění."

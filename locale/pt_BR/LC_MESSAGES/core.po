@@ -63,10 +63,6 @@ msgstr "Movendo"
 msgid "Copying"
 msgstr "Copiando"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Movendo para o Lixo"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -90,10 +86,6 @@ msgstr "Todos os arquivos marcados foram relocados corretamente."
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Todos os arquivos marcados foram excluídos corretamente."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "Todos os arquivos marcados foram movidos para o Lixo corretamente."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -183,10 +175,6 @@ msgstr "{} pastas coletadas para escanear"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d correspondências encontradas em %d grupos"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Você está movendo {} arquivo(s) para o Lixo."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -352,3 +340,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Filtro"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "Todos os arquivos marcados foram movidos para o Lixo corretamente."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Você está movendo {} arquivo(s) para o Lixo."
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Movendo para o Lixo"

@@ -67,15 +67,6 @@ msgstr " (niet ondersteund)"
 msgid "Directly delete files"
 msgstr "Bestanden direct verwijderen"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"In plaats van de bestanden naar de prullenbak te verplaatsen worden ze "
-"direct verwijderd. Deze optie wordt normaal alleen gekozen als een oplossing"
-" als de normale verwijderingsmethode niet werkt."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Doorgaan"
@@ -1033,5 +1024,12 @@ msgstr "Portugees (Brazilië)"
 msgid "Chinese (Taiwan)"
 msgstr "Chinees (Taiwan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Braziliaans"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"In plaats van de bestanden naar de prullenbak te verplaatsen worden ze "
+"direct verwijderd. Deze optie wordt normaal alleen gekozen als een oplossing"
+" als de normale verwijderingsmethode niet werkt."

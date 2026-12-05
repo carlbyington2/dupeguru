@@ -36,10 +36,6 @@ msgstr "Moving"
 msgid "Copying"
 msgstr "Copying"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Sending to Trash"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -59,10 +55,6 @@ msgstr "All marked files were copied successfully."
 #: dupeguru/core/app.py:415
 msgid "All marked files were moved successfully."
 msgstr "All marked files were moved successfully."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "All marked files were successfully sent to Trash."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -123,10 +115,6 @@ msgstr "Collecting files to scan"
 #: dupeguru/core/app.py:1024
 msgid "%s (%d discarded)"
 msgstr "%s (%d discarded)"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "You are sending {} file(s) to the Trash."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -341,4 +329,16 @@ msgstr ""
 
 #: dupeguru/core/app.py:78
 msgid "Filter"
+msgstr ""
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr ""
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr ""
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
 msgstr ""

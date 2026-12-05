@@ -64,10 +64,6 @@ msgstr "Verplaatsen"
 msgid "Copying"
 msgstr "Kopiëren"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Naar de prullenbak verplaatsen"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -91,10 +87,6 @@ msgstr "Alle gemarkeerde bestanden zijn succesvol verplaatst."
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Alle gemarkeerde bestanden zijn succesvol verwijderd."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "Alle gemarkeerde bestanden zijn met succes in de prullenbak gedaan."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -192,10 +184,6 @@ msgstr "{} mappen verzameld om te scannen"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d overeenkomsten gevonden uit %d groepen"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Je verplaatst {} bestand(en) naar de prullenbak"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -362,3 +350,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Filter"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "Alle gemarkeerde bestanden zijn met succes in de prullenbak gedaan."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Je verplaatst {} bestand(en) naar de prullenbak"
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Naar de prullenbak verplaatsen"

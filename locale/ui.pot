@@ -118,7 +118,7 @@ msgid "Directly delete files"
 msgstr ""
 
 #: dupeguru/qt/deletion_options.py:52
-msgid "Instead of sending files to trash, delete them directly. This option is usually used as a workaround when the normal deletion method doesn't work."
+msgid "Instead of sending files to the Recycle Bin, delete them directly. This option is usually used as a workaround when the normal deletion method doesn't work."
 msgstr ""
 
 #: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49

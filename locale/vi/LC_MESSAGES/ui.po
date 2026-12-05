@@ -67,15 +67,6 @@ msgstr " (chưa được hỗ trợ)"
 msgid "Directly delete files"
 msgstr "Trực tiếp xóa các tập tin"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Thay vì gửi các tập tin vào Thùng Rác thì bạn có thể xóa trực tiếp. Tùy chọn"
-" này thường được dùng trong các môi trường làm việc nơi mà các tác dụng xóa "
-"những tập tin theo cách thông thường không được áp dụng."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Tiếp tục"
@@ -1029,5 +1020,12 @@ msgstr "Tiếng Bồ Đào Nha (Brazil)"
 msgid "Chinese (Taiwan)"
 msgstr "Tiếng Trung (Đài Loan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Ngôn ngữ Brazil"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Thay vì gửi các tập tin vào Thùng Rác, hãy xóa chúng trực tiếp. Tùy chọn này"
+" thường được dùng như một giải pháp thay thế khi phương thức xóa thông "
+"thường không hoạt động."

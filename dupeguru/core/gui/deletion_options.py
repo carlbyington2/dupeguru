@@ -44,7 +44,7 @@ class DeletionOptionsView:
 class DeletionOptions(GUIObject):
     """Present the user with deletion options before proceeding.
 
-    When the user activates "Send to trash", we present him with a couple of options that changes
+    When the user activates "Send to the Recycle Bin", we present him with a couple of options that changes
     the behavior of that deletion operation.
     """
 
@@ -53,7 +53,7 @@ class DeletionOptions(GUIObject):
         #: Whether symlinks or hardlinks are used when doing :attr:`link_deleted`.
         #: *bool*. *get/set*
         self.use_hardlinks = False
-        #: Delete dupes directly and don't send to trash.
+        #: Delete dupes directly and don't send to the Recycle Bin.
         #: *bool*. *get/set*
         self.direct = False
 
@@ -68,7 +68,7 @@ class DeletionOptions(GUIObject):
         self.view.set_hardlink_option_enabled(False)
         self.use_hardlinks = False
         self.direct = False
-        msg = tr("You are sending {} file(s) to the Trash.").format(mark_count)
+        msg = tr("You are sending {} file(s) to the Recycle Bin.").format(mark_count)
         self.view.update_msg(msg)
         return self.view.show()
 

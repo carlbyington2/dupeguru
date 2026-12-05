@@ -71,6 +71,9 @@ def merge_pots_into_pos(folder: str) -> None:
         for lang in get_langs(folder):
             po = polib.pofile(op.join(folder, lang, LC_MESSAGES, refname + ".po"))
             po.merge(refpot)
+            # Remove obsolete entries in place
+            for entry in po.obsolete_entries():
+                po.remove(entry)
             po.save()
 
 

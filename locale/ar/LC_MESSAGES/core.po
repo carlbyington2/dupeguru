@@ -36,10 +36,6 @@ msgstr ""
 msgid "Copying"
 msgstr ""
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr ""
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -60,10 +56,6 @@ msgstr ""
 
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
-msgstr ""
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
 msgstr ""
 
 #: dupeguru/core/app.py:424
@@ -134,10 +126,6 @@ msgstr ""
 
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
-msgstr ""
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
 msgstr ""
 
 #: dupeguru/core/gui/exclude_list_table.py:14
@@ -337,4 +325,16 @@ msgstr ""
 
 #: dupeguru/core/app.py:78
 msgid "Filter"
+msgstr ""
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr ""
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr ""
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
 msgstr ""

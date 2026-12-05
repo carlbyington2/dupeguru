@@ -67,15 +67,6 @@ msgstr " (tidak disokong)"
 msgid "Directly delete files"
 msgstr "Padam fail secara terus"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Padam fail secara terus dan bukannya hantar fail ke tong sampah. Pilihan ini"
-" selalunya digunakan sebagai penyelesaian apabila kaedah pemadaman biasa "
-"tidak berjaya."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Teruskan"
@@ -1030,5 +1021,12 @@ msgstr "Portugis (Brazil)"
 msgid "Chinese (Taiwan)"
 msgstr "Cina (Taiwan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Brazil"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Padam fail secara terus dan bukannya hantar fail ke Tong Sampah. Pilihan ini"
+" selalunya digunakan sebagai penyelesaian apabila kaedah pemadaman biasa "
+"tidak berjaya."

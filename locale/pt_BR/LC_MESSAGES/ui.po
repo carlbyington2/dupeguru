@@ -67,14 +67,6 @@ msgstr " (incompatível)"
 msgid "Directly delete files"
 msgstr "Apagar arquivos imediatamente"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Apaga os arquivos imediatamente ao invés de movê-los para o Lixo. Essa opção"
-" é usada como alternativa para quando o método normal falha."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Continuar"
@@ -1029,5 +1021,11 @@ msgstr "Português (Brasil)"
 msgid "Chinese (Taiwan)"
 msgstr "Chinês (Taiwan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Português Brasileiro"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Apaga os arquivos imediatamente ao invés de movê-los para o Lixo. Essa opção"
+" é usada como alternativa para quando o método normal falha."

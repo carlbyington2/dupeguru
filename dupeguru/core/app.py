@@ -109,7 +109,7 @@ JOBID2TITLE = {
     JobType.LOAD: tr("Loading"),
     JobType.MOVE: tr("Moving"),
     JobType.COPY: tr("Copying"),
-    JobType.DELETE: tr("Sending to Trash"),
+    JobType.DELETE: tr("Sending to the Recycle Bin"),
 }
 
 
@@ -331,7 +331,7 @@ class DupeGuru(Broadcaster):
         if outcome is _NOT_SENT:
             if not dupe.path.exists():
                 return
-            logging.debug("Sending '%s' to trash", dupe.path)
+            logging.debug("Sending '%s' to the Recycle Bin", dupe.path)
             if direct_deletion:
                 if op.isdir(str_path):
                     shutil.rmtree(str_path)
@@ -416,7 +416,7 @@ class DupeGuru(Broadcaster):
                 elif jobid == JobType.DELETE and self.deletion_options.direct:
                     msg = tr("All marked files were deleted successfully.")
                 else:
-                    msg = tr("All marked files were successfully sent to Trash.")
+                    msg = tr("All marked files were successfully sent to the Recycle Bin.")
                 self.view.show_message(msg)
 
     def _job_error(self, jobid, err):

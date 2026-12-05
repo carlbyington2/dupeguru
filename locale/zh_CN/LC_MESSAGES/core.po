@@ -56,10 +56,6 @@ msgstr "移动中"
 msgid "Copying"
 msgstr "复制中"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "正在移至回收站"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -81,10 +77,6 @@ msgstr "所有已标记的文件已移动成功。"
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "所有已标记的文件已删除成功。"
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "所有已标记的文件已成功移至回收站。"
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -169,10 +161,6 @@ msgstr "收集要扫描的 {} 个文件夹"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "找到 %d 个匹配，来自于 %d 个组中"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "您正在移动 {} 个文件至回收站。"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -338,3 +326,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "过滤器"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "所有已标记的文件已成功移至回收站。"
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "您正在移动 {} 个文件至回收站。"
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "正在移至回收站"

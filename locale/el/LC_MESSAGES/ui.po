@@ -67,15 +67,6 @@ msgstr " (δεν υποστηρίζεται)"
 msgid "Directly delete files"
 msgstr "Απευθείας διαγραφή αρχείων"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Αντί για την αποστολή αρχείων στον κάδο, διαγράψτε τα απευθείας. Αυτή η "
-"επιλογή χρησιμοποιείται συνήθως ως λύση όταν η κανονική μέθοδος διαγραφής "
-"δεν λειτουργεί."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Προχωρήστε"
@@ -1042,5 +1033,12 @@ msgstr "Πορτογαλικά (Βραζιλίας)"
 msgid "Chinese (Taiwan)"
 msgstr "Κινέζικα (Ταϊβάν)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Βραζιλιάνικα"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Αντί για την αποστολή αρχείων στον Κάδο Ανακύκλωσης, διαγράψτε τα απευθείας."
+" Αυτή η επιλογή χρησιμοποιείται συνήθως ως λύση όταν η κανονική μέθοδος "
+"διαγραφής δεν λειτουργεί."

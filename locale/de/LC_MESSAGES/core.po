@@ -63,10 +63,6 @@ msgstr "Verschiebe"
 msgid "Copying"
 msgstr "Kopiere"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Verschiebe in den Papierkorb"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -90,11 +86,6 @@ msgstr "Alle markierten Dateien wurden erfolgreich verschoben."
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Alle markierten Dateien wurden erfolgreich gelöscht."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr ""
-"Alle markierten Dateien wurden erfolgreich in den Papierkorb verschoben."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -190,10 +181,6 @@ msgstr "{} Ordner für Scan gesammelt"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d Treffer in %d Gruppen gefunden"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Verschiebe {} Datei(en) in den Papierkorb."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -359,3 +346,16 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Filter"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr ""
+"Alle markierten Dateien wurden erfolgreich in den Papierkorb verschoben."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Verschiebe {} Datei(en) in den Papierkorb."
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Verschiebe in den Papierkorb"

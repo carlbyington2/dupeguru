@@ -64,10 +64,6 @@ msgstr "Spostamento"
 msgid "Copying"
 msgstr "Copia in corso"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Spostamento nel cestino"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -91,10 +87,6 @@ msgstr "Tutti i file marcati sono stati spostati correttamente."
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Tutti i file marcati sono stati cancellati correttamente."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "Tutti i file marcati sono stati spostati nel cestino."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -186,10 +178,6 @@ msgstr "Raccolte {} cartelle da scansionare"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d corrispondenze trovate da %d gruppi"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Stai spostando {} file al Cestino."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -357,3 +345,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Filtro"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "Tutti i file marcati sono stati spostati nel Cestino."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Stai spostando {} file nel Cestino."
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Spostamento nel Cestino"

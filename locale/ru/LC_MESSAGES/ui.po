@@ -67,14 +67,6 @@ msgstr " (не поддерживается)"
 msgid "Directly delete files"
 msgstr "Удалить файл с диска"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Удалить файлы с диска вместо отправки в Корзину. Используйте, если "
-"нормальный метод удаления не работает."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Приступить"
@@ -1024,5 +1016,11 @@ msgstr "Португальский (Бразилия)"
 msgid "Chinese (Taiwan)"
 msgstr "Китайский (Тайвань)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Бразильский"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Удалить файлы с диска вместо отправки в Корзину. Используйте, если "
+"нормальный метод удаления не работает."

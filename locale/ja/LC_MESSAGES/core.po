@@ -58,10 +58,6 @@ msgstr "移動中"
 msgid "Copying"
 msgstr "コピー中"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "ごみ箱に移動中"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -83,10 +79,6 @@ msgstr "チェックを入れたファイルをすべて移動しました。"
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "チェックを入れたファイルをすべて削除しました。"
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "チェックを入れたファイルをすべてごみ箱に移動しました。"
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -171,10 +163,6 @@ msgstr "スキャンする{}フォルダーを収集しました"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d個のグループから%d件の一致が見つかりました"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "{}個のファイルをゴミ箱に送信しています"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -340,3 +328,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "フィルタ"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "チェックを入れたファイルをすべてごみ箱に移動しました。"
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "{}個のファイルをごみ箱に送信しています"
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "ごみ箱に移動中"

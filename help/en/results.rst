@@ -145,7 +145,7 @@ Action Menu
 -----------
 
 **Send Marked to Recycle Bin...:**
-    Send all marked duplicates to trash, obviously. Before proceeding,
+    Send all marked duplicates to the Recycle Bin, obviously. Before proceeding,
     you'll be presented deletion options (see below).
 **Move Marked to...:**
     Prompt you for a destination, and then move all marked files to that
@@ -202,7 +202,7 @@ any of them.
     dupeGuru has to run with administrative privileges.
 
 **Directly delete files:**
-    Instead of sending files to trash, directly delete them. This is used
+    Instead of sending files to the Recycle Bin, directly delete them. This is used
     for troubleshooting and you normally don't need to enable this unless dupeGuru has problems
     deleting files normally, something that can happens when you try to delete files on network
     storage (NAS).

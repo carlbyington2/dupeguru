@@ -62,10 +62,6 @@ msgstr "Переміщення"
 msgid "Copying"
 msgstr "Копіювання"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Відправка до кошика"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -89,10 +85,6 @@ msgstr "Усі позначені файли були переміщені ус�
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Усі позначені файли були видалені успішно."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "Усі позначені файли були успішно відправлені до кошика."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -183,10 +175,6 @@ msgstr "Зібрано {} папок для сканування"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "Знайдено співпадінь: %d із %d груп"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Ви надсилаєте {} файлів у Кошик."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -352,3 +340,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Фільтр"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "Усі позначені файли були успішно відправлені до кошика."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Ви надсилаєте {} файлів до кошика."
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Відправка до кошика"

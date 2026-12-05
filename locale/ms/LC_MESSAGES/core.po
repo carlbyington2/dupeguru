@@ -64,10 +64,6 @@ msgstr "Memindahkan"
 msgid "Copying"
 msgstr "Menyalinkan"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Menghantarkan ke Tong Sampah"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -91,10 +87,6 @@ msgstr "Semua fail yang ditandai telah berjaya dipindah."
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Semua fail yang ditandai telah berjaya dipadam."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "Semua fail yang ditandai telah berjaya dihantar ke Tong Sampah."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -185,10 +177,6 @@ msgstr "{} folder dikumpulkan untuk diimbas"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d padanan dijumpai dari %d kumpulan"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Anda menghantar {} fail ke Tong Sampah."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -355,3 +343,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Penapis"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "Semua fail yang ditandai telah berjaya dihantar ke Tong Sampah."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Anda menghantar {} fail ke Tong Sampah."
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Menghantarkan ke Tong Sampah"

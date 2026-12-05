@@ -67,14 +67,6 @@ msgstr " (desteklenmiyor)"
 msgid "Directly delete files"
 msgstr "Doğrudan dosyaları sil"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Dosyaları çöpe göndermek yerine doğrudan sil. Bu seçenek, olağan silme "
-"yöntemi çalışmadığında geçici çözüm olarak kullanılır."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Sürdür"
@@ -1024,5 +1016,11 @@ msgstr "Portekizce (Brezilya)"
 msgid "Chinese (Taiwan)"
 msgstr "Çince (Tayvan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Brezilya Portekizcesi"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Dosyaları Geri Dönüşüm Kutusuna göndermek yerine doğrudan sil. Bu seçenek, "
+"olağan silme yöntemi çalışmadığında geçici çözüm olarak kullanılır."

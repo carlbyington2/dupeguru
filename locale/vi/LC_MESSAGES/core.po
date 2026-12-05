@@ -65,10 +65,6 @@ msgstr "Đang di chuyển"
 msgid "Copying"
 msgstr "Đang sao chép"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Đang gửi vào thùng rác"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -92,11 +88,6 @@ msgstr "Tất cả các tập tin được đánh dấu đã được di chuyể
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Tất cả các tập tin được đánh dấu đã được xóa thành công."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr ""
-"Tất cả các tập tin được đánh dấu đã được gửi đến Thùng Rác thành công."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -189,10 +180,6 @@ msgstr "Đã thu thập {} thư mục để quét"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "Tìm thấy %d kết quả khớp từ %d nhóm"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Bạn sắp sửa gửi {} (các)tập tin đến Thùng Rác."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -358,3 +345,16 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Bộ lọc"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr ""
+"Tất cả các tập tin được đánh dấu đã được gửi đến Thùng Rác thành công."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Bạn sắp sửa gửi {} (các) tập tin đến Thùng Rác."
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Đang gửi vào Thùng Rác"

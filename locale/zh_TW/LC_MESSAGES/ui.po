@@ -65,12 +65,6 @@ msgstr " (不支援)"
 msgid "Directly delete files"
 msgstr "直接刪除檔案"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr "直接將檔案刪除，而不是將其移至資源回收筒。此選項通常作為一般刪除方法無法正常運作時的替代方案。"
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "繼續"
@@ -997,5 +991,9 @@ msgstr "葡萄牙語（巴西）"
 msgid "Chinese (Taiwan)"
 msgstr "中文（台灣）"
 
-#~ msgid "Brazilian"
-#~ msgstr "巴西葡萄牙語"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr "直接將檔案刪除，而不是將其移至資源回收筒。此選項通常作為一般刪除方法無法正常運作時的替代方案。"

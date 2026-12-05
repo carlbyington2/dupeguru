@@ -67,14 +67,6 @@ msgstr " (nieobsługiwane)"
 msgid "Directly delete files"
 msgstr "Usuwaj pliki zamiast przenosić do kosza"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Zamiast przenosić pliki do kosza, usuwaj je. Ta opcja może służyć za "
-"obejście, jeśli przenoszenie do kosza nie działa."
-
 #: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Kontynuuj"
@@ -1028,5 +1020,11 @@ msgstr "Portugalski (Brazylia)"
 msgid "Chinese (Taiwan)"
 msgstr "Chiński (Tajwan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Brazylijski"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Zamiast przenosić pliki do Kosza, usuwaj je. Ta opcja może służyć za "
+"obejście, jeśli przenoszenie do Kosza nie działa."

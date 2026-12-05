@@ -63,10 +63,6 @@ msgstr "Moviendo"
 msgid "Copying"
 msgstr "Copiando"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "Enviando a la Papelera"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -90,11 +86,6 @@ msgstr "Todos los ficheros marcados se han movido satisfactoriamente."
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "Todos los ficheros marcados se han eliminado satisfactoriamente."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr ""
-"Todos los ficheros marcados se han enviado a la papelera exitosamente."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -183,10 +174,6 @@ msgstr "{} carpetas recopiladas para explorar"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d coincidencias encontradas en %d grupos"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Enviando {} fichero(s) a la Papelera"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -353,3 +340,17 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "Filtro"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr ""
+"Todos los ficheros marcados se han enviado a la Papelera de Reciclaje "
+"exitosamente."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Enviando {} fichero(s) a la Papelera de Reciclaje"
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "Enviando a la Papelera de Reciclaje"

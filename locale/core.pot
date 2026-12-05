@@ -77,7 +77,7 @@ msgid "Copying"
 msgstr ""
 
 #: dupeguru/core/app.py:112
-msgid "Sending to Trash"
+msgid "Sending to the Recycle Bin"
 msgstr ""
 
 #: dupeguru/core/app.py:387
@@ -101,7 +101,7 @@ msgid "All marked files were deleted successfully."
 msgstr ""
 
 #: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
+msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr ""
 
 #: dupeguru/core/app.py:424
@@ -185,7 +185,7 @@ msgid "%d matches found from %d groups"
 msgstr ""
 
 #: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
+msgid "You are sending {} file(s) to the Recycle Bin."
 msgstr ""
 
 #: dupeguru/core/gui/exclude_list_table.py:14

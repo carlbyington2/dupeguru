@@ -58,10 +58,6 @@ msgstr "이동중"
 msgid "Copying"
 msgstr "복사중"
 
-#: dupeguru/core/app.py:112
-msgid "Sending to Trash"
-msgstr "휴지통으로 보내기"
-
 #: dupeguru/core/app.py:387
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
@@ -83,10 +79,6 @@ msgstr "마크된 모든 파일이 성공적으로 이동되었습니다."
 #: dupeguru/core/app.py:417
 msgid "All marked files were deleted successfully."
 msgstr "마크된 모든 파일이 성공적으로 삭제되었습니다."
-
-#: dupeguru/core/app.py:419
-msgid "All marked files were successfully sent to Trash."
-msgstr "마크된 모든 파일을 휴지통으로 보냈습니다."
 
 #: dupeguru/core/app.py:424
 msgid "Could not load file: {}"
@@ -171,10 +163,6 @@ msgstr "폴더 목록 생성 중: {}개 폴더"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "중복 파일 %d개 확인됨: %d개 그룹"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "{}개 파일을 휴지통으로 보내려고 합니다."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -340,3 +328,15 @@ msgstr "EXIF"
 #: dupeguru/core/app.py:78
 msgid "Filter"
 msgstr "필터"
+
+#: dupeguru/core/app.py:419
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "마크된 모든 파일을 휴지통으로 보냈습니다."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "{}개 파일을 휴지통으로 보내려고 합니다."
+
+#: dupeguru/core/app.py:112
+msgid "Sending to the Recycle Bin"
+msgstr "휴지통으로 보내기"
