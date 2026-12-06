@@ -12,7 +12,7 @@ import gc
 
 from PyQt6.QtCore import QDir
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QApplication, QDialog
 
 from dupeguru.hscommon.trans import install_gettext_trans_under_qt
 from dupeguru.qt.error_report_dialog import install_excepthook
@@ -62,6 +62,17 @@ def main():
     setup_qt_logging()
     settings = create_qsettings()
     lang = settings.value("Language")
+    if "--smoke-test" not in sys.argv:
+        if not lang:
+            # First run: ask for the interface language before building the UI, so that it is
+            # displayed in the chosen language right away (no restart needed).
+            from dupeguru.qt.language_dialog import LanguageDialog
+
+            dialog = LanguageDialog()
+            if dialog.exec() == QDialog.DialogCode.Accepted:
+                lang = dialog.selectedLanguage()
+                settings.setValue("Language", lang)
+                settings.sync()
     locale_folder = op.join(BASE_PATH, "locale")
     install_gettext_trans_under_qt(locale_folder, lang)
     # Handle OS signals

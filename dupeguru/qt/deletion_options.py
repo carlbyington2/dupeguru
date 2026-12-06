@@ -50,7 +50,7 @@ class DeletionOptions(QDialog):
         self.directCheckbox = QCheckBox(tr("Directly delete files"))
         self.verticalLayout.addWidget(self.directCheckbox)
         text = tr(
-            "Instead of sending files to trash, delete them directly. This option is usually "
+            "Instead of sending files to the Recycle Bin, delete them directly. This option is usually "
             "used as a workaround when the normal deletion method doesn't work."
         )
         self.directMessageLabel = QLabel(text)

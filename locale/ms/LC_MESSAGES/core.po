@@ -6,15 +6,15 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/core/app.py:54
+#: dupeguru/core/app.py:55
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr "Tiada duplikasi yang ditandai. Tiada apa yang dilakukan."
 
-#: dupeguru/core/app.py:55
+#: dupeguru/core/app.py:56
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "Tiada duplikasi yang dipilih. Tiada apa yang dilakukan."
 
-#: dupeguru/core/app.py:56
+#: dupeguru/core/app.py:57
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
@@ -22,7 +22,7 @@ msgstr ""
 "Fail tersebut tidak berada di bawah mana-mana folder dalam panel Direktori. "
 "Tidak dapat mencipta semula laluan relatif."
 
-#: dupeguru/core/app.py:57
+#: dupeguru/core/app.py:58
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
@@ -31,15 +31,15 @@ msgstr ""
 "digunakan untuk membuka fail tersebut, ia mungkin menyebabkan sepah. Ingin "
 "teruskan?"
 
-#: dupeguru/core/app.py:61
+#: dupeguru/core/app.py:62
 msgid "{} of the {} marked files are reference files!"
 msgstr "{} daripada {} fail yang ditanda adalah fail rujukan!"
 
-#: dupeguru/core/app.py:62
+#: dupeguru/core/app.py:63
 msgid "{} of the {} selected files are reference files!"
 msgstr "{} daripada {} fail yang dipilih adalah fail rujukan!"
 
-#: dupeguru/core/app.py:63
+#: dupeguru/core/app.py:64
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
@@ -48,27 +48,23 @@ msgstr ""
 "rujukan ditanda: pautan tersebut akan merujuk kepada fail yang sedang "
 "dipadamkan. Tiada apa-apa yang dilakukan."
 
-#: dupeguru/core/app.py:107
+#: dupeguru/core/app.py:109
 msgid "Scanning for duplicates"
 msgstr "Mengimbas untuk duplikasi"
 
-#: dupeguru/core/app.py:108
+#: dupeguru/core/app.py:110
 msgid "Loading"
 msgstr "Memuatkan"
 
-#: dupeguru/core/app.py:109
+#: dupeguru/core/app.py:111
 msgid "Moving"
 msgstr "Memindahkan"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:112
 msgid "Copying"
 msgstr "Menyalinkan"
 
-#: dupeguru/core/app.py:111
-msgid "Sending to Trash"
-msgstr "Menghantarkan ke Tong Sampah"
-
-#: dupeguru/core/app.py:386
+#: dupeguru/core/app.py:391
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -76,35 +72,31 @@ msgstr ""
 "Tindakan sebelum ini masih tergantung. Anda tidak boleh mulakan yang baharu "
 "lagi. Tunggu beberapa saat, kemudian cuba lagi."
 
-#: dupeguru/core/app.py:397
+#: dupeguru/core/app.py:402
 msgid "No duplicates found."
 msgstr "Tiada duplikasi dijumpai."
 
-#: dupeguru/core/app.py:412
+#: dupeguru/core/app.py:420
 msgid "All marked files were copied successfully."
 msgstr "Semua fail yang ditandai telah berjaya disalin."
 
-#: dupeguru/core/app.py:414
+#: dupeguru/core/app.py:422
 msgid "All marked files were moved successfully."
 msgstr "Semua fail yang ditandai telah berjaya dipindah."
 
-#: dupeguru/core/app.py:416
+#: dupeguru/core/app.py:424
 msgid "All marked files were deleted successfully."
 msgstr "Semua fail yang ditandai telah berjaya dipadam."
 
-#: dupeguru/core/app.py:418
-msgid "All marked files were successfully sent to Trash."
-msgstr "Semua fail yang ditandai telah berjaya dihantar ke Tong Sampah."
-
-#: dupeguru/core/app.py:423
+#: dupeguru/core/app.py:431
 msgid "Could not load file: {}"
 msgstr "Tidak mampu memuatkan fail: {}"
 
-#: dupeguru/core/app.py:490
+#: dupeguru/core/app.py:498
 msgid "'{}' already is in the list."
 msgstr "'{}' sudah ada dalam senarai."
 
-#: dupeguru/core/app.py:493
+#: dupeguru/core/app.py:501
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -112,11 +104,11 @@ msgstr ""
 "'{}' tidak dapat dibaca. Ia mungkin berada pada perkongsian rangkaian yang "
 "terputus, atau anda mungkin tidak mempunyai kebenaran untuk mengaksesnya."
 
-#: dupeguru/core/app.py:499
+#: dupeguru/core/app.py:507
 msgid "'{}' does not exist."
 msgstr "'{}' tidak wujud."
 
-#: dupeguru/core/app.py:507
+#: dupeguru/core/app.py:515
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
@@ -124,53 +116,53 @@ msgstr ""
 "Kesemua %d padanan yang dipilih akan diabaikan dalam semua imbasan "
 "terkemudian. Ingin teruskan?"
 
-#: dupeguru/core/app.py:591
+#: dupeguru/core/app.py:601
 msgid "Select a directory to copy marked files to"
 msgstr "Pilih direktori dituju untuk salin fail yang ditandai"
 
-#: dupeguru/core/app.py:593
+#: dupeguru/core/app.py:603
 msgid "Select a directory to move marked files to"
 msgstr "Pilih direktori dituju untuk pindah fail yang ditandai"
 
-#: dupeguru/core/app.py:639
+#: dupeguru/core/app.py:649
 msgid "Select a destination for your exported CSV"
 msgstr "Pilih tempat tujuan untuk eksport CSV anda"
 
-#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
+#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
 msgid "Couldn't write to file: {}"
 msgstr "Tidak mampu menulis ke fail: {}"
 
-#: dupeguru/core/app.py:672
+#: dupeguru/core/app.py:682
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Anda tidak ada perintah tersuai ditetapkan. Tetapkannya melalui menu "
 "keutamaan anda."
 
-#: dupeguru/core/app.py:688
+#: dupeguru/core/app.py:698
 msgid "Invalid custom command syntax: {}"
 msgstr "Sintaks perintah tersuai tidak sah: {}"
 
-#: dupeguru/core/app.py:698
+#: dupeguru/core/app.py:708
 msgid "Failed to execute custom command: {}"
 msgstr "Gagal melaksanakan perintah tersuai: {}"
 
-#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Anda bakal mengalih keluar %d fail dari keputusan. Ingin teruskan?"
 
-#: dupeguru/core/app.py:893
+#: dupeguru/core/app.py:906
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} kumpulan duplikasi telah diubah oleh pengutamaan semula."
 
-#: dupeguru/core/app.py:941
+#: dupeguru/core/app.py:957
 msgid "The selected directories contain no scannable file."
 msgstr "Direktori yang dipilih tidak mempunyai fail yang boleh diimbas."
 
-#: dupeguru/core/app.py:957
+#: dupeguru/core/app.py:973
 msgid "Collecting files to scan"
 msgstr "Mengumpulkan fail untuk diimbas"
 
-#: dupeguru/core/app.py:1023
+#: dupeguru/core/app.py:1060
 msgid "%s (%d discarded)"
 msgstr "%s (%d dibuang)"
 
@@ -185,10 +177,6 @@ msgstr "{} folder dikumpulkan untuk diimbas"
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d padanan dijumpai dari %d kumpulan"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Anda menghantar {} fail ke Tong Sampah."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -304,23 +292,23 @@ msgstr "Terbaru"
 msgid "Oldest"
 msgstr "Terlama"
 
-#: dupeguru/core/results.py:145
+#: dupeguru/core/results.py:151
 msgid "%d / %d (%s / %s) duplicates marked."
 msgstr "%d / %d (%s / %s) duplikasi ditandai."
 
-#: dupeguru/core/results.py:153
+#: dupeguru/core/results.py:159
 msgid " Reference files marked: %d (%s)."
 msgstr " Fail rujukan ditandakan: %d (%s)."
 
-#: dupeguru/core/results.py:158
+#: dupeguru/core/results.py:164
 msgid " filter: %s"
 msgstr " penapis: %s"
 
-#: dupeguru/core/scanner.py:114
+#: dupeguru/core/scanner.py:124
 msgid "Read metadata of %d/%d files"
 msgstr "Metadata bagi %d / %d fail dibaca"
 
-#: dupeguru/core/scanner.py:152
+#: dupeguru/core/scanner.py:180
 msgid "Almost done! Fiddling with results..."
 msgstr "Hampir selesai! Menyusun keputusan..."
 
@@ -328,26 +316,79 @@ msgstr "Hampir selesai! Menyusun keputusan..."
 msgid "Folders"
 msgstr "Folder"
 
-#: dupeguru/core/app.py:76
+#: dupeguru/core/app.py:77
 msgid "(X discarded)"
 msgstr "(X dibuang)"
 
-#: dupeguru/core/app.py:79
+#: dupeguru/core/app.py:81
 msgid "Folder (/some/folder)"
 msgstr "Folder (/some/folder)"
 
-#: dupeguru/core/app.py:80
+#: dupeguru/core/app.py:82
 msgid "Size (Highest)"
 msgstr "Saiz (Tertinggi)"
 
-#: dupeguru/core/app.py:81
+#: dupeguru/core/app.py:83
 msgid "Filename (Doesn't end with a number)"
 msgstr "Nama Fail (Tidak tamat dengan nombor)"
 
-#: dupeguru/core/app.py:83
+#: dupeguru/core/app.py:85
 msgid "Custom Command"
 msgstr "Perintah Tersuai"
 
-#: dupeguru/core/app.py:77
+#: dupeguru/core/app.py:78
 msgid "EXIF"
 msgstr "EXIF"
+
+#: dupeguru/core/app.py:79
+msgid "Filter"
+msgstr "Penapis"
+
+#: dupeguru/core/app.py:426
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "Semua fail yang ditandai telah berjaya dihantar ke Tong Sampah."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Anda menghantar {} fail ke Tong Sampah."
+
+#: dupeguru/core/app.py:113
+msgid "Sending to the Recycle Bin"
+msgstr "Menghantarkan ke Tong Sampah"
+
+#: dupeguru/core/app.py:988
+msgid "{} Member: {}"
+msgstr "{} Ahli: {}"
+
+#: dupeguru/core/app.py:991
+msgid ""
+"This ZIP's contents are a proper subset of '{}'. This is only a hint; no "
+"duplicate group was created."
+msgstr "Kandungan ZIP ini ialah subset wajar bagi '{}'. Ini hanya petunjuk; tiada kumpulan duplikasi dicipta."
+
+#: dupeguru/core/zip_scan.py:308
+msgid ""
+"ZIP internal analysis skipped because its uncompressed size reached the hard"
+" limit."
+msgstr "Analisis dalaman ZIP dilangkau kerana saiz tidak termampatnya mencapai had mutlak."
+
+#: dupeguru/core/zip_scan.py:318
+msgid "ZIP internal analysis was skipped at the warning threshold."
+msgstr "Analisis dalaman ZIP dilangkau pada ambang amaran."
+
+#: dupeguru/core/zip_scan.py:326
+msgid ""
+"ZIP internal analysis skipped because an encrypted member cannot be read."
+msgstr "Analisis dalaman ZIP dilangkau kerana ahli yang disulitkan tidak dapat dibaca."
+
+#: dupeguru/core/zip_scan.py:342
+msgid ""
+"ZIP internal analysis stopped after the actual bytes read reached the hard "
+"limit."
+msgstr "Analisis dalaman ZIP dihentikan kerana bait sebenar yang dibaca mencapai had mutlak."
+
+#: dupeguru/core/zip_scan.py:376
+msgid ""
+"ZIP internal analysis failed and was downgraded to external byte comparison:"
+" %s"
+msgstr "Analisis dalaman ZIP gagal dan digantikan dengan perbandingan bait bagi keseluruhan fail: %s"

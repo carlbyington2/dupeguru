@@ -31,6 +31,7 @@ from dupeguru.core import directories, results, export, fs, prioritize
 from dupeguru.core.ignore import IgnoreList
 from dupeguru.core.exclude import ExcludeDict as ExcludeList
 from dupeguru.core.scanner import ScanType
+from dupeguru.core.zip_scan import ReadOnlyVirtualFileError, is_virtual_file
 from dupeguru.core.gui.deletion_options import DeletionOptions
 from dupeguru.core.gui.details_panel import DetailsPanel
 from dupeguru.core.gui.directory_tree import DirectoryTree
@@ -69,12 +70,13 @@ MSG_NO_LINKS_TO_MARKED_REFERENCES = tr(
 #     python3 build.py --updatepot
 #     python3 build.py --mergepot
 #     python3 build.py --normpo
-# include localization for transifex to generate translations for
+# include localization strings to help Claude generate translations for
 # UI strings in the help files.
 
 # faq.rst
 MSG_D = tr("(X discarded)")
 MSG_D = tr("EXIF")
+MSG_D = tr("Filter")
 # reprioritize.rst
 MSG_D = tr("Folder (/some/folder)")
 MSG_D = tr("Size (Highest)")
@@ -108,7 +110,7 @@ JOBID2TITLE = {
     JobType.LOAD: tr("Loading"),
     JobType.MOVE: tr("Moving"),
     JobType.COPY: tr("Copying"),
-    JobType.DELETE: tr("Sending to Trash"),
+    JobType.DELETE: tr("Sending to the Recycle Bin"),
 }
 
 
@@ -328,9 +330,11 @@ class DupeGuru(Broadcaster):
         outcome = _NOT_SENT if trashed is None else trashed.get(id(dupe), _NOT_SENT)
         str_path = str(dupe.path)
         if outcome is _NOT_SENT:
+            if is_virtual_file(dupe):
+                raise ReadOnlyVirtualFileError(dupe)
             if not dupe.path.exists():
                 return
-            logging.debug("Sending '%s' to trash", dupe.path)
+            logging.debug("Sending '%s' to the Recycle Bin", dupe.path)
             if direct_deletion:
                 if op.isdir(str_path):
                     shutil.rmtree(str_path)
@@ -366,7 +370,8 @@ class DupeGuru(Broadcaster):
         columns = [col for col in self.result_table._columns.ordered_columns if col.visible and col.name != "marked"]
         colnames = [col.display for col in columns]
         rows = []
-        for group_id, group in enumerate(self.results.groups):
+        groups = list(self.results.groups) + list(self.results.readonly_groups)
+        for group_id, group in enumerate(groups):
             for dupe in group:
                 data = self.get_display_info(dupe, group)
                 row = [fix_surrogate_encoding(data[col.name]) for col in columns]
@@ -393,10 +398,13 @@ class DupeGuru(Broadcaster):
         if jobid == JobType.SCAN:
             self._results_changed()
             fs.filesdb.commit()
-            if not self.results.groups:
+            if not self.results.groups and not self.results.readonly_groups:
                 self.view.show_message(tr("No duplicates found."))
             else:
                 self.view.show_results_window()
+            if self.results.problems:
+                self.problem_dialog.refresh()
+                self.view.show_problem_dialog()
         if jobid in {JobType.MOVE, JobType.DELETE}:
             self._results_changed()
         if jobid == JobType.LOAD:
@@ -415,7 +423,7 @@ class DupeGuru(Broadcaster):
                 elif jobid == JobType.DELETE and self.deletion_options.direct:
                     msg = tr("All marked files were deleted successfully.")
                 else:
-                    msg = tr("All marked files were successfully sent to Trash.")
+                    msg = tr("All marked files were successfully sent to the Recycle Bin.")
                 self.view.show_message(msg)
 
     def _job_error(self, jobid, err):
@@ -542,6 +550,8 @@ class DupeGuru(Broadcaster):
         fs.filesdb.clear()
 
     def copy_or_move(self, dupe, copy: bool, destination: str, dest_type: DestType):
+        if is_virtual_file(dupe):
+            raise ReadOnlyVirtualFileError(dupe)
         source_path = dupe.path
         location_path = first(p for p in self.directories if p in dupe.path.parents)
         dest_path = Path(destination)
@@ -672,9 +682,9 @@ class DupeGuru(Broadcaster):
             msg = tr("You have no custom command set up. Set it up in your preferences.")
             self.view.show_message(msg)
             return
-        if not self.selected_dupes:
+        dupes = [dupe for dupe in self.selected_dupes if not is_virtual_file(dupe)]
+        if not dupes:
             return
-        dupes = self.selected_dupes
         refs = [self.results.get_group_of_duplicate(dupe).ref for dupe in dupes]
         ref_count = sum(1 for dupe, ref in zip(dupes, refs) if dupe is ref)
         if not self._confirm_references(ref_count, len(dupes), MSG_SELECTED_REFERENCES):
@@ -800,9 +810,10 @@ class DupeGuru(Broadcaster):
 
     def open_selected(self):
         """Open :attr:`selected_dupes` with their associated application."""
-        if len(self.selected_dupes) > 10 and not self.view.ask_yes_no(MSG_MANY_FILES_TO_OPEN):
+        selected = [dupe for dupe in self.selected_dupes if not is_virtual_file(dupe)]
+        if len(selected) > 10 and not self.view.ask_yes_no(MSG_MANY_FILES_TO_OPEN):
             return
-        for dupe in self.selected_dupes:
+        for dupe in selected:
             desktop.open_path(dupe.path)
 
     def purge_ignore_list(self):
@@ -867,6 +878,8 @@ class DupeGuru(Broadcaster):
         """
         try:
             d = self.selected_dupes[0]
+            if is_virtual_file(d):
+                return False
             d.rename(newname)
             return True
         except (IndexError, fs.FSError) as e:
@@ -894,8 +907,9 @@ class DupeGuru(Broadcaster):
         self.view.show_message(msg)
 
     def reveal_selected(self):
-        if self.selected_dupes:
-            desktop.reveal_path(self.selected_dupes[0].path)
+        selected = [dupe for dupe in self.selected_dupes if not is_virtual_file(dupe)]
+        if selected:
+            desktop.reveal_path(selected[0].path)
 
     def save(self):
         if not op.exists(self.appdata):
@@ -936,6 +950,8 @@ class DupeGuru(Broadcaster):
         Scans folders selected in :attr:`directories` and put the results in :attr:`results`
         """
         scanner = self.SCANNER_CLASS()
+        if hasattr(self.view, "choose_zip_scan_action"):
+            scanner.zip_threshold_decider = self.view.choose_zip_scan_action
         fs.filesdb.ignore_mtime = self.options["rehash_ignore_mtime"] is True
         if not self.directories.has_any_file():
             self.view.show_message(tr("The selected directories contain no scannable file."))
@@ -963,6 +979,20 @@ class DupeGuru(Broadcaster):
                 files = self._remove_hardlink_dupes(files)
             logging.info("Scanning %d files" % len(files))
             self.results.groups = scanner.get_dupe_groups(files, self.ignore_list, j)
+            self.results.readonly_groups = scanner.readonly_groups
+            self.results.zip_subset_hints = scanner.zip_subset_hints
+            self.results.problems = []
+            for problem in scanner.zip_problems:
+                message = problem.message
+                if problem.member_path:
+                    message = tr("{} Member: {}").format(message, problem.member_path)
+                self.results.problems.append((problem.container, message))
+            for hint in scanner.zip_subset_hints:
+                message = tr(
+                    "This ZIP's contents are a proper subset of '{}'. This is only a hint; "
+                    "no duplicate group was created."
+                ).format(hint.superset.name)
+                self.results.problems.append((hint.subset, message))
             self.discarded_file_count = scanner.discarded_file_count
             if profile_scan:
                 pr.disable()
@@ -1000,7 +1030,14 @@ class DupeGuru(Broadcaster):
 
     def without_ref(self, dupes):
         """Returns ``dupes`` with all reference elements removed."""
-        return [dupe for dupe in dupes if self.results.get_group_of_duplicate(dupe).ref is not dupe]
+        result = []
+        for dupe in dupes:
+            if is_virtual_file(dupe):
+                continue
+            group = self.results.get_group_of_duplicate(dupe)
+            if group is not None and group.ref is not dupe:
+                result.append(dupe)
+        return result
 
     def get_default(self, key, fallback_value=None):
         result = nonone(self.view.get_default(key), fallback_value)

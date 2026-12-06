@@ -6,15 +6,15 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dupeguru/core/app.py:54
+#: dupeguru/core/app.py:55
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr "Նշված կրկնօրինակներ չկան: Ոչինչ չի արվել."
 
-#: dupeguru/core/app.py:55
+#: dupeguru/core/app.py:56
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "Ընտրված կրկնօրինակներ չկան: Ոչինչ չի արվել."
 
-#: dupeguru/core/app.py:56
+#: dupeguru/core/app.py:57
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
@@ -22,7 +22,7 @@ msgstr ""
 "Ֆայլը չի գտնվում Թղթապանակների վահանակի ոչ մի թղթապանակում: Հնարավոր չէ "
 "վերստեղծել հարաբերական ուղին:"
 
-#: dupeguru/core/app.py:57
+#: dupeguru/core/app.py:58
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
@@ -31,15 +31,15 @@ msgstr ""
 "են բացվում այդ ֆայլերը, դա անելը կարող է բավականին խառնաշփոթ ստեղծել: "
 "Շարունակել?"
 
-#: dupeguru/core/app.py:61
+#: dupeguru/core/app.py:62
 msgid "{} of the {} marked files are reference files!"
 msgstr "{}-ը հղումային ֆայլեր են ({} նշված ֆայլից):"
 
-#: dupeguru/core/app.py:62
+#: dupeguru/core/app.py:63
 msgid "{} of the {} selected files are reference files!"
 msgstr "{}-ը հղումային ֆայլեր են ({} ընտրված ֆայլից):"
 
-#: dupeguru/core/app.py:63
+#: dupeguru/core/app.py:64
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
@@ -47,27 +47,23 @@ msgstr ""
 "Ջնջված ֆայլերը չեն կարող փոխարինվել հղումներով, քանի դեռ նշված են հղումային "
 "ֆայլերը. հղումները ցույց կտան դեպի ջնջվող ֆայլերը: Ոչինչ չի արվել:"
 
-#: dupeguru/core/app.py:107
+#: dupeguru/core/app.py:109
 msgid "Scanning for duplicates"
 msgstr "Ստուգվում են կրկնօրինակները"
 
-#: dupeguru/core/app.py:108
+#: dupeguru/core/app.py:110
 msgid "Loading"
 msgstr "Բացվում է"
 
-#: dupeguru/core/app.py:109
+#: dupeguru/core/app.py:111
 msgid "Moving"
 msgstr "Տեղափոխվում է"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:112
 msgid "Copying"
 msgstr "Պատճենվում է"
 
-#: dupeguru/core/app.py:111
-msgid "Sending to Trash"
-msgstr "Ուղարկվում է Աղբարկղ"
-
-#: dupeguru/core/app.py:386
+#: dupeguru/core/app.py:391
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -75,35 +71,31 @@ msgstr ""
 "Նախորդ գործողությունը դեռ կատարվում է: Դեռ չեք կարող նորը սկսել: Սպասեք մի "
 "քանի վայրկյան և կրկին փորձեք:"
 
-#: dupeguru/core/app.py:397
+#: dupeguru/core/app.py:402
 msgid "No duplicates found."
 msgstr "Կրկնօրինակներ չկան:"
 
-#: dupeguru/core/app.py:412
+#: dupeguru/core/app.py:420
 msgid "All marked files were copied successfully."
 msgstr "Բոլոր նշված ֆայլերը հաջողությամբ պատճենվել են:"
 
-#: dupeguru/core/app.py:414
+#: dupeguru/core/app.py:422
 msgid "All marked files were moved successfully."
 msgstr "Բոլոր նշված ֆայլերը հաջողությամբ տեղափոխվել են:"
 
-#: dupeguru/core/app.py:416
+#: dupeguru/core/app.py:424
 msgid "All marked files were deleted successfully."
 msgstr "Բոլոր նշված ֆայլերը հաջողությամբ ջնջվել են:"
 
-#: dupeguru/core/app.py:418
-msgid "All marked files were successfully sent to Trash."
-msgstr "Բոլոր նշված ֆայլերը հաջողությամբ ուղարկվել են Աղբարկղ:"
-
-#: dupeguru/core/app.py:423
+#: dupeguru/core/app.py:431
 msgid "Could not load file: {}"
 msgstr "Հնարավոր չէ բեռնել ֆայլը: {}"
 
-#: dupeguru/core/app.py:490
+#: dupeguru/core/app.py:498
 msgid "'{}' already is in the list."
 msgstr "'{}'-ը արդեն առկա է ցանկում:"
 
-#: dupeguru/core/app.py:493
+#: dupeguru/core/app.py:501
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
@@ -112,63 +104,63 @@ msgstr ""
 "ռեսուրսի վրա, կամ դուք կարող եք թույլտվություն չունենալ մուտք գործելու "
 "այնտեղ:"
 
-#: dupeguru/core/app.py:499
+#: dupeguru/core/app.py:507
 msgid "'{}' does not exist."
 msgstr "'{}'-ը գոյություն չունի:"
 
-#: dupeguru/core/app.py:507
+#: dupeguru/core/app.py:515
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr ""
 "Ընտրված %d համընկնումները կանտեսվեն հետագա բոլոր ստուգումներից: Շարունակե՞լ:"
 
-#: dupeguru/core/app.py:591
+#: dupeguru/core/app.py:601
 msgid "Select a directory to copy marked files to"
 msgstr "Ընտրեք գրացուցակ, որտեղ ցանկանում եք պատճենել նշված ֆայլերը"
 
-#: dupeguru/core/app.py:593
+#: dupeguru/core/app.py:603
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Խնդրում ենք ընտրել գրացուցակ, որտեղ ցանկանում եք տեղափոխել նշված ֆայլերը"
 
-#: dupeguru/core/app.py:639
+#: dupeguru/core/app.py:649
 msgid "Select a destination for your exported CSV"
 msgstr "Ընտրեք նպատակակետ ձեր արտահանված CSV- ի համար"
 
-#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
+#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
 msgid "Couldn't write to file: {}"
 msgstr "Հնարավոր չէ գրել ֆայլում: {}"
 
-#: dupeguru/core/app.py:672
+#: dupeguru/core/app.py:682
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "Դուք չեք կատարել Հրամանի ընտրություն: Կատարեք այն կարգավորումներում:"
 
-#: dupeguru/core/app.py:688
+#: dupeguru/core/app.py:698
 msgid "Invalid custom command syntax: {}"
 msgstr "Հրամանի անվավեր շարահյուսություն՝ {}"
 
-#: dupeguru/core/app.py:698
+#: dupeguru/core/app.py:708
 msgid "Failed to execute custom command: {}"
 msgstr "Չհաջողվեց կատարել օգտատիրոջ հրամանը՝ {}"
 
-#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
 msgid "You are about to remove %d files from results. Continue?"
 msgstr "Դուք պատրաստվում եք արդյունքներից հեռացնել %d ֆայլ: Շարունակե՞լ:"
 
-#: dupeguru/core/app.py:893
+#: dupeguru/core/app.py:906
 msgid "{} duplicate groups were changed by the re-prioritization."
 msgstr "{} կրկնօրինակ խմբերը փոխվել են առաջնահերթության կարգով:"
 
-#: dupeguru/core/app.py:941
+#: dupeguru/core/app.py:957
 msgid "The selected directories contain no scannable file."
 msgstr "Ընտրված թղթապանակները չեն պարունակում ստուգելի ֆայլեր:"
 
-#: dupeguru/core/app.py:957
+#: dupeguru/core/app.py:973
 msgid "Collecting files to scan"
 msgstr "Հավաքվում են ֆայլեր՝ ստուգելու համար"
 
-#: dupeguru/core/app.py:1023
+#: dupeguru/core/app.py:1060
 msgid "%s (%d discarded)"
 msgstr "%s (%d անպիտան)"
 
@@ -183,10 +175,6 @@ msgstr "Հավաքվել են {} թղթապանակներ՝ ստուգելու �
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
 msgstr "%d խումբից գտնվել է %d համապատասխանություն"
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr "Դուք {} ֆայլ եք ուղարկում աղբարկղ:"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
@@ -301,23 +289,23 @@ msgstr "Նորագույնը"
 msgid "Oldest"
 msgstr "Ամենահինը"
 
-#: dupeguru/core/results.py:145
+#: dupeguru/core/results.py:151
 msgid "%d / %d (%s / %s) duplicates marked."
 msgstr "%d / %d (%s / %s) նշված կրկնօրինակներ:"
 
-#: dupeguru/core/results.py:153
+#: dupeguru/core/results.py:159
 msgid " Reference files marked: %d (%s)."
 msgstr " Հղումային ֆայլեր նշված՝ %d (%s):"
 
-#: dupeguru/core/results.py:158
+#: dupeguru/core/results.py:164
 msgid " filter: %s"
 msgstr " ֆիլտր. %s"
 
-#: dupeguru/core/scanner.py:114
+#: dupeguru/core/scanner.py:124
 msgid "Read metadata of %d/%d files"
 msgstr "Կարդալ %d/%d ֆայլերի մետատվյալները"
 
-#: dupeguru/core/scanner.py:152
+#: dupeguru/core/scanner.py:180
 msgid "Almost done! Fiddling with results..."
 msgstr "Գրեթե արված է! Արդյունքների կազմակերպում..."
 
@@ -325,26 +313,79 @@ msgstr "Գրեթե արված է! Արդյունքների կազմակերպո�
 msgid "Folders"
 msgstr "Թղթապանակներ"
 
-#: dupeguru/core/app.py:76
+#: dupeguru/core/app.py:77
 msgid "(X discarded)"
 msgstr "(X անպիտան)"
 
-#: dupeguru/core/app.py:79
+#: dupeguru/core/app.py:81
 msgid "Folder (/some/folder)"
 msgstr "Թղթապանակ (/ինչ-որ/թղթապանակ)"
 
-#: dupeguru/core/app.py:80
+#: dupeguru/core/app.py:82
 msgid "Size (Highest)"
 msgstr "Չափը (Ամենաբարձրը)"
 
-#: dupeguru/core/app.py:81
+#: dupeguru/core/app.py:83
 msgid "Filename (Doesn't end with a number)"
 msgstr "Ֆայլի անունը (Չի ավարտվում թվով)"
 
-#: dupeguru/core/app.py:83
+#: dupeguru/core/app.py:85
 msgid "Custom Command"
 msgstr "Օգտատիրոջ հրաման"
 
-#: dupeguru/core/app.py:77
+#: dupeguru/core/app.py:78
 msgid "EXIF"
 msgstr "EXIF"
+
+#: dupeguru/core/app.py:79
+msgid "Filter"
+msgstr "Ֆիլտր"
+
+#: dupeguru/core/app.py:426
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "Բոլոր նշված ֆայլերը հաջողությամբ ուղարկվել են Աղբարկղ:"
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "Դուք {} ֆայլ եք ուղարկում Աղբարկղ:"
+
+#: dupeguru/core/app.py:113
+msgid "Sending to the Recycle Bin"
+msgstr "Ուղարկվում է Աղբարկղ"
+
+#: dupeguru/core/app.py:988
+msgid "{} Member: {}"
+msgstr "{} Տարր՝ {}"
+
+#: dupeguru/core/app.py:991
+msgid ""
+"This ZIP's contents are a proper subset of '{}'. This is only a hint; no "
+"duplicate group was created."
+msgstr "Այս ZIP-ի բովանդակությունը '{}'-ի իսկական ենթաբազմություն է։ Սա միայն հուշում է. կրկնօրինակների խումբ չի ստեղծվել։"
+
+#: dupeguru/core/zip_scan.py:308
+msgid ""
+"ZIP internal analysis skipped because its uncompressed size reached the hard"
+" limit."
+msgstr "ZIP-ի ներքին վերլուծությունը բաց է թողնվել, քանի որ դրա չսեղմված չափը հասել է խիստ սահմանին։"
+
+#: dupeguru/core/zip_scan.py:318
+msgid "ZIP internal analysis was skipped at the warning threshold."
+msgstr "ZIP-ի ներքին վերլուծությունը բաց է թողնվել նախազգուշացման շեմին։"
+
+#: dupeguru/core/zip_scan.py:326
+msgid ""
+"ZIP internal analysis skipped because an encrypted member cannot be read."
+msgstr "ZIP-ի ներքին վերլուծությունը բաց է թողնվել, քանի որ գաղտնագրված տարրը հնարավոր չէ կարդալ։"
+
+#: dupeguru/core/zip_scan.py:342
+msgid ""
+"ZIP internal analysis stopped after the actual bytes read reached the hard "
+"limit."
+msgstr "ZIP-ի ներքին վերլուծությունը դադարեցվել է, քանի որ իրականում կարդացված բայթերը հասել են խիստ սահմանին։"
+
+#: dupeguru/core/zip_scan.py:376
+msgid ""
+"ZIP internal analysis failed and was downgraded to external byte comparison:"
+" %s"
+msgstr "ZIP-ի ներքին վերլուծությունը ձախողվեց, և փոխարենը կատարվեց ամբողջ ֆայլի բայթային համեմատություն. %s"

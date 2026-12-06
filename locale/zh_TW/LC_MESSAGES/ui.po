@@ -6,32 +6,32 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/qt/app.py:127
+#: dupeguru/qt/app.py:131
 msgid "Quit"
 msgstr "結束"
 
-#: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
+#: dupeguru/qt/app.py:136 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
 msgstr "選項"
 
-#: dupeguru/qt/app.py:135 dupeguru/qt/app.py:363
+#: dupeguru/qt/app.py:139 dupeguru/qt/app.py:367
 #: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "忽略清單"
 
-#: dupeguru/qt/app.py:164
+#: dupeguru/qt/app.py:168
 msgid "dupeGuru Help"
 msgstr "dupeGuru 說明"
 
-#: dupeguru/qt/app.py:165
+#: dupeguru/qt/app.py:169
 msgid "About dupeGuru"
 msgstr "關於 dupeGuru"
 
-#: dupeguru/qt/app.py:170
+#: dupeguru/qt/app.py:174
 msgid "Open Debug Log"
 msgstr "開啟偵錯記錄"
 
-#: dupeguru/qt/app.py:483
+#: dupeguru/qt/app.py:527
 msgid "{} file (*.{})"
 msgstr "{} 檔案 (*.{})"
 
@@ -65,13 +65,7 @@ msgstr " (不支援)"
 msgid "Directly delete files"
 msgstr "直接刪除檔案"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr "直接將檔案刪除，而不是將其移至資源回收筒。此選項通常作為一般刪除方法無法正常運作時的替代方案。"
-
-#: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
+#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "繼續"
 
@@ -96,18 +90,18 @@ msgstr "載入結果..."
 msgid "Add Folder..."
 msgstr "新增資料夾..."
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:241
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "檔案"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:249
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:254
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "檢視"
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:251 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:256 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "說明"
 
@@ -171,7 +165,7 @@ msgstr "選擇一個結果檔案以載入"
 msgid "All Files (*.*)"
 msgstr "所有檔案 (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:526
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru 結果 (*.dupeguru)"
 
@@ -213,7 +207,7 @@ msgid "Close"
 msgstr "關閉"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:79 dupeguru/qt/result_window.py:355
+#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "詳細資訊"
@@ -358,121 +352,121 @@ msgstr "在處理部分（或全部）檔案時出現問題。產生問題的原
 msgid "Reveal Selected"
 msgstr "顯示已選擇的檔案"
 
-#: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
-#: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
+#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
+#: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "操作"
 
-#: dupeguru/qt/result_window.py:85
+#: dupeguru/qt/result_window.py:90
 msgid "Show Dupes Only"
 msgstr "僅顯示重複檔案"
 
-#: dupeguru/qt/result_window.py:88
+#: dupeguru/qt/result_window.py:93
 msgid "Show Delta Values"
 msgstr "顯示 Delta 值"
 
-#: dupeguru/qt/result_window.py:100
+#: dupeguru/qt/result_window.py:105
 msgid "Send Marked to Recycle Bin..."
 msgstr "將已標記的檔案移至資源回收筒..."
 
-#: dupeguru/qt/result_window.py:107
+#: dupeguru/qt/result_window.py:112
 msgid "Move Marked to..."
 msgstr "將已標記的檔案移動到..."
 
-#: dupeguru/qt/result_window.py:114
+#: dupeguru/qt/result_window.py:119
 msgid "Copy Marked to..."
 msgstr "將已標記的檔案複製到..."
 
-#: dupeguru/qt/result_window.py:121
+#: dupeguru/qt/result_window.py:126
 msgid "Remove Marked from Results"
 msgstr "從結果中移除已標記的檔案"
 
-#: dupeguru/qt/result_window.py:128
+#: dupeguru/qt/result_window.py:133
 msgid "Re-Prioritize Results..."
 msgstr "重新排列結果..."
 
-#: dupeguru/qt/result_window.py:135
+#: dupeguru/qt/result_window.py:140
 msgid "Remove Selected from Results"
 msgstr "從結果中移除所選檔案"
 
-#: dupeguru/qt/result_window.py:142
+#: dupeguru/qt/result_window.py:147
 msgid "Add Selected to Ignore List"
 msgstr "將所選檔案新增到忽略清單中"
 
-#: dupeguru/qt/result_window.py:149
+#: dupeguru/qt/result_window.py:154
 msgid "Make Selected into Reference"
 msgstr "將所選檔案作為來源檔案"
 
-#: dupeguru/qt/result_window.py:156
+#: dupeguru/qt/result_window.py:161
 msgid "Open Selected with Default Application"
 msgstr "使用預設程式開啟所選檔案"
 
-#: dupeguru/qt/result_window.py:163
+#: dupeguru/qt/result_window.py:168
 msgid "Open Containing Folder of Selected"
 msgstr "開啟所選檔案所在的資料夾"
 
-#: dupeguru/qt/result_window.py:170
+#: dupeguru/qt/result_window.py:175
 msgid "Rename Selected"
 msgstr "重新命名所選檔案"
 
-#: dupeguru/qt/result_window.py:173
+#: dupeguru/qt/result_window.py:178
 msgid "Mark All"
 msgstr "全部標記"
 
-#: dupeguru/qt/result_window.py:178
+#: dupeguru/qt/result_window.py:183
 msgid "Mark None"
 msgstr "全部取消標記"
 
-#: dupeguru/qt/result_window.py:185
+#: dupeguru/qt/result_window.py:190
 msgid "Invert Marking"
 msgstr "反轉檔案標記"
 
-#: dupeguru/qt/result_window.py:192
+#: dupeguru/qt/result_window.py:197
 msgid "Mark Selected"
 msgstr "標記所選檔案"
 
-#: dupeguru/qt/result_window.py:199
+#: dupeguru/qt/result_window.py:204
 msgid "Export To HTML"
 msgstr "匯出為 HTML"
 
-#: dupeguru/qt/result_window.py:206
+#: dupeguru/qt/result_window.py:211
 msgid "Export To CSV"
 msgstr "匯出為 CSV"
 
-#: dupeguru/qt/result_window.py:213
+#: dupeguru/qt/result_window.py:218
 msgid "Save Results..."
 msgstr "儲存結果..."
 
-#: dupeguru/qt/result_window.py:220
+#: dupeguru/qt/result_window.py:225
 msgid "Invoke Custom Command"
 msgstr "呼叫自訂命令"
 
-#: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:248 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "標記"
 
-#: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:252 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "顯示欄"
 
-#: dupeguru/qt/result_window.py:326
+#: dupeguru/qt/result_window.py:331
 msgid "Reset to Defaults"
 msgstr "重設為預設值"
 
-#: dupeguru/qt/result_window.py:348
+#: dupeguru/qt/result_window.py:353
 msgid "{} Results"
 msgstr "{} 個結果"
 
-#: dupeguru/qt/result_window.py:356
+#: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "僅重複檔案"
 
-#: dupeguru/qt/result_window.py:357
+#: dupeguru/qt/result_window.py:362
 msgid "Delta Values"
 msgstr "Delta 值"
 
-#: dupeguru/qt/result_window.py:504
+#: dupeguru/qt/result_window.py:525
 msgid "Select a file to save your results to"
 msgstr "選擇一個檔案來儲存您的結果"
 
@@ -488,11 +482,11 @@ msgstr "KB"
 msgid "Advanced"
 msgstr "進階"
 
-#: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
+#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
 msgstr "目錄"
 
-#: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
+#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
 msgid "Exclusion Filters"
 msgstr "排除過濾器"
 
@@ -642,7 +636,7 @@ msgstr "把標題列從頂部橫向改為左側垂直"
 msgid "Show tab bar"
 msgstr "顯示分頁列"
 
-#: dupeguru/qt/app.py:304
+#: dupeguru/qt/app.py:308
 msgid "Results"
 msgstr "結果"
 
@@ -689,17 +683,17 @@ msgstr "使用作業系統原生對話視窗選擇檔案、資料夾。部分系
 msgid "Ignore files larger than"
 msgstr "忽略檔案，如果大於"
 
-#: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
+#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
 msgid "Clear Cache"
 msgstr "清除快取"
 
-#: dupeguru/qt/app.py:354
+#: dupeguru/qt/app.py:358
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
 msgstr "你確定要清除快取嗎？所有快取的檔案 hash 和圖片分析都會被移除。"
 
-#: dupeguru/qt/app.py:359
+#: dupeguru/qt/app.py:363
 msgid "Cache cleared."
 msgstr "快取已清除。"
 
@@ -777,85 +771,81 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "前往 GitHub"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:26
 msgid "Czech"
 msgstr "捷克語"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:27
 msgid "German"
 msgstr "德語"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:28
 msgid "Greek"
 msgstr "希臘語"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:29
 msgid "English"
 msgstr "英語"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:30
 msgid "Spanish"
 msgstr "西班牙語"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:31
 msgid "French"
 msgstr "法語"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:32
 msgid "Armenian"
 msgstr "亞美尼亞語"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:33
 msgid "Italian"
 msgstr "義大利語"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:34
 msgid "Japanese"
 msgstr "日語"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:35
 msgid "Korean"
 msgstr "韓語"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:36
 msgid "Malay"
 msgstr "馬來語"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:37
 msgid "Dutch"
 msgstr "荷蘭語"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:38
 msgid "Polish"
 msgstr "波蘭語"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:40
 msgid "Russian"
 msgstr "俄語"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:41
 msgid "Turkish"
 msgstr "土耳其語"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:42
 msgid "Ukrainian"
 msgstr "烏克蘭語"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:43
 msgid "Vietnamese"
 msgstr "越南語"
 
-#: dupeguru/qt/preferences.py:42
+#: dupeguru/qt/preferences.py:44
 msgid "Chinese (Simplified)"
 msgstr "中文（簡體）"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"
 msgstr "清空清單"
-
-#: dupeguru/qt/search_edit.py:78
-msgid "Search..."
-msgstr "搜尋..."
 
 #: dupeguru/qt/preferences_dialog.py:246
 msgid ""
@@ -909,7 +899,7 @@ msgstr "平衡 (建議)"
 msgid "Turbo"
 msgstr "Turbo"
 
-#: dupeguru/qt/result_window.py:40
+#: dupeguru/qt/result_window.py:41
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
@@ -921,7 +911,7 @@ msgstr ""
 msgid "Action"
 msgstr "操作"
 
-#: dupeguru/qt/app.py:161
+#: dupeguru/qt/app.py:165
 msgid "Keyboard Shortcuts..."
 msgstr "快速鍵..."
 
@@ -951,7 +941,7 @@ msgstr "同時計算每個資料夾之子資料夾中的檔案：資料夾的條
 msgid "Auto-size window when Folder selected"
 msgstr "選取「資料夾」時自動調整視窗大小"
 
-#: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
 msgid "Allow Marking References"
 msgstr "允許標記來源檔案"
 
@@ -989,13 +979,61 @@ msgstr "{keys}: {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "這些快速鍵被指派給多個動作："
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:39
 msgid "Portuguese (Brazil)"
 msgstr "葡萄牙語（巴西）"
 
-#: dupeguru/qt/preferences.py:43
+#: dupeguru/qt/preferences.py:45
 msgid "Chinese (Taiwan)"
 msgstr "中文（台灣）"
 
-#~ msgid "Brazilian"
-#~ msgstr "巴西葡萄牙語"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr "直接將檔案刪除，而不是將其移至資源回收筒。此選項通常作為一般刪除方法無法正常運作時的替代方案。"
+
+#: dupeguru/qt/search_edit.py:78
+msgid "Filter..."
+msgstr "過濾..."
+
+#: dupeguru/qt/preferences.py:25
+msgid "Arabic"
+msgstr "阿拉伯語"
+
+#: dupeguru/qt/language_dialog.py:22
+msgid "Select Language"
+msgstr "選擇語言"
+
+#: dupeguru/qt/language_dialog.py:29
+msgid "Please select your language:"
+msgstr "請選擇您的語言:"
+
+#: dupeguru/qt/app.py:474
+msgid ""
+"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+msgstr ""
+"此 ZIP 解壓縮後的內容很大 ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"要繼續內部分析、略過此 ZIP，還是取消整個掃描?"
+
+#: dupeguru/qt/app.py:480
+msgid "Large ZIP archive"
+msgstr "大型 ZIP 壓縮檔"
+
+#: dupeguru/qt/app.py:485
+msgid "Continue scanning"
+msgstr "繼續掃描"
+
+#: dupeguru/qt/app.py:486
+msgid "Skip this ZIP"
+msgstr "略過此 ZIP"
+
+#: dupeguru/qt/app.py:487
+msgid "Cancel scan"
+msgstr "取消掃描"

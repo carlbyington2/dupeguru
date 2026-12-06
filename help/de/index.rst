@@ -11,12 +11,12 @@ Dieses Hilfedokument ist auch in diesen Sprachen verfügbar:
 * `Ukrainisch <../uk/index.html>`__
 
 dupeGuru ist ein Werkzeug, um doppelte Dateien auf Ihrem Computer zu finden. Es hat drei
-Modi, Standard, Musik und Bild, wobei jeder Modus seine eigenen Scantypen und kleinen
-Funktionen hat.
+Modi, Standard, Musik und Bild, und jeder Modus hat seine eigenen Scantypen
+und kleinen Funktionen.
 
-Obwohl dupeGuru problemlos ohne Dokumentation benutzt werden kann, hilft Ihnen das Lesen dieser
-Datei, es zu meistern. Wenn Sie eine Anleitung für Ihren ersten Duplikat-Scan suchen, können Sie
-einen Blick in den Abschnitt :doc:`Schnellstart <quick_start>` werfen.
+Obwohl dupeGuru auch ohne Dokumentation leicht zu bedienen ist, hilft Ihnen das Lesen dieser Datei,
+es zu meistern. Wenn Sie eine Anleitung für Ihre erste Duplikatsuche suchen, können Sie einen Blick
+in den Abschnitt :doc:`Schnellstart <quick_start>` werfen.
 
 Inhalt:
 

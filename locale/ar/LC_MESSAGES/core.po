@@ -6,147 +6,141 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
-#: dupeguru/core/app.py:54
-msgid "There are no marked duplicates. Nothing has been done."
-msgstr ""
-
 #: dupeguru/core/app.py:55
-msgid "There are no selected duplicates. Nothing has been done."
-msgstr ""
+msgid "There are no marked duplicates. Nothing has been done."
+msgstr "لا توجد نسخ مكررة معلَّمة. لم يتم تنفيذ أي إجراء."
 
-#: dupeguru/core/app.py:57
+#: dupeguru/core/app.py:56
+msgid "There are no selected duplicates. Nothing has been done."
+msgstr "لا توجد نسخ مكررة محددة. لم يتم تنفيذ أي إجراء."
+
+#: dupeguru/core/app.py:58
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
 msgstr ""
-
-#: dupeguru/core/app.py:107
-msgid "Scanning for duplicates"
-msgstr ""
-
-#: dupeguru/core/app.py:108
-msgid "Loading"
-msgstr ""
+"أنت على وشك فتح عدد كبير من الملفات دفعة واحدة. بحسب البرامج التي ستُفتح بها"
+" هذه الملفات، قد يؤدي ذلك إلى فوضى كبيرة. هل تريد المتابعة؟"
 
 #: dupeguru/core/app.py:109
-msgid "Moving"
-msgstr ""
+msgid "Scanning for duplicates"
+msgstr "جارٍ البحث عن النسخ المكررة"
 
 #: dupeguru/core/app.py:110
-msgid "Copying"
-msgstr ""
+msgid "Loading"
+msgstr "جارٍ التحميل"
 
 #: dupeguru/core/app.py:111
-msgid "Sending to Trash"
-msgstr ""
+msgid "Moving"
+msgstr "جارٍ النقل"
 
-#: dupeguru/core/app.py:386
+#: dupeguru/core/app.py:112
+msgid "Copying"
+msgstr "جارٍ النسخ"
+
+#: dupeguru/core/app.py:391
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr ""
+"لا يزال إجراء سابق قيد التنفيذ. لا يمكنك بدء إجراء جديد بعد. انتظر بضع ثوانٍ"
+" ثم حاول مرة أخرى."
 
-#: dupeguru/core/app.py:397
+#: dupeguru/core/app.py:402
 msgid "No duplicates found."
-msgstr ""
+msgstr "لم يتم العثور على نسخ مكررة."
 
-#: dupeguru/core/app.py:412
+#: dupeguru/core/app.py:420
 msgid "All marked files were copied successfully."
-msgstr ""
+msgstr "تم نسخ جميع الملفات المعلَّمة بنجاح."
 
-#: dupeguru/core/app.py:414
+#: dupeguru/core/app.py:422
 msgid "All marked files were moved successfully."
-msgstr ""
+msgstr "تم نقل جميع الملفات المعلَّمة بنجاح."
 
-#: dupeguru/core/app.py:416
+#: dupeguru/core/app.py:424
 msgid "All marked files were deleted successfully."
-msgstr ""
+msgstr "تم حذف جميع الملفات المعلَّمة بنجاح."
 
-#: dupeguru/core/app.py:418
-msgid "All marked files were successfully sent to Trash."
-msgstr ""
-
-#: dupeguru/core/app.py:423
+#: dupeguru/core/app.py:431
 msgid "Could not load file: {}"
-msgstr ""
+msgstr "تعذّر تحميل الملف: {}"
 
-#: dupeguru/core/app.py:490
+#: dupeguru/core/app.py:498
 msgid "'{}' already is in the list."
-msgstr ""
-
-#: dupeguru/core/app.py:499
-msgid "'{}' does not exist."
-msgstr ""
+msgstr "'{}' موجود بالفعل في القائمة."
 
 #: dupeguru/core/app.py:507
+msgid "'{}' does not exist."
+msgstr "'{}' غير موجود."
+
+#: dupeguru/core/app.py:515
 msgid ""
 "All selected %d matches are going to be ignored in all subsequent scans. "
 "Continue?"
 msgstr ""
+"سيتم تجاهل جميع التطابقات المحددة (%d) في كل عمليات الفحص اللاحقة. هل تريد "
+"المتابعة؟"
 
-#: dupeguru/core/app.py:591
+#: dupeguru/core/app.py:601
 msgid "Select a directory to copy marked files to"
-msgstr ""
+msgstr "اختر مجلدًا لنسخ الملفات المعلَّمة إليه"
 
-#: dupeguru/core/app.py:593
+#: dupeguru/core/app.py:603
 msgid "Select a directory to move marked files to"
-msgstr ""
+msgstr "اختر مجلدًا لنقل الملفات المعلَّمة إليه"
 
-#: dupeguru/core/app.py:639
+#: dupeguru/core/app.py:649
 msgid "Select a destination for your exported CSV"
-msgstr ""
+msgstr "اختر وجهة لملف CSV المُصدَّر"
 
-#: dupeguru/core/app.py:645 dupeguru/core/app.py:921 dupeguru/core/app.py:931
+#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
 msgid "Couldn't write to file: {}"
-msgstr ""
+msgstr "تعذّرت الكتابة إلى الملف: {}"
 
-#: dupeguru/core/app.py:672
+#: dupeguru/core/app.py:682
 msgid "You have no custom command set up. Set it up in your preferences."
-msgstr ""
+msgstr "لم تقم بإعداد أمر مخصص. قم بإعداده في التفضيلات."
 
-#: dupeguru/core/app.py:844 dupeguru/core/app.py:856
+#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
 msgid "You are about to remove %d files from results. Continue?"
-msgstr ""
+msgstr "أنت على وشك إزالة %d من الملفات من النتائج. هل تريد المتابعة؟"
 
-#: dupeguru/core/app.py:893
+#: dupeguru/core/app.py:906
 msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr ""
-
-#: dupeguru/core/app.py:941
-msgid "The selected directories contain no scannable file."
-msgstr ""
+msgstr "تم تغيير {} من مجموعات النسخ المكررة بسبب إعادة ترتيب الأولوية."
 
 #: dupeguru/core/app.py:957
-msgid "Collecting files to scan"
-msgstr ""
+msgid "The selected directories contain no scannable file."
+msgstr "لا تحتوي المجلدات المحددة على أي ملف قابل للفحص."
 
-#: dupeguru/core/app.py:1023
+#: dupeguru/core/app.py:973
+msgid "Collecting files to scan"
+msgstr "جارٍ جمع الملفات المراد فحصها"
+
+#: dupeguru/core/app.py:1060
 msgid "%s (%d discarded)"
-msgstr ""
+msgstr "%s (تم استبعاد %d)"
 
 #: dupeguru/core/directories.py:231
 msgid "Collected {} files to scan"
-msgstr ""
+msgstr "تم جمع {} من الملفات للفحص"
 
 #: dupeguru/core/directories.py:247
 msgid "Collected {} folders to scan"
-msgstr ""
+msgstr "تم جمع {} من المجلدات للفحص"
 
 #: dupeguru/core/engine.py:27
 msgid "%d matches found from %d groups"
-msgstr ""
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Trash."
-msgstr ""
+msgstr "تم العثور على %d من التطابقات في %d من المجموعات"
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
-msgstr ""
+msgstr "التعبيرات النمطية"
 
 #: dupeguru/core/gui/ignore_list_dialog.py:25
 msgid "Do you really want to remove all %d items from the ignore list?"
-msgstr ""
+msgstr "هل تريد حقًا إزالة جميع العناصر (%d) من قائمة التجاهل؟"
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"
@@ -154,40 +148,40 @@ msgstr "اسم الملف"
 
 #: dupeguru/core/me/scanner.py:21
 msgid "Filename - Fields"
-msgstr ""
+msgstr "اسم الملف - الحقول"
 
 #: dupeguru/core/me/scanner.py:22
 msgid "Filename - Fields (No Order)"
-msgstr ""
+msgstr "اسم الملف - الحقول (دون ترتيب)"
 
 #: dupeguru/core/me/scanner.py:23
 msgid "Tags"
-msgstr ""
+msgstr "الوسوم"
 
 #: dupeguru/core/me/scanner.py:24 dupeguru/core/pe/scanner.py:23
 #: dupeguru/core/se/scanner.py:17
 msgid "Contents"
-msgstr ""
+msgstr "المحتوى"
 
 #: dupeguru/core/pe/matchblock.py:119
 msgid "Analyzed %d/%d pictures"
-msgstr ""
+msgstr "تم تحليل %d/%d من الصور"
 
 #: dupeguru/core/pe/matchblock.py:217
 msgid "Performed %d/%d chunk matches"
-msgstr ""
+msgstr "تم إجراء %d/%d من مطابقات الأجزاء"
 
 #: dupeguru/core/pe/matchblock.py:225
 msgid "Preparing for matching"
-msgstr ""
+msgstr "جارٍ التحضير للمطابقة"
 
 #: dupeguru/core/pe/matchblock.py:274
 msgid "Verified %d/%d matches"
-msgstr ""
+msgstr "تم التحقق من %d/%d من التطابقات"
 
 #: dupeguru/core/pe/matchexif.py:19
 msgid "Read EXIF of %d/%d pictures"
-msgstr ""
+msgstr "تمت قراءة بيانات EXIF لـ %d/%d من الصور"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -195,142 +189,200 @@ msgstr "الطابع الزمني EXIF"
 
 #: dupeguru/core/prioritize.py:108
 msgid "None"
-msgstr ""
+msgstr "لا شيء"
 
 #: dupeguru/core/prioritize.py:165
 msgid "Ends with number"
-msgstr ""
+msgstr "ينتهي برقم"
 
 #: dupeguru/core/prioritize.py:166
 msgid "Doesn't end with number"
-msgstr ""
+msgstr "لا ينتهي برقم"
 
 #: dupeguru/core/prioritize.py:167
 msgid "Longest"
-msgstr ""
+msgstr "الأطول"
 
 #: dupeguru/core/prioritize.py:168
 msgid "Shortest"
-msgstr ""
+msgstr "الأقصر"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Highest"
-msgstr ""
+msgstr "الأعلى"
 
 #: dupeguru/core/prioritize.py:227
 msgid "Lowest"
-msgstr ""
+msgstr "الأدنى"
 
 #: dupeguru/core/prioritize.py:256
 msgid "Newest"
-msgstr ""
+msgstr "الأحدث"
 
 #: dupeguru/core/prioritize.py:256
 msgid "Oldest"
-msgstr ""
+msgstr "الأقدم"
 
-#: dupeguru/core/results.py:145
+#: dupeguru/core/results.py:151
 msgid "%d / %d (%s / %s) duplicates marked."
-msgstr ""
+msgstr "تم تعليم %d / %d (%s / %s) من النسخ المكررة."
 
-#: dupeguru/core/results.py:158
+#: dupeguru/core/results.py:164
 msgid " filter: %s"
-msgstr ""
+msgstr " عامل التصفية: %s"
 
-#: dupeguru/core/scanner.py:114
+#: dupeguru/core/scanner.py:124
 msgid "Read metadata of %d/%d files"
-msgstr ""
+msgstr "تمت قراءة البيانات الوصفية لـ %d/%d من الملفات"
 
-#: dupeguru/core/scanner.py:152
+#: dupeguru/core/scanner.py:180
 msgid "Almost done! Fiddling with results..."
-msgstr ""
+msgstr "اقتربنا من الانتهاء! جارٍ ترتيب النتائج..."
 
 #: dupeguru/core/se/scanner.py:18
 msgid "Folders"
-msgstr ""
+msgstr "المجلدات"
 
-#: dupeguru/core/app.py:56
+#: dupeguru/core/app.py:57
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
 msgstr ""
-
-#: dupeguru/core/app.py:61
-msgid "{} of the {} marked files are reference files!"
-msgstr ""
+"الملف ليس ضمن أي مجلد في لوحة المجلدات. لا يمكن إعادة إنشاء المسار النسبي."
 
 #: dupeguru/core/app.py:62
-msgid "{} of the {} selected files are reference files!"
-msgstr ""
+msgid "{} of the {} marked files are reference files!"
+msgstr "{} من أصل {} من الملفات المعلَّمة هي ملفات مرجعية!"
 
 #: dupeguru/core/app.py:63
+msgid "{} of the {} selected files are reference files!"
+msgstr "{} من أصل {} من الملفات المحددة هي ملفات مرجعية!"
+
+#: dupeguru/core/app.py:64
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
 msgstr ""
+"لا يمكن استبدال الملفات المحذوفة بروابط أثناء تعليم ملفات مرجعية: إذ ستشير "
+"الروابط إلى ملفات يجري حذفها. لم يتم تنفيذ أي إجراء."
 
-#: dupeguru/core/app.py:493
+#: dupeguru/core/app.py:501
 msgid ""
 "'{}' could not be read. It might be on a disconnected network share, or you "
 "might not have the permission to access it."
 msgstr ""
-
-#: dupeguru/core/app.py:688
-msgid "Invalid custom command syntax: {}"
-msgstr ""
+"تعذّرت قراءة '{}'. قد يكون على مشاركة شبكة غير متصلة، أو قد لا تملك صلاحية "
+"الوصول إليه."
 
 #: dupeguru/core/app.py:698
+msgid "Invalid custom command syntax: {}"
+msgstr "صيغة الأمر المخصص غير صالحة: {}"
+
+#: dupeguru/core/app.py:708
 msgid "Failed to execute custom command: {}"
-msgstr ""
+msgstr "فشل تنفيذ الأمر المخصص: {}"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
-msgstr ""
+msgstr "أطول مسار"
 
 #: dupeguru/core/prioritize.py:170
 msgid "Shortest Path"
-msgstr ""
+msgstr "أقصر مسار"
 
 #: dupeguru/core/prioritize.py:171
 msgid "A to Z"
-msgstr ""
+msgstr "من أ إلى ي"
 
 #: dupeguru/core/prioritize.py:172
 msgid "Z to A"
-msgstr ""
+msgstr "من ي إلى أ"
 
 #: dupeguru/core/prioritize.py:173
 msgid "A to Z, natural order"
-msgstr ""
+msgstr "من أ إلى ي، ترتيب طبيعي"
 
 #: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
-msgstr ""
+msgstr "من ي إلى أ، ترتيب طبيعي"
 
-#: dupeguru/core/results.py:153
+#: dupeguru/core/results.py:159
 msgid " Reference files marked: %d (%s)."
-msgstr ""
-
-#: dupeguru/core/app.py:76
-msgid "(X discarded)"
-msgstr ""
-
-#: dupeguru/core/app.py:79
-msgid "Folder (/some/folder)"
-msgstr ""
-
-#: dupeguru/core/app.py:80
-msgid "Size (Highest)"
-msgstr ""
-
-#: dupeguru/core/app.py:81
-msgid "Filename (Doesn't end with a number)"
-msgstr ""
-
-#: dupeguru/core/app.py:83
-msgid "Custom Command"
-msgstr ""
+msgstr " الملفات المرجعية المعلَّمة: %d (%s)."
 
 #: dupeguru/core/app.py:77
+msgid "(X discarded)"
+msgstr "(تم استبعاد X)"
+
+#: dupeguru/core/app.py:81
+msgid "Folder (/some/folder)"
+msgstr "المجلد (/some/folder)"
+
+#: dupeguru/core/app.py:82
+msgid "Size (Highest)"
+msgstr "الحجم (الأكبر)"
+
+#: dupeguru/core/app.py:83
+msgid "Filename (Doesn't end with a number)"
+msgstr "اسم الملف (لا ينتهي برقم)"
+
+#: dupeguru/core/app.py:85
+msgid "Custom Command"
+msgstr "أمر مخصص"
+
+#: dupeguru/core/app.py:78
 msgid "EXIF"
-msgstr ""
+msgstr "EXIF"
+
+#: dupeguru/core/app.py:79
+msgid "Filter"
+msgstr "تصفية"
+
+#: dupeguru/core/app.py:426
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "تم إرسال جميع الملفات المعلَّمة إلى سلة المحذوفات بنجاح."
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {} file(s) to the Recycle Bin."
+msgstr "أنت على وشك إرسال {} من الملفات إلى سلة المحذوفات."
+
+#: dupeguru/core/app.py:113
+msgid "Sending to the Recycle Bin"
+msgstr "جارٍ الإرسال إلى سلة المحذوفات"
+
+#: dupeguru/core/app.py:988
+msgid "{} Member: {}"
+msgstr "{} العنصر: {}"
+
+#: dupeguru/core/app.py:991
+msgid ""
+"This ZIP's contents are a proper subset of '{}'. This is only a hint; no "
+"duplicate group was created."
+msgstr "محتويات ملف ZIP هذا مجموعة جزئية فعلية من '{}'. هذا مجرد تلميح؛ لم يتم إنشاء مجموعة نسخ مكررة."
+
+#: dupeguru/core/zip_scan.py:308
+msgid ""
+"ZIP internal analysis skipped because its uncompressed size reached the hard"
+" limit."
+msgstr "تم تخطي التحليل الداخلي لملف ZIP لأن حجمه غير المضغوط بلغ الحد الأقصى."
+
+#: dupeguru/core/zip_scan.py:318
+msgid "ZIP internal analysis was skipped at the warning threshold."
+msgstr "تم تخطي التحليل الداخلي لملف ZIP عند حد التحذير."
+
+#: dupeguru/core/zip_scan.py:326
+msgid ""
+"ZIP internal analysis skipped because an encrypted member cannot be read."
+msgstr "تم تخطي التحليل الداخلي لملف ZIP لأنه يتعذر قراءة عنصر مشفّر."
+
+#: dupeguru/core/zip_scan.py:342
+msgid ""
+"ZIP internal analysis stopped after the actual bytes read reached the hard "
+"limit."
+msgstr "تم إيقاف التحليل الداخلي لملف ZIP بعد أن بلغت البايتات المقروءة فعليًا الحد الأقصى."
+
+#: dupeguru/core/zip_scan.py:376
+msgid ""
+"ZIP internal analysis failed and was downgraded to external byte comparison:"
+" %s"
+msgstr "فشل التحليل الداخلي لملف ZIP وتم الرجوع إلى المقارنة على مستوى البايت للملف بأكمله: %s"

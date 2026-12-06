@@ -6,32 +6,32 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: dupeguru/qt/app.py:127
+#: dupeguru/qt/app.py:131
 msgid "Quit"
 msgstr "Quitter"
 
-#: dupeguru/qt/app.py:132 dupeguru/qt/preferences_dialog.py:263
+#: dupeguru/qt/app.py:136 dupeguru/qt/preferences_dialog.py:263
 msgid "Options"
 msgstr "Options"
 
-#: dupeguru/qt/app.py:135 dupeguru/qt/app.py:363
+#: dupeguru/qt/app.py:139 dupeguru/qt/app.py:367
 #: dupeguru/qt/ignore_list_dialog.py:40
 msgid "Ignore List"
 msgstr "Liste de doublons ignorés"
 
-#: dupeguru/qt/app.py:164
+#: dupeguru/qt/app.py:168
 msgid "dupeGuru Help"
 msgstr "Aide dupeGuru"
 
-#: dupeguru/qt/app.py:165
+#: dupeguru/qt/app.py:169
 msgid "About dupeGuru"
 msgstr "À propos de dupeGuru"
 
-#: dupeguru/qt/app.py:170
+#: dupeguru/qt/app.py:174
 msgid "Open Debug Log"
 msgstr "Ouvrir logs de déboguage"
 
-#: dupeguru/qt/app.py:483
+#: dupeguru/qt/app.py:527
 msgid "{} file (*.{})"
 msgstr "Fichier {} (*.{})"
 
@@ -67,16 +67,7 @@ msgstr " (non pris en charge)"
 msgid "Directly delete files"
 msgstr "Supprimer les fichiers directement"
 
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to trash, delete them directly. This option is "
-"usually used as a workaround when the normal deletion method doesn't work."
-msgstr ""
-"Au lieu de passer par la corbeille, supprimer directement. Cette option "
-"n'est généralement utilisée qu'en cas d'échec avec la méthode de suppression"
-" normale."
-
-#: dupeguru/qt/app.py:446 dupeguru/qt/deletion_options.py:60
+#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
 msgid "Proceed"
 msgstr "Continuer"
 
@@ -101,18 +92,18 @@ msgstr "Charger résultats..."
 msgid "Add Folder..."
 msgstr "Ajouter dossier..."
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:241
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Fichier"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:249
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:254
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Voir"
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:251 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:256 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Aide"
 
@@ -176,7 +167,7 @@ msgstr "Sélectionnez un fichier résultats à charger"
 msgid "All Files (*.*)"
 msgstr "Tous les fichiers (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:505
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:526
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "Résultats dupeGuru (*.dupeguru)"
 
@@ -219,7 +210,7 @@ msgid "Close"
 msgstr "Fermer"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:79 dupeguru/qt/result_window.py:355
+#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Détails"
@@ -370,121 +361,121 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Révéler la sélection"
 
-#: dupeguru/qt/result_window.py:80 dupeguru/qt/result_window.py:245
-#: dupeguru/qt/result_window.py:330 dupeguru/qt/result_window.py:354
+#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
+#: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Actions"
 
-#: dupeguru/qt/result_window.py:85
+#: dupeguru/qt/result_window.py:90
 msgid "Show Dupes Only"
 msgstr "Ne pas montrer les références"
 
-#: dupeguru/qt/result_window.py:88
+#: dupeguru/qt/result_window.py:93
 msgid "Show Delta Values"
 msgstr "Montrer les valeurs en tant que delta"
 
-#: dupeguru/qt/result_window.py:100
+#: dupeguru/qt/result_window.py:105
 msgid "Send Marked to Recycle Bin..."
 msgstr "Envoyer les fichiers marqués à la corbeille..."
 
-#: dupeguru/qt/result_window.py:107
+#: dupeguru/qt/result_window.py:112
 msgid "Move Marked to..."
 msgstr "Déplacer les fichiers marqués vers..."
 
-#: dupeguru/qt/result_window.py:114
+#: dupeguru/qt/result_window.py:119
 msgid "Copy Marked to..."
 msgstr "Copier les fichiers marqués vers..."
 
-#: dupeguru/qt/result_window.py:121
+#: dupeguru/qt/result_window.py:126
 msgid "Remove Marked from Results"
 msgstr "Retirer les fichiers marqués des résultats"
 
-#: dupeguru/qt/result_window.py:128
+#: dupeguru/qt/result_window.py:133
 msgid "Re-Prioritize Results..."
 msgstr "Re-prioriser les résultats..."
 
-#: dupeguru/qt/result_window.py:135
+#: dupeguru/qt/result_window.py:140
 msgid "Remove Selected from Results"
 msgstr "Retirer les fichiers sélectionnés des résultats"
 
-#: dupeguru/qt/result_window.py:142
+#: dupeguru/qt/result_window.py:147
 msgid "Add Selected to Ignore List"
 msgstr "Ajouter les fichiers sélectionnés à la liste de fichiers ignorés"
 
-#: dupeguru/qt/result_window.py:149
+#: dupeguru/qt/result_window.py:154
 msgid "Make Selected into Reference"
 msgstr "Transformer les fichiers sélectionnés en références"
 
-#: dupeguru/qt/result_window.py:156
+#: dupeguru/qt/result_window.py:161
 msgid "Open Selected with Default Application"
 msgstr "Ouvrir les fichiers sélectionnés avec l'application par défaut"
 
-#: dupeguru/qt/result_window.py:163
+#: dupeguru/qt/result_window.py:168
 msgid "Open Containing Folder of Selected"
 msgstr "Ouvrir le dossier contenant le fichier sélectionné"
 
-#: dupeguru/qt/result_window.py:170
+#: dupeguru/qt/result_window.py:175
 msgid "Rename Selected"
 msgstr "Renommer sélectionné"
 
-#: dupeguru/qt/result_window.py:173
+#: dupeguru/qt/result_window.py:178
 msgid "Mark All"
 msgstr "Tout marquer"
 
-#: dupeguru/qt/result_window.py:178
+#: dupeguru/qt/result_window.py:183
 msgid "Mark None"
 msgstr "Tout démarquer"
 
-#: dupeguru/qt/result_window.py:185
+#: dupeguru/qt/result_window.py:190
 msgid "Invert Marking"
 msgstr "Inverser le marquage"
 
-#: dupeguru/qt/result_window.py:192
+#: dupeguru/qt/result_window.py:197
 msgid "Mark Selected"
 msgstr "Marquer sélectionnés"
 
-#: dupeguru/qt/result_window.py:199
+#: dupeguru/qt/result_window.py:204
 msgid "Export To HTML"
 msgstr "Exporter en HTML"
 
-#: dupeguru/qt/result_window.py:206
+#: dupeguru/qt/result_window.py:211
 msgid "Export To CSV"
 msgstr "Exporter en CSV"
 
-#: dupeguru/qt/result_window.py:213
+#: dupeguru/qt/result_window.py:218
 msgid "Save Results..."
 msgstr "Sauvegarder les résultats..."
 
-#: dupeguru/qt/result_window.py:220
+#: dupeguru/qt/result_window.py:225
 msgid "Invoke Custom Command"
 msgstr "Invoquer une commande personnalisée"
 
-#: dupeguru/qt/result_window.py:243 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:248 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Marquer"
 
-#: dupeguru/qt/result_window.py:247 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:252 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Colonnes"
 
-#: dupeguru/qt/result_window.py:326
+#: dupeguru/qt/result_window.py:331
 msgid "Reset to Defaults"
 msgstr "Réinitialiser"
 
-#: dupeguru/qt/result_window.py:348
+#: dupeguru/qt/result_window.py:353
 msgid "{} Results"
 msgstr "{} résultats"
 
-#: dupeguru/qt/result_window.py:356
+#: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Dupliqués seulement"
 
-#: dupeguru/qt/result_window.py:357
+#: dupeguru/qt/result_window.py:362
 msgid "Delta Values"
 msgstr "Delta"
 
-#: dupeguru/qt/result_window.py:504
+#: dupeguru/qt/result_window.py:525
 msgid "Select a file to save your results to"
 msgstr "Sélectionnez un fichier dans lequel sauvegarder les résultats"
 
@@ -500,11 +491,11 @@ msgstr "Ko"
 msgid "Advanced"
 msgstr "Avancé"
 
-#: dupeguru/qt/app.py:81 dupeguru/qt/app.py:140
+#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
 msgstr "Dossiers"
 
-#: dupeguru/qt/app.py:154 dupeguru/qt/app.py:369
+#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
 msgid "Exclusion Filters"
 msgstr "Filtres d'exclusion"
 
@@ -663,7 +654,7 @@ msgstr ""
 msgid "Show tab bar"
 msgstr "Afficher la barre d'onglets"
 
-#: dupeguru/qt/app.py:304
+#: dupeguru/qt/app.py:308
 msgid "Results"
 msgstr "Résultats"
 
@@ -712,11 +703,11 @@ msgstr ""
 msgid "Ignore files larger than"
 msgstr "Ignorer les fichiers plus gros que"
 
-#: dupeguru/qt/app.py:147 dupeguru/qt/app.py:353
+#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
 msgid "Clear Cache"
 msgstr "Vider le cache"
 
-#: dupeguru/qt/app.py:354
+#: dupeguru/qt/app.py:358
 msgid ""
 "Do you really want to clear the cache? This will remove all cached file "
 "hashes and picture analysis."
@@ -724,7 +715,7 @@ msgstr ""
 "Voulez-vous réellement vider le cache ? Cela supprimera tous les hash de "
 "fichiers dans le cache et les analyses d'image."
 
-#: dupeguru/qt/app.py:359
+#: dupeguru/qt/app.py:363
 msgid "Cache cleared."
 msgstr "Cache vidé."
 
@@ -806,85 +797,81 @@ msgstr ""
 msgid "Go to GitHub"
 msgstr "Aller sur GitHub"
 
-#: dupeguru/qt/preferences.py:24
+#: dupeguru/qt/preferences.py:26
 msgid "Czech"
 msgstr "Tchèque"
 
-#: dupeguru/qt/preferences.py:25
+#: dupeguru/qt/preferences.py:27
 msgid "German"
 msgstr "Allemand"
 
-#: dupeguru/qt/preferences.py:26
+#: dupeguru/qt/preferences.py:28
 msgid "Greek"
 msgstr "Grec"
 
-#: dupeguru/qt/preferences.py:27
+#: dupeguru/qt/preferences.py:29
 msgid "English"
 msgstr "Anglais"
 
-#: dupeguru/qt/preferences.py:28
+#: dupeguru/qt/preferences.py:30
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: dupeguru/qt/preferences.py:29
+#: dupeguru/qt/preferences.py:31
 msgid "French"
 msgstr "Français"
 
-#: dupeguru/qt/preferences.py:30
+#: dupeguru/qt/preferences.py:32
 msgid "Armenian"
 msgstr "Arménien"
 
-#: dupeguru/qt/preferences.py:31
+#: dupeguru/qt/preferences.py:33
 msgid "Italian"
 msgstr "Italien"
 
-#: dupeguru/qt/preferences.py:32
+#: dupeguru/qt/preferences.py:34
 msgid "Japanese"
 msgstr "Japonais"
 
-#: dupeguru/qt/preferences.py:33
+#: dupeguru/qt/preferences.py:35
 msgid "Korean"
 msgstr "Coréen"
 
-#: dupeguru/qt/preferences.py:34
+#: dupeguru/qt/preferences.py:36
 msgid "Malay"
 msgstr "Malaisien"
 
-#: dupeguru/qt/preferences.py:35
+#: dupeguru/qt/preferences.py:37
 msgid "Dutch"
 msgstr "Néerlandais"
 
-#: dupeguru/qt/preferences.py:36
+#: dupeguru/qt/preferences.py:38
 msgid "Polish"
 msgstr "Polonais"
 
-#: dupeguru/qt/preferences.py:38
+#: dupeguru/qt/preferences.py:40
 msgid "Russian"
 msgstr "Russe"
 
-#: dupeguru/qt/preferences.py:39
+#: dupeguru/qt/preferences.py:41
 msgid "Turkish"
 msgstr "Turc"
 
-#: dupeguru/qt/preferences.py:40
+#: dupeguru/qt/preferences.py:42
 msgid "Ukrainian"
 msgstr "Ukrainien"
 
-#: dupeguru/qt/preferences.py:41
+#: dupeguru/qt/preferences.py:43
 msgid "Vietnamese"
 msgstr "Vietnamien"
 
-#: dupeguru/qt/preferences.py:42
+#: dupeguru/qt/preferences.py:44
 msgid "Chinese (Simplified)"
 msgstr "Chinois (simplifié)"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"
 msgstr "Vider la liste"
-
-#: dupeguru/qt/search_edit.py:78
-msgid "Search..."
-msgstr "Recherche..."
 
 #: dupeguru/qt/preferences_dialog.py:246
 msgid ""
@@ -943,7 +930,7 @@ msgstr "Équilibré (recommandé)"
 msgid "Turbo"
 msgstr "Turbo"
 
-#: dupeguru/qt/result_window.py:40
+#: dupeguru/qt/result_window.py:41
 msgid ""
 "Reference files get a mark box too, so that a whole group can be deleted.\n"
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
@@ -955,7 +942,7 @@ msgstr ""
 msgid "Action"
 msgstr "Action"
 
-#: dupeguru/qt/app.py:161
+#: dupeguru/qt/app.py:165
 msgid "Keyboard Shortcuts..."
 msgstr "Raccourcis clavier..."
 
@@ -989,7 +976,7 @@ msgstr ""
 "Ajuster automatiquement la taille de la fenêtre lorsque \"Dossier\" est "
 "sélectionné"
 
-#: dupeguru/qt/result_window.py:93 dupeguru/qt/result_window.py:358
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
 msgid "Allow Marking References"
 msgstr "Autoriser le marquage des références"
 
@@ -1029,13 +1016,64 @@ msgstr "{keys} : {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "Ces raccourcis sont attribués à plusieurs actions :"
 
-#: dupeguru/qt/preferences.py:37
+#: dupeguru/qt/preferences.py:39
 msgid "Portuguese (Brazil)"
 msgstr "Portugais (Brésil)"
 
-#: dupeguru/qt/preferences.py:43
+#: dupeguru/qt/preferences.py:45
 msgid "Chinese (Taiwan)"
 msgstr "Chinois (Taïwan)"
 
-#~ msgid "Brazilian"
-#~ msgstr "Brésilien"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Au lieu de passer par la corbeille, supprimer directement. Cette option "
+"n'est généralement utilisée qu'en cas d'échec avec la méthode de suppression"
+" normale."
+
+#: dupeguru/qt/search_edit.py:78
+msgid "Filter..."
+msgstr "Filtrer..."
+
+#: dupeguru/qt/preferences.py:25
+msgid "Arabic"
+msgstr "Arabe"
+
+#: dupeguru/qt/language_dialog.py:22
+msgid "Select Language"
+msgstr "Choisir la langue"
+
+#: dupeguru/qt/language_dialog.py:29
+msgid "Please select your language:"
+msgstr "Veuillez choisir votre langue :"
+
+#: dupeguru/qt/app.py:474
+msgid ""
+"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+msgstr ""
+"Le contenu décompressé de ce ZIP est volumineux ({size:.1f} Mio) :\n"
+"{path}\n"
+"\n"
+"Continuer l'analyse interne, ignorer ce ZIP ou annuler tout le scan ?"
+
+#: dupeguru/qt/app.py:480
+msgid "Large ZIP archive"
+msgstr "Archive ZIP volumineuse"
+
+#: dupeguru/qt/app.py:485
+msgid "Continue scanning"
+msgstr "Continuer le scan"
+
+#: dupeguru/qt/app.py:486
+msgid "Skip this ZIP"
+msgstr "Ignorer ce ZIP"
+
+#: dupeguru/qt/app.py:487
+msgid "Cancel scan"
+msgstr "Annuler le scan"

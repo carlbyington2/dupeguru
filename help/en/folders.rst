@@ -22,9 +22,9 @@ audio-related informational columns.
 Picture mode scans only pictures, but its contents scan type is a powerful fuzzy matcher that can
 find pictures that are similar without being exactly the same.
 
-Choosing an application mode not only changes available scan types in the selector below, but also
-changes available options in the preferences panel. Thus, if you want to fine tune your scan, be
-sure to open the preferences panel **after** you've selected the application mode.
+Choosing an application mode not only changes the available scan types in the selector below, but also
+changes the available options in the **More Options** dialog. Thus, if you want to fine tune your scan, be
+sure to open the **More Options** dialog **after** you've selected the application mode.
 
 Scan Type
 ---------
@@ -38,7 +38,7 @@ Folder List
 To add a folder, click on the **+** button. If you have added a folder before, a popup
 menu with a list of recent folders you added will pop. You can click on one of
 them to add it directly to your list. If you click on the first item of the
-popup menu, **Add New Folder...**, you will be prompted for a folder to add. If
+popup menu, **Add Folder...**, you will be prompted for a folder to add. If
 you have never added a folder, no menu will pop and you will directly be prompted
 for a new folder to add. You can pick several folders at once there, each added
 as its own entry.

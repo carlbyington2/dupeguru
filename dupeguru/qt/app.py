@@ -5,10 +5,11 @@
 # http://www.gnu.org/licenses/gpl-3.0.html
 
 import sys
+import threading
 import os.path as op
 from typing import Type
 
-from PyQt6.QtCore import QTimer, QObject, QUrl, pyqtSignal, Qt
+from PyQt6.QtCore import QThread, QTimer, QObject, QUrl, pyqtSignal, Qt
 from PyQt6.QtGui import QColor, QDesktopServices, QPalette
 from PyQt6.QtWidgets import QApplication, QFileDialog, QDialog, QMessageBox, QStyleFactory, QToolTip
 
@@ -23,6 +24,7 @@ from dupeguru.qt.util import create_actions, ShiftWheelScroll
 from dupeguru.qt.progress_window import ProgressWindow
 
 from dupeguru.core.app import AppMode, DupeGuru as DupeGuruModel
+from dupeguru.core.zip_scan import ZipThresholdAction
 import dupeguru.core.pe.photo
 from dupeguru.qt import platform
 from dupeguru.qt.preferences import Preferences
@@ -49,9 +51,11 @@ tr = trget("ui")
 class DupeGuru(QObject):
     LOGO_NAME = "dgse_logo"
     NAME = "dupeGuru"
+    zipThresholdDecisionRequested = pyqtSignal(str, int, object)
 
     def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
+        self.zipThresholdDecisionRequested.connect(self._show_zip_threshold_dialog)
         self.prefs = Preferences()
         self.prefs.load()
         # Before any action is made, so that each gets the user's shortcut
@@ -447,6 +451,46 @@ class DupeGuru(QObject):
         box.setDefaultButton(box.addButton(QMessageBox.Cancel))
         box.exec()
         return box.clickedButton() == proceed
+
+    def choose_zip_scan_action(self, container, uncompressed_size):
+        """Ask on the GUI thread how a large ZIP should be handled."""
+        if QThread.currentThread() is self.thread():
+            return self._ask_zip_threshold_action(str(container.path), uncompressed_size)
+        response = {}
+        completed = threading.Event()
+        self.zipThresholdDecisionRequested.emit(str(container.path), uncompressed_size, (response, completed))
+        completed.wait()
+        return response["action"]
+
+    def _show_zip_threshold_dialog(self, archive_path, uncompressed_size, response_state):
+        response, completed = response_state
+        try:
+            response["action"] = self._ask_zip_threshold_action(archive_path, uncompressed_size)
+        finally:
+            completed.set()
+
+    def _ask_zip_threshold_action(self, archive_path, uncompressed_size):
+        window = QApplication.activeWindow()
+        message = tr(
+            "The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n{path}\n\n"
+            "Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+        ).format(size=uncompressed_size / (2**20), path=archive_path)
+        dialog = QMessageBox(
+            QMessageBox.Icon.Warning,
+            tr("Large ZIP archive"),
+            message,
+            QMessageBox.StandardButton.NoButton,
+            window,
+        )
+        continue_button = dialog.addButton(tr("Continue scanning"), QMessageBox.ButtonRole.AcceptRole)
+        skip_button = dialog.addButton(tr("Skip this ZIP"), QMessageBox.ButtonRole.DestructiveRole)
+        dialog.addButton(tr("Cancel scan"), QMessageBox.ButtonRole.RejectRole)
+        dialog.exec()
+        if dialog.clickedButton() is continue_button:
+            return ZipThresholdAction.CONTINUE
+        if dialog.clickedButton() is skip_button:
+            return ZipThresholdAction.SKIP
+        return ZipThresholdAction.CANCEL
 
     def create_results_window(self) -> None:
         """Creates resultWindow and details_dialog depending on the selected ``app_mode``."""

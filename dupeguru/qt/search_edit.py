@@ -75,7 +75,7 @@ class SearchEdit(ClearableEdit):
     def __init__(self, parent=None, immediate=False):
         # immediate: send searchChanged signals at each keystroke.
         ClearableEdit.__init__(self, parent, is_clearable=True)
-        self.inactiveText = tr("Search...")
+        self.inactiveText = tr("Filter...")
         self.immediate = immediate
 
         self.returnPressed.connect(self._returnPressed)

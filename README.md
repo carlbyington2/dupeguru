@@ -28,6 +28,7 @@ Here's how this source tree is organized:
 * help/translate: a script to generate Claude prompts and files for translation
 * images: Images used by the different UI codebases.
 * locale: .po files for localization.
+* locale/translate: a script to generate Claude prompts and files for translation
 * pkg/{debian,windows}: Skeleton files and templates required to create packages
 * pkg/build-scripts: manual setup and build scripts to create packages
 * transifex.yml: integration with transifex translation

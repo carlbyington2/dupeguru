@@ -1,15 +1,13 @@
 # script to package files for translation by Claude
 
-# primary languages for which we have help files
 cat >/tmp/xx <<EOF
-de     German
-fr     French
-hy     Armenian
-ru     Russian
-uk     Ukrainian
+ar     Arabic
 cs     Czech
+de     German
 el     Greek
 es     Spanish
+fr     French
+hy     Armenian
 it     Italian
 ja     Japanese
 ko     Korean
@@ -17,7 +15,9 @@ ms     Malay
 nl     Dutch
 pl_PL  Polish
 pt_BR  Portuguese (Brazil)
+ru     Russian
 tr     Turkish
+uk     Ukrainian
 vi     Vietnamese
 zh_CN  Chinese (Simplified)
 zh_TW  Chinese (Taiwan)
@@ -27,7 +27,7 @@ EOF
 # convert the files
 f=all.zip
 rm -f $f
-zip $f {de,fr,hy,ru,uk,cs,el,es,it,ja,ko,ms,nl,pl_PL,pt_BR,tr,vi,zh_CN,zh_TW,}/LC_MESSAGES/*.po >/dev/null
+zip $f {ar,cs,de,el,es,fr,hy,it,ja,ko,ms,nl,pl_PL,pt_BR,ru,tr,uk,vi,zh_CN,zh_TW,}/LC_MESSAGES/*.po >/dev/null
 cat <<EOF
 
 Translate the .po files in $f from English to foreign languages, where
@@ -45,6 +45,7 @@ translations unless they are obviously incorrect.  Produce an output
 
 Explain your work in English.
 
+unzip -t ~/Downloads/$f
 unzip ~/Downloads/$f; rm ~/Downloads/$f $f
 EOF
 

@@ -36,9 +36,9 @@ the following pull requests merged:
 * git c16d627 - cleanup 2015 license change from BSD to GPLv3
 * git 81ecf63 - cleanup packaging requirements, remove references to OSX cocoa
 * git 788503e - remove reference to obsolete OSX cocoa version
-* git 85c382c - gunnerman1/dupeguru - feat: Apply folder states to selected rows and add Windows release
-* git e42dd4e - gunnerman1/dupeguru - build: Enable portable settings
-* git 8c10eda - gunnerman1/dupeguru - build: Verify packaged Qt startup without visible window handles
+* gunnerman1/dupeguru - git 1049ff5 - feat: Apply folder states to selected rows and add Windows release
+* gunnerman1/dupeguru - git 1a0c435 - build: Enable portable settings
+* gunnerman1/dupeguru - git 803f125 - build: Verify packaged Qt startup without visible window handles
 * PR1441 - feat: Show a folder with a state set below it in orange
 * PR1442 - feat: Pick several folders at once in Windows' folder dialog
 * PR1443 - feat: Let keyboard shortcuts be changed, and give Add Folder one
@@ -48,6 +48,8 @@ the following pull requests merged:
 * PR1447 - feat: Add columns counting the files in each result's folder
 * PR1448 - fix: Scroll lists and trees sideways with Shift and the mouse wheel
 * PR1449 - perf: Send marked references to the trash in the same batches
+* yyy-wqy/dupeguru - git 23d7f35 - add dialog to pick the language on first run
+* yyy-wqy/dupeguru - git cccc776 - feat: add ZIP internal duplicate scanning
 
 ## Other changes
 
@@ -78,7 +80,7 @@ think of merging here:
 
 * haggyroth/dupeguru - 350 commits ahead, a very large update, released as 4.21.0
 
-* Ikkoru/dupeguru - all the changes here have been submitted as PRs to arsenetar.
+* Ikkoru/dupeguru - all the changes have been submitted as PRs to arsenetar and merged here.
 
 * kenny-ish/dupeguru - only one fix, seems to be an independent duplicate of PR1432
 
@@ -92,4 +94,4 @@ think of merging here:
 
 * usermo7amed/dupeguru-fedora - building for Fedora 44. We don't need this one, since dupeguru is now in the official Fedora repos.
 
-* yyy-wqy/dupeguru - 2 commits ahead. Adds a language dialog so the language can be set on the first run. Adds .zip internal duplicate scanning.
+* yyy-wqy/dupeguru - Adds a dialog to select the language on first run, and .zip internal duplicate scanning. Both have been merged here.

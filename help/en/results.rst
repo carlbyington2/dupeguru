@@ -22,11 +22,11 @@ to promote to reference, and click on **Actions-->Make Selected into Reference**
 Reviewing results
 -----------------
 
-Although you can just click on **Edit-->Mark All** and then **Actions-->Send Marked to Recycle bin** to quickly delete all duplicate files in your results, it is always recommended to review all duplicates before deleting them.
+Although you can just click on **Mark-->Mark All** and then **Actions-->Send Marked to Recycle Bin...** to quickly delete all duplicate files in your results, it is always recommended to review all duplicates before deleting them.
 
-To help you reviewing the results, you can bring up the **Details panel**. This panel shows all the details of the currently selected file as well as its reference's details. This is very handy to quickly determine if a duplicate really is a duplicate. You can also double-click on a file to open it with its associated application.
+To help you reviewing the results, you can click on **Details** to bring up the **Details Window**. This panel shows all the details of the currently selected file as well as its reference's details. This is very handy to quickly determine if a duplicate really is a duplicate. You can also double-click on a file to open it with its associated application.
 
-If you have more false duplicates than true duplicates (If your filter hardness is very low), the best way to proceed would be to review duplicates, mark true duplicates and then click on **Actions-->Send Marked to Recycle bin**. If you have more true duplicates than false duplicates, you can instead mark all files that are false duplicates, and use **Actions-->Remove Marked from Results**.
+If you have more false duplicates than true duplicates (If your filter hardness is very low), the best way to proceed would be to review duplicates, mark true duplicates and then click on **Actions-->Send Marked to Recycle Bin...**. If you have more true duplicates than false duplicates, you can instead mark all files that are false duplicates, and use **Actions-->Remove Marked from Results**.
 
 Marking and Selecting
 ---------------------
@@ -101,7 +101,7 @@ dupeGuru supports post-scan filtering. With it, you can narrow down your results
 actions on a subset of it. For example, you could easily mark all duplicates with their filename
 containing "copy" from your results using the filter.
 
-To use the filtering feature, type your filter in the "Filter" search field at the top-right corner
+To use the filtering feature, type your filter in the "Filter" field at the top-right corner
 of the results window. What you type in that box will be applied to the *whole path* of every
 duplicate in the results. Only duplicate *groups* having at least one duplicate matching the filter
 will be shown.
@@ -123,18 +123,20 @@ Explaining them is beyond the scope of this document. A good place to start lear
 
 Matches are case insensitive in both simple and regexp mode.
 
-For the filter to match, your regular expression don't have to match the whole filename, it just
-have to contain a string matching the expression.
+For the filter to match, your regular expression doesn't have to match the whole filename, it just
+has to match a substring of the filename.
 
 File Menu
 -----------
+**Save Results...**
+    Save the current results to a local file.
 
-**Export to HTML:**
+**Export To HTML:**
     Take the current results, and create an HTML file out of it. The
     columns that are visible when you click on this button will be the columns present in the XHTML
     file. The file will automatically be opened in your default browser.
 
-**Export to CSV:**
+**Export To CSV:**
     Take the current results, and create a CSV file out of it. The
     columns that are visible when you click on this button will be the columns present in the XHTML
     file. The file will automatically be opened in your default browser.
@@ -143,7 +145,7 @@ Action Menu
 -----------
 
 **Send Marked to Recycle Bin...:**
-    Send all marked duplicates to trash, obviously. Before proceeding,
+    Send all marked duplicates to the Recycle Bin, obviously. Before proceeding,
     you'll be presented deletion options (see below).
 **Move Marked to...:**
     Prompt you for a destination, and then move all marked files to that
@@ -200,7 +202,7 @@ any of them.
     dupeGuru has to run with administrative privileges.
 
 **Directly delete files:**
-    Instead of sending files to trash, directly delete them. This is used
+    Instead of sending files to the Recycle Bin, directly delete them. This is used
     for troubleshooting and you normally don't need to enable this unless dupeGuru has problems
     deleting files normally, something that can happens when you try to delete files on network
     storage (NAS).

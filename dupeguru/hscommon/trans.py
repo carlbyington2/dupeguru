@@ -53,6 +53,7 @@ def set_tr(
 def get_locale_name(lang: str) -> Union[str, None]:
     # must match the table in dupeguru/qt/preferences.py
     LANG2LOCALENAME = {
+        "ar": "ar_EG",
         "cs": "cs_CZ",
         "de": "de_DE",
         "el": "el_GR",

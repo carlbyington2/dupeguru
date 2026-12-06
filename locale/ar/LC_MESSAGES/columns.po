@@ -53,7 +53,7 @@ msgstr "معدل العينة"
 #: dupeguru/core/me/result_table.py:25 dupeguru/core/pe/result_table.py:22
 #: dupeguru/core/prioritize.py:103 dupeguru/core/se/result_table.py:22
 msgid "Kind"
-msgstr "طيب القلب"
+msgstr "النوع"
 
 #: dupeguru/core/me/result_table.py:26 dupeguru/core/pe/result_table.py:25
 #: dupeguru/core/prioritize.py:250 dupeguru/core/se/result_table.py:23
@@ -70,11 +70,11 @@ msgstr "فنان"
 
 #: dupeguru/core/me/result_table.py:29
 msgid "Album"
-msgstr "البوم"
+msgstr "الألبوم"
 
 #: dupeguru/core/me/result_table.py:30
 msgid "Genre"
-msgstr "النوع"
+msgstr "النوع الموسيقي"
 
 #: dupeguru/core/me/result_table.py:31
 msgid "Year"
@@ -82,7 +82,7 @@ msgstr "سنة"
 
 #: dupeguru/core/me/result_table.py:32
 msgid "Track Number"
-msgstr "رقم الشاحنة"
+msgstr "رقم المقطع"
 
 #: dupeguru/core/me/result_table.py:33
 msgid "Comment"
@@ -91,7 +91,7 @@ msgstr "تعليق"
 #: dupeguru/core/me/result_table.py:34 dupeguru/core/pe/result_table.py:26
 #: dupeguru/core/se/result_table.py:24
 msgid "Match %"
-msgstr "مباراة ٪"
+msgstr "نسبة التطابق %"
 
 #: dupeguru/core/me/result_table.py:35 dupeguru/core/se/result_table.py:25
 msgid "Words Used"
@@ -100,7 +100,7 @@ msgstr "الكلمات المستخدمة"
 #: dupeguru/core/me/result_table.py:36 dupeguru/core/pe/result_table.py:27
 #: dupeguru/core/se/result_table.py:26
 msgid "Dupe Count"
-msgstr "عدد المخادعين"
+msgstr "عدد النسخ المكررة"
 
 #: dupeguru/core/pe/prioritize.py:23 dupeguru/core/pe/result_table.py:23
 msgid "Dimensions"
@@ -116,14 +116,14 @@ msgstr "الطابع الزمني EXIF"
 
 #: dupeguru/core/prioritize.py:243
 msgid "Size"
-msgstr "بحجم"
+msgstr "الحجم"
 
 #: dupeguru/core/me/result_table.py:37 dupeguru/core/pe/result_table.py:28
 #: dupeguru/core/se/result_table.py:27
 msgid "# of files in folder"
-msgstr ""
+msgstr "عدد الملفات في المجلد"
 
 #: dupeguru/core/me/result_table.py:40 dupeguru/core/pe/result_table.py:31
 #: dupeguru/core/se/result_table.py:30
 msgid "# of files in folder (inc. subfolders)"
-msgstr ""
+msgstr "عدد الملفات في المجلد (مع المجلدات الفرعية)"

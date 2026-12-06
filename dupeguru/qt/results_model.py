@@ -11,6 +11,7 @@ from PyQt6.QtGui import QBrush, QFont, QFontMetrics
 from PyQt6.QtWidgets import QTableView
 
 from dupeguru.qt.table import Table
+from dupeguru.core.zip_scan import is_virtual_file
 
 
 class ResultsModel(Table):
@@ -61,7 +62,7 @@ class ResultsModel(Table):
         if column.name == "marked":
             if row.markable:
                 flags |= Qt.ItemFlag.ItemIsUserCheckable
-        elif column.name == "name":
+        elif column.name == "name" and not is_virtual_file(row._dupe):
             flags |= Qt.ItemFlag.ItemIsEditable
         return flags
 
