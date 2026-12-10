@@ -695,7 +695,9 @@ class DupeGuru(Broadcaster):
                 cmd_parts = shlex.split(cmd)
             except ValueError as e:
                 logging.error("Invalid custom command syntax: %s", e)
-                self.view.show_message(tr("Invalid custom command syntax: {error_message}").format(error_message=str(e)))
+                self.view.show_message(
+                    tr("Invalid custom command syntax: {error_message}").format(error_message=str(e))
+                )
                 return
             # Replace placeholders in each token individually to prevent injection
             cmd_parts = [part.replace("%d", str(dupe.path)).replace("%r", str(ref.path)) for part in cmd_parts]
@@ -705,7 +707,9 @@ class DupeGuru(Broadcaster):
                 logging.info("Custom command %s: %s", cmd_parts, output)
             except OSError as e:
                 logging.error("Failed to execute custom command %s: %s", cmd_parts, e)
-                self.view.show_message(tr("Failed to execute custom command: {error_message}").format(error_message=str(e)))
+                self.view.show_message(
+                    tr("Failed to execute custom command: {error_message}").format(error_message=str(e))
+                )
 
     def load(self):
         """Load directory selection and ignore list from files in appdata.
@@ -985,7 +989,9 @@ class DupeGuru(Broadcaster):
             for problem in scanner.zip_problems:
                 message = problem.message
                 if problem.member_path:
-                    message = tr("{error_message} Member: {member_name}").format(error_message=message, member_name=problem.member_path)
+                    message = tr("{error_message} Member: {member_name}").format(
+                        error_message=message, member_name=problem.member_path
+                    )
                 self.results.problems.append((problem.container, message))
             for hint in scanner.zip_subset_hints:
                 message = tr(
@@ -1060,8 +1066,9 @@ class DupeGuru(Broadcaster):
     def stat_line(self):
         result = self.results.stat_line
         if self.discarded_file_count:
-            result = tr("{message} ({file_count} discarded)").format(message=result,
-                                                                     file_count=self.discarded_file_count)
+            result = tr("{message} ({file_count} discarded)").format(
+                message=result, file_count=self.discarded_file_count
+            )
         return result
 
     @property

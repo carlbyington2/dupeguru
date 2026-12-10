@@ -116,7 +116,7 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                 for i, future in enumerate(as_completed(futures)):
                     j.set_progress(
                         (i + 1) * 100 // total,
-                        tr("Analyzed {count} of {total} pictures").format(count=i+1, total=total),
+                        tr("Analyzed {count} of {total} pictures").format(count=i + 1, total=total),
                     )
                     picture, blocks = future.result()
                     if blocks is not None:
