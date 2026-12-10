@@ -1008,7 +1008,10 @@ class DupeGuru(Broadcaster):
         """
         results = self.results
         refs = [d for d in self.selected_dupes if results.is_ref_markable(d)]
-        selected = self.without_ref(self.selected_dupes) + refs
+        # Only the markable files decide: an unmarkable one, such as a duplicate the filter shows
+        # with its group but doesn't match, is never marked, and would make every selection that
+        # holds it look mixed, so that it could only be marked, never unmarked.
+        selected = [d for d in self.without_ref(self.selected_dupes) if results.is_markable(d)] + refs
 
         def is_marked(dupe):
             return results.is_ref_marked(dupe) if dupe in refs else results.is_marked(dupe)
