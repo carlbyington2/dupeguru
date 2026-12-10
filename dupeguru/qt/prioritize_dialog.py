@@ -43,6 +43,7 @@ from dupeguru.hscommon.trans import trget
 from dupeguru.qt.selectable_list import ComboboxModel, ListviewModel
 from dupeguru.qt.util import horizontal_spacer, vertical_spacer
 from dupeguru.core.gui.prioritize_dialog import PrioritizeDialog as PrioritizeDialogModel
+from dupeguru.core.gui.prioritize_dialog import SortDupesDialog as SortDupesDialogModel
 
 tr = trget("ui")
 
@@ -182,6 +183,8 @@ class CriteriaTable(QAbstractTableModel):
 
 
 class PrioritizeDialog(QDialog):
+    MODEL_CLASS = PrioritizeDialogModel
+
     def __init__(self, parent, app, **kwargs):
         flags = Qt.WindowType.CustomizeWindowHint | Qt.WindowType.WindowTitleHint | Qt.WindowType.WindowSystemMenuHint
         super().__init__(parent, flags, **kwargs)
@@ -201,7 +204,7 @@ class PrioritizeDialog(QDialog):
         self._screen_check.setInterval(300)
         self._screen_check.timeout.connect(self._check_screen)
         self._setupUi()
-        self.model = PrioritizeDialogModel(app=app.model)
+        self.model = self.MODEL_CLASS(app=app.model)
         self.model.count_files_in_subfolders = self.prefs.prioritize_count_subfolders
         self.categoryList = ComboboxModel(model=self.model.category_list, view=self.categoryCombobox)
         self.criteriaTable = CriteriaTable(self.model, self.criteriaListView)
@@ -606,3 +609,34 @@ class PrioritizeDialog(QDialog):
         target.moveTop(max(screen.top(), min(target.top(), screen.bottom() - target.height() + 1)))
         self.resize(width, height)
         self.move(target.topLeft())
+
+
+class SortDupesDialog(PrioritizeDialog):
+    """Re-Prioritize's criteria, sorting the duplicates of each group rather than choosing its
+    reference."""
+
+    MODEL_CLASS = SortDupesDialogModel
+
+    def __init__(self, parent, app, **kwargs):
+        super().__init__(parent, app, **kwargs)
+        self.keepOrderCheckBox.setChecked(self.model.keep_order)
+        self.keepOrderCheckBox.toggled.connect(self._keep_order_toggled)
+
+    def _setupUi(self):
+        super()._setupUi()
+        self.setWindowTitle(tr("Sort Duplicates Within Groups"))
+        self.promptLabel.setText(
+            tr(
+                "Add criteria to the right box and click OK to sort the duplicates of each group "
+                "by them, the first criterion deciding first. The reference of each group stays "
+                "where it is. Read the help file for more information."
+            )
+        )
+        self.keepOrderCheckBox = QCheckBox(
+            tr("Keep this order: sort again after each scan, re-prioritization and change of reference")
+        )
+        # Below the criteria, wherever the dialog puts its buttons.
+        self.mainLayout.insertWidget(self.mainLayout.indexOf(self.splitter) + 1, self.keepOrderCheckBox)
+
+    def _keep_order_toggled(self, checked):
+        self.model.keep_order = checked

@@ -31,7 +31,7 @@ from dupeguru.core.app import AppMode
 from dupeguru.core.zip_scan import is_virtual_file
 from dupeguru.qt.results_model import ResultsView
 from dupeguru.qt.stats_label import StatsLabel
-from dupeguru.qt.prioritize_dialog import PrioritizeDialog
+from dupeguru.qt.prioritize_dialog import PrioritizeDialog, SortDupesDialog
 from dupeguru.qt.se.results_model import ResultsModel as ResultsModelStandard
 from dupeguru.qt.me.results_model import ResultsModel as ResultsModelMusic
 from dupeguru.qt.pe.results_model import ResultsModel as ResultsModelPicture
@@ -132,6 +132,13 @@ class ResultWindow(QMainWindow):
                 "",
                 tr("Re-Prioritize Results..."),
                 self.reprioritizeTriggered,
+            ),
+            (
+                "actionSortDupes",
+                "",
+                "",
+                tr("Sort Duplicates Within Groups..."),
+                self.sortDupesTriggered,
             ),
             (
                 "actionRemoveSelected",
@@ -290,6 +297,7 @@ class ResultWindow(QMainWindow):
         self.menuView.addAction(self.actionPowerMarker)
         self.menuView.addAction(self.actionDelta)
         self.menuView.addAction(self.actionAllowMarkingRefs)
+        self.menuView.addAction(self.actionSortDupes)
         self.menuView.addSeparator()
         if not self.app.use_tabs:
             self.menuView.addAction(self.app.actionIgnoreList)
@@ -517,6 +525,11 @@ class ResultWindow(QMainWindow):
         result = dlg.exec()
         if result == QDialog.DialogCode.Accepted:
             dlg.model.perform_reprioritization()
+
+    def sortDupesTriggered(self):
+        dlg = SortDupesDialog(self, self.app)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            dlg.model.perform_sort()
 
     def revealTriggered(self):
         self.app.model.reveal_selected()
