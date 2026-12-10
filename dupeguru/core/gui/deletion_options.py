@@ -68,7 +68,7 @@ class DeletionOptions(GUIObject):
         self.view.set_hardlink_option_enabled(False)
         self.use_hardlinks = False
         self.direct = False
-        msg = tr("You are sending {} file(s) to the Recycle Bin.").format(mark_count)
+        msg = tr("You are sending {file_count} file(s) to the Recycle Bin.").format(file_count=mark_count)
         self.view.update_msg(msg)
         return self.view.show()
 

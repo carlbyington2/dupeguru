@@ -30,14 +30,6 @@ msgstr ""
 "Você está prestes a abrir muitos arquivos de uma vez. Problemas podem surgir"
 " dependendo de qual app seja usado para abri-los. Deseja continuar?"
 
-#: dupeguru/core/app.py:62
-msgid "{} of the {} marked files are reference files!"
-msgstr "{} dos {} arquivos marcados são arquivos de referência!"
-
-#: dupeguru/core/app.py:63
-msgid "{} of the {} selected files are reference files!"
-msgstr "{} dos {} arquivos selecionados são arquivos de referência!"
-
 #: dupeguru/core/app.py:64
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
@@ -87,34 +79,6 @@ msgstr "Todos os arquivos marcados foram relocados corretamente."
 msgid "All marked files were deleted successfully."
 msgstr "Todos os arquivos marcados foram excluídos corretamente."
 
-#: dupeguru/core/app.py:431
-msgid "Could not load file: {}"
-msgstr "Não foi possível carregar o arquivo: {}"
-
-#: dupeguru/core/app.py:498
-msgid "'{}' already is in the list."
-msgstr "‘{}’ já está na lista."
-
-#: dupeguru/core/app.py:501
-msgid ""
-"'{}' could not be read. It might be on a disconnected network share, or you "
-"might not have the permission to access it."
-msgstr ""
-"Não foi possível ler '{}'. O arquivo pode estar em um compartilhamento de "
-"rede desconectado ou você pode não ter permissão para acessá-lo."
-
-#: dupeguru/core/app.py:507
-msgid "'{}' does not exist."
-msgstr "‘{}’ não existe."
-
-#: dupeguru/core/app.py:515
-msgid ""
-"All selected %d matches are going to be ignored in all subsequent scans. "
-"Continue?"
-msgstr ""
-"Todas as %d correspondências selecionadas serão ignoradas em todos os "
-"escaneamentos posteriores. Continuar?"
-
 #: dupeguru/core/app.py:601
 msgid "Select a directory to copy marked files to"
 msgstr "Selecione um diretório onde deseja copiar os arquivos marcados"
@@ -127,30 +91,10 @@ msgstr "Selecione um diretório para onde deseja mover os arquivos marcados"
 msgid "Select a destination for your exported CSV"
 msgstr "Selecione uma pasta para o CSV exportado"
 
-#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
-msgid "Couldn't write to file: {}"
-msgstr "Não foi possível gravar no arquivo: {}"
-
 #: dupeguru/core/app.py:682
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Você não possui nenhum comando personalizado. Crie um nas preferências."
-
-#: dupeguru/core/app.py:698
-msgid "Invalid custom command syntax: {}"
-msgstr "Sintaxe de comando personalizado inválida: {}"
-
-#: dupeguru/core/app.py:708
-msgid "Failed to execute custom command: {}"
-msgstr "Falha ao executar comando personalizado: {}"
-
-#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
-msgid "You are about to remove %d files from results. Continue?"
-msgstr "Remover %d arquivo(s) dos resultados?"
-
-#: dupeguru/core/app.py:906
-msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr "{} grupos de duplicatas alterados ao repriorizar."
 
 #: dupeguru/core/app.py:957
 msgid "The selected directories contain no scannable file."
@@ -160,29 +104,9 @@ msgstr "As pastas selecionadas não contêm arquivos escaneáveis."
 msgid "Collecting files to scan"
 msgstr "Juntando arquivos para escanear"
 
-#: dupeguru/core/app.py:1060
-msgid "%s (%d discarded)"
-msgstr "%s (%d rejeitado(s))"
-
-#: dupeguru/core/directories.py:231
-msgid "Collected {} files to scan"
-msgstr "{} arquivos coletados para escanear"
-
-#: dupeguru/core/directories.py:247
-msgid "Collected {} folders to scan"
-msgstr "{} pastas coletadas para escanear"
-
-#: dupeguru/core/engine.py:27
-msgid "%d matches found from %d groups"
-msgstr "%d correspondências encontradas em %d grupos"
-
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
 msgstr "Expressões regulares"
-
-#: dupeguru/core/gui/ignore_list_dialog.py:25
-msgid "Do you really want to remove all %d items from the ignore list?"
-msgstr "Tem certeza de que deseja remover todos os %d itens da lista Ignorar?"
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"
@@ -205,25 +129,9 @@ msgstr "Tags"
 msgid "Contents"
 msgstr "Conteúdo"
 
-#: dupeguru/core/pe/matchblock.py:119
-msgid "Analyzed %d/%d pictures"
-msgstr "%d/%d fotos analisadas"
-
-#: dupeguru/core/pe/matchblock.py:217
-msgid "Performed %d/%d chunk matches"
-msgstr "%d/%d resultados em blocos executados"
-
 #: dupeguru/core/pe/matchblock.py:225
 msgid "Preparing for matching"
 msgstr "Preparando para comparação"
-
-#: dupeguru/core/pe/matchblock.py:274
-msgid "Verified %d/%d matches"
-msgstr "%d/%d resultados verificados"
-
-#: dupeguru/core/pe/matchexif.py:19
-msgid "Read EXIF of %d/%d pictures"
-msgstr "EXIF lido em %d/%d fotos"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -289,22 +197,6 @@ msgstr "Mais recente"
 msgid "Oldest"
 msgstr "Mais antigo"
 
-#: dupeguru/core/results.py:151
-msgid "%d / %d (%s / %s) duplicates marked."
-msgstr "%d / %d (%s / %s) duplicatas marcadas."
-
-#: dupeguru/core/results.py:159
-msgid " Reference files marked: %d (%s)."
-msgstr " Arquivos de referência marcados: %d (%s)."
-
-#: dupeguru/core/results.py:164
-msgid " filter: %s"
-msgstr " filtro: %s"
-
-#: dupeguru/core/scanner.py:124
-msgid "Read metadata of %d/%d files"
-msgstr "Metadados lidos em %d/%d arquivos"
-
 #: dupeguru/core/scanner.py:180
 msgid "Almost done! Fiddling with results..."
 msgstr "Quase pronto! Mexendo nos resultados ..."
@@ -345,47 +237,162 @@ msgstr "Filtro"
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "Todos os arquivos marcados foram movidos para o Lixo corretamente."
 
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Recycle Bin."
-msgstr "Você está movendo {} arquivo(s) para o Lixo."
-
 #: dupeguru/core/app.py:113
 msgid "Sending to the Recycle Bin"
 msgstr "Movendo para o Lixo"
 
-#: dupeguru/core/app.py:988
-msgid "{} Member: {}"
-msgstr "{} Membro: {}"
-
-#: dupeguru/core/app.py:991
-msgid ""
-"This ZIP's contents are a proper subset of '{}'. This is only a hint; no "
-"duplicate group was created."
-msgstr "O conteúdo deste ZIP é um subconjunto próprio de '{}'. Isto é apenas uma sugestão; nenhum grupo de duplicatas foi criado."
-
-#: dupeguru/core/zip_scan.py:308
+#: dupeguru/core/zip_scan.py:307
 msgid ""
 "ZIP internal analysis skipped because its uncompressed size reached the hard"
 " limit."
-msgstr "Análise interna do ZIP ignorada porque o tamanho descompactado atingiu o limite máximo."
+msgstr ""
+"Análise interna do ZIP ignorada porque o tamanho descompactado atingiu o "
+"limite máximo."
 
-#: dupeguru/core/zip_scan.py:318
+#: dupeguru/core/zip_scan.py:317
 msgid "ZIP internal analysis was skipped at the warning threshold."
 msgstr "A análise interna do ZIP foi ignorada no limite de aviso."
 
-#: dupeguru/core/zip_scan.py:326
+#: dupeguru/core/zip_scan.py:325
 msgid ""
 "ZIP internal analysis skipped because an encrypted member cannot be read."
-msgstr "Análise interna do ZIP ignorada porque um membro criptografado não pode ser lido."
+msgstr ""
+"Análise interna do ZIP ignorada porque um membro criptografado não pode ser "
+"lido."
 
-#: dupeguru/core/zip_scan.py:342
+#: dupeguru/core/zip_scan.py:341
 msgid ""
 "ZIP internal analysis stopped after the actual bytes read reached the hard "
 "limit."
-msgstr "Análise interna do ZIP interrompida porque os bytes efetivamente lidos atingiram o limite máximo."
+msgstr ""
+"Análise interna do ZIP interrompida porque os bytes efetivamente lidos "
+"atingiram o limite máximo."
 
-#: dupeguru/core/zip_scan.py:376
+#: dupeguru/core/app.py:62
+msgid ""
+"{reference_file_count} of the {total_file_count} marked files are reference "
+"files!"
+msgstr ""
+
+#: dupeguru/core/app.py:63
+msgid ""
+"{reference_file_count} of the {total_file_count} selected files are "
+"reference files!"
+msgstr ""
+
+#: dupeguru/core/app.py:431
+msgid "Could not load file: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:498
+msgid "'{directory_name}' already is in the list."
+msgstr ""
+
+#: dupeguru/core/app.py:501
+msgid ""
+"'{directory_name}' could not be read. It might be on a disconnected network "
+"share, or you might not have the permission to access it."
+msgstr ""
+
+#: dupeguru/core/app.py:507
+msgid "'{directory_name}' does not exist."
+msgstr ""
+
+#: dupeguru/core/app.py:515
+msgid ""
+"All selected {count} matches are going to be ignored in all subsequent "
+"scans. Continue?"
+msgstr ""
+
+#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
+msgid "Couldn't write to file: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:698
+msgid "Invalid custom command syntax: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:708
+msgid "Failed to execute custom command: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
+msgid "You are about to remove {file_count} files from results. Continue?"
+msgstr ""
+
+#: dupeguru/core/app.py:906
+msgid "{group_count} duplicate groups were changed by the re-prioritization."
+msgstr ""
+
+#: dupeguru/core/app.py:988
+msgid "{error_message} Member: {member_name}"
+msgstr ""
+
+#: dupeguru/core/app.py:991
+msgid ""
+"This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
+" hint; no duplicate group was created."
+msgstr ""
+
+#: dupeguru/core/app.py:1060
+msgid "{message} ({file_count} discarded)"
+msgstr ""
+
+#: dupeguru/core/directories.py:231
+msgid "Collected {file_count} files to scan"
+msgstr ""
+
+#: dupeguru/core/directories.py:247
+msgid "Collected {folder_count} folders to scan"
+msgstr ""
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {file_count} file(s) to the Recycle Bin."
+msgstr ""
+
+#: dupeguru/core/engine.py:27
+msgid "{match_count} matches found from {group_count} groups"
+msgstr ""
+
+#: dupeguru/core/gui/ignore_list_dialog.py:25
+msgid "Do you really want to remove all {count} items from the ignore list?"
+msgstr ""
+
+#: dupeguru/core/pe/matchblock.py:119
+msgid "Analyzed {count} of {total} pictures"
+msgstr ""
+
+#: dupeguru/core/pe/matchblock.py:217
+msgid "Performed {count} of {total} chunk matches"
+msgstr ""
+
+#: dupeguru/core/pe/matchblock.py:274
+msgid "Verified {count} of {total} matches"
+msgstr ""
+
+#: dupeguru/core/pe/matchexif.py:19
+msgid "Read EXIF from {count} of {total} pictures"
+msgstr ""
+
+#: dupeguru/core/results.py:151
+msgid ""
+"{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked."
+msgstr ""
+
+#: dupeguru/core/results.py:159
+msgid " Reference files marked: {mark_count} ({total_count})."
+msgstr ""
+
+#: dupeguru/core/results.py:164
+msgid " filter: {filter}"
+msgstr ""
+
+#: dupeguru/core/scanner.py:124
+msgid "Read metadata from {count} of {total} files"
+msgstr ""
+
+#: dupeguru/core/zip_scan.py:378
 msgid ""
 "ZIP internal analysis failed and was downgraded to external byte comparison:"
-" %s"
-msgstr "A análise interna do ZIP falhou e foi substituída pela comparação de bytes do arquivo inteiro: %s"
+" {error_message}"
+msgstr ""

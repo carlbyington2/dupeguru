@@ -31,10 +31,6 @@ msgstr "dupeGuru Hakkında"
 msgid "Open Debug Log"
 msgstr "Hata Ayıklama Günlüğünü Aç"
 
-#: dupeguru/qt/app.py:527
-msgid "{} file (*.{})"
-msgstr "{} dosyası (*.{})"
-
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
 msgstr "Silme Seçenekleri"
@@ -463,10 +459,6 @@ msgstr "Sütunlar"
 msgid "Reset to Defaults"
 msgstr "Öntanımlılara Sıfırla"
 
-#: dupeguru/qt/result_window.py:353
-msgid "{} Results"
-msgstr "{} Sonuçları"
-
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Yalnızca Kopyalar"
@@ -728,21 +720,9 @@ msgstr "Tarama işlemini profille"
 msgid "Profile the scan operation and save logs for optimization."
 msgstr "Tarama işlemini profille ve iyileştirme için günlükleri kaydet."
 
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr "Günlükler şuradadır: <a href=\"{}\">{}</a>"
-
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "Hata ayıklama"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {}"
-msgstr "{} Hakkında"
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {}"
-msgstr "Sürüm {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
@@ -755,10 +735,6 @@ msgstr "GPLv3 altında lisanslanmıştır."
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
 msgstr "Güncelleme yok."
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr "Yeni {} sürümü var, <a href=\"{}\">buradan</a> indirilebilir."
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -1064,3 +1040,27 @@ msgstr "Bu ZIP'i atla"
 #: dupeguru/qt/app.py:487
 msgid "Cancel scan"
 msgstr "Taramayı iptal et"
+
+#: dupeguru/qt/about_box.py:38
+msgid "About {application_name}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:58
+msgid "Version {version}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:90
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr ""
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr ""
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr ""

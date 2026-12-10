@@ -31,10 +31,6 @@ msgstr "dupeGuru-ի մասին"
 msgid "Open Debug Log"
 msgstr "Բացել Սխալների մատյանը"
 
-#: dupeguru/qt/app.py:527
-msgid "{} file (*.{})"
-msgstr "{} ֆայլ (*.{})"
-
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
 msgstr "Ջնջումների Ընտրանքներ"
@@ -461,10 +457,6 @@ msgstr "Սյուները"
 msgid "Reset to Defaults"
 msgstr "Վերականգնել նախնականը"
 
-#: dupeguru/qt/result_window.py:353
-msgid "{} Results"
-msgstr "{} Արդյունքներ"
-
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Միայն կրկնօրինակները"
@@ -730,21 +722,9 @@ msgstr ""
 "Պրոֆիլավորել ստուգման գործողությունը և պահպանել մատյանները օպտիմալացման "
 "համար:"
 
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr "Մատյանները գտնվում են՝ <a href=\"{}\">{}</a>"
-
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "Վրիպազերծում"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {}"
-msgstr "{}-ի մասին"
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {}"
-msgstr "Տարբերակ {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
@@ -757,10 +737,6 @@ msgstr "Լիցենզավորված է GPLv3-ով"
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
 msgstr "Թարմացումներ առկա չեն:"
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr "Հասանելի է նոր տարբերակ՝ {}, ներբեռնեք <a href=\"{}\">այստեղ</a>:"
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -1069,3 +1045,27 @@ msgstr "Բաց թողնել այս ZIP-ը"
 #: dupeguru/qt/app.py:487
 msgid "Cancel scan"
 msgstr "Չեղարկել ստուգումը"
+
+#: dupeguru/qt/about_box.py:38
+msgid "About {application_name}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:58
+msgid "Version {version}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:90
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr ""
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr ""
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr ""

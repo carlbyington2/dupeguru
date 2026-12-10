@@ -63,7 +63,7 @@ def _extract_blocks(picture, with_dimensions, match_rotated, prescale_multiplier
     if not picture.path:
         logging.warning("We have a picture with a null path here")
         return (picture, None)
-    logging.debug("Analyzing picture at %s", picture.unicode_path)
+    logging.debug("Analyzing picture at {file_path}".format(file_path=picture.unicode_path))
     if with_dimensions:
         picture.dimensions  # pre-read dimensions
     try:
@@ -116,7 +116,7 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                 for i, future in enumerate(as_completed(futures)):
                     j.set_progress(
                         (i + 1) * 100 // total,
-                        tr("Analyzed %d/%d pictures") % (i + 1, total),
+                        tr("Analyzed {count} of {total} pictures").format(count=i+1, total=total),
                     )
                     picture, blocks = future.result()
                     if blocks is not None:
@@ -214,9 +214,9 @@ def getmatches(
                 async_results.remove(result)
                 comparison_count += 1
         # About the NOQA below: I think there's a bug in pyflakes. To investigate...
-        progress_msg = tr("Performed %d/%d chunk matches") % (
-            comparison_count,
-            total_comparisons,
+        progress_msg = tr("Performed {count} of {total} chunk matches").format(
+            count=comparison_count,
+            total=total_comparisons,
         )  # NOQA
         j.set_progress(comparison_count, progress_msg)
 
@@ -271,7 +271,7 @@ def getmatches(
     result = []
     myiter = j.iter_with_progress(
         iterconsume(matches, reverse=False),
-        tr("Verified %d/%d matches"),
+        tr("Verified {count} of {total} matches"),
         every=10,
         count=len(matches),
     )

@@ -31,10 +31,6 @@ msgstr "Mengenai dupeGuru"
 msgid "Open Debug Log"
 msgstr "Buka Log Nyahpepijat"
 
-#: dupeguru/qt/app.py:527
-msgid "{} file (*.{})"
-msgstr "{} fail (*.{})"
-
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
 msgstr "Pilihan Pemadaman"
@@ -466,10 +462,6 @@ msgstr "Lajur"
 msgid "Reset to Defaults"
 msgstr "Tetap Semula ke Lalai"
 
-#: dupeguru/qt/result_window.py:353
-msgid "{} Results"
-msgstr "{} Keputusan"
-
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Duplikasi Sahaja"
@@ -732,21 +724,9 @@ msgstr "Profilkan operasi imbasan"
 msgid "Profile the scan operation and save logs for optimization."
 msgstr "Profilkan operasi imbasan dan simpan log untuk pengoptimuman."
 
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr "Log terletak di: <a href=\"{}\">{}</a>"
-
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "Nyahpepijat"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {}"
-msgstr "Mengenai {}"
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {}"
-msgstr "Versi {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
@@ -759,10 +739,6 @@ msgstr "Dilesenkan bawah GPLv3"
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
 msgstr "Tiada kemas kini tersedia."
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr "Versi baharu {} tersedia, muat turun <a href=\"{}\">di sini</a>."
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -1070,3 +1046,27 @@ msgstr "Langkau ZIP ini"
 #: dupeguru/qt/app.py:487
 msgid "Cancel scan"
 msgstr "Batalkan imbasan"
+
+#: dupeguru/qt/about_box.py:38
+msgid "About {application_name}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:58
+msgid "Version {version}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:90
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr ""
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr ""
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr ""

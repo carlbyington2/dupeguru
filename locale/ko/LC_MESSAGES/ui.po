@@ -31,10 +31,6 @@ msgstr "dupeGuru에 대하여"
 msgid "Open Debug Log"
 msgstr "디버그 로그 열기"
 
-#: dupeguru/qt/app.py:527
-msgid "{} file (*.{})"
-msgstr "{} 파일 (*.{})"
-
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
 msgstr "삭제 옵션"
@@ -458,10 +454,6 @@ msgstr "열"
 msgid "Reset to Defaults"
 msgstr "기본값으로 재설정"
 
-#: dupeguru/qt/result_window.py:353
-msgid "{} Results"
-msgstr "{} 결과"
-
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "기준 파일 숨기기"
@@ -715,21 +707,9 @@ msgstr "프로파일 스캔 작업"
 msgid "Profile the scan operation and save logs for optimization."
 msgstr "최적화를 위해 스캔 프로파일 작업과 로그를 저장합니다."
 
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr "로그 저장 경로: <a href=\"{}\">{}</a>"
-
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "디버그"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {}"
-msgstr "{} 에 대한정보"
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {}"
-msgstr "버전 {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
@@ -742,10 +722,6 @@ msgstr "GPLv3 라이센스"
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
 msgstr "새 업데이트가 없습니다."
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr "새 버전 {}이 있습니다. 다운로드: <a href=\"{}\">링크</a>"
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -1043,3 +1019,27 @@ msgstr "이 ZIP 건너뛰기"
 #: dupeguru/qt/app.py:487
 msgid "Cancel scan"
 msgstr "스캔 취소"
+
+#: dupeguru/qt/about_box.py:38
+msgid "About {application_name}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:58
+msgid "Version {version}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:90
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr ""
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr ""
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr ""

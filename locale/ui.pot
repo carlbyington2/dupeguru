@@ -5,11 +5,11 @@ msgstr ""
 "Content-Transfer-Encoding: utf-8\n"
 
 #: dupeguru/qt/about_box.py:38
-msgid "About {}"
+msgid "About {application_name}"
 msgstr ""
 
 #: dupeguru/qt/about_box.py:58
-msgid "Version {}"
+msgid "Version {version}"
 msgstr ""
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
@@ -25,7 +25,7 @@ msgid "No update available."
 msgstr ""
 
 #: dupeguru/qt/about_box.py:90
-msgid "New version {} available, download <a href=\"{}\">here</a>."
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
 msgstr ""
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
@@ -110,7 +110,7 @@ msgid "Cancel scan"
 msgstr ""
 
 #: dupeguru/qt/app.py:527
-msgid "{} file (*.{})"
+msgid "{extension} file (*.{ext})"
 msgstr ""
 
 #: dupeguru/qt/deletion_options.py:31
@@ -713,7 +713,7 @@ msgid "Profile the scan operation and save logs for optimization."
 msgstr ""
 
 #: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{}\">{}</a>"
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
 msgstr ""
 
 #: dupeguru/qt/preferences_dialog.py:246
@@ -913,7 +913,7 @@ msgid "Reset to Defaults"
 msgstr ""
 
 #: dupeguru/qt/result_window.py:353
-msgid "{} Results"
+msgid "{app_name} Results"
 msgstr ""
 
 #: dupeguru/qt/result_window.py:361

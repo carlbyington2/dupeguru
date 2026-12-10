@@ -16,7 +16,7 @@ from dupeguru.core.engine import Match
 
 def getmatches(files, match_scaled, j):
     timestamp2pic = defaultdict(set)
-    for picture in j.iter_with_progress(files, tr("Read EXIF of %d/%d pictures")):
+    for picture in j.iter_with_progress(files, tr("Read EXIF from {count} of {total} pictures")):
         timestamp = picture.exif_timestamp
         if timestamp:
             timestamp2pic[timestamp].add(picture)

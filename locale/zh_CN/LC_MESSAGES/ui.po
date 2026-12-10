@@ -31,10 +31,6 @@ msgstr "关于 dupeGuru"
 msgid "Open Debug Log"
 msgstr "打开调试记录"
 
-#: dupeguru/qt/app.py:527
-msgid "{} file (*.{})"
-msgstr "{} 文件 (*.{})"
-
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
 msgstr "删除选项"
@@ -454,10 +450,6 @@ msgstr "显示列"
 msgid "Reset to Defaults"
 msgstr "重置为默认值"
 
-#: dupeguru/qt/result_window.py:353
-msgid "{} Results"
-msgstr "{} 个结果"
-
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "仅重复文件"
@@ -712,21 +704,9 @@ msgstr "将扫描操作保存为配置"
 msgid "Profile the scan operation and save logs for optimization."
 msgstr "将扫描操作保存为配置，并保存日志用于优化。"
 
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr "日志位于：<a href=\"{}\">{}</a>"
-
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
 msgstr "调试"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {}"
-msgstr "关于 {}"
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {}"
-msgstr "版本 {}"
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
 msgid "Checking for updates..."
@@ -739,10 +719,6 @@ msgstr "本项目基于 GPLv3 开源协议发布"
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
 msgstr "没有新版本。"
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {} available, download <a href=\"{}\">here</a>."
-msgstr "新版本 {} 可用，<a href=\"{}\">点这里</a>下载。"
 
 #: dupeguru/qt/error_report_dialog.py:47
 msgid "Error Report"
@@ -1040,3 +1016,27 @@ msgstr "跳过此 ZIP"
 #: dupeguru/qt/app.py:487
 msgid "Cancel scan"
 msgstr "取消扫描"
+
+#: dupeguru/qt/about_box.py:38
+msgid "About {application_name}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:58
+msgid "Version {version}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:90
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr ""
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr ""
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr ""

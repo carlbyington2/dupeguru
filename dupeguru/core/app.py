@@ -59,8 +59,8 @@ MSG_MANY_FILES_TO_OPEN = tr(
     "You're about to open many files at once. Depending on what those "
     "files are opened with, doing so can create quite a mess. Continue?"
 )
-MSG_MARKED_REFERENCES = tr("{} of the {} marked files are reference files!")
-MSG_SELECTED_REFERENCES = tr("{} of the {} selected files are reference files!")
+MSG_MARKED_REFERENCES = tr("{reference_file_count} of the {total_file_count} marked files are reference files!")
+MSG_SELECTED_REFERENCES = tr("{reference_file_count} of the {total_file_count} selected files are reference files!")
 MSG_NO_LINKS_TO_MARKED_REFERENCES = tr(
     "Deleted files can't be replaced with links while reference files are marked: "
     "the links would point to files being deleted. Nothing has been done."
@@ -428,7 +428,7 @@ class DupeGuru(Broadcaster):
 
     def _job_error(self, jobid, err):
         if jobid == JobType.LOAD:
-            msg = tr("Could not load file: {}").format(err)
+            msg = tr("Could not load file: {error_message}").format(error_message=err)
             self.view.show_message(msg)
             return False
         else:
@@ -464,7 +464,7 @@ class DupeGuru(Broadcaster):
         ``file_count`` files. True when there are none."""
         if not ref_count:
             return True
-        return self.view.ask_proceed_cancel(msg.format(ref_count, file_count))
+        return self.view.ask_proceed_cancel(msg.format(reference_file_count=ref_count, total_file_count=file_count))
 
     # --- Protected
     def _get_fileclasses(self):
@@ -495,16 +495,16 @@ class DupeGuru(Broadcaster):
             self.directories.add_path(Path(d))
             self.notify("directories_changed")
         except directories.AlreadyThereError:
-            self.view.show_message(tr("'{}' already is in the list.").format(d))
+            self.view.show_message(tr("'{directory_name}' already is in the list.").format(directory_name=d))
         except directories.UnreachablePathError:
             self.view.show_message(
                 tr(
-                    "'{}' could not be read. It might be on a disconnected network share, "
+                    "'{directory_name}' could not be read. It might be on a disconnected network share, "
                     "or you might not have the permission to access it."
-                ).format(d)
+                ).format(directory_name=d)
             )
         except directories.InvalidPathError:
-            self.view.show_message(tr("'{}' does not exist.").format(d))
+            self.view.show_message(tr("'{directory_name}' does not exist.").format(directory_name=d))
 
     def add_selected_to_ignore_list(self):
         """Adds :attr:`selected_dupes` to :attr:`ignore_list`."""
@@ -512,8 +512,8 @@ class DupeGuru(Broadcaster):
         if not dupes:
             self.view.show_message(MSG_NO_SELECTED_DUPES)
             return
-        msg = tr("All selected %d matches are going to be ignored in all subsequent scans. Continue?")
-        if not self.view.ask_yes_no(msg % len(dupes)):
+        msg = tr("All selected {count} matches are going to be ignored in all subsequent scans. Continue?")
+        if not self.view.ask_yes_no(msg.format(count=len(dupes))):
             return
         for dupe in dupes:
             g = self.results.get_group_of_duplicate(dupe)
@@ -652,7 +652,7 @@ class DupeGuru(Broadcaster):
             try:
                 export.export_to_csv(dest_file, colnames, rows)
             except OSError as e:
-                self.view.show_message(tr("Couldn't write to file: {}").format(str(e)))
+                self.view.show_message(tr("Couldn't write to file: {error_message}").format(error_message=str(e)))
 
     def get_display_info(self, dupe, group, delta=False):
         def empty_data():
@@ -695,7 +695,7 @@ class DupeGuru(Broadcaster):
                 cmd_parts = shlex.split(cmd)
             except ValueError as e:
                 logging.error("Invalid custom command syntax: %s", e)
-                self.view.show_message(tr("Invalid custom command syntax: {}").format(str(e)))
+                self.view.show_message(tr("Invalid custom command syntax: {error_message}").format(error_message=str(e)))
                 return
             # Replace placeholders in each token individually to prevent injection
             cmd_parts = [part.replace("%d", str(dupe.path)).replace("%r", str(ref.path)) for part in cmd_parts]
@@ -705,7 +705,7 @@ class DupeGuru(Broadcaster):
                 logging.info("Custom command %s: %s", cmd_parts, output)
             except OSError as e:
                 logging.error("Failed to execute custom command %s: %s", cmd_parts, e)
-                self.view.show_message(tr("Failed to execute custom command: {}").format(str(e)))
+                self.view.show_message(tr("Failed to execute custom command: {error_message}").format(error_message=str(e)))
 
     def load(self):
         """Load directory selection and ignore list from files in appdata.
@@ -852,8 +852,8 @@ class DupeGuru(Broadcaster):
         if not file_count:
             self.view.show_message(MSG_NO_MARKED_DUPES)
             return
-        msg = tr("You are about to remove %d files from results. Continue?")
-        if not self.view.ask_yes_no(msg % file_count):
+        msg = tr("You are about to remove {file_count} files from results. Continue?")
+        if not self.view.ask_yes_no(msg.format(file_count=file_count)):
             return
         self.results.perform_on_marked(lambda x: None, True)
         self._results_changed()
@@ -864,8 +864,8 @@ class DupeGuru(Broadcaster):
         if not dupes:
             self.view.show_message(MSG_NO_SELECTED_DUPES)
             return
-        msg = tr("You are about to remove %d files from results. Continue?")
-        if not self.view.ask_yes_no(msg % len(dupes)):
+        msg = tr("You are about to remove {file_count} files from results. Continue?")
+        if not self.view.ask_yes_no(msg.format(file_count=len(dupes))):
             return
         self.remove_duplicates(dupes)
 
@@ -903,7 +903,7 @@ class DupeGuru(Broadcaster):
             self.results.refresh_required = True
             self.results.forget_moved_ref_marks()
         self._results_changed()
-        msg = tr("{} duplicate groups were changed by the re-prioritization.").format(count)
+        msg = tr("{group_count} duplicate groups were changed by the re-prioritization.").format(group_count=count)
         self.view.show_message(msg)
 
     def reveal_selected(self):
@@ -932,7 +932,7 @@ class DupeGuru(Broadcaster):
         try:
             self.results.save_to_xml(filename)
         except OSError as e:
-            self.view.show_message(tr("Couldn't write to file: {}").format(str(e)))
+            self.view.show_message(tr("Couldn't write to file: {error_message}").format(error_message=str(e)))
 
     def save_directories_as(self, filename):
         """Save directories in ``filename``.
@@ -942,7 +942,7 @@ class DupeGuru(Broadcaster):
         try:
             self.directories.save_to_file(filename)
         except OSError as e:
-            self.view.show_message(tr("Couldn't write to file: {}").format(str(e)))
+            self.view.show_message(tr("Couldn't write to file: {error_message}").format(error_message=str(e)))
 
     def start_scanning(self, profile_scan=False):
         """Starts an async job to scan for duplicates.
@@ -985,13 +985,13 @@ class DupeGuru(Broadcaster):
             for problem in scanner.zip_problems:
                 message = problem.message
                 if problem.member_path:
-                    message = tr("{} Member: {}").format(message, problem.member_path)
+                    message = tr("{error_message} Member: {member_name}").format(error_message=message, member_name=problem.member_path)
                 self.results.problems.append((problem.container, message))
             for hint in scanner.zip_subset_hints:
                 message = tr(
-                    "This ZIP's contents are a proper subset of '{}'. This is only a hint; "
-                    "no duplicate group was created."
-                ).format(hint.superset.name)
+                    "This ZIP's contents are a proper subset of '{superset_name}'. "
+                    "This is only a hint; no duplicate group was created."
+                ).format(superset_name=hint.superset.name)
                 self.results.problems.append((hint.subset, message))
             self.discarded_file_count = scanner.discarded_file_count
             if profile_scan:
@@ -1057,7 +1057,8 @@ class DupeGuru(Broadcaster):
     def stat_line(self):
         result = self.results.stat_line
         if self.discarded_file_count:
-            result = tr("%s (%d discarded)") % (result, self.discarded_file_count)
+            result = tr("{message} ({file_count} discarded)").format(message=result,
+                                                                     file_count=self.discarded_file_count)
         return result
 
     @property

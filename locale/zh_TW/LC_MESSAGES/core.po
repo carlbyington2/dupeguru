@@ -58,24 +58,6 @@ msgstr "所有已標記的檔案已移動成功。"
 msgid "All marked files were deleted successfully."
 msgstr "所有已標記的檔案已刪除成功。"
 
-#: dupeguru/core/app.py:431
-msgid "Could not load file: {}"
-msgstr "無法載入檔案: {}"
-
-#: dupeguru/core/app.py:498
-msgid "'{}' already is in the list."
-msgstr "'{}' 已在清單中。"
-
-#: dupeguru/core/app.py:507
-msgid "'{}' does not exist."
-msgstr "'{}' 不存在。"
-
-#: dupeguru/core/app.py:515
-msgid ""
-"All selected %d matches are going to be ignored in all subsequent scans. "
-"Continue?"
-msgstr "目前已選的 %d 個符合項目將在後續的掃描中被忽略。是否繼續？"
-
 #: dupeguru/core/app.py:601
 msgid "Select a directory to copy marked files to"
 msgstr "請選擇要將標記檔案複製到的目錄"
@@ -88,21 +70,9 @@ msgstr "請選擇要將標記檔案移動到的目錄"
 msgid "Select a destination for your exported CSV"
 msgstr "選擇您匯出 CSV 的目標資料夾"
 
-#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
-msgid "Couldn't write to file: {}"
-msgstr "無法寫入檔案: {}"
-
 #: dupeguru/core/app.py:682
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "您沒有設定自訂命令。請在偏好設定中進行設定。"
-
-#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
-msgid "You are about to remove %d files from results. Continue?"
-msgstr "您將從結果中移除 %d 個檔案。是否繼續?"
-
-#: dupeguru/core/app.py:906
-msgid "{} duplicate groups were changed by the re-prioritization."
-msgstr "{} 個重複群組已被重新排列。"
 
 #: dupeguru/core/app.py:957
 msgid "The selected directories contain no scannable file."
@@ -112,29 +82,9 @@ msgstr "所選目錄中不包含可供掃描的檔案。"
 msgid "Collecting files to scan"
 msgstr "收集檔案以供掃描"
 
-#: dupeguru/core/app.py:1060
-msgid "%s (%d discarded)"
-msgstr "%s (%d 項已捨棄)"
-
-#: dupeguru/core/directories.py:231
-msgid "Collected {} files to scan"
-msgstr "已收集 {} 個要掃描的檔案"
-
-#: dupeguru/core/directories.py:247
-msgid "Collected {} folders to scan"
-msgstr "已收集 {} 個要掃描的資料夾"
-
-#: dupeguru/core/engine.py:27
-msgid "%d matches found from %d groups"
-msgstr "找到 %d 個符合項目，來自 %d 個群組"
-
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
 msgstr "正規表示式"
-
-#: dupeguru/core/gui/ignore_list_dialog.py:25
-msgid "Do you really want to remove all %d items from the ignore list?"
-msgstr "確定要從忽略清單中移除所有 %d 項嗎?"
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"
@@ -157,25 +107,9 @@ msgstr "標籤"
 msgid "Contents"
 msgstr "內容"
 
-#: dupeguru/core/pe/matchblock.py:119
-msgid "Analyzed %d/%d pictures"
-msgstr "已分析 %d/%d 張圖片"
-
-#: dupeguru/core/pe/matchblock.py:217
-msgid "Performed %d/%d chunk matches"
-msgstr "已執行 %d/%d 個區塊比對"
-
 #: dupeguru/core/pe/matchblock.py:225
 msgid "Preparing for matching"
 msgstr "準備進行比對"
-
-#: dupeguru/core/pe/matchblock.py:274
-msgid "Verified %d/%d matches"
-msgstr "已驗證 %d/%d 個符合項目"
-
-#: dupeguru/core/pe/matchexif.py:19
-msgid "Read EXIF of %d/%d pictures"
-msgstr "已讀取 %d/%d 張圖片的 EXIF"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -217,18 +151,6 @@ msgstr "最新"
 msgid "Oldest"
 msgstr "最舊"
 
-#: dupeguru/core/results.py:151
-msgid "%d / %d (%s / %s) duplicates marked."
-msgstr "已標記 %d / %d (%s / %s) 個重複項目。"
-
-#: dupeguru/core/results.py:164
-msgid " filter: %s"
-msgstr " 過濾: %s"
-
-#: dupeguru/core/scanner.py:124
-msgid "Read metadata of %d/%d files"
-msgstr "已讀取 %d/%d 個檔案的中繼資料"
-
 #: dupeguru/core/scanner.py:180
 msgid "Almost done! Fiddling with results..."
 msgstr "即將完成！整理結果中..."
@@ -243,33 +165,11 @@ msgid ""
 "relative path."
 msgstr "此檔案不在「目錄」面板中的任何資料夾之下，無法重建相對路徑。"
 
-#: dupeguru/core/app.py:62
-msgid "{} of the {} marked files are reference files!"
-msgstr "{} 個（共 {} 個已標記的檔案）為來源檔案！"
-
-#: dupeguru/core/app.py:63
-msgid "{} of the {} selected files are reference files!"
-msgstr "{} 個（共 {} 個已選擇的檔案）為來源檔案！"
-
 #: dupeguru/core/app.py:64
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
 msgstr "標記了來源檔案時，無法以連結取代已刪除的檔案：這些連結將指向即將被刪除的檔案。未執行任何操作。"
-
-#: dupeguru/core/app.py:501
-msgid ""
-"'{}' could not be read. It might be on a disconnected network share, or you "
-"might not have the permission to access it."
-msgstr "'{}' 無法讀取。它可能位於已中斷連線的網路共用上，或是您沒有存取它的權限。"
-
-#: dupeguru/core/app.py:698
-msgid "Invalid custom command syntax: {}"
-msgstr "自訂命令語法無效: {}"
-
-#: dupeguru/core/app.py:708
-msgid "Failed to execute custom command: {}"
-msgstr "執行自訂命令失敗: {}"
 
 #: dupeguru/core/prioritize.py:169
 msgid "Longest Path"
@@ -294,10 +194,6 @@ msgstr "A 到 Z，自然排序"
 #: dupeguru/core/prioritize.py:174
 msgid "Z to A, natural order"
 msgstr "Z 到 A，自然排序"
-
-#: dupeguru/core/results.py:159
-msgid " Reference files marked: %d (%s)."
-msgstr " 已標記的來源檔案: %d (%s)。"
 
 #: dupeguru/core/app.py:77
 msgid "(X discarded)"
@@ -331,47 +227,156 @@ msgstr "過濾器"
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "所有已標記的檔案已成功移至資源回收筒。"
 
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Recycle Bin."
-msgstr "您正在移動 {} 個檔案至資源回收筒。"
-
 #: dupeguru/core/app.py:113
 msgid "Sending to the Recycle Bin"
 msgstr "正在移至資源回收筒"
 
-#: dupeguru/core/app.py:988
-msgid "{} Member: {}"
-msgstr "{} 成員: {}"
-
-#: dupeguru/core/app.py:991
-msgid ""
-"This ZIP's contents are a proper subset of '{}'. This is only a hint; no "
-"duplicate group was created."
-msgstr "此 ZIP 的內容是「{}」的真子集。這只是提示；未建立重複群組。"
-
-#: dupeguru/core/zip_scan.py:308
+#: dupeguru/core/zip_scan.py:307
 msgid ""
 "ZIP internal analysis skipped because its uncompressed size reached the hard"
 " limit."
 msgstr "已略過 ZIP 內部分析，因為其解壓縮後的大小已達到硬性上限。"
 
-#: dupeguru/core/zip_scan.py:318
+#: dupeguru/core/zip_scan.py:317
 msgid "ZIP internal analysis was skipped at the warning threshold."
 msgstr "ZIP 內部分析已在警告門檻處略過。"
 
-#: dupeguru/core/zip_scan.py:326
+#: dupeguru/core/zip_scan.py:325
 msgid ""
 "ZIP internal analysis skipped because an encrypted member cannot be read."
 msgstr "已略過 ZIP 內部分析，因為無法讀取加密的成員。"
 
-#: dupeguru/core/zip_scan.py:342
+#: dupeguru/core/zip_scan.py:341
 msgid ""
 "ZIP internal analysis stopped after the actual bytes read reached the hard "
 "limit."
 msgstr "ZIP 內部分析已停止，因為實際讀取的位元組數已達到硬性上限。"
 
-#: dupeguru/core/zip_scan.py:376
+#: dupeguru/core/app.py:62
+msgid ""
+"{reference_file_count} of the {total_file_count} marked files are reference "
+"files!"
+msgstr ""
+
+#: dupeguru/core/app.py:63
+msgid ""
+"{reference_file_count} of the {total_file_count} selected files are "
+"reference files!"
+msgstr ""
+
+#: dupeguru/core/app.py:431
+msgid "Could not load file: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:498
+msgid "'{directory_name}' already is in the list."
+msgstr ""
+
+#: dupeguru/core/app.py:501
+msgid ""
+"'{directory_name}' could not be read. It might be on a disconnected network "
+"share, or you might not have the permission to access it."
+msgstr ""
+
+#: dupeguru/core/app.py:507
+msgid "'{directory_name}' does not exist."
+msgstr ""
+
+#: dupeguru/core/app.py:515
+msgid ""
+"All selected {count} matches are going to be ignored in all subsequent "
+"scans. Continue?"
+msgstr ""
+
+#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
+msgid "Couldn't write to file: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:698
+msgid "Invalid custom command syntax: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:708
+msgid "Failed to execute custom command: {error_message}"
+msgstr ""
+
+#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
+msgid "You are about to remove {file_count} files from results. Continue?"
+msgstr ""
+
+#: dupeguru/core/app.py:906
+msgid "{group_count} duplicate groups were changed by the re-prioritization."
+msgstr ""
+
+#: dupeguru/core/app.py:988
+msgid "{error_message} Member: {member_name}"
+msgstr ""
+
+#: dupeguru/core/app.py:991
+msgid ""
+"This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
+" hint; no duplicate group was created."
+msgstr ""
+
+#: dupeguru/core/app.py:1060
+msgid "{message} ({file_count} discarded)"
+msgstr ""
+
+#: dupeguru/core/directories.py:231
+msgid "Collected {file_count} files to scan"
+msgstr ""
+
+#: dupeguru/core/directories.py:247
+msgid "Collected {folder_count} folders to scan"
+msgstr ""
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {file_count} file(s) to the Recycle Bin."
+msgstr ""
+
+#: dupeguru/core/engine.py:27
+msgid "{match_count} matches found from {group_count} groups"
+msgstr ""
+
+#: dupeguru/core/gui/ignore_list_dialog.py:25
+msgid "Do you really want to remove all {count} items from the ignore list?"
+msgstr ""
+
+#: dupeguru/core/pe/matchblock.py:119
+msgid "Analyzed {count} of {total} pictures"
+msgstr ""
+
+#: dupeguru/core/pe/matchblock.py:217
+msgid "Performed {count} of {total} chunk matches"
+msgstr ""
+
+#: dupeguru/core/pe/matchblock.py:274
+msgid "Verified {count} of {total} matches"
+msgstr ""
+
+#: dupeguru/core/pe/matchexif.py:19
+msgid "Read EXIF from {count} of {total} pictures"
+msgstr ""
+
+#: dupeguru/core/results.py:151
+msgid ""
+"{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked."
+msgstr ""
+
+#: dupeguru/core/results.py:159
+msgid " Reference files marked: {mark_count} ({total_count})."
+msgstr ""
+
+#: dupeguru/core/results.py:164
+msgid " filter: {filter}"
+msgstr ""
+
+#: dupeguru/core/scanner.py:124
+msgid "Read metadata from {count} of {total} files"
+msgstr ""
+
+#: dupeguru/core/zip_scan.py:378
 msgid ""
 "ZIP internal analysis failed and was downgraded to external byte comparison:"
-" %s"
-msgstr "ZIP 內部分析失敗，已改為比較整個檔案的位元組: %s"
+" {error_message}"
+msgstr ""

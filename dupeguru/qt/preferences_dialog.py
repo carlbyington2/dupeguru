@@ -225,7 +225,7 @@ use the modifier key to drag the floating window around")
         self.debugVLayout.addWidget(self.debugModeBox)
         self.debugVLayout.addWidget(self.profile_scan_box)
         self.debug_location_label = QLabel(
-            tr('Logs located in: <a href="{}">{}</a>').format(self.app.model.appdata, self.app.model.appdata),
+            tr('Logs located in: <a href="{path}">{path}</a>').format(path=self.app.model.appdata),
             wordWrap=True,
         )
         self.debugVLayout.addWidget(self.debug_location_label)

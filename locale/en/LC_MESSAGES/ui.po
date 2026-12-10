@@ -29,10 +29,6 @@ msgstr "About dupeGuru"
 msgid "Open Debug Log"
 msgstr "Open Debug Log"
 
-#: dupeguru/qt/app.py:527
-msgid "{} file (*.{})"
-msgstr "{} file (*.{})"
-
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
 msgstr "Deletion Options"
@@ -464,10 +460,6 @@ msgstr "Columns"
 msgid "Reset to Defaults"
 msgstr "Reset to Defaults"
 
-#: dupeguru/qt/result_window.py:353
-msgid "{} Results"
-msgstr "{} Results"
-
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Dupes Only"
@@ -725,20 +717,8 @@ msgstr ""
 msgid "Profile the scan operation and save logs for optimization."
 msgstr ""
 
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{}\">{}</a>"
-msgstr ""
-
 #: dupeguru/qt/preferences_dialog.py:298
 msgid "Debug"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {}"
 msgstr ""
 
 #: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
@@ -751,10 +731,6 @@ msgstr ""
 
 #: dupeguru/qt/about_box.py:87
 msgid "No update available."
-msgstr ""
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {} available, download <a href=\"{}\">here</a>."
 msgstr ""
 
 #: dupeguru/qt/error_report_dialog.py:47
@@ -1032,4 +1008,28 @@ msgstr ""
 
 #: dupeguru/qt/app.py:487
 msgid "Cancel scan"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:38
+msgid "About {application_name}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:58
+msgid "Version {version}"
+msgstr ""
+
+#: dupeguru/qt/about_box.py:90
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr ""
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr ""
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
 msgstr ""

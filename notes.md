@@ -74,8 +74,6 @@ is used to avoid hardcoding that in multiple places.
 Other github dupeguru forks with recent activity that I might
 think of merging here:
 
-* dajiaohuang/dupeguru - all the changes here have been submitted as PRs to arsenetar.
-
 * greeng3/dupeguru - 43 commits ahead, released as 5.1.1, adds Windows code signing and MacOS signing & notarization.
 
 * haggyroth/dupeguru - 350 commits ahead, a very large update, released as 4.21.0

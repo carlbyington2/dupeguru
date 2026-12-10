@@ -21,11 +21,11 @@ msgid "You're about to open many files at once. Depending on what those files ar
 msgstr ""
 
 #: dupeguru/core/app.py:62
-msgid "{} of the {} marked files are reference files!"
+msgid "{reference_file_count} of the {total_file_count} marked files are reference files!"
 msgstr ""
 
 #: dupeguru/core/app.py:63
-msgid "{} of the {} selected files are reference files!"
+msgid "{reference_file_count} of the {total_file_count} selected files are reference files!"
 msgstr ""
 
 #: dupeguru/core/app.py:64
@@ -105,23 +105,23 @@ msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr ""
 
 #: dupeguru/core/app.py:431
-msgid "Could not load file: {}"
+msgid "Could not load file: {error_message}"
 msgstr ""
 
 #: dupeguru/core/app.py:498
-msgid "'{}' already is in the list."
+msgid "'{directory_name}' already is in the list."
 msgstr ""
 
 #: dupeguru/core/app.py:501
-msgid "'{}' could not be read. It might be on a disconnected network share, or you might not have the permission to access it."
+msgid "'{directory_name}' could not be read. It might be on a disconnected network share, or you might not have the permission to access it."
 msgstr ""
 
 #: dupeguru/core/app.py:507
-msgid "'{}' does not exist."
+msgid "'{directory_name}' does not exist."
 msgstr ""
 
 #: dupeguru/core/app.py:515
-msgid "All selected %d matches are going to be ignored in all subsequent scans. Continue?"
+msgid "All selected {count} matches are going to be ignored in all subsequent scans. Continue?"
 msgstr ""
 
 #: dupeguru/core/app.py:601
@@ -137,7 +137,7 @@ msgid "Select a destination for your exported CSV"
 msgstr ""
 
 #: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
-msgid "Couldn't write to file: {}"
+msgid "Couldn't write to file: {error_message}"
 msgstr ""
 
 #: dupeguru/core/app.py:682
@@ -145,19 +145,19 @@ msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 
 #: dupeguru/core/app.py:698
-msgid "Invalid custom command syntax: {}"
+msgid "Invalid custom command syntax: {error_message}"
 msgstr ""
 
 #: dupeguru/core/app.py:708
-msgid "Failed to execute custom command: {}"
+msgid "Failed to execute custom command: {error_message}"
 msgstr ""
 
 #: dupeguru/core/app.py:855 dupeguru/core/app.py:867
-msgid "You are about to remove %d files from results. Continue?"
+msgid "You are about to remove {file_count} files from results. Continue?"
 msgstr ""
 
 #: dupeguru/core/app.py:906
-msgid "{} duplicate groups were changed by the re-prioritization."
+msgid "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr ""
 
 #: dupeguru/core/app.py:957
@@ -169,31 +169,31 @@ msgid "Collecting files to scan"
 msgstr ""
 
 #: dupeguru/core/app.py:988
-msgid "{} Member: {}"
+msgid "{error_message} Member: {member_name}"
 msgstr ""
 
 #: dupeguru/core/app.py:991
-msgid "This ZIP's contents are a proper subset of '{}'. This is only a hint; no duplicate group was created."
+msgid "This ZIP's contents are a proper subset of '{superset_name}'. This is only a hint; no duplicate group was created."
 msgstr ""
 
 #: dupeguru/core/app.py:1060
-msgid "%s (%d discarded)"
+msgid "{message} ({file_count} discarded)"
 msgstr ""
 
 #: dupeguru/core/directories.py:231
-msgid "Collected {} files to scan"
+msgid "Collected {file_count} files to scan"
 msgstr ""
 
 #: dupeguru/core/directories.py:247
-msgid "Collected {} folders to scan"
+msgid "Collected {folder_count} folders to scan"
 msgstr ""
 
 #: dupeguru/core/engine.py:27
-msgid "%d matches found from %d groups"
+msgid "{match_count} matches found from {group_count} groups"
 msgstr ""
 
 #: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {} file(s) to the Recycle Bin."
+msgid "You are sending {file_count} file(s) to the Recycle Bin."
 msgstr ""
 
 #: dupeguru/core/gui/exclude_list_table.py:14
@@ -201,7 +201,7 @@ msgid "Regular Expressions"
 msgstr ""
 
 #: dupeguru/core/gui/ignore_list_dialog.py:25
-msgid "Do you really want to remove all %d items from the ignore list?"
+msgid "Do you really want to remove all {count} items from the ignore list?"
 msgstr ""
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
@@ -226,11 +226,11 @@ msgid "Contents"
 msgstr ""
 
 #: dupeguru/core/pe/matchblock.py:119
-msgid "Analyzed %d/%d pictures"
+msgid "Analyzed {count} of {total} pictures"
 msgstr ""
 
 #: dupeguru/core/pe/matchblock.py:217
-msgid "Performed %d/%d chunk matches"
+msgid "Performed {count} of {total} chunk matches"
 msgstr ""
 
 #: dupeguru/core/pe/matchblock.py:225
@@ -238,11 +238,11 @@ msgid "Preparing for matching"
 msgstr ""
 
 #: dupeguru/core/pe/matchblock.py:274
-msgid "Verified %d/%d matches"
+msgid "Verified {count} of {total} matches"
 msgstr ""
 
 #: dupeguru/core/pe/matchexif.py:19
-msgid "Read EXIF of %d/%d pictures"
+msgid "Read EXIF from {count} of {total} pictures"
 msgstr ""
 
 #: dupeguru/core/pe/scanner.py:24
@@ -310,19 +310,19 @@ msgid "Oldest"
 msgstr ""
 
 #: dupeguru/core/results.py:151
-msgid "%d / %d (%s / %s) duplicates marked."
+msgid "{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked."
 msgstr ""
 
 #: dupeguru/core/results.py:159
-msgid " Reference files marked: %d (%s)."
+msgid " Reference files marked: {mark_count} ({total_count})."
 msgstr ""
 
 #: dupeguru/core/results.py:164
-msgid " filter: %s"
+msgid " filter: {filter}"
 msgstr ""
 
 #: dupeguru/core/scanner.py:124
-msgid "Read metadata of %d/%d files"
+msgid "Read metadata from {count} of {total} files"
 msgstr ""
 
 #: dupeguru/core/scanner.py:180
@@ -333,23 +333,23 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
-#: dupeguru/core/zip_scan.py:308
+#: dupeguru/core/zip_scan.py:307
 msgid "ZIP internal analysis skipped because its uncompressed size reached the hard limit."
 msgstr ""
 
-#: dupeguru/core/zip_scan.py:318
+#: dupeguru/core/zip_scan.py:317
 msgid "ZIP internal analysis was skipped at the warning threshold."
 msgstr ""
 
-#: dupeguru/core/zip_scan.py:326
+#: dupeguru/core/zip_scan.py:325
 msgid "ZIP internal analysis skipped because an encrypted member cannot be read."
 msgstr ""
 
-#: dupeguru/core/zip_scan.py:342
+#: dupeguru/core/zip_scan.py:341
 msgid "ZIP internal analysis stopped after the actual bytes read reached the hard limit."
 msgstr ""
 
-#: dupeguru/core/zip_scan.py:376
-msgid "ZIP internal analysis failed and was downgraded to external byte comparison: %s"
+#: dupeguru/core/zip_scan.py:378
+msgid "ZIP internal analysis failed and was downgraded to external byte comparison: {error_message}"
 msgstr ""
 

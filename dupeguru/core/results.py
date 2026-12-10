@@ -148,20 +148,20 @@ class Results(Markable):
             total_size = sum(dupe.size for dupe in self.__filtered_dupes if self.is_markable(dupe))
         if self.mark_inverted:
             marked_size = self.__total_size - marked_size
-        result = tr("%d / %d (%s / %s) duplicates marked.") % (
-            mark_count,
-            total_count,
-            format_size(marked_size, 2),
-            format_size(total_size, 2),
+        result = tr("{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked.").format(
+            mark_count=mark_count,
+            total_count=total_count,
+            mark_size=format_size(marked_size, 2),
+            total_size=format_size(total_size, 2),
         )
         marked_refs = self.marked_refs
         if marked_refs:
-            result += tr(" Reference files marked: %d (%s).") % (
-                len(marked_refs),
-                format_size(sum(ref.size for ref in marked_refs), 2),
+            result += tr(" Reference files marked: {mark_count} ({total_count}).").format(
+                mark_count=len(marked_refs),
+                total_count=format_size(sum(ref.size for ref in marked_refs), 2),
             )
         if self.__filters:
-            result += tr(" filter: %s") % " --> ".join(self.__filters)
+            result += tr(" filter: {filter}").format(filter=" --> ".join(self.__filters))
         return result
 
     def __recalculate_stats(self):

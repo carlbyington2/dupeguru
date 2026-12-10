@@ -350,7 +350,7 @@ class ResultWindow(QMainWindow):
         self.actionsButton.setMenu(self.actionActions.menu())
 
     def _setupUi(self):
-        self.setWindowTitle(tr("{} Results").format(self.app.NAME))
+        self.setWindowTitle(tr("{app_name} Results").format(app_name=self.app.NAME))
         self.resize(630, 514)
         self.centralwidget = QWidget(self)
         self.verticalLayout = QVBoxLayout(self.centralwidget)

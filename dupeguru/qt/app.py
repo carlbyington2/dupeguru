@@ -524,7 +524,7 @@ class DupeGuru(QObject):
         return QFileDialog.getExistingDirectory(self.resultWindow, prompt, "", flags)
 
     def select_dest_file(self, prompt: str, extension: str) -> str:
-        files = tr("{} file (*.{})").format(extension.upper(), extension)
+        files = tr("{extension} file (*.{ext})").format(extension=extension.upper(), ext=extension)
         destination, chosen_filter = QFileDialog.getSaveFileName(self.resultWindow, prompt, "", files)
         if not destination.endswith(f".{extension}"):
             destination = f"{destination}.{extension}"

@@ -101,16 +101,16 @@ class Job:
             count = len(iterable)
         desc = ""
         if desc_format:
-            desc = desc_format % (0, count)
+            desc = desc_format.format(count=0, total=count)
         self.start_job(count, desc)
         for i, element in enumerate(iterable, start=1):
             yield element
             if i % every == 0:
                 if desc_format:
-                    desc = desc_format % (i, count)
+                    desc = desc_format.format(count=i, total=count)
                 self.add_progress(progress=every, desc=desc)
         if desc_format:
-            desc = desc_format % (count, count)
+            desc = desc_format.format(count=count, total=count)
         self.set_progress(100, desc)
 
     def start_job(self, max_progress: int = 100, desc: str = "") -> None:
