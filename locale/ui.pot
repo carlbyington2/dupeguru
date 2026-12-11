@@ -1,30 +1,43 @@
-
+# Translation template for dupeGuru (ui domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: utf-8\n"
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: dupeguru/qt/about_box.py:38
+#: dupeguru/qt/about_box.py:39
 msgid "About {application_name}"
 msgstr ""
 
-#: dupeguru/qt/about_box.py:58
+#: dupeguru/qt/about_box.py:60
 msgid "Version {version}"
 msgstr ""
 
-#: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
+#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
 msgid "Checking for updates..."
 msgstr ""
 
-#: dupeguru/qt/about_box.py:67
+#: dupeguru/qt/about_box.py:69
 msgid "Licensed under GPLv3"
 msgstr ""
 
-#: dupeguru/qt/about_box.py:87
+#: dupeguru/qt/about_box.py:89
 msgid "No update available."
 msgstr ""
 
-#: dupeguru/qt/about_box.py:90
+#: dupeguru/qt/about_box.py:92
 msgid "New version {version} available, download <a href=\"{url}\">here</a>."
 msgstr ""
 

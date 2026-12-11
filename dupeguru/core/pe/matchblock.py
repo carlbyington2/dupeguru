@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from itertools import combinations
 
 from dupeguru.hscommon.util import extract, iterconsume
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import tr, trn
 from dupeguru.hscommon.jobprogress import job
 
 from dupeguru.core.engine import Match
@@ -113,10 +113,16 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                     for pic in needs_extraction
                 }
                 total = len(futures)
+                # TRANSLATORS: The plural form is chosen by {total}.
+                progress_msg = trn(
+                    "Analyzed {count} of {total} picture",
+                    "Analyzed {count} of {total} pictures",
+                    total,
+                )
                 for i, future in enumerate(as_completed(futures)):
                     j.set_progress(
                         (i + 1) * 100 // total,
-                        tr("Analyzed {count} of {total} pictures").format(count=i+1, total=total),
+                        progress_msg.format(count=i + 1, total=total),
                     )
                     picture, blocks = future.result()
                     if blocks is not None:
@@ -214,7 +220,12 @@ def getmatches(
                 async_results.remove(result)
                 comparison_count += 1
         # About the NOQA below: I think there's a bug in pyflakes. To investigate...
-        progress_msg = tr("Performed {count} of {total} chunk matches").format(
+        # TRANSLATORS: The plural form is chosen by {total}.
+        progress_msg = trn(
+            "Performed {count} of {total} chunk match",
+            "Performed {count} of {total} chunk matches",
+            total_comparisons,
+        ).format(
             count=comparison_count,
             total=total_comparisons,
         )  # NOQA
@@ -269,9 +280,15 @@ def getmatches(
         del matches[-len(matches) // 3 :]  # some wiggle room to ensure we don't run out of memory again.
     pool.close()
     result = []
+    # TRANSLATORS: The plural form is chosen by {total}.
+    progress_msg = trn(
+        "Verified {count} of {total} match",
+        "Verified {count} of {total} matches",
+        len(matches),
+    )
     myiter = j.iter_with_progress(
         iterconsume(matches, reverse=False),
-        tr("Verified {count} of {total} matches"),
+        progress_msg,
         every=10,
         count=len(matches),
     )

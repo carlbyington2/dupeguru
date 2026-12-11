@@ -1,10 +1,50 @@
+# Czech translations for dupeGuru (ui domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
 #
 msgid ""
 msgstr ""
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Czech\n"
 "Language: cs\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: utf-8\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: dupeguru/qt/about_box.py:39
+msgid "About {application_name}"
+msgstr "O {application_name}"
+
+#: dupeguru/qt/about_box.py:60
+msgid "Version {version}"
+msgstr "Verze {version}"
+
+#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
+msgid "Checking for updates..."
+msgstr "Kontroluji aktualizace..."
+
+#: dupeguru/qt/about_box.py:69
+msgid "Licensed under GPLv3"
+msgstr "Licencován pod GPLv3"
+
+#: dupeguru/qt/about_box.py:89
+msgid "No update available."
+msgstr "Není k dispozici žádná aktualizace."
+
+#: dupeguru/qt/about_box.py:92
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr ""
+"K dispozici je nová verze {version}, stáhnout ji můžete <a "
+"href=\"{url}\">zde</a>."
+
+#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
+msgid "Directories"
+msgstr "Adresáře"
 
 #: dupeguru/qt/app.py:131
 msgid "Quit"
@@ -19,6 +59,18 @@ msgstr "Možnosti"
 msgid "Ignore List"
 msgstr "Seznam ignorovaných"
 
+#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
+msgid "Clear Cache"
+msgstr "Vymazat mezipaměť"
+
+#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
+msgid "Exclusion Filters"
+msgstr "Vylučovací filtry"
+
+#: dupeguru/qt/app.py:165
+msgid "Keyboard Shortcuts..."
+msgstr "Klávesové zkratky..."
+
 #: dupeguru/qt/app.py:168
 msgid "dupeGuru Help"
 msgstr "Nápověda dupeGuru"
@@ -30,6 +82,58 @@ msgstr "O aplikaci"
 #: dupeguru/qt/app.py:174
 msgid "Open Debug Log"
 msgstr "Otevřete protokol ladění"
+
+#: dupeguru/qt/app.py:308
+msgid "Results"
+msgstr "Výsledky"
+
+#: dupeguru/qt/app.py:358
+msgid ""
+"Do you really want to clear the cache? This will remove all cached file "
+"hashes and picture analysis."
+msgstr ""
+"Opravdu chcete vymazat mezipaměť? Tím se odstraní všechny hashe souborů a "
+"analýzy obrázků uložené v mezipaměti."
+
+#: dupeguru/qt/app.py:363
+msgid "Cache cleared."
+msgstr "Mezipaměť byla vymazána."
+
+#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
+msgid "Proceed"
+msgstr "Pokračovat"
+
+#: dupeguru/qt/app.py:474
+msgid ""
+"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+msgstr ""
+"Nekomprimovaný obsah tohoto ZIP je velký ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Pokračovat ve vnitřní analýze, přeskočit tento ZIP, nebo zrušit celé skenování?"
+
+#: dupeguru/qt/app.py:480
+msgid "Large ZIP archive"
+msgstr "Velký archiv ZIP"
+
+#: dupeguru/qt/app.py:485
+msgid "Continue scanning"
+msgstr "Pokračovat ve skenování"
+
+#: dupeguru/qt/app.py:486
+msgid "Skip this ZIP"
+msgstr "Přeskočit tento ZIP"
+
+#: dupeguru/qt/app.py:487
+msgid "Cancel scan"
+msgstr "Zrušit skenování"
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr "{extension} soubor (*.{ext})"
 
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
@@ -63,9 +167,14 @@ msgstr " (nepodporovaný)"
 msgid "Directly delete files"
 msgstr "Mazat soubory přímo"
 
-#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
-msgid "Proceed"
-msgstr "Pokračovat"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Místo odesílání souborů do koše je přímo odstraňte. Tato možnost se obvykle "
+"používá jako řešení, když nefunguje normální metoda odstranění."
 
 #: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
 #: dupeguru/qt/progress_window.py:56
@@ -84,9 +193,21 @@ msgstr "Referenční"
 msgid "Load Results..."
 msgstr "Nahrát výsledky..."
 
+#: dupeguru/qt/directories_dialog.py:91
+msgid "Scan Results"
+msgstr "Výsledky skenování"
+
 #: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "Přidat složku..."
+
+#: dupeguru/qt/directories_dialog.py:95
+msgid "Load Directories..."
+msgstr "Načíst složky..."
+
+#: dupeguru/qt/directories_dialog.py:96
+msgid "Save Directories..."
+msgstr "Uložit složky..."
 
 #: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
 #: dupeguru/qt/tabbed_window.py:90
@@ -167,6 +288,18 @@ msgstr "Všechny soubory (*.*)"
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "Výsledky dupeGuru (*.dupeguru)"
 
+#: dupeguru/qt/directories_dialog.py:348
+msgid "Select a directories file to load"
+msgstr "Vyberte soubor složky, kterou chcete načíst"
+
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
+msgid "dupeGuru Directories (*.dupegurudirs)"
+msgstr "Složky dupeGuru (*.dupegurudirs)"
+
+#: dupeguru/qt/directories_dialog.py:358
+msgid "Select a file to save your directories to"
+msgstr "Vyberte soubor, do kterého chcete uložit své složky"
+
 #: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "Spusťte nové skenování"
@@ -191,18 +324,94 @@ msgstr "Vyjmuto"
 msgid "Normal"
 msgstr "Normální"
 
-#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
-msgid "Remove Selected"
-msgstr "Odebrat vybrané"
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr "Složka pod touto je nastavena jako Referenční nebo Vyjmuto."
 
-#: dupeguru/qt/ignore_list_dialog.py:56
-msgid "Clear"
-msgstr "Vyprázdnit"
+#: dupeguru/qt/error_report_dialog.py:47
+msgid "Error Report"
+msgstr "Chybové hlášení"
+
+#: dupeguru/qt/error_report_dialog.py:52
+msgid "Something went wrong. How about reporting the error?"
+msgstr "Něco se pokazilo. Co takhle nahlásit chybu?"
+
+#: dupeguru/qt/error_report_dialog.py:60
+msgid ""
+"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
+"\n"
+"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
+"\n"
+"What usually really helps is if you add a description of how you got the error. Thanks!\n"
+"\n"
+"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
+msgstr ""
+"Chyby by měly být hlášeny jako issues na GitHubu. Výše uvedený traceback chyby můžete zkopírovat a vložit do nového issue.\n"
+"\n"
+"Předem si prosím ověřte, zda již neexistují podobná hlášení. Zároveň vyzkoušejte nejnovější verzi dostupnou v repozitáři, protože chyba, na kterou narážíte, již mohla být opravena.\n"
+"\n"
+"Obvykle opravdu pomáhá, když přidáte popis toho, jak k chybě došlo. Děkujeme!\n"
+"\n"
+"Ačkoli by aplikace měla po této chybě dál běžet, může být v nestabilním stavu, proto doporučujeme aplikaci restartovat."
 
 #: dupeguru/qt/error_report_dialog.py:78 dupeguru/qt/exclude_list_dialog.py:57
 #: dupeguru/qt/ignore_list_dialog.py:57 dupeguru/qt/problem_dialog.py:73
 msgid "Close"
 msgstr "Zavřít"
+
+#: dupeguru/qt/error_report_dialog.py:83
+msgid "Go to GitHub"
+msgstr "Přejít na GitHub"
+
+#: dupeguru/qt/exclude_list_dialog.py:53
+msgid "Add"
+msgstr "Přidat"
+
+#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
+msgid "Remove Selected"
+msgstr "Odebrat vybrané"
+
+#: dupeguru/qt/exclude_list_dialog.py:55
+msgid "Restore defaults"
+msgstr "Obnovit výchozí"
+
+#: dupeguru/qt/exclude_list_dialog.py:56
+msgid "Test string"
+msgstr "Testovací řetězec"
+
+#: dupeguru/qt/exclude_list_dialog.py:92
+msgid "Type a python regular expression here..."
+msgstr "Zadejte zde regulární výraz Pythonu..."
+
+#: dupeguru/qt/exclude_list_dialog.py:94
+msgid "Type a file system path or filename here..."
+msgstr "Sem zadejte cestu k systému souborů nebo název souboru..."
+
+#: dupeguru/qt/exclude_list_dialog.py:162
+msgid ""
+"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
+"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
+msgstr ""
+"Tyto regulární výrazy Pythonu (rozlišující velikost písmen) budou při skenování vyřazovat soubory.<br>Adresáře, jejichž název odpovídá jednomu z vybraných regulárních výrazů, budou mít na kartě Adresáře také <strong>výchozí stav</strong> nastaven na Vyjmuto.<br>Pro každý shromážděný soubor se provedou dva testy, které určí, zda jej zcela ignorovat:<br><li>1. Regulární výrazy, které neobsahují oddělovač cesty, se porovnávají pouze s názvem souboru.</li>\n"
+"<li>2. Regulární výrazy, které obsahují alespoň jeden oddělovač cesty, se porovnávají s úplnou cestou k souboru.</li><br>Příklad: pokud chcete vyřadit soubory .PNG pouze z adresáře „My Pictures“:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Regulární výraz můžete otestovat tlačítkem „Testovací řetězec“ po vložení fiktivní cesty do testovacího pole:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Odpovídající regulární výrazy budou zvýrazněny.<br>Pokud existuje alespoň jedno zvýraznění, bude testovaná cesta nebo název souboru při skenování ignorován.<br><br>Adresáře a soubory začínající tečkou '.' jsou ve výchozím nastavení vyřazeny.<br><br>"
+
+#: dupeguru/qt/exclude_list_table.py:34
+msgid "Compilation error: "
+msgstr "Chyba kompilace: "
+
+#: dupeguru/qt/ignore_list_dialog.py:56
+msgid "Clear"
+msgstr "Vyprázdnit"
+
+#: dupeguru/qt/language_dialog.py:22
+msgid "Select Language"
+msgstr "Výběr jazyka"
+
+#: dupeguru/qt/language_dialog.py:29
+msgid "Please select your language:"
+msgstr "Vyberte prosím svůj jazyk:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
 #: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
@@ -272,13 +481,159 @@ msgstr "Po smazání a přesunu odstranit prázdné složky"
 msgid "Ignore duplicates hardlinking to the same file"
 msgstr "Ignorovat duplicity ve formě hardlinků na stejný soubor"
 
-#: dupeguru/qt/preferences_dialog.py:222
-msgid "Debug mode (restart required)"
-msgstr "Ladící režim (vyžaduje restart)"
+#: dupeguru/qt/pe/image_viewer.py:65
+msgid "Increase zoom"
+msgstr "Zvětšit zoom"
+
+#: dupeguru/qt/pe/image_viewer.py:76
+msgid "Decrease zoom"
+msgstr "Zmenšit zoom"
+
+#: dupeguru/qt/pe/image_viewer.py:81
+msgid "Ctrl+/"
+msgstr "Ctrl+/"
+
+#: dupeguru/qt/pe/image_viewer.py:87
+msgid "Normal size"
+msgstr "Normální velikost"
+
+#: dupeguru/qt/pe/image_viewer.py:92
+msgid "Ctrl+*"
+msgstr "Ctrl+*"
+
+#: dupeguru/qt/pe/image_viewer.py:98
+msgid "Best fit"
+msgstr "Nejlepší přizpůsobení"
 
 #: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
 msgstr "Porovnávat snímky s různými rozměry"
+
+#: dupeguru/qt/pe/preferences_dialog.py:31
+msgid "Match pictures of different rotations"
+msgstr "Porovnávat snímky s různou rotací"
+
+#: dupeguru/qt/pe/preferences_dialog.py:33
+msgid "Scan speed:"
+msgstr "Rychlost skenování:"
+
+#: dupeguru/qt/pe/preferences_dialog.py:36
+msgid "Accurate (slow)"
+msgstr "Přesná (pomalá)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:37
+msgid "Balanced (recommended)"
+msgstr "Vyvážená (doporučeno)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:38
+msgid "Turbo"
+msgstr "Turbo"
+
+#: dupeguru/qt/pe/preferences_dialog.py:56
+msgid "Override theme icons in viewer toolbar"
+msgstr "Přepsat ikony motivů na panelu nástrojů prohlížeče obrázků"
+
+#: dupeguru/qt/pe/preferences_dialog.py:58
+msgid ""
+"Use our own internal icons instead of those provided by the theme engine"
+msgstr ""
+"Používat vlastní interní ikony namísto ikon poskytovaných enginem motivů"
+
+#: dupeguru/qt/pe/preferences_dialog.py:65
+msgid "Show scrollbars in image viewers"
+msgstr "Zobrazit posuvníky v prohlížečích obrázků"
+
+#: dupeguru/qt/pe/preferences_dialog.py:66
+msgid ""
+"When the image displayed doesn't fit the viewport, show scrollbars to span "
+"the view around"
+msgstr ""
+"Pokud se zobrazený obrázek nevejde do výřezu, zobrazte posuvníky tak, aby se"
+" pohled pohyboval."
+
+#: dupeguru/qt/preferences.py:25
+msgid "Arabic"
+msgstr "arabsky"
+
+#: dupeguru/qt/preferences.py:26
+msgid "Czech"
+msgstr "česky"
+
+#: dupeguru/qt/preferences.py:27
+msgid "German"
+msgstr "německy"
+
+#: dupeguru/qt/preferences.py:28
+msgid "Greek"
+msgstr "řecky"
+
+#: dupeguru/qt/preferences.py:29
+msgid "English"
+msgstr "anglicky"
+
+#: dupeguru/qt/preferences.py:30
+msgid "Spanish"
+msgstr "španělsky"
+
+#: dupeguru/qt/preferences.py:31
+msgid "French"
+msgstr "francouzsky"
+
+#: dupeguru/qt/preferences.py:32
+msgid "Armenian"
+msgstr "arménsky"
+
+#: dupeguru/qt/preferences.py:33
+msgid "Italian"
+msgstr "italsky"
+
+#: dupeguru/qt/preferences.py:34
+msgid "Japanese"
+msgstr "japonsky"
+
+#: dupeguru/qt/preferences.py:35
+msgid "Korean"
+msgstr "korejsky"
+
+#: dupeguru/qt/preferences.py:36
+msgid "Malay"
+msgstr "malajsky"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Dutch"
+msgstr "holandsky"
+
+#: dupeguru/qt/preferences.py:38
+msgid "Polish"
+msgstr "polsky"
+
+#: dupeguru/qt/preferences.py:39
+msgid "Portuguese (Brazil)"
+msgstr "portugalsky (Brazílie)"
+
+#: dupeguru/qt/preferences.py:40
+msgid "Russian"
+msgstr "rusky"
+
+#: dupeguru/qt/preferences.py:41
+msgid "Turkish"
+msgstr "turecky"
+
+#: dupeguru/qt/preferences.py:42
+msgid "Ukrainian"
+msgstr "ukrajinsky"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Vietnamese"
+msgstr "vietnamsky"
+
+#: dupeguru/qt/preferences.py:44
+msgid "Chinese (Simplified)"
+msgstr "čínsky (zjednodušeně)"
+
+#: dupeguru/qt/preferences.py:45
+msgid "Chinese (Taiwan)"
+msgstr "čínsky (Tchaj-wan)"
 
 #: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
@@ -291,14 +646,6 @@ msgstr "Více výsledků"
 #: dupeguru/qt/preferences_dialog.py:109
 msgid "Fewer Results"
 msgstr "Méně výsledků"
-
-#: dupeguru/qt/preferences_dialog.py:171
-msgid "Font size:"
-msgstr "Velikost písma:"
-
-#: dupeguru/qt/preferences_dialog.py:140
-msgid "Language:"
-msgstr "Jazyk:"
 
 #: dupeguru/qt/preferences_dialog.py:124
 msgid "Copy and Move:"
@@ -320,9 +667,154 @@ msgstr "Vytvořit s absolutní cestou"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "Uživatelský příkaz (argumenty: %d pro duplicity, %r pro odkazy):"
 
+#: dupeguru/qt/preferences_dialog.py:138
+msgid "General Interface"
+msgstr "Obecné rozhraní"
+
+#: dupeguru/qt/preferences_dialog.py:140
+msgid "Language:"
+msgstr "Jazyk:"
+
+#: dupeguru/qt/preferences_dialog.py:147
+msgid "Use default position for tab bar (requires restart)"
+msgstr "Použít výchozí pozici pro panel karet (vyžaduje restart)"
+
+#: dupeguru/qt/preferences_dialog.py:149
+msgid ""
+"Place the tab bar below the main menu instead of next to it\n"
+"On MacOS, the tab bar will fill up the window's width instead."
+msgstr ""
+"Umístěte panel karet pod hlavní nabídku namísto vedle ní.\n"
+"V systému MacOS místo toho vyplní panel karet šířku okna."
+
+#: dupeguru/qt/preferences_dialog.py:154
+msgid "Use native OS dialogs"
+msgstr "Používat nativní dialogy operačního systému"
+
+#: dupeguru/qt/preferences_dialog.py:156
+msgid ""
+"For actions such as file/folder selection use the OS native dialogs.\n"
+"Some native dialogs have limited functionality."
+msgstr ""
+"Pro akce, jako je výběr souboru či složky, použít nativní dialogy operačního systému.\n"
+"Některé nativní dialogy mají omezenou funkčnost."
+
+#: dupeguru/qt/preferences_dialog.py:160
+msgid "Use dark style"
+msgstr "Použít tmavý styl"
+
+#: dupeguru/qt/preferences_dialog.py:168
+msgid "Result Table"
+msgstr "Tabulka výsledků"
+
+#: dupeguru/qt/preferences_dialog.py:171
+msgid "Font size:"
+msgstr "Velikost písma:"
+
+#: dupeguru/qt/preferences_dialog.py:172
+msgid "Use bold font for references"
+msgstr "Pro reference použijte tučné písmo"
+
+#: dupeguru/qt/preferences_dialog.py:176
+msgid "Reference foreground color:"
+msgstr "Referenční barva popředí:"
+
+#: dupeguru/qt/preferences_dialog.py:178
+msgid "Reference background color:"
+msgstr "Referenční barva pozadí:"
+
+#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
+msgid "Delta foreground color:"
+msgstr "Barva popředí Delta:"
+
+#: dupeguru/qt/preferences_dialog.py:189
+msgid "Details Window"
+msgstr "Okno podrobností"
+
+#: dupeguru/qt/preferences_dialog.py:193
+msgid "Show the title bar and can be docked"
+msgstr "Zobrazit záhlaví a lze jej ukotvit"
+
+#: dupeguru/qt/preferences_dialog.py:196
+msgid ""
+"While the title bar is hidden, use the modifier key to drag the floating "
+"window around"
+msgstr ""
+"Zatímco je záhlaví skryto, přetáhněte plovoucí okno pomocí modifikační "
+"klávesy"
+
+#: dupeguru/qt/preferences_dialog.py:199
+msgid "The title bar can only be disabled while the window is docked"
+msgstr "Záhlaví lze deaktivovat, pouze když je okno ukotveno"
+
+#: dupeguru/qt/preferences_dialog.py:202
+msgid "Vertical title bar"
+msgstr "Vertikální záhlaví"
+
+#: dupeguru/qt/preferences_dialog.py:204
+msgid ""
+"Change the title bar from horizontal on top, to vertical on the left side"
+msgstr "Změňte záhlaví z vodorovné nahoře na svislou na levé straně"
+
+#: dupeguru/qt/preferences_dialog.py:222
+msgid "Debug mode (restart required)"
+msgstr "Ladící režim (vyžaduje restart)"
+
+#: dupeguru/qt/preferences_dialog.py:223
+msgid "Profile scan operation"
+msgstr "Profilovat operaci skenování"
+
+#: dupeguru/qt/preferences_dialog.py:224
+msgid "Profile the scan operation and save logs for optimization."
+msgstr "Profilovat operaci skenování a uložit protokoly pro optimalizaci."
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr "Protokoly se nacházejí v: <a href=\"{path}\">{path}</a>"
+
+#: dupeguru/qt/preferences_dialog.py:246
+msgid ""
+"These options are for advanced users or for very specific situations, most "
+"users should not have to modify these."
+msgstr ""
+"Tyto možnosti jsou určeny pro pokročilé uživatele nebo pro velmi specifické "
+"situace; většina uživatelů by je upravovat nemusela."
+
+#: dupeguru/qt/preferences_dialog.py:253
+msgid "Ignore difference in mtime when loading cached digests"
+msgstr "Ignorovat rozdíl v mtime při načítání digestů z mezipaměti"
+
+#: dupeguru/qt/preferences_dialog.py:258
+msgid "Include existence check after scan completion"
+msgstr "Zahrnout kontrolu existence po dokončení skenování"
+
+#: dupeguru/qt/preferences_dialog.py:295
+msgid "General"
+msgstr "Všeobecné"
+
+#: dupeguru/qt/preferences_dialog.py:296
+msgid "Display"
+msgstr "Zobrazení"
+
+#: dupeguru/qt/preferences_dialog.py:297
+msgid "Advanced"
+msgstr "Pokročilé"
+
+#: dupeguru/qt/preferences_dialog.py:298
+msgid "Debug"
+msgstr "Ladění"
+
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "Aby se změny jazyka projevily, je nutné dupeGuru restartovat."
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr "Počet souborů"
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr "Cesta ke složce"
 
 #: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
@@ -337,6 +829,22 @@ msgstr ""
 "Do pole vpravo přidejte kritéria a klepnutím na tlačítko OK odešlete "
 "duplicity, které těmto kritériím vyhovují do referenčního umístění příslušné"
 " skupiny. Více informací naleznete v nápovědě."
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr "Zahrnout soubory v podsložkách"
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+"Počítat i soubory v podsložkách každé složky: kritérium složky se vztahuje i"
+" na ně."
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr "Automaticky upravit velikost okna při výběru složky"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -356,6 +864,26 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Ukázat vybrané ve správci souborů"
 
+#: dupeguru/qt/progress_window.py:64
+msgid "Cancel?"
+msgstr "Zrušit?"
+
+#: dupeguru/qt/progress_window.py:65
+msgid "Are you sure you want to cancel? All progress will be lost."
+msgstr "Opravdu chcete zrušit? Veškerý průběh bude ztracen."
+
+#: dupeguru/qt/recent.py:54
+msgid "Clear List"
+msgstr "Vymazat seznam"
+
+#: dupeguru/qt/result_window.py:41
+msgid ""
+"Reference files get a mark box too, so that a whole group can be deleted.\n"
+"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
+msgstr ""
+"Referenční soubory mají také zaškrtávací pole pro označení, takže lze smazat celou skupinu.\n"
+"„Označit vše“ a „Invertovat označení“ je stále nechávají být, soubory v referenčních složkách nelze nikdy označit a před akcí s označenými referencemi se program nejprve zeptá."
+
 #: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
 #: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
 #: dupeguru/qt/tabbed_window.py:94
@@ -369,6 +897,10 @@ msgstr "Zobrazit pouze duplicity"
 #: dupeguru/qt/result_window.py:93
 msgid "Show Delta Values"
 msgstr "Zobrazit rozdíly"
+
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+msgid "Allow Marking References"
+msgstr "Povolit označování referencí"
 
 #: dupeguru/qt/result_window.py:105
 msgid "Send Marked to Recycle Bin..."
@@ -458,6 +990,10 @@ msgstr "Sloupce"
 msgid "Reset to Defaults"
 msgstr "Výchozí nastavení"
 
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr "{app_name} Výsledky"
+
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Jen duplicity"
@@ -478,469 +1014,22 @@ msgstr "Ignorovat soubory menší než"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:297
-msgid "Advanced"
-msgstr "Pokročilé"
-
-#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
-msgid "Directories"
-msgstr "Adresáře"
-
-#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
-msgid "Exclusion Filters"
-msgstr "Vylučovací filtry"
-
-#: dupeguru/qt/directories_dialog.py:91
-msgid "Scan Results"
-msgstr "Výsledky skenování"
-
-#: dupeguru/qt/directories_dialog.py:95
-msgid "Load Directories..."
-msgstr "Načíst složky..."
-
-#: dupeguru/qt/directories_dialog.py:96
-msgid "Save Directories..."
-msgstr "Uložit složky..."
-
-#: dupeguru/qt/directories_dialog.py:348
-msgid "Select a directories file to load"
-msgstr "Vyberte soubor složky, kterou chcete načíst"
-
-#: dupeguru/qt/directories_dialog.py:358
-msgid "Select a file to save your directories to"
-msgstr "Vyberte soubor, do kterého chcete uložit své složky"
-
-#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
-msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "Složky dupeGuru (*.dupegurudirs)"
-
-#: dupeguru/qt/exclude_list_dialog.py:53
-msgid "Add"
-msgstr "Přidat"
-
-#: dupeguru/qt/exclude_list_dialog.py:55
-msgid "Restore defaults"
-msgstr "Obnovit výchozí"
-
-#: dupeguru/qt/exclude_list_dialog.py:56
-msgid "Test string"
-msgstr "Testovací řetězec"
-
-#: dupeguru/qt/exclude_list_dialog.py:92
-msgid "Type a python regular expression here..."
-msgstr "Zadejte zde regulární výraz Pythonu..."
-
-#: dupeguru/qt/exclude_list_dialog.py:94
-msgid "Type a file system path or filename here..."
-msgstr "Sem zadejte cestu k systému souborů nebo název souboru..."
-
-#: dupeguru/qt/exclude_list_table.py:34
-msgid "Compilation error: "
-msgstr "Chyba kompilace: "
-
-#: dupeguru/qt/pe/image_viewer.py:65
-msgid "Increase zoom"
-msgstr "Zvětšit zoom"
-
-#: dupeguru/qt/pe/image_viewer.py:76
-msgid "Decrease zoom"
-msgstr "Zmenšit zoom"
-
-#: dupeguru/qt/pe/image_viewer.py:81
-msgid "Ctrl+/"
-msgstr "Ctrl+/"
-
-#: dupeguru/qt/pe/image_viewer.py:87
-msgid "Normal size"
-msgstr "Normální velikost"
-
-#: dupeguru/qt/pe/image_viewer.py:92
-msgid "Ctrl+*"
-msgstr "Ctrl+*"
-
-#: dupeguru/qt/pe/image_viewer.py:98
-msgid "Best fit"
-msgstr "Nejlepší přizpůsobení"
-
-#: dupeguru/qt/pe/preferences_dialog.py:56
-msgid "Override theme icons in viewer toolbar"
-msgstr "Přepsat ikony motivů na panelu nástrojů prohlížeče obrázků"
-
-#: dupeguru/qt/pe/preferences_dialog.py:58
-msgid ""
-"Use our own internal icons instead of those provided by the theme engine"
-msgstr ""
-"Používat vlastní interní ikony namísto ikon poskytovaných enginem motivů"
-
-#: dupeguru/qt/pe/preferences_dialog.py:65
-msgid "Show scrollbars in image viewers"
-msgstr "Zobrazit posuvníky v prohlížečích obrázků"
-
-#: dupeguru/qt/pe/preferences_dialog.py:66
-msgid ""
-"When the image displayed doesn't fit the viewport, show scrollbars to span "
-"the view around"
-msgstr ""
-"Pokud se zobrazený obrázek nevejde do výřezu, zobrazte posuvníky tak, aby se"
-" pohled pohyboval."
-
-#: dupeguru/qt/preferences_dialog.py:147
-msgid "Use default position for tab bar (requires restart)"
-msgstr "Použít výchozí pozici pro panel karet (vyžaduje restart)"
-
-#: dupeguru/qt/preferences_dialog.py:149
-msgid ""
-"Place the tab bar below the main menu instead of next to it\n"
-"On MacOS, the tab bar will fill up the window's width instead."
-msgstr ""
-"Umístěte panel karet pod hlavní nabídku namísto vedle ní.\n"
-"V systému MacOS místo toho vyplní panel karet šířku okna."
-
-#: dupeguru/qt/preferences_dialog.py:172
-msgid "Use bold font for references"
-msgstr "Pro reference použijte tučné písmo"
-
-#: dupeguru/qt/preferences_dialog.py:176
-msgid "Reference foreground color:"
-msgstr "Referenční barva popředí:"
-
-#: dupeguru/qt/preferences_dialog.py:178
-msgid "Reference background color:"
-msgstr "Referenční barva pozadí:"
-
-#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
-msgid "Delta foreground color:"
-msgstr "Barva popředí Delta:"
-
-#: dupeguru/qt/preferences_dialog.py:193
-msgid "Show the title bar and can be docked"
-msgstr "Zobrazit záhlaví a lze jej ukotvit"
-
-#: dupeguru/qt/preferences_dialog.py:196
-msgid ""
-"While the title bar is hidden, use the modifier key to drag the floating "
-"window around"
-msgstr ""
-"Zatímco je záhlaví skryto, přetáhněte plovoucí okno pomocí modifikační "
-"klávesy"
-
-#: dupeguru/qt/preferences_dialog.py:199
-msgid "The title bar can only be disabled while the window is docked"
-msgstr "Záhlaví lze deaktivovat, pouze když je okno ukotveno"
-
-#: dupeguru/qt/preferences_dialog.py:202
-msgid "Vertical title bar"
-msgstr "Vertikální záhlaví"
-
-#: dupeguru/qt/preferences_dialog.py:204
-msgid ""
-"Change the title bar from horizontal on top, to vertical on the left side"
-msgstr "Změňte záhlaví z vodorovné nahoře na svislou na levé straně"
-
-#: dupeguru/qt/tabbed_window.py:45
-msgid "Show tab bar"
-msgstr "Zobrazit panel karet"
-
-#: dupeguru/qt/app.py:308
-msgid "Results"
-msgstr "Výsledky"
-
-#: dupeguru/qt/preferences_dialog.py:138
-msgid "General Interface"
-msgstr "Obecné rozhraní"
-
-#: dupeguru/qt/preferences_dialog.py:168
-msgid "Result Table"
-msgstr "Tabulka výsledků"
-
-#: dupeguru/qt/preferences_dialog.py:189
-msgid "Details Window"
-msgstr "Okno podrobností"
-
-#: dupeguru/qt/preferences_dialog.py:295
-msgid "General"
-msgstr "Všeobecné"
-
-#: dupeguru/qt/preferences_dialog.py:296
-msgid "Display"
-msgstr "Zobrazení"
-
-#: dupeguru/qt/se/preferences_dialog.py:79
-msgid "Partially hash files bigger than"
-msgstr "Částečně hashovat soubory větší než"
+#: dupeguru/qt/se/preferences_dialog.py:62
+msgid "Ignore files larger than"
+msgstr "Ignorovat soubory větší než"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
 msgstr "MB"
 
-#: dupeguru/qt/preferences_dialog.py:154
-msgid "Use native OS dialogs"
-msgstr "Používat nativní dialogy operačního systému"
+#: dupeguru/qt/se/preferences_dialog.py:79
+msgid "Partially hash files bigger than"
+msgstr "Částečně hashovat soubory větší než"
 
-#: dupeguru/qt/preferences_dialog.py:156
-msgid ""
-"For actions such as file/folder selection use the OS native dialogs.\n"
-"Some native dialogs have limited functionality."
-msgstr ""
-"Pro akce, jako je výběr souboru či složky, použít nativní dialogy operačního systému.\n"
-"Některé nativní dialogy mají omezenou funkčnost."
-
-#: dupeguru/qt/se/preferences_dialog.py:62
-msgid "Ignore files larger than"
-msgstr "Ignorovat soubory větší než"
-
-#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
-msgid "Clear Cache"
-msgstr "Vymazat mezipaměť"
-
-#: dupeguru/qt/app.py:358
-msgid ""
-"Do you really want to clear the cache? This will remove all cached file "
-"hashes and picture analysis."
-msgstr ""
-"Opravdu chcete vymazat mezipaměť? Tím se odstraní všechny hashe souborů a "
-"analýzy obrázků uložené v mezipaměti."
-
-#: dupeguru/qt/app.py:363
-msgid "Cache cleared."
-msgstr "Mezipaměť byla vymazána."
-
-#: dupeguru/qt/preferences_dialog.py:160
-msgid "Use dark style"
-msgstr "Použít tmavý styl"
-
-#: dupeguru/qt/preferences_dialog.py:223
-msgid "Profile scan operation"
-msgstr "Profilovat operaci skenování"
-
-#: dupeguru/qt/preferences_dialog.py:224
-msgid "Profile the scan operation and save logs for optimization."
-msgstr "Profilovat operaci skenování a uložit protokoly pro optimalizaci."
-
-#: dupeguru/qt/preferences_dialog.py:298
-msgid "Debug"
-msgstr "Ladění"
-
-#: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
-msgid "Checking for updates..."
-msgstr "Kontroluji aktualizace..."
-
-#: dupeguru/qt/about_box.py:67
-msgid "Licensed under GPLv3"
-msgstr "Licencován pod GPLv3"
-
-#: dupeguru/qt/about_box.py:87
-msgid "No update available."
-msgstr "Není k dispozici žádná aktualizace."
-
-#: dupeguru/qt/error_report_dialog.py:47
-msgid "Error Report"
-msgstr "Chybové hlášení"
-
-#: dupeguru/qt/error_report_dialog.py:52
-msgid "Something went wrong. How about reporting the error?"
-msgstr "Něco se pokazilo. Co takhle nahlásit chybu?"
-
-#: dupeguru/qt/error_report_dialog.py:60
-msgid ""
-"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
-"\n"
-"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
-"\n"
-"What usually really helps is if you add a description of how you got the error. Thanks!\n"
-"\n"
-"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
-msgstr ""
-"Chyby by měly být hlášeny jako issues na GitHubu. Výše uvedený traceback chyby můžete zkopírovat a vložit do nového issue.\n"
-"\n"
-"Předem si prosím ověřte, zda již neexistují podobná hlášení. Zároveň vyzkoušejte nejnovější verzi dostupnou v repozitáři, protože chyba, na kterou narážíte, již mohla být opravena.\n"
-"\n"
-"Obvykle opravdu pomáhá, když přidáte popis toho, jak k chybě došlo. Děkujeme!\n"
-"\n"
-"Ačkoli by aplikace měla po této chybě dál běžet, může být v nestabilním stavu, proto doporučujeme aplikaci restartovat."
-
-#: dupeguru/qt/error_report_dialog.py:83
-msgid "Go to GitHub"
-msgstr "Přejít na GitHub"
-
-#: dupeguru/qt/preferences.py:26
-msgid "Czech"
-msgstr "česky"
-
-#: dupeguru/qt/preferences.py:27
-msgid "German"
-msgstr "německy"
-
-#: dupeguru/qt/preferences.py:28
-msgid "Greek"
-msgstr "řecky"
-
-#: dupeguru/qt/preferences.py:29
-msgid "English"
-msgstr "anglicky"
-
-#: dupeguru/qt/preferences.py:30
-msgid "Spanish"
-msgstr "španělsky"
-
-#: dupeguru/qt/preferences.py:31
-msgid "French"
-msgstr "francouzsky"
-
-#: dupeguru/qt/preferences.py:32
-msgid "Armenian"
-msgstr "arménsky"
-
-#: dupeguru/qt/preferences.py:33
-msgid "Italian"
-msgstr "italsky"
-
-#: dupeguru/qt/preferences.py:34
-msgid "Japanese"
-msgstr "japonsky"
-
-#: dupeguru/qt/preferences.py:35
-msgid "Korean"
-msgstr "korejsky"
-
-#: dupeguru/qt/preferences.py:36
-msgid "Malay"
-msgstr "malajsky"
-
-#: dupeguru/qt/preferences.py:37
-msgid "Dutch"
-msgstr "holandsky"
-
-#: dupeguru/qt/preferences.py:38
-msgid "Polish"
-msgstr "polsky"
-
-#: dupeguru/qt/preferences.py:40
-msgid "Russian"
-msgstr "rusky"
-
-#: dupeguru/qt/preferences.py:41
-msgid "Turkish"
-msgstr "turecky"
-
-#: dupeguru/qt/preferences.py:42
-msgid "Ukrainian"
-msgstr "ukrajinsky"
-
-#: dupeguru/qt/preferences.py:43
-msgid "Vietnamese"
-msgstr "vietnamsky"
-
-#: dupeguru/qt/preferences.py:44
-msgid "Chinese (Simplified)"
-msgstr "čínsky (zjednodušeně)"
-
-#: dupeguru/qt/recent.py:54
-msgid "Clear List"
-msgstr "Vymazat seznam"
-
-#: dupeguru/qt/preferences_dialog.py:246
-msgid ""
-"These options are for advanced users or for very specific situations, most "
-"users should not have to modify these."
-msgstr ""
-"Tyto možnosti jsou určeny pro pokročilé uživatele nebo pro velmi specifické "
-"situace; většina uživatelů by je upravovat nemusela."
-
-#: dupeguru/qt/preferences_dialog.py:258
-msgid "Include existence check after scan completion"
-msgstr "Zahrnout kontrolu existence po dokončení skenování"
-
-#: dupeguru/qt/preferences_dialog.py:253
-msgid "Ignore difference in mtime when loading cached digests"
-msgstr "Ignorovat rozdíl v mtime při načítání digestů z mezipaměti"
-
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Zrušit?"
-
-#: dupeguru/qt/progress_window.py:65
-msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr "Opravdu chcete zrušit? Veškerý průběh bude ztracen."
-
-#: dupeguru/qt/exclude_list_dialog.py:162
-msgid ""
-"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-msgstr ""
-"Tyto regulární výrazy Pythonu (rozlišující velikost písmen) budou při skenování vyřazovat soubory.<br>Adresáře, jejichž název odpovídá jednomu z vybraných regulárních výrazů, budou mít na kartě Adresáře také <strong>výchozí stav</strong> nastaven na Vyjmuto.<br>Pro každý shromážděný soubor se provedou dva testy, které určí, zda jej zcela ignorovat:<br><li>1. Regulární výrazy, které neobsahují oddělovač cesty, se porovnávají pouze s názvem souboru.</li>\n"
-"<li>2. Regulární výrazy, které obsahují alespoň jeden oddělovač cesty, se porovnávají s úplnou cestou k souboru.</li><br>Příklad: pokud chcete vyřadit soubory .PNG pouze z adresáře „My Pictures“:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Regulární výraz můžete otestovat tlačítkem „Testovací řetězec“ po vložení fiktivní cesty do testovacího pole:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Odpovídající regulární výrazy budou zvýrazněny.<br>Pokud existuje alespoň jedno zvýraznění, bude testovaná cesta nebo název souboru při skenování ignorován.<br><br>Adresáře a soubory začínající tečkou '.' jsou ve výchozím nastavení vyřazeny.<br><br>"
-
-#: dupeguru/qt/pe/preferences_dialog.py:31
-msgid "Match pictures of different rotations"
-msgstr "Porovnávat snímky s různou rotací"
-
-#: dupeguru/qt/pe/preferences_dialog.py:33
-msgid "Scan speed:"
-msgstr "Rychlost skenování:"
-
-#: dupeguru/qt/pe/preferences_dialog.py:36
-msgid "Accurate (slow)"
-msgstr "Přesná (pomalá)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:37
-msgid "Balanced (recommended)"
-msgstr "Vyvážená (doporučeno)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:38
-msgid "Turbo"
-msgstr "Turbo"
-
-#: dupeguru/qt/result_window.py:41
-msgid ""
-"Reference files get a mark box too, so that a whole group can be deleted.\n"
-"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
-msgstr ""
-"Referenční soubory mají také zaškrtávací pole pro označení, takže lze smazat celou skupinu.\n"
-"„Označit vše“ a „Invertovat označení“ je stále nechávají být, soubory v referenčních složkách nelze nikdy označit a před akcí s označenými referencemi se program nejprve zeptá."
-
-#: dupeguru/qt/shortcuts_dialog.py:49
-msgid "Action"
-msgstr "Akce"
-
-#: dupeguru/qt/app.py:165
-msgid "Keyboard Shortcuts..."
-msgstr "Klávesové zkratky..."
-
-#: dupeguru/qt/directories_model.py:31
-msgid "A folder below this one is set to Reference or Excluded."
-msgstr "Složka pod touto je nastavena jako Referenční nebo Vyjmuto."
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "# of files"
-msgstr "Počet souborů"
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "Folder Path"
-msgstr "Cesta ke složce"
-
-#: dupeguru/qt/prioritize_dialog.py:258
-msgid "Include files in subfolders"
-msgstr "Zahrnout soubory v podsložkách"
-
-#: dupeguru/qt/prioritize_dialog.py:260
-msgid ""
-"Count the files in each folder's subfolders too: a folder's criterion "
-"applies to them as well."
-msgstr ""
-"Počítat i soubory v podsložkách každé složky: kritérium složky se vztahuje i"
-" na ně."
-
-#: dupeguru/qt/prioritize_dialog.py:262
-msgid "Auto-size window when Folder selected"
-msgstr "Automaticky upravit velikost okna při výběru složky"
-
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
-msgid "Allow Marking References"
-msgstr "Povolit označování referencí"
+#: dupeguru/qt/search_edit.py:78
+msgid "Filter..."
+msgstr "Filtrovat..."
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
@@ -953,6 +1042,10 @@ msgid ""
 msgstr ""
 "Klepněte na zkratku a stiskněte klávesy, které chcete akci přiřadit. Volba "
 "„Vymazat vybrané“ ponechá akci bez zkratky."
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "Akce"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
@@ -978,87 +1071,6 @@ msgstr "{keys}: {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "Tyto zkratky jsou přiřazeny více než jedné akci:"
 
-#: dupeguru/qt/preferences.py:39
-msgid "Portuguese (Brazil)"
-msgstr "portugalsky (Brazílie)"
-
-#: dupeguru/qt/preferences.py:45
-msgid "Chinese (Taiwan)"
-msgstr "čínsky (Tchaj-wan)"
-
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to the Recycle Bin, delete them directly. This "
-"option is usually used as a workaround when the normal deletion method "
-"doesn't work."
-msgstr ""
-"Místo odesílání souborů do koše je přímo odstraňte. Tato možnost se obvykle "
-"používá jako řešení, když nefunguje normální metoda odstranění."
-
-#: dupeguru/qt/search_edit.py:78
-msgid "Filter..."
-msgstr "Filtrovat..."
-
-#: dupeguru/qt/preferences.py:25
-msgid "Arabic"
-msgstr "arabsky"
-
-#: dupeguru/qt/language_dialog.py:22
-msgid "Select Language"
-msgstr "Výběr jazyka"
-
-#: dupeguru/qt/language_dialog.py:29
-msgid "Please select your language:"
-msgstr "Vyberte prosím svůj jazyk:"
-
-#: dupeguru/qt/app.py:474
-msgid ""
-"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
-msgstr ""
-"Nekomprimovaný obsah tohoto ZIP je velký ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"Pokračovat ve vnitřní analýze, přeskočit tento ZIP, nebo zrušit celé skenování?"
-
-#: dupeguru/qt/app.py:480
-msgid "Large ZIP archive"
-msgstr "Velký archiv ZIP"
-
-#: dupeguru/qt/app.py:485
-msgid "Continue scanning"
-msgstr "Pokračovat ve skenování"
-
-#: dupeguru/qt/app.py:486
-msgid "Skip this ZIP"
-msgstr "Přeskočit tento ZIP"
-
-#: dupeguru/qt/app.py:487
-msgid "Cancel scan"
-msgstr "Zrušit skenování"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {application_name}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {version}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-
-#: dupeguru/qt/app.py:527
-msgid "{extension} file (*.{ext})"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{path}\">{path}</a>"
-msgstr ""
-
-#: dupeguru/qt/result_window.py:353
-msgid "{app_name} Results"
-msgstr ""
+#: dupeguru/qt/tabbed_window.py:45
+msgid "Show tab bar"
+msgstr "Zobrazit panel karet"

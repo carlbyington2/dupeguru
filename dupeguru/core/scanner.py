@@ -11,7 +11,7 @@ from collections import namedtuple
 
 from dupeguru.hscommon.jobprogress import job
 from dupeguru.hscommon.util import dedupe, rem_file_ext, get_file_ext
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import tr, trn
 
 from dupeguru.core import engine
 from dupeguru.core.zip_scan import (
@@ -121,7 +121,13 @@ class Scanner:
                     if attrname in self.scanned_tags
                 ],
             }[self.scan_type]
-            for f in j.iter_with_progress(files, tr("Read metadata from {count} of {total} files")):
+            # TRANSLATORS: The plural form is chosen by {total}.
+            progress_msg = trn(
+                "Read metadata from {count} of {total} file",
+                "Read metadata from {count} of {total} files",
+                len(files),
+            )
+            for f in j.iter_with_progress(files, progress_msg):
                 logging.debug("Reading metadata of %s", f.path)
                 f.words = func(f)
             return engine.getmatches(files, j=j, **kw)

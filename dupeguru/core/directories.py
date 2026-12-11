@@ -12,7 +12,7 @@ from pathlib import Path
 
 from dupeguru.hscommon.jobprogress import job
 from dupeguru.hscommon.util import FileOrPath
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import trn
 
 from dupeguru.core import fs
 
@@ -228,7 +228,14 @@ class Directories:
             for file in self._get_files(path, fileclasses=fileclasses, j=j):
                 file_count += 1
                 if not isinstance(j, job.NullJob):
-                    j.set_progress(-1, tr("Collected {file_count} files to scan").format(file_count=file_count))
+                    j.set_progress(
+                        -1,
+                        trn(
+                            "Collected {file_count} file to scan",
+                            "Collected {file_count} files to scan",
+                            file_count,
+                        ).format(file_count=file_count),
+                    )
                 yield file
 
     def get_folders(self, folderclass=None, j=job.nulljob):
@@ -244,7 +251,14 @@ class Directories:
             for folder in self._get_folders(from_folder, j):
                 folder_count += 1
                 if not isinstance(j, job.NullJob):
-                    j.set_progress(-1, tr("Collected {folder_count} folders to scan").format(folder_count=folder_count))
+                    j.set_progress(
+                        -1,
+                        trn(
+                            "Collected {folder_count} folder to scan",
+                            "Collected {folder_count} folders to scan",
+                            folder_count,
+                        ).format(folder_count=folder_count),
+                    )
                 yield folder
 
     def get_state(self, path):

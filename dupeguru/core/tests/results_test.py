@@ -389,7 +389,7 @@ class TestCaseResultsMarkings:
         self.results.remove_duplicates([g1.dupes[1]])
         eq_("1 / 2 (1.00 KB / 1.01 KB) duplicates marked.", self.results.stat_line)
         self.results.remove_duplicates([g1.dupes[0]])
-        eq_("0 / 1 (0.00 B / 1.00 B) duplicates marked.", self.results.stat_line)
+        eq_("0 / 1 (0.00 B / 1.00 B) duplicate marked.", self.results.stat_line)
 
     def test_make_ref(self):
         g = self.results.groups[0]
@@ -713,7 +713,7 @@ class TestCaseResultsFilter:
         eq_(0, len(self.results.dupes))
 
     def test_stat_line(self):
-        expected = "0 / 1 (0.00 B / 1.00 B) duplicates marked. filter: foo"
+        expected = "0 / 1 (0.00 B / 1.00 B) duplicate marked. filter: foo"
         eq_(expected, self.results.stat_line)
         self.results.apply_filter(r"bar")
         expected = "0 / 0 (0.00 B / 0.00 B) duplicates marked. filter: foo --> bar"
@@ -728,7 +728,7 @@ class TestCaseResultsFilter:
         for dupe in self.results.dupes:
             self.results.mark(dupe)
         self.results.apply_filter(r"foo")
-        expected = "1 / 1 (1.00 B / 1.00 B) duplicates marked. filter: foo"
+        expected = "1 / 1 (1.00 B / 1.00 B) duplicate marked. filter: foo"
         eq_(expected, self.results.stat_line)
 
     def test_mark_all_only_affects_filtered_items(self):
@@ -781,7 +781,7 @@ class TestCaseResultsFilter:
         self.results.unmark(self.objects[4])
         self.results.apply_filter(r"foo")
         eq_(self.results.mark_count, 1)
-        eq_("1 / 1 (1.00 B / 1.00 B) duplicates marked. filter: foo", self.results.stat_line)
+        eq_("1 / 1 (1.00 B / 1.00 B) duplicate marked. filter: foo", self.results.stat_line)
 
     def test_new_groups_start_unmarked(self):
         # Mark All without a filter inverts the marking. With a filter on, setting new groups

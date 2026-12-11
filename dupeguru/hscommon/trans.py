@@ -19,6 +19,7 @@ from dupeguru.hscommon.plat import ISLINUX
 
 _trfunc = None
 _trget = None
+_trnfunc = None
 installed_lang = None
 
 
@@ -40,14 +41,47 @@ def trget(domain: str) -> Callable[[str], str]:
         return _trget(domain)
 
 
+def _english_plural(singular: str, plural: str, n: int) -> str:
+    # Germanic plural rule, which is what our untranslated (English) msgids use.
+    return singular if n == 1 else plural
+
+
+def trn(singular: str, plural: str, n: int, context: Union[str, None] = None) -> str:
+    """Plural-aware counterpart of :func:`tr`.
+
+    Returns the translation of ``singular``/``plural`` that is appropriate for the count ``n``,
+    following the plural rules of the installed language (``ngettext`` semantics). Placeholders
+    are *not* substituted: call ``.format()`` on the result, exactly like with :func:`tr`. Both
+    ``singular`` and ``plural`` should contain the same placeholders because some languages use
+    the "singular" form for counts other than 1 (21, 31, ... in Russian, for example).
+
+    The extractor (``hscommon.pygettext``) recognizes ``trn(...)`` calls and writes them to the
+    .pot file as ``msgid``/``msgid_plural`` entries.
+    """
+    if _trnfunc is None:
+        if _trfunc is None:
+            return _english_plural(singular, plural, n)
+        # A tr() backend without plural support was installed. Best effort: translate the form
+        # that English would use.
+        return tr(_english_plural(singular, plural, n), context)
+    return _trnfunc(singular, plural, n, context)
+
+
+def trnget(domain: str) -> Callable[[str, str, int], str]:
+    # Returns a trn() function for the specified domain.
+    return lambda singular, plural, n: trn(singular, plural, n, domain)
+
+
 def set_tr(
     new_tr: Callable[[str, Union[str, None]], str],
     new_trget: Union[Callable[[str], Callable[[str], str]], None] = None,
+    new_trn: Union[Callable[[str, str, int, Union[str, None]], str], None] = None,
 ) -> None:
-    global _trfunc, _trget
+    global _trfunc, _trget, _trnfunc
     _trfunc = new_tr
     if new_trget is not None:
         _trget = new_trget
+    _trnfunc = new_trn
 
 
 def get_locale_name(lang: str) -> Union[str, None]:
@@ -109,31 +143,43 @@ def install_qt_trans(lang: str = None) -> None:
             context = "core"
         return str(QCoreApplication.translate(context, s, None))
 
-    set_tr(qt_tr)
+    def qt_trn(singular: str, plural: str, n: int, context: Union[str, None] = "core") -> str:
+        # Qt's numerus support (translate(..., n) with "%n" in a single source text) is not
+        # compatible with gettext's msgid/msgid_plural pairs, so we look up the English form.
+        return qt_tr(_english_plural(singular, plural, n), context)
+
+    set_tr(qt_tr, new_trn=qt_trn)
 
 
 # --- gettext
 def install_gettext_trans(base_folder: os.PathLike, lang: str) -> None:
     import gettext
 
-    def gettext_trget(domain: str) -> Callable[[str], str]:
-        if not lang:
-            return lambda s: s
-        try:
-            return gettext.translation(domain, localedir=base_folder, languages=[lang]).gettext
-        except OSError:
-            return lambda s: s
+    translations = {}
 
-    default_gettext = gettext_trget("core")
+    def get_translation(domain: str) -> gettext.NullTranslations:
+        # NullTranslations (returned when there's no catalog) falls back to the source strings and
+        # applies the English plural rule in ngettext().
+        if domain not in translations:
+            if not lang:
+                translations[domain] = gettext.NullTranslations()
+            else:
+                try:
+                    translations[domain] = gettext.translation(domain, localedir=base_folder, languages=[lang])
+                except OSError:
+                    translations[domain] = gettext.NullTranslations()
+        return translations[domain]
+
+    def gettext_trget(domain: str) -> Callable[[str], str]:
+        return get_translation(domain).gettext
 
     def gettext_tr(s: str, context: Union[str, None] = None) -> str:
-        if not context:
-            return default_gettext(s)
-        else:
-            trfunc = gettext_trget(context)
-            return trfunc(s)
+        return get_translation(context or "core").gettext(s)
 
-    set_tr(gettext_tr, gettext_trget)
+    def gettext_trn(singular: str, plural: str, n: int, context: Union[str, None] = None) -> str:
+        return get_translation(context or "core").ngettext(singular, plural, n)
+
+    set_tr(gettext_tr, gettext_trget, gettext_trn)
     global installed_lang
     installed_lang = lang
 

@@ -1,10 +1,48 @@
+# Russian translations for dupeGuru (ui domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
 #
 msgid ""
 msgstr ""
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Russian\n"
 "Language: ru\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: utf-8\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: dupeguru/qt/about_box.py:39
+msgid "About {application_name}"
+msgstr "О программе {application_name}"
+
+#: dupeguru/qt/about_box.py:60
+msgid "Version {version}"
+msgstr "Версия {version}"
+
+#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
+msgid "Checking for updates..."
+msgstr "Проверка обновлений..."
+
+#: dupeguru/qt/about_box.py:69
+msgid "Licensed under GPLv3"
+msgstr "Под лицензией GPLv3"
+
+#: dupeguru/qt/about_box.py:89
+msgid "No update available."
+msgstr "Обновления недоступны."
+
+#: dupeguru/qt/about_box.py:92
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr "Доступна новая версия {version}, загрузить <a href=\"{url}\">здесь</a>."
+
+#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
+msgid "Directories"
+msgstr "Каталоги"
 
 #: dupeguru/qt/app.py:131
 msgid "Quit"
@@ -19,6 +57,18 @@ msgstr "Настройки"
 msgid "Ignore List"
 msgstr "Список игнорирования"
 
+#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
+msgid "Clear Cache"
+msgstr "Очистить кэш"
+
+#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
+msgid "Exclusion Filters"
+msgstr "Фильтры исключения"
+
+#: dupeguru/qt/app.py:165
+msgid "Keyboard Shortcuts..."
+msgstr "Сочетания клавиш…"
+
 #: dupeguru/qt/app.py:168
 msgid "dupeGuru Help"
 msgstr "Справка dupeGuru"
@@ -30,6 +80,58 @@ msgstr "О dupeGuru"
 #: dupeguru/qt/app.py:174
 msgid "Open Debug Log"
 msgstr "Открыть журнал отладки"
+
+#: dupeguru/qt/app.py:308
+msgid "Results"
+msgstr "Результаты"
+
+#: dupeguru/qt/app.py:358
+msgid ""
+"Do you really want to clear the cache? This will remove all cached file "
+"hashes and picture analysis."
+msgstr ""
+"Вы действительно хотите очистить кэш? Это удалит все кэшированные хеши "
+"файлов и анализ данных изображений."
+
+#: dupeguru/qt/app.py:363
+msgid "Cache cleared."
+msgstr "Кэш очищен."
+
+#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
+msgid "Proceed"
+msgstr "Приступить"
+
+#: dupeguru/qt/app.py:474
+msgid ""
+"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+msgstr ""
+"Распакованное содержимое этого ZIP велико ({size:.1f} МиБ):\n"
+"{path}\n"
+"\n"
+"Продолжить внутренний анализ, пропустить этот ZIP или отменить всё сканирование?"
+
+#: dupeguru/qt/app.py:480
+msgid "Large ZIP archive"
+msgstr "Большой ZIP-архив"
+
+#: dupeguru/qt/app.py:485
+msgid "Continue scanning"
+msgstr "Продолжить сканирование"
+
+#: dupeguru/qt/app.py:486
+msgid "Skip this ZIP"
+msgstr "Пропустить этот ZIP"
+
+#: dupeguru/qt/app.py:487
+msgid "Cancel scan"
+msgstr "Отменить сканирование"
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr "{extension} файл (*.{ext})"
 
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
@@ -63,9 +165,14 @@ msgstr " (не поддерживается)"
 msgid "Directly delete files"
 msgstr "Удалить файл с диска"
 
-#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
-msgid "Proceed"
-msgstr "Приступить"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Удалить файлы с диска вместо отправки в Корзину. Используйте, если "
+"нормальный метод удаления не работает."
 
 #: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
 #: dupeguru/qt/progress_window.py:56
@@ -84,9 +191,21 @@ msgstr "Эталон"
 msgid "Load Results..."
 msgstr "Загрузка результатов…"
 
+#: dupeguru/qt/directories_dialog.py:91
+msgid "Scan Results"
+msgstr "Результаты сканирования"
+
 #: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "Добавить каталог…"
+
+#: dupeguru/qt/directories_dialog.py:95
+msgid "Load Directories..."
+msgstr "Загрузить каталоги..."
+
+#: dupeguru/qt/directories_dialog.py:96
+msgid "Save Directories..."
+msgstr "Сохранить каталоги..."
 
 #: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
 #: dupeguru/qt/tabbed_window.py:90
@@ -167,6 +286,18 @@ msgstr "Все файлы (*.*)"
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "Результаты dupeGuru (*.dupeguru)"
 
+#: dupeguru/qt/directories_dialog.py:348
+msgid "Select a directories file to load"
+msgstr "Выберите файл каталогов для загрузки"
+
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
+msgid "dupeGuru Directories (*.dupegurudirs)"
+msgstr "Каталоги dupeGuru (*.dupegurudirs)"
+
+#: dupeguru/qt/directories_dialog.py:358
+msgid "Select a file to save your directories to"
+msgstr "Выберите файл для сохранения Ваших каталогов"
+
 #: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "Начать новую проверку"
@@ -191,18 +322,94 @@ msgstr "Исключён"
 msgid "Normal"
 msgstr "Обычный"
 
-#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
-msgid "Remove Selected"
-msgstr "Удалить выбранные"
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr "Вложенный каталог имеет статус \"Эталон\" или \"Исключён\"."
 
-#: dupeguru/qt/ignore_list_dialog.py:56
-msgid "Clear"
-msgstr "Очистить"
+#: dupeguru/qt/error_report_dialog.py:47
+msgid "Error Report"
+msgstr "Сообщение об ошибке"
+
+#: dupeguru/qt/error_report_dialog.py:52
+msgid "Something went wrong. How about reporting the error?"
+msgstr "Что-то пошло не так. Хотите отправить отчёт об ошибке?"
+
+#: dupeguru/qt/error_report_dialog.py:60
+msgid ""
+"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
+"\n"
+"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
+"\n"
+"What usually really helps is if you add a description of how you got the error. Thanks!\n"
+"\n"
+"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
+msgstr ""
+"Отчеты об ошибках следует сообщать в виде проблем (issues) на GitHub. Вы можете скопировать приведенный выше отчет об ошибке и сообщить о нем на GitHub.\n"
+"\n"
+"Пожалуйста, предварительно сделайте поиск уже существующих проблем в репозитории программы на GitHub. Также убедитесь, что вы используете самую последнюю версию, доступную из репозитория, поскольку ошибка, с которой вы столкнулись, возможно, уже исправлена.\n"
+"\n"
+"Чтобы быстро и качественно решить проблему, очень поможет пошаговое описание действий пришедших к ошибке. Спасибо!\n"
+"\n"
+"Приложение должно продолжать работу после ошибки, хотя и не стабильно. Рекомендуется перезапустить программу."
 
 #: dupeguru/qt/error_report_dialog.py:78 dupeguru/qt/exclude_list_dialog.py:57
 #: dupeguru/qt/ignore_list_dialog.py:57 dupeguru/qt/problem_dialog.py:73
 msgid "Close"
 msgstr "Закрыть"
+
+#: dupeguru/qt/error_report_dialog.py:83
+msgid "Go to GitHub"
+msgstr "Перейти на GitHub"
+
+#: dupeguru/qt/exclude_list_dialog.py:53
+msgid "Add"
+msgstr "Добавить"
+
+#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
+msgid "Remove Selected"
+msgstr "Удалить выбранные"
+
+#: dupeguru/qt/exclude_list_dialog.py:55
+msgid "Restore defaults"
+msgstr "Восстановить значения по умолчанию"
+
+#: dupeguru/qt/exclude_list_dialog.py:56
+msgid "Test string"
+msgstr "Проверить строку"
+
+#: dupeguru/qt/exclude_list_dialog.py:92
+msgid "Type a python regular expression here..."
+msgstr "Введите здесь регулярное выражение Python..."
+
+#: dupeguru/qt/exclude_list_dialog.py:94
+msgid "Type a file system path or filename here..."
+msgstr "Введите здесь путь к файловой системе или имя файла..."
+
+#: dupeguru/qt/exclude_list_dialog.py:162
+msgid ""
+"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
+"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
+msgstr ""
+"Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключён».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
+"<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>Пример: отфильтровать .PNG только из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», вставив фальшивый путь в тестовое поле:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
+"Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки «.», по умолчанию будут отфильтрованы.<br><br>"
+
+#: dupeguru/qt/exclude_list_table.py:34
+msgid "Compilation error: "
+msgstr "Ошибка компиляции: "
+
+#: dupeguru/qt/ignore_list_dialog.py:56
+msgid "Clear"
+msgstr "Очистить"
+
+#: dupeguru/qt/language_dialog.py:22
+msgid "Select Language"
+msgstr "Выбор языка"
+
+#: dupeguru/qt/language_dialog.py:29
+msgid "Please select your language:"
+msgstr "Выберите язык:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
 #: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
@@ -272,13 +479,156 @@ msgstr "Удалять пустые каталоги при удалении и�
 msgid "Ignore duplicates hardlinking to the same file"
 msgstr "Игнорировать жёсткие ссылки на тот же файл"
 
-#: dupeguru/qt/preferences_dialog.py:222
-msgid "Debug mode (restart required)"
-msgstr "Режим отладки (требуется перезапуск)"
+#: dupeguru/qt/pe/image_viewer.py:65
+msgid "Increase zoom"
+msgstr "Увеличить масштаб"
+
+#: dupeguru/qt/pe/image_viewer.py:76
+msgid "Decrease zoom"
+msgstr "Уменьшить масштаб"
+
+#: dupeguru/qt/pe/image_viewer.py:81
+msgid "Ctrl+/"
+msgstr "Ctrl+/"
+
+#: dupeguru/qt/pe/image_viewer.py:87
+msgid "Normal size"
+msgstr "Нормальный размер"
+
+#: dupeguru/qt/pe/image_viewer.py:92
+msgid "Ctrl+*"
+msgstr "Ctrl+*"
+
+#: dupeguru/qt/pe/image_viewer.py:98
+msgid "Best fit"
+msgstr "Наиболее подходящий"
 
 #: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
 msgstr "Искать дубликаты изображений разных размеров"
+
+#: dupeguru/qt/pe/preferences_dialog.py:31
+msgid "Match pictures of different rotations"
+msgstr "Искать дубликаты изображений с разным поворотом"
+
+#: dupeguru/qt/pe/preferences_dialog.py:33
+msgid "Scan speed:"
+msgstr "Скорость сканирования:"
+
+#: dupeguru/qt/pe/preferences_dialog.py:36
+msgid "Accurate (slow)"
+msgstr "Точно (медленно)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:37
+msgid "Balanced (recommended)"
+msgstr "Сбалансированно (рекомендуется)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:38
+msgid "Turbo"
+msgstr "Турбо"
+
+#: dupeguru/qt/pe/preferences_dialog.py:56
+msgid "Override theme icons in viewer toolbar"
+msgstr "Переопределить значки темы на панели инструментов средства просмотра"
+
+#: dupeguru/qt/pe/preferences_dialog.py:58
+msgid ""
+"Use our own internal icons instead of those provided by the theme engine"
+msgstr "Использовать наши внутренние значки вместо значков, встроенных в тему"
+
+#: dupeguru/qt/pe/preferences_dialog.py:65
+msgid "Show scrollbars in image viewers"
+msgstr "Показывать полосы прокрутки в средствах просмотра изображений"
+
+#: dupeguru/qt/pe/preferences_dialog.py:66
+msgid ""
+"When the image displayed doesn't fit the viewport, show scrollbars to span "
+"the view around"
+msgstr "Показывать полосы прокрутки для больших изображений"
+
+#: dupeguru/qt/preferences.py:25
+msgid "Arabic"
+msgstr "Арабский"
+
+#: dupeguru/qt/preferences.py:26
+msgid "Czech"
+msgstr "Чешский"
+
+#: dupeguru/qt/preferences.py:27
+msgid "German"
+msgstr "Немецкий"
+
+#: dupeguru/qt/preferences.py:28
+msgid "Greek"
+msgstr "Греческий"
+
+#: dupeguru/qt/preferences.py:29
+msgid "English"
+msgstr "Английский"
+
+#: dupeguru/qt/preferences.py:30
+msgid "Spanish"
+msgstr "Испанский"
+
+#: dupeguru/qt/preferences.py:31
+msgid "French"
+msgstr "Французский"
+
+#: dupeguru/qt/preferences.py:32
+msgid "Armenian"
+msgstr "Армянский"
+
+#: dupeguru/qt/preferences.py:33
+msgid "Italian"
+msgstr "Итальянский"
+
+#: dupeguru/qt/preferences.py:34
+msgid "Japanese"
+msgstr "Японский"
+
+#: dupeguru/qt/preferences.py:35
+msgid "Korean"
+msgstr "Корейский"
+
+#: dupeguru/qt/preferences.py:36
+msgid "Malay"
+msgstr "Малайский"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Dutch"
+msgstr "Голландский"
+
+#: dupeguru/qt/preferences.py:38
+msgid "Polish"
+msgstr "Польский"
+
+#: dupeguru/qt/preferences.py:39
+msgid "Portuguese (Brazil)"
+msgstr "Португальский (Бразилия)"
+
+#: dupeguru/qt/preferences.py:40
+msgid "Russian"
+msgstr "Русский"
+
+#: dupeguru/qt/preferences.py:41
+msgid "Turkish"
+msgstr "Турецкий"
+
+#: dupeguru/qt/preferences.py:42
+msgid "Ukrainian"
+msgstr "Украинский"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Vietnamese"
+msgstr "Вьетнамский"
+
+#: dupeguru/qt/preferences.py:44
+msgid "Chinese (Simplified)"
+msgstr "Китайский (упрощенный)"
+
+#: dupeguru/qt/preferences.py:45
+msgid "Chinese (Taiwan)"
+msgstr "Китайский (Тайвань)"
 
 #: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
@@ -291,14 +641,6 @@ msgstr "Больше результатов"
 #: dupeguru/qt/preferences_dialog.py:109
 msgid "Fewer Results"
 msgstr "Меньше результатов"
-
-#: dupeguru/qt/preferences_dialog.py:171
-msgid "Font size:"
-msgstr "Размер шрифта:"
-
-#: dupeguru/qt/preferences_dialog.py:140
-msgid "Language:"
-msgstr "Язык:"
 
 #: dupeguru/qt/preferences_dialog.py:124
 msgid "Copy and Move:"
@@ -321,9 +663,158 @@ msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr ""
 "Пользовательская команда (аргументы: %d для дубликата, %r для эталона):"
 
+#: dupeguru/qt/preferences_dialog.py:138
+msgid "General Interface"
+msgstr "Общий интерфейс"
+
+#: dupeguru/qt/preferences_dialog.py:140
+msgid "Language:"
+msgstr "Язык:"
+
+#: dupeguru/qt/preferences_dialog.py:147
+msgid "Use default position for tab bar (requires restart)"
+msgstr ""
+"Использовать позицию по умолчанию для панели вкладок (требуется перезапуск)"
+
+#: dupeguru/qt/preferences_dialog.py:149
+msgid ""
+"Place the tab bar below the main menu instead of next to it\n"
+"On MacOS, the tab bar will fill up the window's width instead."
+msgstr ""
+"Разместите панель вкладок под главным меню, а не рядом с ним.\n"
+"В MacOS панель вкладок заполнит ширину окна."
+
+#: dupeguru/qt/preferences_dialog.py:154
+msgid "Use native OS dialogs"
+msgstr "Использовать системное окно выбора файлов и папок"
+
+#: dupeguru/qt/preferences_dialog.py:156
+msgid ""
+"For actions such as file/folder selection use the OS native dialogs.\n"
+"Some native dialogs have limited functionality."
+msgstr ""
+"При выборе файлов или папок для добавления в список сканирования будет "
+"использоваться диалоговое окно системы, а не встроенное в dupeGuru. "
+"Некоторые системные диалоговые окна имеют ограниченную функциональность."
+
+#: dupeguru/qt/preferences_dialog.py:160
+msgid "Use dark style"
+msgstr "Использовать темную тему"
+
+#: dupeguru/qt/preferences_dialog.py:168
+msgid "Result Table"
+msgstr "Таблица с результатами"
+
+#: dupeguru/qt/preferences_dialog.py:171
+msgid "Font size:"
+msgstr "Размер шрифта:"
+
+#: dupeguru/qt/preferences_dialog.py:172
+msgid "Use bold font for references"
+msgstr "Использовать жирный шрифт для ссылок"
+
+#: dupeguru/qt/preferences_dialog.py:176
+msgid "Reference foreground color:"
+msgstr "Цвет шрифта для эталонных файлов:"
+
+#: dupeguru/qt/preferences_dialog.py:178
+msgid "Reference background color:"
+msgstr "Цвет фона для эталонных файлов:"
+
+#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
+msgid "Delta foreground color:"
+msgstr "Цвет шрифта для дельты:"
+
+#: dupeguru/qt/preferences_dialog.py:189
+msgid "Details Window"
+msgstr "Окно с подробностями"
+
+#: dupeguru/qt/preferences_dialog.py:193
+msgid "Show the title bar and can be docked"
+msgstr "Показать строку заголовка и может быть закреплен"
+
+#: dupeguru/qt/preferences_dialog.py:196
+msgid ""
+"While the title bar is hidden, use the modifier key to drag the floating "
+"window around"
+msgstr ""
+"Если строка заголовка скрыта, перемещать плавающее окно с клавишей-"
+"модификатором"
+
+#: dupeguru/qt/preferences_dialog.py:199
+msgid "The title bar can only be disabled while the window is docked"
+msgstr "Строку заголовка можно отключить, только когда окно закреплено"
+
+#: dupeguru/qt/preferences_dialog.py:202
+msgid "Vertical title bar"
+msgstr "Вертикальная строка заголовка"
+
+#: dupeguru/qt/preferences_dialog.py:204
+msgid ""
+"Change the title bar from horizontal on top, to vertical on the left side"
+msgstr ""
+"Измените строку заголовка с горизонтальной сверху на вертикальную слева"
+
+#: dupeguru/qt/preferences_dialog.py:222
+msgid "Debug mode (restart required)"
+msgstr "Режим отладки (требуется перезапуск)"
+
+#: dupeguru/qt/preferences_dialog.py:223
+msgid "Profile scan operation"
+msgstr "Профилировать операцию сканирования"
+
+#: dupeguru/qt/preferences_dialog.py:224
+msgid "Profile the scan operation and save logs for optimization."
+msgstr ""
+"Профилировать операцию сканирования и сохранять журналы для оптимизации."
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr "Журналы находятся в: <a href=\"{path}\">{path}</a>"
+
+#: dupeguru/qt/preferences_dialog.py:246
+msgid ""
+"These options are for advanced users or for very specific situations, most "
+"users should not have to modify these."
+msgstr ""
+"Опция для опытных пользователей для различных специфичных ситуаций. Если не "
+"знаете, что делаете, не трогайте!"
+
+#: dupeguru/qt/preferences_dialog.py:253
+msgid "Ignore difference in mtime when loading cached digests"
+msgstr "Игнорировать разницу в mtime при загрузке кэшированных дайджестов"
+
+#: dupeguru/qt/preferences_dialog.py:258
+msgid "Include existence check after scan completion"
+msgstr "Включить проверку существования после завершения сканирования"
+
+#: dupeguru/qt/preferences_dialog.py:295
+msgid "General"
+msgstr "Общие"
+
+#: dupeguru/qt/preferences_dialog.py:296
+msgid "Display"
+msgstr "Внешний вид"
+
+#: dupeguru/qt/preferences_dialog.py:297
+msgid "Advanced"
+msgstr "Расширенные"
+
+#: dupeguru/qt/preferences_dialog.py:298
+msgid "Debug"
+msgstr "Отладка"
+
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "Новый язык будет загружен при следующем запуске dupeGuru."
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr "Количество файлов"
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr "Путь к каталогу"
 
 #: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
@@ -339,6 +830,22 @@ msgstr ""
 "дубликаты, которые соответствуют лучшим из этих критериев, в эталонную "
 "позицию соответствующих групп. Прочитайте справку для получения "
 "дополнительной информации."
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr "Включать файлы из подкаталогов"
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+"Учитывать также файлы в подкаталогах каждого каталога: критерий каталога "
+"применяется и к ним."
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr "Автоматически подбирать размер окна при выборе \"Каталог\""
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -357,6 +864,26 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Показать выбранное"
 
+#: dupeguru/qt/progress_window.py:64
+msgid "Cancel?"
+msgstr "Отменить?"
+
+#: dupeguru/qt/progress_window.py:65
+msgid "Are you sure you want to cancel? All progress will be lost."
+msgstr "Вы уверены, что хотите отменить? Весь прогресс будет потерян."
+
+#: dupeguru/qt/recent.py:54
+msgid "Clear List"
+msgstr "Очистить список"
+
+#: dupeguru/qt/result_window.py:41
+msgid ""
+"Reference files get a mark box too, so that a whole group can be deleted.\n"
+"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
+msgstr ""
+"Эталонные файлы тоже получают флажок отметки, чтобы можно было удалить всю группу.\n"
+"«Отметить все» и «Обратить отметки» по-прежнему их не затрагивают, файлы в эталонных каталогах никогда нельзя отметить, а действия с отмеченными эталонами сначала запрашивают подтверждение."
+
 #: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
 #: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
 #: dupeguru/qt/tabbed_window.py:94
@@ -370,6 +897,10 @@ msgstr "Показать только дубликаты"
 #: dupeguru/qt/result_window.py:93
 msgid "Show Delta Values"
 msgstr "Показать значения разницы"
+
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+msgid "Allow Marking References"
+msgstr "Разрешить отмечать эталоны"
 
 #: dupeguru/qt/result_window.py:105
 msgid "Send Marked to Recycle Bin..."
@@ -459,6 +990,10 @@ msgstr "Колонки"
 msgid "Reset to Defaults"
 msgstr "Восстановить значения по умолчанию"
 
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr "{app_name} Результаты"
+
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Только дубликаты"
@@ -479,470 +1014,22 @@ msgstr "Игнорировать файлы меньше, чем"
 msgid "KB"
 msgstr "кБ"
 
-#: dupeguru/qt/preferences_dialog.py:297
-msgid "Advanced"
-msgstr "Расширенные"
-
-#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
-msgid "Directories"
-msgstr "Каталоги"
-
-#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
-msgid "Exclusion Filters"
-msgstr "Фильтры исключения"
-
-#: dupeguru/qt/directories_dialog.py:91
-msgid "Scan Results"
-msgstr "Результаты сканирования"
-
-#: dupeguru/qt/directories_dialog.py:95
-msgid "Load Directories..."
-msgstr "Загрузить каталоги..."
-
-#: dupeguru/qt/directories_dialog.py:96
-msgid "Save Directories..."
-msgstr "Сохранить каталоги..."
-
-#: dupeguru/qt/directories_dialog.py:348
-msgid "Select a directories file to load"
-msgstr "Выберите файл каталогов для загрузки"
-
-#: dupeguru/qt/directories_dialog.py:358
-msgid "Select a file to save your directories to"
-msgstr "Выберите файл для сохранения Ваших каталогов"
-
-#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
-msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "Каталоги dupeGuru (*.dupegurudirs)"
-
-#: dupeguru/qt/exclude_list_dialog.py:53
-msgid "Add"
-msgstr "Добавить"
-
-#: dupeguru/qt/exclude_list_dialog.py:55
-msgid "Restore defaults"
-msgstr "Восстановить значения по умолчанию"
-
-#: dupeguru/qt/exclude_list_dialog.py:56
-msgid "Test string"
-msgstr "Проверить строку"
-
-#: dupeguru/qt/exclude_list_dialog.py:92
-msgid "Type a python regular expression here..."
-msgstr "Введите здесь регулярное выражение Python..."
-
-#: dupeguru/qt/exclude_list_dialog.py:94
-msgid "Type a file system path or filename here..."
-msgstr "Введите здесь путь к файловой системе или имя файла..."
-
-#: dupeguru/qt/exclude_list_table.py:34
-msgid "Compilation error: "
-msgstr "Ошибка компиляции: "
-
-#: dupeguru/qt/pe/image_viewer.py:65
-msgid "Increase zoom"
-msgstr "Увеличить масштаб"
-
-#: dupeguru/qt/pe/image_viewer.py:76
-msgid "Decrease zoom"
-msgstr "Уменьшить масштаб"
-
-#: dupeguru/qt/pe/image_viewer.py:81
-msgid "Ctrl+/"
-msgstr "Ctrl+/"
-
-#: dupeguru/qt/pe/image_viewer.py:87
-msgid "Normal size"
-msgstr "Нормальный размер"
-
-#: dupeguru/qt/pe/image_viewer.py:92
-msgid "Ctrl+*"
-msgstr "Ctrl+*"
-
-#: dupeguru/qt/pe/image_viewer.py:98
-msgid "Best fit"
-msgstr "Наиболее подходящий"
-
-#: dupeguru/qt/pe/preferences_dialog.py:56
-msgid "Override theme icons in viewer toolbar"
-msgstr "Переопределить значки темы на панели инструментов средства просмотра"
-
-#: dupeguru/qt/pe/preferences_dialog.py:58
-msgid ""
-"Use our own internal icons instead of those provided by the theme engine"
-msgstr "Использовать наши внутренние значки вместо значков, встроенных в тему"
-
-#: dupeguru/qt/pe/preferences_dialog.py:65
-msgid "Show scrollbars in image viewers"
-msgstr "Показывать полосы прокрутки в средствах просмотра изображений"
-
-#: dupeguru/qt/pe/preferences_dialog.py:66
-msgid ""
-"When the image displayed doesn't fit the viewport, show scrollbars to span "
-"the view around"
-msgstr "Показывать полосы прокрутки для больших изображений"
-
-#: dupeguru/qt/preferences_dialog.py:147
-msgid "Use default position for tab bar (requires restart)"
-msgstr ""
-"Использовать позицию по умолчанию для панели вкладок (требуется перезапуск)"
-
-#: dupeguru/qt/preferences_dialog.py:149
-msgid ""
-"Place the tab bar below the main menu instead of next to it\n"
-"On MacOS, the tab bar will fill up the window's width instead."
-msgstr ""
-"Разместите панель вкладок под главным меню, а не рядом с ним.\n"
-"В MacOS панель вкладок заполнит ширину окна."
-
-#: dupeguru/qt/preferences_dialog.py:172
-msgid "Use bold font for references"
-msgstr "Использовать жирный шрифт для ссылок"
-
-#: dupeguru/qt/preferences_dialog.py:176
-msgid "Reference foreground color:"
-msgstr "Цвет шрифта для эталонных файлов:"
-
-#: dupeguru/qt/preferences_dialog.py:178
-msgid "Reference background color:"
-msgstr "Цвет фона для эталонных файлов:"
-
-#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
-msgid "Delta foreground color:"
-msgstr "Цвет шрифта для дельты:"
-
-#: dupeguru/qt/preferences_dialog.py:193
-msgid "Show the title bar and can be docked"
-msgstr "Показать строку заголовка и может быть закреплен"
-
-#: dupeguru/qt/preferences_dialog.py:196
-msgid ""
-"While the title bar is hidden, use the modifier key to drag the floating "
-"window around"
-msgstr ""
-"Если строка заголовка скрыта, перемещать плавающее окно с клавишей-"
-"модификатором"
-
-#: dupeguru/qt/preferences_dialog.py:199
-msgid "The title bar can only be disabled while the window is docked"
-msgstr "Строку заголовка можно отключить, только когда окно закреплено"
-
-#: dupeguru/qt/preferences_dialog.py:202
-msgid "Vertical title bar"
-msgstr "Вертикальная строка заголовка"
-
-#: dupeguru/qt/preferences_dialog.py:204
-msgid ""
-"Change the title bar from horizontal on top, to vertical on the left side"
-msgstr ""
-"Измените строку заголовка с горизонтальной сверху на вертикальную слева"
-
-#: dupeguru/qt/tabbed_window.py:45
-msgid "Show tab bar"
-msgstr "Показать панель вкладок"
-
-#: dupeguru/qt/app.py:308
-msgid "Results"
-msgstr "Результаты"
-
-#: dupeguru/qt/preferences_dialog.py:138
-msgid "General Interface"
-msgstr "Общий интерфейс"
-
-#: dupeguru/qt/preferences_dialog.py:168
-msgid "Result Table"
-msgstr "Таблица с результатами"
-
-#: dupeguru/qt/preferences_dialog.py:189
-msgid "Details Window"
-msgstr "Окно с подробностями"
-
-#: dupeguru/qt/preferences_dialog.py:295
-msgid "General"
-msgstr "Общие"
-
-#: dupeguru/qt/preferences_dialog.py:296
-msgid "Display"
-msgstr "Внешний вид"
-
-#: dupeguru/qt/se/preferences_dialog.py:79
-msgid "Partially hash files bigger than"
-msgstr "Частично хешировать большие файлы, размером более"
+#: dupeguru/qt/se/preferences_dialog.py:62
+msgid "Ignore files larger than"
+msgstr "Игнорировать файлы больше, чем"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
 msgstr "МБ"
 
-#: dupeguru/qt/preferences_dialog.py:154
-msgid "Use native OS dialogs"
-msgstr "Использовать системное окно выбора файлов и папок"
+#: dupeguru/qt/se/preferences_dialog.py:79
+msgid "Partially hash files bigger than"
+msgstr "Частично хешировать большие файлы, размером более"
 
-#: dupeguru/qt/preferences_dialog.py:156
-msgid ""
-"For actions such as file/folder selection use the OS native dialogs.\n"
-"Some native dialogs have limited functionality."
-msgstr ""
-"При выборе файлов или папок для добавления в список сканирования будет "
-"использоваться диалоговое окно системы, а не встроенное в dupeGuru. "
-"Некоторые системные диалоговые окна имеют ограниченную функциональность."
-
-#: dupeguru/qt/se/preferences_dialog.py:62
-msgid "Ignore files larger than"
-msgstr "Игнорировать файлы больше, чем"
-
-#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
-msgid "Clear Cache"
-msgstr "Очистить кэш"
-
-#: dupeguru/qt/app.py:358
-msgid ""
-"Do you really want to clear the cache? This will remove all cached file "
-"hashes and picture analysis."
-msgstr ""
-"Вы действительно хотите очистить кэш? Это удалит все кэшированные хеши "
-"файлов и анализ данных изображений."
-
-#: dupeguru/qt/app.py:363
-msgid "Cache cleared."
-msgstr "Кэш очищен."
-
-#: dupeguru/qt/preferences_dialog.py:160
-msgid "Use dark style"
-msgstr "Использовать темную тему"
-
-#: dupeguru/qt/preferences_dialog.py:223
-msgid "Profile scan operation"
-msgstr "Профилировать операцию сканирования"
-
-#: dupeguru/qt/preferences_dialog.py:224
-msgid "Profile the scan operation and save logs for optimization."
-msgstr ""
-"Профилировать операцию сканирования и сохранять журналы для оптимизации."
-
-#: dupeguru/qt/preferences_dialog.py:298
-msgid "Debug"
-msgstr "Отладка"
-
-#: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
-msgid "Checking for updates..."
-msgstr "Проверка обновлений..."
-
-#: dupeguru/qt/about_box.py:67
-msgid "Licensed under GPLv3"
-msgstr "Под лицензией GPLv3"
-
-#: dupeguru/qt/about_box.py:87
-msgid "No update available."
-msgstr "Обновления недоступны."
-
-#: dupeguru/qt/error_report_dialog.py:47
-msgid "Error Report"
-msgstr "Сообщение об ошибке"
-
-#: dupeguru/qt/error_report_dialog.py:52
-msgid "Something went wrong. How about reporting the error?"
-msgstr "Что-то пошло не так. Хотите отправить отчёт об ошибке?"
-
-#: dupeguru/qt/error_report_dialog.py:60
-msgid ""
-"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
-"\n"
-"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
-"\n"
-"What usually really helps is if you add a description of how you got the error. Thanks!\n"
-"\n"
-"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
-msgstr ""
-"Отчеты об ошибках следует сообщать в виде проблем (issues) на GitHub. Вы можете скопировать приведенный выше отчет об ошибке и сообщить о нем на GitHub.\n"
-"\n"
-"Пожалуйста, предварительно сделайте поиск уже существующих проблем в репозитории программы на GitHub. Также убедитесь, что вы используете самую последнюю версию, доступную из репозитория, поскольку ошибка, с которой вы столкнулись, возможно, уже исправлена.\n"
-"\n"
-"Чтобы быстро и качественно решить проблему, очень поможет пошаговое описание действий пришедших к ошибке. Спасибо!\n"
-"\n"
-"Приложение должно продолжать работу после ошибки, хотя и не стабильно. Рекомендуется перезапустить программу."
-
-#: dupeguru/qt/error_report_dialog.py:83
-msgid "Go to GitHub"
-msgstr "Перейти на GitHub"
-
-#: dupeguru/qt/preferences.py:26
-msgid "Czech"
-msgstr "Чешский"
-
-#: dupeguru/qt/preferences.py:27
-msgid "German"
-msgstr "Немецкий"
-
-#: dupeguru/qt/preferences.py:28
-msgid "Greek"
-msgstr "Греческий"
-
-#: dupeguru/qt/preferences.py:29
-msgid "English"
-msgstr "Английский"
-
-#: dupeguru/qt/preferences.py:30
-msgid "Spanish"
-msgstr "Испанский"
-
-#: dupeguru/qt/preferences.py:31
-msgid "French"
-msgstr "Французский"
-
-#: dupeguru/qt/preferences.py:32
-msgid "Armenian"
-msgstr "Армянский"
-
-#: dupeguru/qt/preferences.py:33
-msgid "Italian"
-msgstr "Итальянский"
-
-#: dupeguru/qt/preferences.py:34
-msgid "Japanese"
-msgstr "Японский"
-
-#: dupeguru/qt/preferences.py:35
-msgid "Korean"
-msgstr "Корейский"
-
-#: dupeguru/qt/preferences.py:36
-msgid "Malay"
-msgstr "Малайский"
-
-#: dupeguru/qt/preferences.py:37
-msgid "Dutch"
-msgstr "Голландский"
-
-#: dupeguru/qt/preferences.py:38
-msgid "Polish"
-msgstr "Польский"
-
-#: dupeguru/qt/preferences.py:40
-msgid "Russian"
-msgstr "Русский"
-
-#: dupeguru/qt/preferences.py:41
-msgid "Turkish"
-msgstr "Турецкий"
-
-#: dupeguru/qt/preferences.py:42
-msgid "Ukrainian"
-msgstr "Украинский"
-
-#: dupeguru/qt/preferences.py:43
-msgid "Vietnamese"
-msgstr "Вьетнамский"
-
-#: dupeguru/qt/preferences.py:44
-msgid "Chinese (Simplified)"
-msgstr "Китайский (упрощенный)"
-
-#: dupeguru/qt/recent.py:54
-msgid "Clear List"
-msgstr "Очистить список"
-
-#: dupeguru/qt/preferences_dialog.py:246
-msgid ""
-"These options are for advanced users or for very specific situations, most "
-"users should not have to modify these."
-msgstr ""
-"Опция для опытных пользователей для различных специфичных ситуаций. Если не "
-"знаете, что делаете, не трогайте!"
-
-#: dupeguru/qt/preferences_dialog.py:258
-msgid "Include existence check after scan completion"
-msgstr "Включить проверку существования после завершения сканирования"
-
-#: dupeguru/qt/preferences_dialog.py:253
-msgid "Ignore difference in mtime when loading cached digests"
-msgstr "Игнорировать разницу в mtime при загрузке кэшированных дайджестов"
-
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Отменить?"
-
-#: dupeguru/qt/progress_window.py:65
-msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr "Вы уверены, что хотите отменить? Весь прогресс будет потерян."
-
-#: dupeguru/qt/exclude_list_dialog.py:162
-msgid ""
-"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-msgstr ""
-"Эти (чувствительные к регистру) регулярные выражения Python будут отфильтровывать файлы во время сканирования.<br>Если имя каталога подходит под какое-либо из выбранных регулярных выражений, для него на вкладке «Каталоги» будет выставлено <strong>состояние по умолчанию</strong> «Исключён».<br>Для каждого файла выполняется две проверки, чтобы определить, следует ли его полностью игнорировать:<br><li>1. Регулярные выражения без разделителя пути будут сравниваться только с именем файла.</li>\n"
-"<li>2. Регулярные выражения, содержащие хотя бы один разделитель пути, будут сравниваться с полным путем к файлу.</li><br>Пример: отфильтровать .PNG только из каталога «Мои изображения»:<br><code>.*Мои\\sизображения\\\\.*\\.png</code><br><br>Вы можете проверить регулярное выражение с помощью кнопки «Проверить строку», вставив фальшивый путь в тестовое поле:<br><code>C:\\\\Пользователь\\Мои изображения\\test.png</code><br><br>\n"
-"Сработавшие регулярные выражения будут выделены.<br>Если есть хотя бы одно выделение, проверенный путь или имя файла будет проигнорирован во время сканирования.<br><br>Каталоги и файлы, начинающиеся с точки «.», по умолчанию будут отфильтрованы.<br><br>"
-
-#: dupeguru/qt/pe/preferences_dialog.py:31
-msgid "Match pictures of different rotations"
-msgstr "Искать дубликаты изображений с разным поворотом"
-
-#: dupeguru/qt/pe/preferences_dialog.py:33
-msgid "Scan speed:"
-msgstr "Скорость сканирования:"
-
-#: dupeguru/qt/pe/preferences_dialog.py:36
-msgid "Accurate (slow)"
-msgstr "Точно (медленно)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:37
-msgid "Balanced (recommended)"
-msgstr "Сбалансированно (рекомендуется)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:38
-msgid "Turbo"
-msgstr "Турбо"
-
-#: dupeguru/qt/result_window.py:41
-msgid ""
-"Reference files get a mark box too, so that a whole group can be deleted.\n"
-"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
-msgstr ""
-"Эталонные файлы тоже получают флажок отметки, чтобы можно было удалить всю группу.\n"
-"«Отметить все» и «Обратить отметки» по-прежнему их не затрагивают, файлы в эталонных каталогах никогда нельзя отметить, а действия с отмеченными эталонами сначала запрашивают подтверждение."
-
-#: dupeguru/qt/shortcuts_dialog.py:49
-msgid "Action"
-msgstr "Действие"
-
-#: dupeguru/qt/app.py:165
-msgid "Keyboard Shortcuts..."
-msgstr "Сочетания клавиш…"
-
-#: dupeguru/qt/directories_model.py:31
-msgid "A folder below this one is set to Reference or Excluded."
-msgstr "Вложенный каталог имеет статус \"Эталон\" или \"Исключён\"."
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "# of files"
-msgstr "Количество файлов"
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "Folder Path"
-msgstr "Путь к каталогу"
-
-#: dupeguru/qt/prioritize_dialog.py:258
-msgid "Include files in subfolders"
-msgstr "Включать файлы из подкаталогов"
-
-#: dupeguru/qt/prioritize_dialog.py:260
-msgid ""
-"Count the files in each folder's subfolders too: a folder's criterion "
-"applies to them as well."
-msgstr ""
-"Учитывать также файлы в подкаталогах каждого каталога: критерий каталога "
-"применяется и к ним."
-
-#: dupeguru/qt/prioritize_dialog.py:262
-msgid "Auto-size window when Folder selected"
-msgstr "Автоматически подбирать размер окна при выборе \"Каталог\""
-
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
-msgid "Allow Marking References"
-msgstr "Разрешить отмечать эталоны"
+#: dupeguru/qt/search_edit.py:78
+msgid "Filter..."
+msgstr "Фильтр..."
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
@@ -955,6 +1042,10 @@ msgid ""
 msgstr ""
 "Щёлкните сочетание клавиш и нажмите клавиши, чтобы назначить его действию. "
 "\"Очистить выбранное\" оставляет действие без сочетания."
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "Действие"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
@@ -980,87 +1071,6 @@ msgstr "{keys}: {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "Эти сочетания клавиш назначены нескольким действиям:"
 
-#: dupeguru/qt/preferences.py:39
-msgid "Portuguese (Brazil)"
-msgstr "Португальский (Бразилия)"
-
-#: dupeguru/qt/preferences.py:45
-msgid "Chinese (Taiwan)"
-msgstr "Китайский (Тайвань)"
-
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to the Recycle Bin, delete them directly. This "
-"option is usually used as a workaround when the normal deletion method "
-"doesn't work."
-msgstr ""
-"Удалить файлы с диска вместо отправки в Корзину. Используйте, если "
-"нормальный метод удаления не работает."
-
-#: dupeguru/qt/search_edit.py:78
-msgid "Filter..."
-msgstr "Фильтр..."
-
-#: dupeguru/qt/preferences.py:25
-msgid "Arabic"
-msgstr "Арабский"
-
-#: dupeguru/qt/language_dialog.py:22
-msgid "Select Language"
-msgstr "Выбор языка"
-
-#: dupeguru/qt/language_dialog.py:29
-msgid "Please select your language:"
-msgstr "Выберите язык:"
-
-#: dupeguru/qt/app.py:474
-msgid ""
-"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
-msgstr ""
-"Распакованное содержимое этого ZIP велико ({size:.1f} МиБ):\n"
-"{path}\n"
-"\n"
-"Продолжить внутренний анализ, пропустить этот ZIP или отменить всё сканирование?"
-
-#: dupeguru/qt/app.py:480
-msgid "Large ZIP archive"
-msgstr "Большой ZIP-архив"
-
-#: dupeguru/qt/app.py:485
-msgid "Continue scanning"
-msgstr "Продолжить сканирование"
-
-#: dupeguru/qt/app.py:486
-msgid "Skip this ZIP"
-msgstr "Пропустить этот ZIP"
-
-#: dupeguru/qt/app.py:487
-msgid "Cancel scan"
-msgstr "Отменить сканирование"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {application_name}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {version}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-
-#: dupeguru/qt/app.py:527
-msgid "{extension} file (*.{ext})"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{path}\">{path}</a>"
-msgstr ""
-
-#: dupeguru/qt/result_window.py:353
-msgid "{app_name} Results"
-msgstr ""
+#: dupeguru/qt/tabbed_window.py:45
+msgid "Show tab bar"
+msgstr "Показать панель вкладок"

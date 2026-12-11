@@ -1,10 +1,48 @@
+# Chinese (Taiwan) translations for dupeGuru (ui domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
 #
 msgid ""
 msgstr ""
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Chinese (Taiwan)\n"
 "Language: zh_TW\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: dupeguru/qt/about_box.py:39
+msgid "About {application_name}"
+msgstr "關於 {application_name}"
+
+#: dupeguru/qt/about_box.py:60
+msgid "Version {version}"
+msgstr "版本 {version}"
+
+#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
+msgid "Checking for updates..."
+msgstr "檢查更新..."
+
+#: dupeguru/qt/about_box.py:69
+msgid "Licensed under GPLv3"
+msgstr "本專案基於 GPLv3 開源協議發布"
+
+#: dupeguru/qt/about_box.py:89
+msgid "No update available."
+msgstr "沒有新版本。"
+
+#: dupeguru/qt/about_box.py:92
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr "有新版本 {version} 可用，在<a href=\"{url}\">這裡</a>下載。"
+
+#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
+msgid "Directories"
+msgstr "目錄"
 
 #: dupeguru/qt/app.py:131
 msgid "Quit"
@@ -19,6 +57,18 @@ msgstr "選項"
 msgid "Ignore List"
 msgstr "忽略清單"
 
+#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
+msgid "Clear Cache"
+msgstr "清除快取"
+
+#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
+msgid "Exclusion Filters"
+msgstr "排除過濾器"
+
+#: dupeguru/qt/app.py:165
+msgid "Keyboard Shortcuts..."
+msgstr "快速鍵..."
+
 #: dupeguru/qt/app.py:168
 msgid "dupeGuru Help"
 msgstr "dupeGuru 說明"
@@ -30,6 +80,56 @@ msgstr "關於 dupeGuru"
 #: dupeguru/qt/app.py:174
 msgid "Open Debug Log"
 msgstr "開啟偵錯記錄"
+
+#: dupeguru/qt/app.py:308
+msgid "Results"
+msgstr "結果"
+
+#: dupeguru/qt/app.py:358
+msgid ""
+"Do you really want to clear the cache? This will remove all cached file "
+"hashes and picture analysis."
+msgstr "你確定要清除快取嗎？所有快取的檔案 hash 和圖片分析都會被移除。"
+
+#: dupeguru/qt/app.py:363
+msgid "Cache cleared."
+msgstr "快取已清除。"
+
+#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
+msgid "Proceed"
+msgstr "繼續"
+
+#: dupeguru/qt/app.py:474
+msgid ""
+"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+msgstr ""
+"此 ZIP 解壓縮後的內容很大 ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"要繼續內部分析、略過此 ZIP，還是取消整個掃描?"
+
+#: dupeguru/qt/app.py:480
+msgid "Large ZIP archive"
+msgstr "大型 ZIP 壓縮檔"
+
+#: dupeguru/qt/app.py:485
+msgid "Continue scanning"
+msgstr "繼續掃描"
+
+#: dupeguru/qt/app.py:486
+msgid "Skip this ZIP"
+msgstr "略過此 ZIP"
+
+#: dupeguru/qt/app.py:487
+msgid "Cancel scan"
+msgstr "取消掃描"
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr "{extension} 檔案 (*.{ext})"
 
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
@@ -61,9 +161,12 @@ msgstr " (不支援)"
 msgid "Directly delete files"
 msgstr "直接刪除檔案"
 
-#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
-msgid "Proceed"
-msgstr "繼續"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr "直接將檔案刪除，而不是將其移至資源回收筒。此選項通常作為一般刪除方法無法正常運作時的替代方案。"
 
 #: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
 #: dupeguru/qt/progress_window.py:56
@@ -82,9 +185,21 @@ msgstr "來源檔案"
 msgid "Load Results..."
 msgstr "載入結果..."
 
+#: dupeguru/qt/directories_dialog.py:91
+msgid "Scan Results"
+msgstr "掃描結果"
+
 #: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "新增資料夾..."
+
+#: dupeguru/qt/directories_dialog.py:95
+msgid "Load Directories..."
+msgstr "載入目錄..."
+
+#: dupeguru/qt/directories_dialog.py:96
+msgid "Save Directories..."
+msgstr "儲存目錄..."
 
 #: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
 #: dupeguru/qt/tabbed_window.py:90
@@ -165,6 +280,18 @@ msgstr "所有檔案 (*.*)"
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru 結果 (*.dupeguru)"
 
+#: dupeguru/qt/directories_dialog.py:348
+msgid "Select a directories file to load"
+msgstr "選擇一個目錄檔案以載入"
+
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
+msgid "dupeGuru Directories (*.dupegurudirs)"
+msgstr "dupeGuru 目錄 （*.dupegurudirs）"
+
+#: dupeguru/qt/directories_dialog.py:358
+msgid "Select a file to save your directories to"
+msgstr "選擇一個檔案來儲存您的目錄"
+
 #: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "開始新的掃描"
@@ -189,18 +316,94 @@ msgstr "不包含"
 msgid "Normal"
 msgstr "正常"
 
-#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
-msgid "Remove Selected"
-msgstr "移除已選擇的檔案"
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr "下層的某個資料夾已被設為「來源檔案」或「不包含」。"
 
-#: dupeguru/qt/ignore_list_dialog.py:56
-msgid "Clear"
-msgstr "清除"
+#: dupeguru/qt/error_report_dialog.py:47
+msgid "Error Report"
+msgstr "錯誤報告"
+
+#: dupeguru/qt/error_report_dialog.py:52
+msgid "Something went wrong. How about reporting the error?"
+msgstr "發生錯誤，是否要報告錯誤？"
+
+#: dupeguru/qt/error_report_dialog.py:60
+msgid ""
+"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
+"\n"
+"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
+"\n"
+"What usually really helps is if you add a description of how you got the error. Thanks!\n"
+"\n"
+"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
+msgstr ""
+"錯誤報告應該以 GitHub issue 的形式進行提交。您可以把上方的錯誤訊息複製貼上到新的 issue 中。\n"
+"\n"
+"在提交新 issue 前，請搜尋已經存在的 issue，以確保沒有其他人已經回報了相同的錯誤。同時請確保使用儲存庫中的最新版進行測試，因為您所遇到的 bug 可能已經被最新版修復。\n"
+"\n"
+"如果您能詳細描述一下錯誤發生時的具體情況，將會更好地幫助我們解決問題，謝謝！\n"
+"\n"
+"雖然本程式在此錯誤後依然會繼續執行，但是可能處於不穩定的狀態，因此建議重新啟動本程式。"
 
 #: dupeguru/qt/error_report_dialog.py:78 dupeguru/qt/exclude_list_dialog.py:57
 #: dupeguru/qt/ignore_list_dialog.py:57 dupeguru/qt/problem_dialog.py:73
 msgid "Close"
 msgstr "關閉"
+
+#: dupeguru/qt/error_report_dialog.py:83
+msgid "Go to GitHub"
+msgstr "前往 GitHub"
+
+#: dupeguru/qt/exclude_list_dialog.py:53
+msgid "Add"
+msgstr "新增"
+
+#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
+msgid "Remove Selected"
+msgstr "移除已選擇的檔案"
+
+#: dupeguru/qt/exclude_list_dialog.py:55
+msgid "Restore defaults"
+msgstr "還原至預設值"
+
+#: dupeguru/qt/exclude_list_dialog.py:56
+msgid "Test string"
+msgstr "測試字串"
+
+#: dupeguru/qt/exclude_list_dialog.py:92
+msgid "Type a python regular expression here..."
+msgstr "在此輸入一個 python 正規表示式..."
+
+#: dupeguru/qt/exclude_list_dialog.py:94
+msgid "Type a file system path or filename here..."
+msgstr "在此輸入一個系統路徑或者檔案名稱..."
+
+#: dupeguru/qt/exclude_list_dialog.py:162
+msgid ""
+"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
+"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
+msgstr ""
+"這些（區分大小寫的）python 正規表示式會在掃描期間過濾掉檔案。<br>如果目錄名稱剛好符合所選的正規表示式之一，該目錄在「目錄」分頁中的<strong>預設狀態</strong>也會被設為「不包含」。<br>對於收集到的每個檔案，會執行兩項測試來判斷是否要完全忽略它：<br><li>1. 不含路徑分隔符號的正規表示式只會與檔案名稱比較。</li>\n"
+"<li>2. 至少含有一個路徑分隔符號的正規表示式會與檔案的完整路徑比較。</li><br>範例：若只想過濾掉「My Pictures」目錄中的 .PNG 檔案：<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>您可以在測試欄位貼上假路徑後，使用「測試字串」按鈕測試正規表示式：<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"符合的正規表示式會被醒目提示。<br>只要至少有一個醒目提示，所測試的路徑或檔案名稱就會在掃描期間被忽略。<br><br>以句點 '.' 開頭的目錄和檔案預設會被過濾掉。<br><br>"
+
+#: dupeguru/qt/exclude_list_table.py:34
+msgid "Compilation error: "
+msgstr "編譯錯誤： "
+
+#: dupeguru/qt/ignore_list_dialog.py:56
+msgid "Clear"
+msgstr "清除"
+
+#: dupeguru/qt/language_dialog.py:22
+msgid "Select Language"
+msgstr "選擇語言"
+
+#: dupeguru/qt/language_dialog.py:29
+msgid "Please select your language:"
+msgstr "請選擇您的語言:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
 #: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
@@ -270,13 +473,156 @@ msgstr "刪除或移動時一併移除空資料夾"
 msgid "Ignore duplicates hardlinking to the same file"
 msgstr "忽略硬連結到相同檔案的重複檔案"
 
-#: dupeguru/qt/preferences_dialog.py:222
-msgid "Debug mode (restart required)"
-msgstr "偵錯模式 (需要重新啟動)"
+#: dupeguru/qt/pe/image_viewer.py:65
+msgid "Increase zoom"
+msgstr "放大"
+
+#: dupeguru/qt/pe/image_viewer.py:76
+msgid "Decrease zoom"
+msgstr "縮小"
+
+#: dupeguru/qt/pe/image_viewer.py:81
+msgid "Ctrl+/"
+msgstr "Ctrl+/"
+
+#: dupeguru/qt/pe/image_viewer.py:87
+msgid "Normal size"
+msgstr "正常尺寸"
+
+#: dupeguru/qt/pe/image_viewer.py:92
+msgid "Ctrl+*"
+msgstr "Ctrl+*"
+
+#: dupeguru/qt/pe/image_viewer.py:98
+msgid "Best fit"
+msgstr "最適大小"
 
 #: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
 msgstr "符合不同尺寸的圖片"
+
+#: dupeguru/qt/pe/preferences_dialog.py:31
+msgid "Match pictures of different rotations"
+msgstr "符合不同旋轉角度的圖片"
+
+#: dupeguru/qt/pe/preferences_dialog.py:33
+msgid "Scan speed:"
+msgstr "掃描速度:"
+
+#: dupeguru/qt/pe/preferences_dialog.py:36
+msgid "Accurate (slow)"
+msgstr "精確 (慢)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:37
+msgid "Balanced (recommended)"
+msgstr "平衡 (建議)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:38
+msgid "Turbo"
+msgstr "Turbo"
+
+#: dupeguru/qt/pe/preferences_dialog.py:56
+msgid "Override theme icons in viewer toolbar"
+msgstr "在圖片檢視器的工具列裡，覆寫預設圖示設定"
+
+#: dupeguru/qt/pe/preferences_dialog.py:58
+msgid ""
+"Use our own internal icons instead of those provided by the theme engine"
+msgstr "使用程式自帶的圖示來取代系統預設圖示。"
+
+#: dupeguru/qt/pe/preferences_dialog.py:65
+msgid "Show scrollbars in image viewers"
+msgstr "在圖片檢視器裡顯示捲軸"
+
+#: dupeguru/qt/pe/preferences_dialog.py:66
+msgid ""
+"When the image displayed doesn't fit the viewport, show scrollbars to span "
+"the view around"
+msgstr "當圖片尺寸大於顯示視窗時，顯示捲軸來移動圖片。"
+
+#: dupeguru/qt/preferences.py:25
+msgid "Arabic"
+msgstr "阿拉伯語"
+
+#: dupeguru/qt/preferences.py:26
+msgid "Czech"
+msgstr "捷克語"
+
+#: dupeguru/qt/preferences.py:27
+msgid "German"
+msgstr "德語"
+
+#: dupeguru/qt/preferences.py:28
+msgid "Greek"
+msgstr "希臘語"
+
+#: dupeguru/qt/preferences.py:29
+msgid "English"
+msgstr "英語"
+
+#: dupeguru/qt/preferences.py:30
+msgid "Spanish"
+msgstr "西班牙語"
+
+#: dupeguru/qt/preferences.py:31
+msgid "French"
+msgstr "法語"
+
+#: dupeguru/qt/preferences.py:32
+msgid "Armenian"
+msgstr "亞美尼亞語"
+
+#: dupeguru/qt/preferences.py:33
+msgid "Italian"
+msgstr "義大利語"
+
+#: dupeguru/qt/preferences.py:34
+msgid "Japanese"
+msgstr "日語"
+
+#: dupeguru/qt/preferences.py:35
+msgid "Korean"
+msgstr "韓語"
+
+#: dupeguru/qt/preferences.py:36
+msgid "Malay"
+msgstr "馬來語"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Dutch"
+msgstr "荷蘭語"
+
+#: dupeguru/qt/preferences.py:38
+msgid "Polish"
+msgstr "波蘭語"
+
+#: dupeguru/qt/preferences.py:39
+msgid "Portuguese (Brazil)"
+msgstr "葡萄牙語（巴西）"
+
+#: dupeguru/qt/preferences.py:40
+msgid "Russian"
+msgstr "俄語"
+
+#: dupeguru/qt/preferences.py:41
+msgid "Turkish"
+msgstr "土耳其語"
+
+#: dupeguru/qt/preferences.py:42
+msgid "Ukrainian"
+msgstr "烏克蘭語"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Vietnamese"
+msgstr "越南語"
+
+#: dupeguru/qt/preferences.py:44
+msgid "Chinese (Simplified)"
+msgstr "中文（簡體）"
+
+#: dupeguru/qt/preferences.py:45
+msgid "Chinese (Taiwan)"
+msgstr "中文（台灣）"
 
 #: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
@@ -289,14 +635,6 @@ msgstr "較多結果"
 #: dupeguru/qt/preferences_dialog.py:109
 msgid "Fewer Results"
 msgstr "較少結果"
-
-#: dupeguru/qt/preferences_dialog.py:171
-msgid "Font size:"
-msgstr "字型大小:"
-
-#: dupeguru/qt/preferences_dialog.py:140
-msgid "Language:"
-msgstr "語言:"
 
 #: dupeguru/qt/preferences_dialog.py:124
 msgid "Copy and Move:"
@@ -318,9 +656,148 @@ msgstr "重建絕對路徑"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "自訂命令 (參數: %d 指重複檔案, %r 指來源檔案):"
 
+#: dupeguru/qt/preferences_dialog.py:138
+msgid "General Interface"
+msgstr "一般介面"
+
+#: dupeguru/qt/preferences_dialog.py:140
+msgid "Language:"
+msgstr "語言:"
+
+#: dupeguru/qt/preferences_dialog.py:147
+msgid "Use default position for tab bar (requires restart)"
+msgstr "在預設位置顯示分頁列（需要重新啟動）"
+
+#: dupeguru/qt/preferences_dialog.py:149
+msgid ""
+"Place the tab bar below the main menu instead of next to it\n"
+"On MacOS, the tab bar will fill up the window's width instead."
+msgstr ""
+"把分頁列放在主選單下面而不是旁邊\n"
+"在 MacOS 上，分頁列會填滿整個視窗的寬度。"
+
+#: dupeguru/qt/preferences_dialog.py:154
+msgid "Use native OS dialogs"
+msgstr "使用作業系統原生對話視窗"
+
+#: dupeguru/qt/preferences_dialog.py:156
+msgid ""
+"For actions such as file/folder selection use the OS native dialogs.\n"
+"Some native dialogs have limited functionality."
+msgstr "使用作業系統原生對話視窗選擇檔案、資料夾。部分系統的原生對話視窗功能可能有限制。"
+
+#: dupeguru/qt/preferences_dialog.py:160
+msgid "Use dark style"
+msgstr "使用暗色主題"
+
+#: dupeguru/qt/preferences_dialog.py:168
+msgid "Result Table"
+msgstr "結果表"
+
+#: dupeguru/qt/preferences_dialog.py:171
+msgid "Font size:"
+msgstr "字型大小:"
+
+#: dupeguru/qt/preferences_dialog.py:172
+msgid "Use bold font for references"
+msgstr "來源檔案使用粗體"
+
+#: dupeguru/qt/preferences_dialog.py:176
+msgid "Reference foreground color:"
+msgstr "來源檔案前景色："
+
+#: dupeguru/qt/preferences_dialog.py:178
+msgid "Reference background color:"
+msgstr "來源檔案背景色："
+
+#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
+msgid "Delta foreground color:"
+msgstr "Delta 前景色："
+
+#: dupeguru/qt/preferences_dialog.py:189
+msgid "Details Window"
+msgstr "詳細資訊視窗"
+
+#: dupeguru/qt/preferences_dialog.py:193
+msgid "Show the title bar and can be docked"
+msgstr "顯示標題列，並使其可被停靠"
+
+#: dupeguru/qt/preferences_dialog.py:196
+msgid ""
+"While the title bar is hidden, use the modifier key to drag the floating "
+"window around"
+msgstr "標題列隱藏時，使用修飾鍵來移動浮動視窗。"
+
+#: dupeguru/qt/preferences_dialog.py:199
+msgid "The title bar can only be disabled while the window is docked"
+msgstr "僅當視窗被停靠時，標題列可被隱藏"
+
+#: dupeguru/qt/preferences_dialog.py:202
+msgid "Vertical title bar"
+msgstr "垂直標題列"
+
+#: dupeguru/qt/preferences_dialog.py:204
+msgid ""
+"Change the title bar from horizontal on top, to vertical on the left side"
+msgstr "把標題列從頂部橫向改為左側垂直"
+
+#: dupeguru/qt/preferences_dialog.py:222
+msgid "Debug mode (restart required)"
+msgstr "偵錯模式 (需要重新啟動)"
+
+#: dupeguru/qt/preferences_dialog.py:223
+msgid "Profile scan operation"
+msgstr "將掃描操作儲存為設定檔"
+
+#: dupeguru/qt/preferences_dialog.py:224
+msgid "Profile the scan operation and save logs for optimization."
+msgstr "將掃描操作儲存為設定檔，並儲存記錄檔用於最佳化。"
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr "記錄檔位於：<a href=\"{path}\">{path}</a>"
+
+#: dupeguru/qt/preferences_dialog.py:246
+msgid ""
+"These options are for advanced users or for very specific situations, most "
+"users should not have to modify these."
+msgstr "這些選項是供進階使用者或者特定情況下使用，大多數使用者不該修改它們。"
+
+#: dupeguru/qt/preferences_dialog.py:253
+msgid "Ignore difference in mtime when loading cached digests"
+msgstr "載入快取摘要時忽略 mtime 的不同"
+
+#: dupeguru/qt/preferences_dialog.py:258
+msgid "Include existence check after scan completion"
+msgstr "在掃描結束後檢查檔案是否存在"
+
+#: dupeguru/qt/preferences_dialog.py:295
+msgid "General"
+msgstr "一般"
+
+#: dupeguru/qt/preferences_dialog.py:296
+msgid "Display"
+msgstr "顯示"
+
+#: dupeguru/qt/preferences_dialog.py:297
+msgid "Advanced"
+msgstr "進階"
+
+#: dupeguru/qt/preferences_dialog.py:298
+msgid "Debug"
+msgstr "偵錯"
+
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "dupeGuru 需要重新啟動以使語言修改生效。"
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr "檔案數"
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr "資料夾路徑"
 
 #: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
@@ -332,6 +809,20 @@ msgid ""
 " the best to these criteria to their respective group's reference position. "
 "Read the help file for more information."
 msgstr "在右側的方塊內新增規則然後按一下確定，以將最符合規則的檔案置於群組內來源檔案的位置。閱讀說明檔案以取得更多資訊。"
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr "包含子資料夾中的檔案"
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr "同時計算每個資料夾之子資料夾中的檔案：資料夾的條件也會套用到這些檔案。"
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr "選取「資料夾」時自動調整視窗大小"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -348,6 +839,26 @@ msgstr "在處理部分（或全部）檔案時出現問題。產生問題的原
 msgid "Reveal Selected"
 msgstr "顯示已選擇的檔案"
 
+#: dupeguru/qt/progress_window.py:64
+msgid "Cancel?"
+msgstr "取消？"
+
+#: dupeguru/qt/progress_window.py:65
+msgid "Are you sure you want to cancel? All progress will be lost."
+msgstr "您確定要取消嗎？所有進度都將遺失。"
+
+#: dupeguru/qt/recent.py:54
+msgid "Clear List"
+msgstr "清空清單"
+
+#: dupeguru/qt/result_window.py:41
+msgid ""
+"Reference files get a mark box too, so that a whole group can be deleted.\n"
+"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
+msgstr ""
+"來源檔案也會有標記方塊，因此可以刪除整個群組。\n"
+"「全部標記」和「反轉檔案標記」仍然不會動到它們，位於來源資料夾中的檔案永遠無法被標記，對已標記的來源檔案執行操作時會先詢問。"
+
 #: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
 #: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
 #: dupeguru/qt/tabbed_window.py:94
@@ -361,6 +872,10 @@ msgstr "僅顯示重複檔案"
 #: dupeguru/qt/result_window.py:93
 msgid "Show Delta Values"
 msgstr "顯示 Delta 值"
+
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+msgid "Allow Marking References"
+msgstr "允許標記來源檔案"
 
 #: dupeguru/qt/result_window.py:105
 msgid "Send Marked to Recycle Bin..."
@@ -450,6 +965,10 @@ msgstr "顯示欄"
 msgid "Reset to Defaults"
 msgstr "重設為預設值"
 
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr "{app_name} 結果"
+
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "僅重複檔案"
@@ -470,456 +989,22 @@ msgstr "忽略檔案當其小於"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:297
-msgid "Advanced"
-msgstr "進階"
-
-#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
-msgid "Directories"
-msgstr "目錄"
-
-#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
-msgid "Exclusion Filters"
-msgstr "排除過濾器"
-
-#: dupeguru/qt/directories_dialog.py:91
-msgid "Scan Results"
-msgstr "掃描結果"
-
-#: dupeguru/qt/directories_dialog.py:95
-msgid "Load Directories..."
-msgstr "載入目錄..."
-
-#: dupeguru/qt/directories_dialog.py:96
-msgid "Save Directories..."
-msgstr "儲存目錄..."
-
-#: dupeguru/qt/directories_dialog.py:348
-msgid "Select a directories file to load"
-msgstr "選擇一個目錄檔案以載入"
-
-#: dupeguru/qt/directories_dialog.py:358
-msgid "Select a file to save your directories to"
-msgstr "選擇一個檔案來儲存您的目錄"
-
-#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
-msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "dupeGuru 目錄 （*.dupegurudirs）"
-
-#: dupeguru/qt/exclude_list_dialog.py:53
-msgid "Add"
-msgstr "新增"
-
-#: dupeguru/qt/exclude_list_dialog.py:55
-msgid "Restore defaults"
-msgstr "還原至預設值"
-
-#: dupeguru/qt/exclude_list_dialog.py:56
-msgid "Test string"
-msgstr "測試字串"
-
-#: dupeguru/qt/exclude_list_dialog.py:92
-msgid "Type a python regular expression here..."
-msgstr "在此輸入一個 python 正規表示式..."
-
-#: dupeguru/qt/exclude_list_dialog.py:94
-msgid "Type a file system path or filename here..."
-msgstr "在此輸入一個系統路徑或者檔案名稱..."
-
-#: dupeguru/qt/exclude_list_table.py:34
-msgid "Compilation error: "
-msgstr "編譯錯誤： "
-
-#: dupeguru/qt/pe/image_viewer.py:65
-msgid "Increase zoom"
-msgstr "放大"
-
-#: dupeguru/qt/pe/image_viewer.py:76
-msgid "Decrease zoom"
-msgstr "縮小"
-
-#: dupeguru/qt/pe/image_viewer.py:81
-msgid "Ctrl+/"
-msgstr "Ctrl+/"
-
-#: dupeguru/qt/pe/image_viewer.py:87
-msgid "Normal size"
-msgstr "正常尺寸"
-
-#: dupeguru/qt/pe/image_viewer.py:92
-msgid "Ctrl+*"
-msgstr "Ctrl+*"
-
-#: dupeguru/qt/pe/image_viewer.py:98
-msgid "Best fit"
-msgstr "最適大小"
-
-#: dupeguru/qt/pe/preferences_dialog.py:56
-msgid "Override theme icons in viewer toolbar"
-msgstr "在圖片檢視器的工具列裡，覆寫預設圖示設定"
-
-#: dupeguru/qt/pe/preferences_dialog.py:58
-msgid ""
-"Use our own internal icons instead of those provided by the theme engine"
-msgstr "使用程式自帶的圖示來取代系統預設圖示。"
-
-#: dupeguru/qt/pe/preferences_dialog.py:65
-msgid "Show scrollbars in image viewers"
-msgstr "在圖片檢視器裡顯示捲軸"
-
-#: dupeguru/qt/pe/preferences_dialog.py:66
-msgid ""
-"When the image displayed doesn't fit the viewport, show scrollbars to span "
-"the view around"
-msgstr "當圖片尺寸大於顯示視窗時，顯示捲軸來移動圖片。"
-
-#: dupeguru/qt/preferences_dialog.py:147
-msgid "Use default position for tab bar (requires restart)"
-msgstr "在預設位置顯示分頁列（需要重新啟動）"
-
-#: dupeguru/qt/preferences_dialog.py:149
-msgid ""
-"Place the tab bar below the main menu instead of next to it\n"
-"On MacOS, the tab bar will fill up the window's width instead."
-msgstr ""
-"把分頁列放在主選單下面而不是旁邊\n"
-"在 MacOS 上，分頁列會填滿整個視窗的寬度。"
-
-#: dupeguru/qt/preferences_dialog.py:172
-msgid "Use bold font for references"
-msgstr "來源檔案使用粗體"
-
-#: dupeguru/qt/preferences_dialog.py:176
-msgid "Reference foreground color:"
-msgstr "來源檔案前景色："
-
-#: dupeguru/qt/preferences_dialog.py:178
-msgid "Reference background color:"
-msgstr "來源檔案背景色："
-
-#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
-msgid "Delta foreground color:"
-msgstr "Delta 前景色："
-
-#: dupeguru/qt/preferences_dialog.py:193
-msgid "Show the title bar and can be docked"
-msgstr "顯示標題列，並使其可被停靠"
-
-#: dupeguru/qt/preferences_dialog.py:196
-msgid ""
-"While the title bar is hidden, use the modifier key to drag the floating "
-"window around"
-msgstr "標題列隱藏時，使用修飾鍵來移動浮動視窗。"
-
-#: dupeguru/qt/preferences_dialog.py:199
-msgid "The title bar can only be disabled while the window is docked"
-msgstr "僅當視窗被停靠時，標題列可被隱藏"
-
-#: dupeguru/qt/preferences_dialog.py:202
-msgid "Vertical title bar"
-msgstr "垂直標題列"
-
-#: dupeguru/qt/preferences_dialog.py:204
-msgid ""
-"Change the title bar from horizontal on top, to vertical on the left side"
-msgstr "把標題列從頂部橫向改為左側垂直"
-
-#: dupeguru/qt/tabbed_window.py:45
-msgid "Show tab bar"
-msgstr "顯示分頁列"
-
-#: dupeguru/qt/app.py:308
-msgid "Results"
-msgstr "結果"
-
-#: dupeguru/qt/preferences_dialog.py:138
-msgid "General Interface"
-msgstr "一般介面"
-
-#: dupeguru/qt/preferences_dialog.py:168
-msgid "Result Table"
-msgstr "結果表"
-
-#: dupeguru/qt/preferences_dialog.py:189
-msgid "Details Window"
-msgstr "詳細資訊視窗"
-
-#: dupeguru/qt/preferences_dialog.py:295
-msgid "General"
-msgstr "一般"
-
-#: dupeguru/qt/preferences_dialog.py:296
-msgid "Display"
-msgstr "顯示"
-
-#: dupeguru/qt/se/preferences_dialog.py:79
-msgid "Partially hash files bigger than"
-msgstr "只雜湊部分如果檔案大於"
+#: dupeguru/qt/se/preferences_dialog.py:62
+msgid "Ignore files larger than"
+msgstr "忽略檔案，如果大於"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
 msgstr "MB"
 
-#: dupeguru/qt/preferences_dialog.py:154
-msgid "Use native OS dialogs"
-msgstr "使用作業系統原生對話視窗"
+#: dupeguru/qt/se/preferences_dialog.py:79
+msgid "Partially hash files bigger than"
+msgstr "只雜湊部分如果檔案大於"
 
-#: dupeguru/qt/preferences_dialog.py:156
-msgid ""
-"For actions such as file/folder selection use the OS native dialogs.\n"
-"Some native dialogs have limited functionality."
-msgstr "使用作業系統原生對話視窗選擇檔案、資料夾。部分系統的原生對話視窗功能可能有限制。"
-
-#: dupeguru/qt/se/preferences_dialog.py:62
-msgid "Ignore files larger than"
-msgstr "忽略檔案，如果大於"
-
-#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
-msgid "Clear Cache"
-msgstr "清除快取"
-
-#: dupeguru/qt/app.py:358
-msgid ""
-"Do you really want to clear the cache? This will remove all cached file "
-"hashes and picture analysis."
-msgstr "你確定要清除快取嗎？所有快取的檔案 hash 和圖片分析都會被移除。"
-
-#: dupeguru/qt/app.py:363
-msgid "Cache cleared."
-msgstr "快取已清除。"
-
-#: dupeguru/qt/preferences_dialog.py:160
-msgid "Use dark style"
-msgstr "使用暗色主題"
-
-#: dupeguru/qt/preferences_dialog.py:223
-msgid "Profile scan operation"
-msgstr "將掃描操作儲存為設定檔"
-
-#: dupeguru/qt/preferences_dialog.py:224
-msgid "Profile the scan operation and save logs for optimization."
-msgstr "將掃描操作儲存為設定檔，並儲存記錄檔用於最佳化。"
-
-#: dupeguru/qt/preferences_dialog.py:298
-msgid "Debug"
-msgstr "偵錯"
-
-#: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
-msgid "Checking for updates..."
-msgstr "檢查更新..."
-
-#: dupeguru/qt/about_box.py:67
-msgid "Licensed under GPLv3"
-msgstr "本專案基於 GPLv3 開源協議發布"
-
-#: dupeguru/qt/about_box.py:87
-msgid "No update available."
-msgstr "沒有新版本。"
-
-#: dupeguru/qt/error_report_dialog.py:47
-msgid "Error Report"
-msgstr "錯誤報告"
-
-#: dupeguru/qt/error_report_dialog.py:52
-msgid "Something went wrong. How about reporting the error?"
-msgstr "發生錯誤，是否要報告錯誤？"
-
-#: dupeguru/qt/error_report_dialog.py:60
-msgid ""
-"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
-"\n"
-"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
-"\n"
-"What usually really helps is if you add a description of how you got the error. Thanks!\n"
-"\n"
-"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
-msgstr ""
-"錯誤報告應該以 GitHub issue 的形式進行提交。您可以把上方的錯誤訊息複製貼上到新的 issue 中。\n"
-"\n"
-"在提交新 issue 前，請搜尋已經存在的 issue，以確保沒有其他人已經回報了相同的錯誤。同時請確保使用儲存庫中的最新版進行測試，因為您所遇到的 bug 可能已經被最新版修復。\n"
-"\n"
-"如果您能詳細描述一下錯誤發生時的具體情況，將會更好地幫助我們解決問題，謝謝！\n"
-"\n"
-"雖然本程式在此錯誤後依然會繼續執行，但是可能處於不穩定的狀態，因此建議重新啟動本程式。"
-
-#: dupeguru/qt/error_report_dialog.py:83
-msgid "Go to GitHub"
-msgstr "前往 GitHub"
-
-#: dupeguru/qt/preferences.py:26
-msgid "Czech"
-msgstr "捷克語"
-
-#: dupeguru/qt/preferences.py:27
-msgid "German"
-msgstr "德語"
-
-#: dupeguru/qt/preferences.py:28
-msgid "Greek"
-msgstr "希臘語"
-
-#: dupeguru/qt/preferences.py:29
-msgid "English"
-msgstr "英語"
-
-#: dupeguru/qt/preferences.py:30
-msgid "Spanish"
-msgstr "西班牙語"
-
-#: dupeguru/qt/preferences.py:31
-msgid "French"
-msgstr "法語"
-
-#: dupeguru/qt/preferences.py:32
-msgid "Armenian"
-msgstr "亞美尼亞語"
-
-#: dupeguru/qt/preferences.py:33
-msgid "Italian"
-msgstr "義大利語"
-
-#: dupeguru/qt/preferences.py:34
-msgid "Japanese"
-msgstr "日語"
-
-#: dupeguru/qt/preferences.py:35
-msgid "Korean"
-msgstr "韓語"
-
-#: dupeguru/qt/preferences.py:36
-msgid "Malay"
-msgstr "馬來語"
-
-#: dupeguru/qt/preferences.py:37
-msgid "Dutch"
-msgstr "荷蘭語"
-
-#: dupeguru/qt/preferences.py:38
-msgid "Polish"
-msgstr "波蘭語"
-
-#: dupeguru/qt/preferences.py:40
-msgid "Russian"
-msgstr "俄語"
-
-#: dupeguru/qt/preferences.py:41
-msgid "Turkish"
-msgstr "土耳其語"
-
-#: dupeguru/qt/preferences.py:42
-msgid "Ukrainian"
-msgstr "烏克蘭語"
-
-#: dupeguru/qt/preferences.py:43
-msgid "Vietnamese"
-msgstr "越南語"
-
-#: dupeguru/qt/preferences.py:44
-msgid "Chinese (Simplified)"
-msgstr "中文（簡體）"
-
-#: dupeguru/qt/recent.py:54
-msgid "Clear List"
-msgstr "清空清單"
-
-#: dupeguru/qt/preferences_dialog.py:246
-msgid ""
-"These options are for advanced users or for very specific situations, most "
-"users should not have to modify these."
-msgstr "這些選項是供進階使用者或者特定情況下使用，大多數使用者不該修改它們。"
-
-#: dupeguru/qt/preferences_dialog.py:258
-msgid "Include existence check after scan completion"
-msgstr "在掃描結束後檢查檔案是否存在"
-
-#: dupeguru/qt/preferences_dialog.py:253
-msgid "Ignore difference in mtime when loading cached digests"
-msgstr "載入快取摘要時忽略 mtime 的不同"
-
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "取消？"
-
-#: dupeguru/qt/progress_window.py:65
-msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr "您確定要取消嗎？所有進度都將遺失。"
-
-#: dupeguru/qt/exclude_list_dialog.py:162
-msgid ""
-"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-msgstr ""
-"這些（區分大小寫的）python 正規表示式會在掃描期間過濾掉檔案。<br>如果目錄名稱剛好符合所選的正規表示式之一，該目錄在「目錄」分頁中的<strong>預設狀態</strong>也會被設為「不包含」。<br>對於收集到的每個檔案，會執行兩項測試來判斷是否要完全忽略它：<br><li>1. 不含路徑分隔符號的正規表示式只會與檔案名稱比較。</li>\n"
-"<li>2. 至少含有一個路徑分隔符號的正規表示式會與檔案的完整路徑比較。</li><br>範例：若只想過濾掉「My Pictures」目錄中的 .PNG 檔案：<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>您可以在測試欄位貼上假路徑後，使用「測試字串」按鈕測試正規表示式：<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"符合的正規表示式會被醒目提示。<br>只要至少有一個醒目提示，所測試的路徑或檔案名稱就會在掃描期間被忽略。<br><br>以句點 '.' 開頭的目錄和檔案預設會被過濾掉。<br><br>"
-
-#: dupeguru/qt/pe/preferences_dialog.py:31
-msgid "Match pictures of different rotations"
-msgstr "符合不同旋轉角度的圖片"
-
-#: dupeguru/qt/pe/preferences_dialog.py:33
-msgid "Scan speed:"
-msgstr "掃描速度:"
-
-#: dupeguru/qt/pe/preferences_dialog.py:36
-msgid "Accurate (slow)"
-msgstr "精確 (慢)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:37
-msgid "Balanced (recommended)"
-msgstr "平衡 (建議)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:38
-msgid "Turbo"
-msgstr "Turbo"
-
-#: dupeguru/qt/result_window.py:41
-msgid ""
-"Reference files get a mark box too, so that a whole group can be deleted.\n"
-"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
-msgstr ""
-"來源檔案也會有標記方塊，因此可以刪除整個群組。\n"
-"「全部標記」和「反轉檔案標記」仍然不會動到它們，位於來源資料夾中的檔案永遠無法被標記，對已標記的來源檔案執行操作時會先詢問。"
-
-#: dupeguru/qt/shortcuts_dialog.py:49
-msgid "Action"
-msgstr "操作"
-
-#: dupeguru/qt/app.py:165
-msgid "Keyboard Shortcuts..."
-msgstr "快速鍵..."
-
-#: dupeguru/qt/directories_model.py:31
-msgid "A folder below this one is set to Reference or Excluded."
-msgstr "下層的某個資料夾已被設為「來源檔案」或「不包含」。"
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "# of files"
-msgstr "檔案數"
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "Folder Path"
-msgstr "資料夾路徑"
-
-#: dupeguru/qt/prioritize_dialog.py:258
-msgid "Include files in subfolders"
-msgstr "包含子資料夾中的檔案"
-
-#: dupeguru/qt/prioritize_dialog.py:260
-msgid ""
-"Count the files in each folder's subfolders too: a folder's criterion "
-"applies to them as well."
-msgstr "同時計算每個資料夾之子資料夾中的檔案：資料夾的條件也會套用到這些檔案。"
-
-#: dupeguru/qt/prioritize_dialog.py:262
-msgid "Auto-size window when Folder selected"
-msgstr "選取「資料夾」時自動調整視窗大小"
-
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
-msgid "Allow Marking References"
-msgstr "允許標記來源檔案"
+#: dupeguru/qt/search_edit.py:78
+msgid "Filter..."
+msgstr "過濾..."
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
@@ -930,6 +1015,10 @@ msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr "按一下快速鍵並按下按鍵，即可將其指派給該動作。「清除所選」會讓動作沒有快速鍵。"
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "操作"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
@@ -955,85 +1044,6 @@ msgstr "{keys}: {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "這些快速鍵被指派給多個動作："
 
-#: dupeguru/qt/preferences.py:39
-msgid "Portuguese (Brazil)"
-msgstr "葡萄牙語（巴西）"
-
-#: dupeguru/qt/preferences.py:45
-msgid "Chinese (Taiwan)"
-msgstr "中文（台灣）"
-
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to the Recycle Bin, delete them directly. This "
-"option is usually used as a workaround when the normal deletion method "
-"doesn't work."
-msgstr "直接將檔案刪除，而不是將其移至資源回收筒。此選項通常作為一般刪除方法無法正常運作時的替代方案。"
-
-#: dupeguru/qt/search_edit.py:78
-msgid "Filter..."
-msgstr "過濾..."
-
-#: dupeguru/qt/preferences.py:25
-msgid "Arabic"
-msgstr "阿拉伯語"
-
-#: dupeguru/qt/language_dialog.py:22
-msgid "Select Language"
-msgstr "選擇語言"
-
-#: dupeguru/qt/language_dialog.py:29
-msgid "Please select your language:"
-msgstr "請選擇您的語言:"
-
-#: dupeguru/qt/app.py:474
-msgid ""
-"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
-msgstr ""
-"此 ZIP 解壓縮後的內容很大 ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"要繼續內部分析、略過此 ZIP，還是取消整個掃描?"
-
-#: dupeguru/qt/app.py:480
-msgid "Large ZIP archive"
-msgstr "大型 ZIP 壓縮檔"
-
-#: dupeguru/qt/app.py:485
-msgid "Continue scanning"
-msgstr "繼續掃描"
-
-#: dupeguru/qt/app.py:486
-msgid "Skip this ZIP"
-msgstr "略過此 ZIP"
-
-#: dupeguru/qt/app.py:487
-msgid "Cancel scan"
-msgstr "取消掃描"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {application_name}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {version}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-
-#: dupeguru/qt/app.py:527
-msgid "{extension} file (*.{ext})"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{path}\">{path}</a>"
-msgstr ""
-
-#: dupeguru/qt/result_window.py:353
-msgid "{app_name} Results"
-msgstr ""
+#: dupeguru/qt/tabbed_window.py:45
+msgid "Show tab bar"
+msgstr "顯示分頁列"

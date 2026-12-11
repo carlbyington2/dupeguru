@@ -9,14 +9,20 @@
 from collections import defaultdict
 from itertools import combinations
 
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import trn
 
 from dupeguru.core.engine import Match
 
 
 def getmatches(files, match_scaled, j):
     timestamp2pic = defaultdict(set)
-    for picture in j.iter_with_progress(files, tr("Read EXIF from {count} of {total} pictures")):
+    # TRANSLATORS: The plural form is chosen by {total}.
+    progress_msg = trn(
+        "Read EXIF from {count} of {total} picture",
+        "Read EXIF from {count} of {total} pictures",
+        len(files),
+    )
+    for picture in j.iter_with_progress(files, progress_msg):
         timestamp = picture.exif_timestamp
         if timestamp:
             timestamp2pic[timestamp].add(picture)

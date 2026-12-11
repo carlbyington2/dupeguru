@@ -8,7 +8,7 @@
 import os
 
 from dupeguru.hscommon.gui.base import GUIObject
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import trn
 
 
 class DeletionOptionsView:
@@ -68,7 +68,11 @@ class DeletionOptions(GUIObject):
         self.view.set_hardlink_option_enabled(False)
         self.use_hardlinks = False
         self.direct = False
-        msg = tr("You are sending {file_count} file(s) to the Recycle Bin.").format(file_count=mark_count)
+        msg = trn(
+            "You are sending {file_count} file to the Recycle Bin.",
+            "You are sending {file_count} files to the Recycle Bin.",
+            mark_count,
+        ).format(file_count=mark_count)
         self.view.update_msg(msg)
         return self.view.show()
 

@@ -14,7 +14,7 @@ from collections import defaultdict, namedtuple
 from unicodedata import normalize
 
 from dupeguru.hscommon.util import flatten, multi_replace
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import trn
 from dupeguru.hscommon.jobprogress import job
 
 (
@@ -24,7 +24,19 @@ from dupeguru.hscommon.jobprogress import job
 ) = range(3)
 
 JOB_REFRESH_RATE = 100
-PROGRESS_MESSAGE = tr("{match_count} matches found from {group_count} groups")
+
+
+def progress_message(match_count: int, group_count: int) -> str:
+    # TRANSLATORS: Inserted as {from_groups} in "{match_count} matches found {from_groups}".
+    from_groups = trn("from {group_count} group", "from {group_count} groups", group_count).format(
+        group_count=group_count
+    )
+    # TRANSLATORS: Scan progress. {from_groups} is the translation of "from {group_count} groups".
+    return trn(
+        "{match_count} match found {from_groups}",
+        "{match_count} matches found {from_groups}",
+        match_count,
+    ).format(match_count=match_count, from_groups=from_groups)
 
 
 def getwords(s):
@@ -249,7 +261,7 @@ def getmatches(
         match_flags.append(MATCH_SIMILAR_WORDS)
     if no_field_order:
         match_flags.append(NO_FIELD_ORDER)
-    j.start_job(len(word_dict), PROGRESS_MESSAGE.format(match_count=0, group_count=0))
+    j.start_job(len(word_dict), progress_message(0, 0))
     compared = defaultdict(set)
     result = []
     try:
@@ -269,7 +281,7 @@ def getmatches(
                         if len(result) >= LIMIT:
                             return result
             word_count += 1
-            j.add_progress(desc=PROGRESS_MESSAGE.format(match_count=len(result), group_count=word_count))
+            j.add_progress(desc=progress_message(len(result), word_count))
     except MemoryError:
         # This is the place where the memory usage is at its peak during the scan.
         # Just continue the process with an incomplete list of matches.
@@ -295,7 +307,7 @@ def getmatches_by_contents(files, bigsize=0, j=job.nulljob):
     possible_matches = [files for files in size2files.values() if len(files) > 1]
     del size2files
     result = []
-    j.start_job(len(possible_matches), PROGRESS_MESSAGE.format(match_count=0, group_count=0))
+    j.start_job(len(possible_matches), progress_message(0, 0))
     group_count = 0
     for group in possible_matches:
         for first, second in itertools.combinations(group, 2):
@@ -315,7 +327,7 @@ def getmatches_by_contents(files, bigsize=0, j=job.nulljob):
                 if first.digest is not None and first.digest == second.digest:
                     result.append(Match(first, second, 100))
         group_count += 1
-        j.add_progress(desc=PROGRESS_MESSAGE.format(match_count=len(result), group_count=group_count))
+        j.add_progress(desc=progress_message(len(result), group_count))
     return result
 
 
