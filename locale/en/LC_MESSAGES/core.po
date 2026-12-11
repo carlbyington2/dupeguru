@@ -1,8 +1,20 @@
+# English translations for dupeGuru (core domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
 #
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: utf-8\n"
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: dupeguru/core/app.py:55
 msgid "There are no marked duplicates. Nothing has been done."
@@ -12,6 +24,14 @@ msgstr "There are no marked duplicates. Nothing has been done."
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "There are no selected duplicates. Nothing has been done."
 
+#: dupeguru/core/app.py:57
+msgid ""
+"The file is not under any folder in the Directories panel. Can't recreate "
+"relative path."
+msgstr ""
+"The file is not under any folder in the Directories panel. Can't recreate "
+"relative path."
+
 #: dupeguru/core/app.py:58
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
@@ -20,23 +40,95 @@ msgstr ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
 
-#: dupeguru/core/app.py:109
+#. TRANSLATORS: Plural form chosen by the number of reference files.
+#. {of_files} is the
+#. translation of "of the {total_file_count} marked file(s)" or "... selected
+#. file(s)".
+#: dupeguru/core/app.py:67
+msgid "{reference_file_count} {of_files} is a reference file!"
+msgid_plural "{reference_file_count} {of_files} are reference files!"
+msgstr[0] "{reference_file_count} {of_files} is a reference file!"
+msgstr[1] "{reference_file_count} {of_files} are reference files!"
+
+#. TRANSLATORS: Inserted as {of_files} in "{reference_file_count} {of_files}
+#. is a reference
+#. file!". The count is the number of marked files, the other number is the
+#. number of
+#. reference files among them.
+#: dupeguru/core/app.py:78
+msgid "of the {total_file_count} marked file"
+msgid_plural "of the {total_file_count} marked files"
+msgstr[0] "of the {total_file_count} marked file"
+msgstr[1] "of the {total_file_count} marked files"
+
+#. TRANSLATORS: Inserted as {of_files} in "{reference_file_count} {of_files}
+#. is a reference
+#. file!". The count is the number of selected files, the other number is the
+#. number of
+#. reference files among them.
+#: dupeguru/core/app.py:90
+msgid "of the {total_file_count} selected file"
+msgid_plural "of the {total_file_count} selected files"
+msgstr[0] "of the {total_file_count} selected file"
+msgstr[1] "of the {total_file_count} selected files"
+
+#: dupeguru/core/app.py:98
+msgid ""
+"Deleted files can't be replaced with links while reference files are marked:"
+" the links would point to files being deleted. Nothing has been done."
+msgstr ""
+"Deleted files can't be replaced with links while reference files are marked:"
+" the links would point to files being deleted. Nothing has been done."
+
+#: dupeguru/core/app.py:111
+msgid "(X discarded)"
+msgstr "(X discarded)"
+
+#: dupeguru/core/app.py:112
+msgid "EXIF"
+msgstr "EXIF"
+
+#: dupeguru/core/app.py:113
+msgid "Filter"
+msgstr "Filter"
+
+#: dupeguru/core/app.py:115
+msgid "Folder (/some/folder)"
+msgstr "Folder (/some/folder)"
+
+#: dupeguru/core/app.py:116
+msgid "Size (Highest)"
+msgstr "Size (Highest)"
+
+#: dupeguru/core/app.py:117
+msgid "Filename (Doesn't end with a number)"
+msgstr "Filename (Doesn't end with a number)"
+
+#: dupeguru/core/app.py:119
+msgid "Custom Command"
+msgstr "Custom Command"
+
+#: dupeguru/core/app.py:143
 msgid "Scanning for duplicates"
 msgstr "Scanning for duplicates"
 
-#: dupeguru/core/app.py:110
+#: dupeguru/core/app.py:144
 msgid "Loading"
 msgstr "Loading"
 
-#: dupeguru/core/app.py:111
+#: dupeguru/core/app.py:145
 msgid "Moving"
 msgstr "Moving"
 
-#: dupeguru/core/app.py:112
+#: dupeguru/core/app.py:146
 msgid "Copying"
 msgstr "Copying"
 
-#: dupeguru/core/app.py:391
+#: dupeguru/core/app.py:147
+msgid "Sending to the Recycle Bin"
+msgstr "Sending to the Recycle Bin"
+
+#: dupeguru/core/app.py:425
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -44,45 +136,180 @@ msgstr ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 
-#: dupeguru/core/app.py:402
+#: dupeguru/core/app.py:436
 msgid "No duplicates found."
 msgstr "No duplicates found."
 
-#: dupeguru/core/app.py:420
+#: dupeguru/core/app.py:454
 msgid "All marked files were copied successfully."
 msgstr "All marked files were copied successfully."
 
-#: dupeguru/core/app.py:422
+#: dupeguru/core/app.py:456
 msgid "All marked files were moved successfully."
 msgstr "All marked files were moved successfully."
 
-#: dupeguru/core/app.py:601
+#: dupeguru/core/app.py:458
+msgid "All marked files were deleted successfully."
+msgstr "All marked files were deleted successfully."
+
+#: dupeguru/core/app.py:460
+msgid "All marked files were successfully sent to the Recycle Bin."
+msgstr "All marked files were successfully sent to the Recycle Bin."
+
+#: dupeguru/core/app.py:465
+msgid "Could not load file: {error_message}"
+msgstr "Could not load file: {error_message}"
+
+#: dupeguru/core/app.py:534
+msgid "'{directory_name}' already is in the list."
+msgstr "'{directory_name}' already is in the list."
+
+#: dupeguru/core/app.py:537
+msgid ""
+"'{directory_name}' could not be read. It might be on a disconnected network "
+"share, or you might not have the permission to access it."
+msgstr ""
+"'{directory_name}' could not be read. It might be on a disconnected network "
+"share, or you might not have the permission to access it."
+
+#: dupeguru/core/app.py:543
+msgid "'{directory_name}' does not exist."
+msgstr "'{directory_name}' does not exist."
+
+#: dupeguru/core/app.py:551
+msgid ""
+"The {count} selected match is going to be ignored in all subsequent scans. "
+"Continue?"
+msgid_plural ""
+"All {count} selected matches are going to be ignored in all subsequent "
+"scans. Continue?"
+msgstr[0] ""
+"The {count} selected match is going to be ignored in all subsequent scans. "
+"Continue?"
+msgstr[1] ""
+"All {count} selected matches are going to be ignored in all subsequent "
+"scans. Continue?"
+
+#: dupeguru/core/app.py:641
 msgid "Select a directory to copy marked files to"
 msgstr "Select a directory to copy marked files to"
 
-#: dupeguru/core/app.py:603
+#: dupeguru/core/app.py:643
 msgid "Select a directory to move marked files to"
 msgstr "Select a directory to move marked files to"
 
-#: dupeguru/core/app.py:649
+#: dupeguru/core/app.py:689
 msgid "Select a destination for your exported CSV"
 msgstr "Select a destination for your exported CSV"
 
-#: dupeguru/core/app.py:682
+#: dupeguru/core/app.py:695 dupeguru/core/app.py:991 dupeguru/core/app.py:1001
+msgid "Couldn't write to file: {error_message}"
+msgstr "Couldn't write to file: {error_message}"
+
+#: dupeguru/core/app.py:722
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "You have no custom command set up. Set it up in your preferences."
 
-#: dupeguru/core/app.py:957
+#: dupeguru/core/app.py:739
+msgid "Invalid custom command syntax: {error_message}"
+msgstr "Invalid custom command syntax: {error_message}"
+
+#: dupeguru/core/app.py:751
+msgid "Failed to execute custom command: {error_message}"
+msgstr "Failed to execute custom command: {error_message}"
+
+#: dupeguru/core/app.py:899 dupeguru/core/app.py:915
+msgid "You are about to remove {file_count} file from results. Continue?"
+msgid_plural ""
+"You are about to remove {file_count} files from results. Continue?"
+msgstr[0] "You are about to remove {file_count} file from results. Continue?"
+msgstr[1] "You are about to remove {file_count} files from results. Continue?"
+
+#: dupeguru/core/app.py:958
+msgid "{group_count} duplicate group was changed by the re-prioritization."
+msgid_plural ""
+"{group_count} duplicate groups were changed by the re-prioritization."
+msgstr[0] ""
+"{group_count} duplicate group was changed by the re-prioritization."
+msgstr[1] ""
+"{group_count} duplicate groups were changed by the re-prioritization."
+
+#: dupeguru/core/app.py:1013
 msgid "The selected directories contain no scannable file."
 msgstr "The selected directories contain no scannable file."
 
-#: dupeguru/core/app.py:973
+#: dupeguru/core/app.py:1029
 msgid "Collecting files to scan"
 msgstr "Collecting files to scan"
+
+#: dupeguru/core/app.py:1044
+msgid "{error_message} Member: {member_name}"
+msgstr "{error_message} Member: {member_name}"
+
+#: dupeguru/core/app.py:1049
+msgid ""
+"This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
+" hint; no duplicate group was created."
+msgstr ""
+"This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
+" hint; no duplicate group was created."
+
+#. TRANSLATORS: Appended to the results status line. {file_count} is the
+#. number of
+#. duplicate files discarded because they did not match every other file of
+#. their group.
+#: dupeguru/core/app.py:1123
+msgid "{message} ({file_count} discarded)"
+msgid_plural "{message} ({file_count} discarded)"
+msgstr[0] "{message} ({file_count} discarded)"
+msgstr[1] "{message} ({file_count} discarded)"
+
+#: dupeguru/core/directories.py:233
+msgid "Collected {file_count} file to scan"
+msgid_plural "Collected {file_count} files to scan"
+msgstr[0] "Collected {file_count} file to scan"
+msgstr[1] "Collected {file_count} files to scan"
+
+#: dupeguru/core/directories.py:256
+msgid "Collected {folder_count} folder to scan"
+msgid_plural "Collected {folder_count} folders to scan"
+msgstr[0] "Collected {folder_count} folder to scan"
+msgstr[1] "Collected {folder_count} folders to scan"
+
+#. TRANSLATORS: Inserted as {from_groups} in "{match_count} matches found
+#. {from_groups}".
+#: dupeguru/core/engine.py:31
+msgid "from {group_count} group"
+msgid_plural "from {group_count} groups"
+msgstr[0] "from {group_count} group"
+msgstr[1] "from {group_count} groups"
+
+#. TRANSLATORS: Scan progress. {from_groups} is the translation of "from
+#. {group_count} groups".
+#: dupeguru/core/engine.py:35
+msgid "{match_count} match found {from_groups}"
+msgid_plural "{match_count} matches found {from_groups}"
+msgstr[0] "{match_count} match found {from_groups}"
+msgstr[1] "{match_count} matches found {from_groups}"
+
+#: dupeguru/core/gui/deletion_options.py:71
+msgid "You are sending {file_count} file to the Recycle Bin."
+msgid_plural "You are sending {file_count} files to the Recycle Bin."
+msgstr[0] "You are sending {file_count} file to the Recycle Bin."
+msgstr[1] "You are sending {file_count} files to the Recycle Bin."
 
 #: dupeguru/core/gui/exclude_list_table.py:14
 msgid "Regular Expressions"
 msgstr "Regular Expressions"
+
+#: dupeguru/core/gui/ignore_list_dialog.py:25
+msgid "Do you really want to remove the {count} item from the ignore list?"
+msgid_plural ""
+"Do you really want to remove all {count} items from the ignore list?"
+msgstr[0] ""
+"Do you really want to remove the {count} item from the ignore list?"
+msgstr[1] ""
+"Do you really want to remove all {count} items from the ignore list?"
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"
@@ -105,9 +332,37 @@ msgstr "Tags"
 msgid "Contents"
 msgstr "Contents"
 
-#: dupeguru/core/pe/matchblock.py:225
+#. TRANSLATORS: The plural form is chosen by {total}.
+#: dupeguru/core/pe/matchblock.py:117
+msgid "Analyzed {count} of {total} picture"
+msgid_plural "Analyzed {count} of {total} pictures"
+msgstr[0] "Analyzed {count} of {total} picture"
+msgstr[1] "Analyzed {count} of {total} pictures"
+
+#. TRANSLATORS: The plural form is chosen by {total}.
+#: dupeguru/core/pe/matchblock.py:224
+msgid "Performed {count} of {total} chunk match"
+msgid_plural "Performed {count} of {total} chunk matches"
+msgstr[0] "Performed {count} of {total} chunk match"
+msgstr[1] "Performed {count} of {total} chunk matches"
+
+#: dupeguru/core/pe/matchblock.py:236
 msgid "Preparing for matching"
 msgstr "Preparing for matching"
+
+#. TRANSLATORS: The plural form is chosen by {total}.
+#: dupeguru/core/pe/matchblock.py:284
+msgid "Verified {count} of {total} match"
+msgid_plural "Verified {count} of {total} matches"
+msgstr[0] "Verified {count} of {total} match"
+msgstr[1] "Verified {count} of {total} matches"
+
+#. TRANSLATORS: The plural form is chosen by {total}.
+#: dupeguru/core/pe/matchexif.py:20
+msgid "Read EXIF from {count} of {total} picture"
+msgid_plural "Read EXIF from {count} of {total} pictures"
+msgstr[0] "Read EXIF from {count} of {total} picture"
+msgstr[1] "Read EXIF from {count} of {total} pictures"
 
 #: dupeguru/core/pe/scanner.py:24
 msgid "EXIF Timestamp"
@@ -133,6 +388,30 @@ msgstr "Longest"
 msgid "Shortest"
 msgstr "Shortest"
 
+#: dupeguru/core/prioritize.py:169
+msgid "Longest Path"
+msgstr "Longest Path"
+
+#: dupeguru/core/prioritize.py:170
+msgid "Shortest Path"
+msgstr "Shortest Path"
+
+#: dupeguru/core/prioritize.py:171
+msgid "A to Z"
+msgstr "A to Z"
+
+#: dupeguru/core/prioritize.py:172
+msgid "Z to A"
+msgstr "Z to A"
+
+#: dupeguru/core/prioritize.py:173
+msgid "A to Z, natural order"
+msgstr "A to Z, natural order"
+
+#: dupeguru/core/prioritize.py:174
+msgid "Z to A, natural order"
+msgstr "Z to A, natural order"
+
 #: dupeguru/core/prioritize.py:227
 msgid "Highest"
 msgstr "Highest"
@@ -149,7 +428,33 @@ msgstr "Newest"
 msgid "Oldest"
 msgstr "Oldest"
 
-#: dupeguru/core/scanner.py:180
+#. TRANSLATORS: Status line. The plural form is chosen by {total_count}.
+#: dupeguru/core/results.py:164
+msgid ""
+"{mark_count} / {total_count} ({mark_size} / {total_size}) duplicate marked."
+msgid_plural ""
+"{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked."
+msgstr[0] ""
+"{mark_count} / {total_count} ({mark_size} / {total_size}) duplicate marked."
+msgstr[1] ""
+"{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked."
+
+#: dupeguru/core/results.py:176
+msgid " Reference files marked: {mark_count} ({total_count})."
+msgstr " Reference files marked: {mark_count} ({total_count})."
+
+#: dupeguru/core/results.py:181
+msgid " filter: {filter}"
+msgstr " filter: {filter}"
+
+#. TRANSLATORS: The plural form is chosen by {total}.
+#: dupeguru/core/scanner.py:125
+msgid "Read metadata from {count} of {total} file"
+msgid_plural "Read metadata from {count} of {total} files"
+msgstr[0] "Read metadata from {count} of {total} file"
+msgstr[1] "Read metadata from {count} of {total} files"
+
+#: dupeguru/core/scanner.py:186
 msgid "Almost done! Fiddling with results..."
 msgstr "Almost done! Fiddling with results..."
 
@@ -157,228 +462,36 @@ msgstr "Almost done! Fiddling with results..."
 msgid "Folders"
 msgstr "Folders"
 
-#: dupeguru/core/app.py:57
-msgid ""
-"The file is not under any folder in the Directories panel. Can't recreate "
-"relative path."
-msgstr ""
-
-#: dupeguru/core/app.py:64
-msgid ""
-"Deleted files can't be replaced with links while reference files are marked:"
-" the links would point to files being deleted. Nothing has been done."
-msgstr ""
-
-#: dupeguru/core/app.py:424
-msgid "All marked files were deleted successfully."
-msgstr ""
-
-#: dupeguru/core/prioritize.py:169
-msgid "Longest Path"
-msgstr ""
-
-#: dupeguru/core/prioritize.py:170
-msgid "Shortest Path"
-msgstr ""
-
-#: dupeguru/core/prioritize.py:171
-msgid "A to Z"
-msgstr ""
-
-#: dupeguru/core/prioritize.py:172
-msgid "Z to A"
-msgstr ""
-
-#: dupeguru/core/prioritize.py:173
-msgid "A to Z, natural order"
-msgstr ""
-
-#: dupeguru/core/prioritize.py:174
-msgid "Z to A, natural order"
-msgstr ""
-
-#: dupeguru/core/app.py:77
-msgid "(X discarded)"
-msgstr ""
-
-#: dupeguru/core/app.py:81
-msgid "Folder (/some/folder)"
-msgstr ""
-
-#: dupeguru/core/app.py:82
-msgid "Size (Highest)"
-msgstr ""
-
-#: dupeguru/core/app.py:83
-msgid "Filename (Doesn't end with a number)"
-msgstr ""
-
-#: dupeguru/core/app.py:85
-msgid "Custom Command"
-msgstr ""
-
-#: dupeguru/core/app.py:78
-msgid "EXIF"
-msgstr ""
-
-#: dupeguru/core/app.py:79
-msgid "Filter"
-msgstr ""
-
-#: dupeguru/core/app.py:426
-msgid "All marked files were successfully sent to the Recycle Bin."
-msgstr ""
-
-#: dupeguru/core/app.py:113
-msgid "Sending to the Recycle Bin"
-msgstr ""
-
 #: dupeguru/core/zip_scan.py:307
 msgid ""
 "ZIP internal analysis skipped because its uncompressed size reached the hard"
 " limit."
 msgstr ""
+"ZIP internal analysis skipped because its uncompressed size reached the hard"
+" limit."
 
 #: dupeguru/core/zip_scan.py:317
 msgid "ZIP internal analysis was skipped at the warning threshold."
-msgstr ""
+msgstr "ZIP internal analysis was skipped at the warning threshold."
 
 #: dupeguru/core/zip_scan.py:325
 msgid ""
 "ZIP internal analysis skipped because an encrypted member cannot be read."
 msgstr ""
+"ZIP internal analysis skipped because an encrypted member cannot be read."
 
 #: dupeguru/core/zip_scan.py:341
 msgid ""
 "ZIP internal analysis stopped after the actual bytes read reached the hard "
 "limit."
 msgstr ""
-
-#: dupeguru/core/app.py:62
-msgid ""
-"{reference_file_count} of the {total_file_count} marked files are reference "
-"files!"
-msgstr ""
-
-#: dupeguru/core/app.py:63
-msgid ""
-"{reference_file_count} of the {total_file_count} selected files are "
-"reference files!"
-msgstr ""
-
-#: dupeguru/core/app.py:431
-msgid "Could not load file: {error_message}"
-msgstr ""
-
-#: dupeguru/core/app.py:498
-msgid "'{directory_name}' already is in the list."
-msgstr ""
-
-#: dupeguru/core/app.py:501
-msgid ""
-"'{directory_name}' could not be read. It might be on a disconnected network "
-"share, or you might not have the permission to access it."
-msgstr ""
-
-#: dupeguru/core/app.py:507
-msgid "'{directory_name}' does not exist."
-msgstr ""
-
-#: dupeguru/core/app.py:515
-msgid ""
-"All selected {count} matches are going to be ignored in all subsequent "
-"scans. Continue?"
-msgstr ""
-
-#: dupeguru/core/app.py:655 dupeguru/core/app.py:935 dupeguru/core/app.py:945
-msgid "Couldn't write to file: {error_message}"
-msgstr ""
-
-#: dupeguru/core/app.py:698
-msgid "Invalid custom command syntax: {error_message}"
-msgstr ""
-
-#: dupeguru/core/app.py:708
-msgid "Failed to execute custom command: {error_message}"
-msgstr ""
-
-#: dupeguru/core/app.py:855 dupeguru/core/app.py:867
-msgid "You are about to remove {file_count} files from results. Continue?"
-msgstr ""
-
-#: dupeguru/core/app.py:906
-msgid "{group_count} duplicate groups were changed by the re-prioritization."
-msgstr ""
-
-#: dupeguru/core/app.py:988
-msgid "{error_message} Member: {member_name}"
-msgstr ""
-
-#: dupeguru/core/app.py:991
-msgid ""
-"This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
-" hint; no duplicate group was created."
-msgstr ""
-
-#: dupeguru/core/app.py:1060
-msgid "{message} ({file_count} discarded)"
-msgstr ""
-
-#: dupeguru/core/directories.py:231
-msgid "Collected {file_count} files to scan"
-msgstr ""
-
-#: dupeguru/core/directories.py:247
-msgid "Collected {folder_count} folders to scan"
-msgstr ""
-
-#: dupeguru/core/gui/deletion_options.py:71
-msgid "You are sending {file_count} file(s) to the Recycle Bin."
-msgstr ""
-
-#: dupeguru/core/engine.py:27
-msgid "{match_count} matches found from {group_count} groups"
-msgstr ""
-
-#: dupeguru/core/gui/ignore_list_dialog.py:25
-msgid "Do you really want to remove all {count} items from the ignore list?"
-msgstr ""
-
-#: dupeguru/core/pe/matchblock.py:119
-msgid "Analyzed {count} of {total} pictures"
-msgstr ""
-
-#: dupeguru/core/pe/matchblock.py:217
-msgid "Performed {count} of {total} chunk matches"
-msgstr ""
-
-#: dupeguru/core/pe/matchblock.py:274
-msgid "Verified {count} of {total} matches"
-msgstr ""
-
-#: dupeguru/core/pe/matchexif.py:19
-msgid "Read EXIF from {count} of {total} pictures"
-msgstr ""
-
-#: dupeguru/core/results.py:151
-msgid ""
-"{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked."
-msgstr ""
-
-#: dupeguru/core/results.py:159
-msgid " Reference files marked: {mark_count} ({total_count})."
-msgstr ""
-
-#: dupeguru/core/results.py:164
-msgid " filter: {filter}"
-msgstr ""
-
-#: dupeguru/core/scanner.py:124
-msgid "Read metadata from {count} of {total} files"
-msgstr ""
+"ZIP internal analysis stopped after the actual bytes read reached the hard "
+"limit."
 
 #: dupeguru/core/zip_scan.py:378
 msgid ""
 "ZIP internal analysis failed and was downgraded to external byte comparison:"
 " {error_message}"
 msgstr ""
+"ZIP internal analysis failed and was downgraded to external byte comparison:"
+" {error_message}"

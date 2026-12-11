@@ -1,43 +1,15 @@
 # script to package files for translation by Claude
 
-cat >/tmp/xx <<EOF
-ar     Arabic
-cs     Czech
-de     German
-el     Greek
-es     Spanish
-fr     French
-hy     Armenian
-it     Italian
-ja     Japanese
-ko     Korean
-ms     Malay
-nl     Dutch
-pl_PL  Polish
-pt_BR  Portuguese (Brazil)
-ru     Russian
-tr     Turkish
-uk     Ukrainian
-vi     Vietnamese
-zh_CN  Chinese (Simplified)
-zh_TW  Chinese (Taiwan)
-EOF
-
-
 # convert the files
 f=all.zip
 rm -f $f
-zip $f {ar,cs,de,el,es,fr,hy,it,ja,ko,ms,nl,pl_PL,pt_BR,ru,tr,uk,vi,zh_CN,zh_TW,}/LC_MESSAGES/*.po >/dev/null
+zip $f */LC_MESSAGES/*.po >/dev/null
 cat <<EOF
 
-Translate the .po files in $f from English to foreign languages, where
-the English version is the msgid value, and the foreign language
-version is the msgstr value. The foreign language is determined by
-the first level of the directory structure, with the following table
-
-EOF
-cat /tmp/xx
-cat <<EOF
+Translate the .po files in $f from English to foreign languages.  The
+locale subdirectory should match the language tag in the .po file
+header - give a warning if that is not true.  Ensure that the .po
+files have the proper Plural-Forms tag in the header.
 
 Most of the entries have already been translated, so preserve those
 translations unless they are obviously incorrect.  Produce an output
@@ -45,7 +17,7 @@ translations unless they are obviously incorrect.  Produce an output
 
 Explain your work in English.
 
-unzip -t ~/Downloads/$f
+unzip -t ~/Downloads/$f | less
 unzip ~/Downloads/$f; rm ~/Downloads/$f $f
 EOF
 

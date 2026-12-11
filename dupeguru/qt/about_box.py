@@ -35,7 +35,9 @@ class AboutBox(QDialog):
         self._setupUi()
 
     def _setupUi(self) -> None:
-        self.setWindowTitle(tr("About {application_name}").format(application_name=QCoreApplication.instance().applicationName()))
+        self.setWindowTitle(
+            tr("About {application_name}").format(application_name=QCoreApplication.instance().applicationName())
+        )
         size_policy = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
         self.setSizePolicy(size_policy)
         main_layout = QHBoxLayout(self)
@@ -87,7 +89,9 @@ class AboutBox(QDialog):
             self.update_label.setText(tr("No update available."))
         else:
             self.update_label.setText(
-                tr('New version {version} available, download <a href="{url}">here</a>.').format(version-update["version"], url=update["url"])
+                tr('New version {version} available, download <a href="{url}">here</a>.').format(
+                    version=update["version"], url=update["url"]
+                )
             )
 
     def showEvent(self, event: QShowEvent) -> None:

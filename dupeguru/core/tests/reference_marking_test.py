@@ -171,7 +171,7 @@ class TestActions:
         app.results.mark_ref(ref)
         app.results.mark(dupe)
         app.delete_marked()
-        eq_(app.view.messages[-1], "1 of the 2 marked files are reference files!")
+        eq_(app.view.messages[-1], "1 of the 2 marked files is a reference file!")
         assert not ref.path.exists() and not dupe.path.exists() and kept.path.exists()
         # the group was left with one file
         eq_(len(app.results.groups), 1)
@@ -237,7 +237,7 @@ class TestActions:
         ref = group.ref
         app.results.mark_ref(ref)
         app.copy_or_move_marked(False)
-        eq_(app.view.messages[-1], "1 of the 1 marked files are reference files!")
+        eq_(app.view.messages[-1], "1 of the 1 marked file is a reference file!")
         assert not ref.path.exists() and (dest / ref.path.name).exists()
         eq_(len(group), 2)
 
@@ -259,7 +259,7 @@ class TestActions:
         app.selected_dupes = [group.ref, group.dupes[0]]
         app.view.proceed = False
         app.invoke_custom_command()
-        eq_(app.view.messages[-1], "1 of the 2 selected files are reference files!")
+        eq_(app.view.messages[-1], "1 of the 2 selected files is a reference file!")
         eq_(calls, [])
         app.view.proceed = True
         app.invoke_custom_command()
@@ -277,4 +277,4 @@ class TestActions:
         app.view.proceed = False
         app.selected_dupes = [group_of(app, 2).ref]
         app.invoke_custom_command()
-        eq_(app.view.messages[-1], "1 of the 1 selected files are reference files!")
+        eq_(app.view.messages[-1], "1 of the 1 selected file is a reference file!")

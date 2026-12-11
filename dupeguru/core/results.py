@@ -19,7 +19,7 @@ from defusedxml.ElementTree import parse as safe_parse
 from dupeguru.hscommon.jobprogress.job import nulljob
 from dupeguru.hscommon.conflict import get_conflicted_name
 from dupeguru.hscommon.util import flatten, nonone, FileOrPath, format_size
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import tr, trn
 
 from dupeguru.core import engine
 from dupeguru.core.fs import File
@@ -160,7 +160,12 @@ class Results(Markable):
             marked_size = sum(dupe.size for dupe in self.__filtered_dupes if self.is_marked(dupe))
             total_count = len([dupe for dupe in self.__filtered_dupes if self.is_markable(dupe)])
             total_size = sum(dupe.size for dupe in self.__filtered_dupes if self.is_markable(dupe))
-        result = tr("{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked.").format(
+        # TRANSLATORS: Status line. The plural form is chosen by {total_count}.
+        result = trn(
+            "{mark_count} / {total_count} ({mark_size} / {total_size}) duplicate marked.",
+            "{mark_count} / {total_count} ({mark_size} / {total_size}) duplicates marked.",
+            total_count,
+        ).format(
             mark_count=mark_count,
             total_count=total_count,
             mark_size=format_size(marked_size, 2),

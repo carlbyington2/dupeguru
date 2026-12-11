@@ -1,10 +1,48 @@
+# Korean translations for dupeGuru (ui domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
 #
 msgid ""
 msgstr ""
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Korean\n"
 "Language: ko\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: dupeguru/qt/about_box.py:39
+msgid "About {application_name}"
+msgstr "{application_name} 에 대한정보"
+
+#: dupeguru/qt/about_box.py:60
+msgid "Version {version}"
+msgstr "버전 {version}"
+
+#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
+msgid "Checking for updates..."
+msgstr "업데이트 확인 중..."
+
+#: dupeguru/qt/about_box.py:69
+msgid "Licensed under GPLv3"
+msgstr "GPLv3 라이센스"
+
+#: dupeguru/qt/about_box.py:89
+msgid "No update available."
+msgstr "새 업데이트가 없습니다."
+
+#: dupeguru/qt/about_box.py:92
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr "새 버전 {version}이 있습니다. 다운로드: <a href=\"{url}\">링크</a>"
+
+#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
+msgid "Directories"
+msgstr "경로"
 
 #: dupeguru/qt/app.py:131
 msgid "Quit"
@@ -19,6 +57,18 @@ msgstr "설정"
 msgid "Ignore List"
 msgstr "무시 목록"
 
+#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
+msgid "Clear Cache"
+msgstr "캐시 제거"
+
+#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
+msgid "Exclusion Filters"
+msgstr "제외 필터"
+
+#: dupeguru/qt/app.py:165
+msgid "Keyboard Shortcuts..."
+msgstr "키보드 단축키..."
+
 #: dupeguru/qt/app.py:168
 msgid "dupeGuru Help"
 msgstr "dupeGuru 도움말"
@@ -30,6 +80,56 @@ msgstr "dupeGuru에 대하여"
 #: dupeguru/qt/app.py:174
 msgid "Open Debug Log"
 msgstr "디버그 로그 열기"
+
+#: dupeguru/qt/app.py:308
+msgid "Results"
+msgstr "결과"
+
+#: dupeguru/qt/app.py:358
+msgid ""
+"Do you really want to clear the cache? This will remove all cached file "
+"hashes and picture analysis."
+msgstr "캐시를 제거하시겠습니까? 캐시에는 파일 해시 및 이미지 분석 결과가 포함되어 있습니다."
+
+#: dupeguru/qt/app.py:363
+msgid "Cache cleared."
+msgstr "캐시를 제거했습니다."
+
+#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
+msgid "Proceed"
+msgstr "실행"
+
+#: dupeguru/qt/app.py:474
+msgid ""
+"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+msgstr ""
+"이 ZIP의 압축 해제된 내용이 큽니다({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"내부 분석을 계속하시겠습니까, 이 ZIP을 건너뛰시겠습니까, 아니면 전체 스캔을 취소하시겠습니까?"
+
+#: dupeguru/qt/app.py:480
+msgid "Large ZIP archive"
+msgstr "큰 ZIP 아카이브"
+
+#: dupeguru/qt/app.py:485
+msgid "Continue scanning"
+msgstr "스캔 계속"
+
+#: dupeguru/qt/app.py:486
+msgid "Skip this ZIP"
+msgstr "이 ZIP 건너뛰기"
+
+#: dupeguru/qt/app.py:487
+msgid "Cancel scan"
+msgstr "스캔 취소"
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr "{extension} 파일 (*.{ext})"
 
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
@@ -61,9 +161,12 @@ msgstr " (미지원)"
 msgid "Directly delete files"
 msgstr "파일 직접삭제"
 
-#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
-msgid "Proceed"
-msgstr "실행"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr "파일을 휴지통으로 보내지 않고 바로 삭제합니다. 파일을 휴지통으로 보낼 수 없는 경우 등에 사용할 수 있습니다."
 
 #: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
 #: dupeguru/qt/progress_window.py:56
@@ -82,9 +185,21 @@ msgstr "기준 파일"
 msgid "Load Results..."
 msgstr "결과 불러오기..."
 
+#: dupeguru/qt/directories_dialog.py:91
+msgid "Scan Results"
+msgstr "스캔 결과"
+
 #: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "폴더 추가하기..."
+
+#: dupeguru/qt/directories_dialog.py:95
+msgid "Load Directories..."
+msgstr "경로 불러오는중 ..."
+
+#: dupeguru/qt/directories_dialog.py:96
+msgid "Save Directories..."
+msgstr "경로 저장중 ..."
 
 #: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
 #: dupeguru/qt/tabbed_window.py:90
@@ -127,7 +242,7 @@ msgstr "스캔 방식:"
 
 #: dupeguru/qt/directories_dialog.py:189
 msgid "More Options"
-msgstr "설정"
+msgstr "추가 옵션"
 
 #: dupeguru/qt/directories_dialog.py:193
 msgid "Select folders to scan and press \"Scan\"."
@@ -165,6 +280,18 @@ msgstr "모든 파일 (*.*)"
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru 결과 (*.dupeguru)"
 
+#: dupeguru/qt/directories_dialog.py:348
+msgid "Select a directories file to load"
+msgstr "불러올 경로를 선택하십시오"
+
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
+msgid "dupeGuru Directories (*.dupegurudirs)"
+msgstr "dupeguru 경로 파일 (*.dupegurudirs)"
+
+#: dupeguru/qt/directories_dialog.py:358
+msgid "Select a file to save your directories to"
+msgstr "경로를 저장할 파일을 선택하십시오"
+
 #: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "새 스캔 시작"
@@ -189,18 +316,94 @@ msgstr "제외"
 msgid "Normal"
 msgstr "일반"
 
-#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
-msgid "Remove Selected"
-msgstr "선택에서 제거"
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr "이 폴더 아래의 폴더가 기준 또는 제외로 설정되어 있습니다."
 
-#: dupeguru/qt/ignore_list_dialog.py:56
-msgid "Clear"
-msgstr "삭제"
+#: dupeguru/qt/error_report_dialog.py:47
+msgid "Error Report"
+msgstr "오류보고"
+
+#: dupeguru/qt/error_report_dialog.py:52
+msgid "Something went wrong. How about reporting the error?"
+msgstr "예상치 못한 문제가 발생했습니다. 오류 보고를 추천드립니다."
+
+#: dupeguru/qt/error_report_dialog.py:60
+msgid ""
+"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
+"\n"
+"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
+"\n"
+"What usually really helps is if you add a description of how you got the error. Thanks!\n"
+"\n"
+"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
+msgstr ""
+"오류 보고서는 GitHub 문제로보고해야합니다. 위의 오류 추적을 복사하여 새 문제에 붙여 넣을 수 있습니다.\n"
+"\n"
+"이미 존재하는 문제에 대해 사전에 검색을 실행하십시오. 또한 경험하고있는 버그가 이미 패치되었을 수 있으므로 저장소에서 사용 가능한 최신 버전을 테스트해야합니다.\n"
+"\n"
+"일반적으로 실제로 도움이되는 것은 오류가 발생한 방법에 대한 설명을 추가하는 것입니다. 감사!\n"
+"\n"
+"이 오류 후에도 응용 프로그램이 계속 실행되어야하지만 불안정한 상태 일 수 있으므로 응용 프로그램을 다시 시작하는 것이 좋습니다."
 
 #: dupeguru/qt/error_report_dialog.py:78 dupeguru/qt/exclude_list_dialog.py:57
 #: dupeguru/qt/ignore_list_dialog.py:57 dupeguru/qt/problem_dialog.py:73
 msgid "Close"
 msgstr "닫기"
+
+#: dupeguru/qt/error_report_dialog.py:83
+msgid "Go to GitHub"
+msgstr "GitHub로 이동"
+
+#: dupeguru/qt/exclude_list_dialog.py:53
+msgid "Add"
+msgstr "추가"
+
+#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
+msgid "Remove Selected"
+msgstr "선택에서 제거"
+
+#: dupeguru/qt/exclude_list_dialog.py:55
+msgid "Restore defaults"
+msgstr "기본값으로 복원"
+
+#: dupeguru/qt/exclude_list_dialog.py:56
+msgid "Test string"
+msgstr "테스트 문자열"
+
+#: dupeguru/qt/exclude_list_dialog.py:92
+msgid "Type a python regular expression here..."
+msgstr "여기에 파이썬 정규식을 입력해주세요 ..."
+
+#: dupeguru/qt/exclude_list_dialog.py:94
+msgid "Type a file system path or filename here..."
+msgstr "여기에 파일 시스템 경로 또는 파일 이름을 입력해주세요 ..."
+
+#: dupeguru/qt/exclude_list_dialog.py:162
+msgid ""
+"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
+"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
+msgstr ""
+"대소문자를 구분하는 이 파이썬 정규식은 스캔 중에 파일을 걸러냅니다.<br>디렉터리 이름이 선택한 정규식 중 하나와 일치하면 경로 탭에서 해당 디렉터리의 <strong>기본 상태</strong>도 제외로 설정됩니다.<br>수집된 각 파일에 대해 완전히 무시할지 판단하기 위해 두 가지 검사를 수행합니다.<br><li>1. 경로 구분 기호가 없는 정규식은 파일 이름과만 비교됩니다.</li>\n"
+"<li>2. 경로 구분 기호가 하나 이상 있는 정규식은 파일의 전체 경로와 비교됩니다.</li><br>예: \"My Pictures\" 디렉터리의 .PNG 파일만 걸러내려면:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>테스트 필드에 가짜 경로를 붙여 넣은 후 \"테스트 문자열\" 버튼으로 정규식을 테스트할 수 있습니다:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"일치하는 정규식은 강조 표시됩니다.<br>강조 표시가 하나 이상 있으면 테스트한 경로 또는 파일 이름은 스캔 중에 무시됩니다.<br><br>마침표 '.'로 시작하는 디렉터리와 파일은 기본적으로 걸러집니다.<br><br>"
+
+#: dupeguru/qt/exclude_list_table.py:34
+msgid "Compilation error: "
+msgstr "컴파일 오류: "
+
+#: dupeguru/qt/ignore_list_dialog.py:56
+msgid "Clear"
+msgstr "삭제"
+
+#: dupeguru/qt/language_dialog.py:22
+msgid "Select Language"
+msgstr "언어 선택"
+
+#: dupeguru/qt/language_dialog.py:29
+msgid "Please select your language:"
+msgstr "언어를 선택하십시오:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
 #: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
@@ -270,13 +473,156 @@ msgstr "삭제 또는 이동 후 폴더가 빈 폴더가 되면 폴더 삭제"
 msgid "Ignore duplicates hardlinking to the same file"
 msgstr "동일한 파일에 대한 중복 하드링크 무시"
 
-#: dupeguru/qt/preferences_dialog.py:222
-msgid "Debug mode (restart required)"
-msgstr "디버그 모드 (다시 시작 필요)"
+#: dupeguru/qt/pe/image_viewer.py:65
+msgid "Increase zoom"
+msgstr "확대"
+
+#: dupeguru/qt/pe/image_viewer.py:76
+msgid "Decrease zoom"
+msgstr "축소"
+
+#: dupeguru/qt/pe/image_viewer.py:81
+msgid "Ctrl+/"
+msgstr "Ctrl+/"
+
+#: dupeguru/qt/pe/image_viewer.py:87
+msgid "Normal size"
+msgstr "보통 크기"
+
+#: dupeguru/qt/pe/image_viewer.py:92
+msgid "Ctrl+*"
+msgstr "Ctrl+*"
+
+#: dupeguru/qt/pe/image_viewer.py:98
+msgid "Best fit"
+msgstr "창에 맞춤"
 
 #: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
 msgstr "가로세로 크기가 다른 이미지도 중복 여부 확인"
+
+#: dupeguru/qt/pe/preferences_dialog.py:31
+msgid "Match pictures of different rotations"
+msgstr "회전 각도가 다른 이미지도 중복 여부 확인"
+
+#: dupeguru/qt/pe/preferences_dialog.py:33
+msgid "Scan speed:"
+msgstr "스캔 속도:"
+
+#: dupeguru/qt/pe/preferences_dialog.py:36
+msgid "Accurate (slow)"
+msgstr "정확 (느림)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:37
+msgid "Balanced (recommended)"
+msgstr "균형 (권장)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:38
+msgid "Turbo"
+msgstr "터보"
+
+#: dupeguru/qt/pe/preferences_dialog.py:56
+msgid "Override theme icons in viewer toolbar"
+msgstr "뷰어 도구 모음에서 테마 아이콘 재정의"
+
+#: dupeguru/qt/pe/preferences_dialog.py:58
+msgid ""
+"Use our own internal icons instead of those provided by the theme engine"
+msgstr "테마 엔진에서 제공하는 아이콘 대신 자체 내부 아이콘 사용"
+
+#: dupeguru/qt/pe/preferences_dialog.py:65
+msgid "Show scrollbars in image viewers"
+msgstr "이미지 뷰어에 스크롤바 표시"
+
+#: dupeguru/qt/pe/preferences_dialog.py:66
+msgid ""
+"When the image displayed doesn't fit the viewport, show scrollbars to span "
+"the view around"
+msgstr "표시된 이미지가 뷰포트에 맞지 않으면 스크롤바를 표시하여 뷰를 확장합니다."
+
+#: dupeguru/qt/preferences.py:25
+msgid "Arabic"
+msgstr "아랍어"
+
+#: dupeguru/qt/preferences.py:26
+msgid "Czech"
+msgstr "체코어"
+
+#: dupeguru/qt/preferences.py:27
+msgid "German"
+msgstr "독일어"
+
+#: dupeguru/qt/preferences.py:28
+msgid "Greek"
+msgstr "그리스어"
+
+#: dupeguru/qt/preferences.py:29
+msgid "English"
+msgstr "영어"
+
+#: dupeguru/qt/preferences.py:30
+msgid "Spanish"
+msgstr "스페인어"
+
+#: dupeguru/qt/preferences.py:31
+msgid "French"
+msgstr "프랑스어"
+
+#: dupeguru/qt/preferences.py:32
+msgid "Armenian"
+msgstr "아르메니아어"
+
+#: dupeguru/qt/preferences.py:33
+msgid "Italian"
+msgstr "이탈리아어"
+
+#: dupeguru/qt/preferences.py:34
+msgid "Japanese"
+msgstr "일본어"
+
+#: dupeguru/qt/preferences.py:35
+msgid "Korean"
+msgstr "한국어"
+
+#: dupeguru/qt/preferences.py:36
+msgid "Malay"
+msgstr "말레이어"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Dutch"
+msgstr "네덜란드어"
+
+#: dupeguru/qt/preferences.py:38
+msgid "Polish"
+msgstr "폴란드어"
+
+#: dupeguru/qt/preferences.py:39
+msgid "Portuguese (Brazil)"
+msgstr "포르투갈어 (브라질)"
+
+#: dupeguru/qt/preferences.py:40
+msgid "Russian"
+msgstr "러시아어"
+
+#: dupeguru/qt/preferences.py:41
+msgid "Turkish"
+msgstr "터키어"
+
+#: dupeguru/qt/preferences.py:42
+msgid "Ukrainian"
+msgstr "우크라이나어"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Vietnamese"
+msgstr "베트남어"
+
+#: dupeguru/qt/preferences.py:44
+msgid "Chinese (Simplified)"
+msgstr "중국어 (간체)"
+
+#: dupeguru/qt/preferences.py:45
+msgid "Chinese (Taiwan)"
+msgstr "중국어 (대만)"
 
 #: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
@@ -289,14 +635,6 @@ msgstr "결과 더보기"
 #: dupeguru/qt/preferences_dialog.py:109
 msgid "Fewer Results"
 msgstr "결과 줄이기"
-
-#: dupeguru/qt/preferences_dialog.py:171
-msgid "Font size:"
-msgstr "글꼴 크기:"
-
-#: dupeguru/qt/preferences_dialog.py:140
-msgid "Language:"
-msgstr "언어:"
 
 #: dupeguru/qt/preferences_dialog.py:124
 msgid "Copy and Move:"
@@ -318,9 +656,150 @@ msgstr "대상 폴더를 시작으로 절대 경로를 재생성"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "사용자 지정 명령 (인수: %d 은 중복, %r 은 참조):"
 
+#: dupeguru/qt/preferences_dialog.py:138
+msgid "General Interface"
+msgstr "일반 인터페이스"
+
+#: dupeguru/qt/preferences_dialog.py:140
+msgid "Language:"
+msgstr "언어:"
+
+#: dupeguru/qt/preferences_dialog.py:147
+msgid "Use default position for tab bar (requires restart)"
+msgstr "탭 표시 줄에 기본 위치를 사용 (다시 시작해야 함)"
+
+#: dupeguru/qt/preferences_dialog.py:149
+msgid ""
+"Place the tab bar below the main menu instead of next to it\n"
+"On MacOS, the tab bar will fill up the window's width instead."
+msgstr ""
+"탭 바를 메인 메뉴 옆이 아닌 아래에 놓습니다.\n"
+"MacOS에서는 탭 막대가 대신 창의 너비를 채 웁니다."
+
+#: dupeguru/qt/preferences_dialog.py:154
+msgid "Use native OS dialogs"
+msgstr "OS 자체 인터페이스 사용"
+
+#: dupeguru/qt/preferences_dialog.py:156
+msgid ""
+"For actions such as file/folder selection use the OS native dialogs.\n"
+"Some native dialogs have limited functionality."
+msgstr ""
+"파일 및 폴더 선택 등의 동작에 OS 자체 인터페이스를 사용합니다.\n"
+"일부 OS 자체 인터페이스는 기능이 제한적일 수 있습니다."
+
+#: dupeguru/qt/preferences_dialog.py:160
+msgid "Use dark style"
+msgstr "다크 모드 사용"
+
+#: dupeguru/qt/preferences_dialog.py:168
+msgid "Result Table"
+msgstr "검색 결과"
+
+#: dupeguru/qt/preferences_dialog.py:171
+msgid "Font size:"
+msgstr "글꼴 크기:"
+
+#: dupeguru/qt/preferences_dialog.py:172
+msgid "Use bold font for references"
+msgstr "기준 파일을 굵게 표시"
+
+#: dupeguru/qt/preferences_dialog.py:176
+msgid "Reference foreground color:"
+msgstr "기준 파일 이름의 색:"
+
+#: dupeguru/qt/preferences_dialog.py:178
+msgid "Reference background color:"
+msgstr "기준 파일 이름의 배경색:"
+
+#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
+msgid "Delta foreground color:"
+msgstr "델타의 전경색 :"
+
+#: dupeguru/qt/preferences_dialog.py:189
+msgid "Details Window"
+msgstr "세부 정보 창"
+
+#: dupeguru/qt/preferences_dialog.py:193
+msgid "Show the title bar and can be docked"
+msgstr "제목 표시 줄을 표시하고 고정 할 수 있습니다."
+
+#: dupeguru/qt/preferences_dialog.py:196
+msgid ""
+"While the title bar is hidden, use the modifier key to drag the floating "
+"window around"
+msgstr "제목 표시 줄이 숨겨져 있을 때는 수정자 키를 사용하여 플로팅 창을 드래그하세요."
+
+#: dupeguru/qt/preferences_dialog.py:199
+msgid "The title bar can only be disabled while the window is docked"
+msgstr "제목 표시 줄은 창이 고정되어있는 동안에 만 비활성화 할 수 있습니다."
+
+#: dupeguru/qt/preferences_dialog.py:202
+msgid "Vertical title bar"
+msgstr "세로 제목 표시 줄"
+
+#: dupeguru/qt/preferences_dialog.py:204
+msgid ""
+"Change the title bar from horizontal on top, to vertical on the left side"
+msgstr "제목 표시 줄을 상단 가로에서 왼쪽 세로로 변경"
+
+#: dupeguru/qt/preferences_dialog.py:222
+msgid "Debug mode (restart required)"
+msgstr "디버그 모드 (다시 시작 필요)"
+
+#: dupeguru/qt/preferences_dialog.py:223
+msgid "Profile scan operation"
+msgstr "프로파일 스캔 작업"
+
+#: dupeguru/qt/preferences_dialog.py:224
+msgid "Profile the scan operation and save logs for optimization."
+msgstr "최적화를 위해 스캔 프로파일 작업과 로그를 저장합니다."
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr "로그 저장 경로: <a href=\"{path}\">{path}</a>"
+
+#: dupeguru/qt/preferences_dialog.py:246
+msgid ""
+"These options are for advanced users or for very specific situations, most "
+"users should not have to modify these."
+msgstr "이 옵션은 고급 사용자나 매우 특수한 상황을 위한 것이며, 대부분의 사용자는 변경할 필요가 없습니다."
+
+#: dupeguru/qt/preferences_dialog.py:253
+msgid "Ignore difference in mtime when loading cached digests"
+msgstr "캐시된 다이제스트를 불러올 때 수정 시간(mtime) 차이 무시"
+
+#: dupeguru/qt/preferences_dialog.py:258
+msgid "Include existence check after scan completion"
+msgstr "스캔 완료 후 파일 존재 여부 확인 포함"
+
+#: dupeguru/qt/preferences_dialog.py:295
+msgid "General"
+msgstr "일반"
+
+#: dupeguru/qt/preferences_dialog.py:296
+msgid "Display"
+msgstr "디스플레이"
+
+#: dupeguru/qt/preferences_dialog.py:297
+msgid "Advanced"
+msgstr "고급"
+
+#: dupeguru/qt/preferences_dialog.py:298
+msgid "Debug"
+msgstr "디버그"
+
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "언어 변경은 dupeGuru의 재시작이 필요합니다."
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr "파일 수"
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr "폴더 경로"
 
 #: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
@@ -334,6 +813,20 @@ msgid ""
 msgstr ""
 "오른쪽 박스에 기준을 추가하고 확인을 눌러 가장 기준에 해당되는 복제를 해당 그룹의 참조 위치로 보냅니다. 상세한 정보는 도움말에 "
 "있습니다"
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr "하위 폴더의 파일 포함"
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr "각 폴더의 하위 폴더에 있는 파일도 함께 계산합니다. 폴더의 기준은 하위 폴더의 파일에도 적용됩니다."
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr "폴더 선택 시 창 크기 자동 조정"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -352,6 +845,26 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "선택 항목 표시"
 
+#: dupeguru/qt/progress_window.py:64
+msgid "Cancel?"
+msgstr "취소하시겠습니까?"
+
+#: dupeguru/qt/progress_window.py:65
+msgid "Are you sure you want to cancel? All progress will be lost."
+msgstr "정말로 취소하시겠습니까? 모든 진행 상황이 사라집니다."
+
+#: dupeguru/qt/recent.py:54
+msgid "Clear List"
+msgstr "목록 지우기"
+
+#: dupeguru/qt/result_window.py:41
+msgid ""
+"Reference files get a mark box too, so that a whole group can be deleted.\n"
+"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
+msgstr ""
+"기준 파일에도 마크 상자가 있어 그룹 전체를 삭제할 수 있습니다.\n"
+"모든 파일 마크와 마크 목록 반전은 여전히 기준 파일을 건드리지 않으며, 기준 폴더의 파일은 절대 마크할 수 없고, 마크된 기준 파일에 대한 작업은 먼저 확인을 요청합니다."
+
 #: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
 #: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
 #: dupeguru/qt/tabbed_window.py:94
@@ -365,6 +878,10 @@ msgstr "중복파일만 보기"
 #: dupeguru/qt/result_window.py:93
 msgid "Show Delta Values"
 msgstr "델타 값 표시"
+
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+msgid "Allow Marking References"
+msgstr "기준 파일 마크 허용"
 
 #: dupeguru/qt/result_window.py:105
 msgid "Send Marked to Recycle Bin..."
@@ -454,6 +971,10 @@ msgstr "열"
 msgid "Reset to Defaults"
 msgstr "기본값으로 재설정"
 
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr "{app_name} 결과"
+
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "기준 파일 숨기기"
@@ -474,458 +995,22 @@ msgstr "다음보다 작은 파일 무시"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:297
-msgid "Advanced"
-msgstr "고급"
-
-#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
-msgid "Directories"
-msgstr "경로"
-
-#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
-msgid "Exclusion Filters"
-msgstr "제외 필터"
-
-#: dupeguru/qt/directories_dialog.py:91
-msgid "Scan Results"
-msgstr "스캔 결과"
-
-#: dupeguru/qt/directories_dialog.py:95
-msgid "Load Directories..."
-msgstr "경로 불러오는중 ..."
-
-#: dupeguru/qt/directories_dialog.py:96
-msgid "Save Directories..."
-msgstr "경로 저장중 ..."
-
-#: dupeguru/qt/directories_dialog.py:348
-msgid "Select a directories file to load"
-msgstr "불러올 경로를 선택하십시오"
-
-#: dupeguru/qt/directories_dialog.py:358
-msgid "Select a file to save your directories to"
-msgstr "경로를 저장할 파일을 선택하십시오"
-
-#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
-msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "dupeguru 경로 파일 (*.dupegurudirs)"
-
-#: dupeguru/qt/exclude_list_dialog.py:53
-msgid "Add"
-msgstr "추가"
-
-#: dupeguru/qt/exclude_list_dialog.py:55
-msgid "Restore defaults"
-msgstr "기본값으로 복원"
-
-#: dupeguru/qt/exclude_list_dialog.py:56
-msgid "Test string"
-msgstr "테스트 문자열"
-
-#: dupeguru/qt/exclude_list_dialog.py:92
-msgid "Type a python regular expression here..."
-msgstr "여기에 파이썬 정규식을 입력해주세요 ..."
-
-#: dupeguru/qt/exclude_list_dialog.py:94
-msgid "Type a file system path or filename here..."
-msgstr "여기에 파일 시스템 경로 또는 파일 이름을 입력해주세요 ..."
-
-#: dupeguru/qt/exclude_list_table.py:34
-msgid "Compilation error: "
-msgstr "컴파일 오류: "
-
-#: dupeguru/qt/pe/image_viewer.py:65
-msgid "Increase zoom"
-msgstr "확대"
-
-#: dupeguru/qt/pe/image_viewer.py:76
-msgid "Decrease zoom"
-msgstr "축소"
-
-#: dupeguru/qt/pe/image_viewer.py:81
-msgid "Ctrl+/"
-msgstr "Ctrl+/"
-
-#: dupeguru/qt/pe/image_viewer.py:87
-msgid "Normal size"
-msgstr "보통 크기"
-
-#: dupeguru/qt/pe/image_viewer.py:92
-msgid "Ctrl+*"
-msgstr "Ctrl+*"
-
-#: dupeguru/qt/pe/image_viewer.py:98
-msgid "Best fit"
-msgstr "창에 맞춤"
-
-#: dupeguru/qt/pe/preferences_dialog.py:56
-msgid "Override theme icons in viewer toolbar"
-msgstr "뷰어 도구 모음에서 테마 아이콘 재정의"
-
-#: dupeguru/qt/pe/preferences_dialog.py:58
-msgid ""
-"Use our own internal icons instead of those provided by the theme engine"
-msgstr "테마 엔진에서 제공하는 아이콘 대신 자체 내부 아이콘 사용"
-
-#: dupeguru/qt/pe/preferences_dialog.py:65
-msgid "Show scrollbars in image viewers"
-msgstr "이미지 뷰어에 스크롤바 표시"
-
-#: dupeguru/qt/pe/preferences_dialog.py:66
-msgid ""
-"When the image displayed doesn't fit the viewport, show scrollbars to span "
-"the view around"
-msgstr "표시된 이미지가 뷰포트에 맞지 않으면 스크롤바를 표시하여 뷰를 확장합니다."
-
-#: dupeguru/qt/preferences_dialog.py:147
-msgid "Use default position for tab bar (requires restart)"
-msgstr "탭 표시 줄에 기본 위치를 사용 (다시 시작해야 함)"
-
-#: dupeguru/qt/preferences_dialog.py:149
-msgid ""
-"Place the tab bar below the main menu instead of next to it\n"
-"On MacOS, the tab bar will fill up the window's width instead."
-msgstr ""
-"탭 바를 메인 메뉴 옆이 아닌 아래에 놓습니다.\n"
-"MacOS에서는 탭 막대가 대신 창의 너비를 채 웁니다."
-
-#: dupeguru/qt/preferences_dialog.py:172
-msgid "Use bold font for references"
-msgstr "기준 파일을 굵게 표시"
-
-#: dupeguru/qt/preferences_dialog.py:176
-msgid "Reference foreground color:"
-msgstr "기준 파일 이름의 색:"
-
-#: dupeguru/qt/preferences_dialog.py:178
-msgid "Reference background color:"
-msgstr "기준 파일 이름의 배경색:"
-
-#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
-msgid "Delta foreground color:"
-msgstr "델타의 전경색 :"
-
-#: dupeguru/qt/preferences_dialog.py:193
-msgid "Show the title bar and can be docked"
-msgstr "제목 표시 줄을 표시하고 고정 할 수 있습니다."
-
-#: dupeguru/qt/preferences_dialog.py:196
-msgid ""
-"While the title bar is hidden, use the modifier key to drag the floating "
-"window around"
-msgstr "제목 표시 줄이 숨겨져 있을 때는 수정자 키를 사용하여 플로팅 창을 드래그하세요."
-
-#: dupeguru/qt/preferences_dialog.py:199
-msgid "The title bar can only be disabled while the window is docked"
-msgstr "제목 표시 줄은 창이 고정되어있는 동안에 만 비활성화 할 수 있습니다."
-
-#: dupeguru/qt/preferences_dialog.py:202
-msgid "Vertical title bar"
-msgstr "세로 제목 표시 줄"
-
-#: dupeguru/qt/preferences_dialog.py:204
-msgid ""
-"Change the title bar from horizontal on top, to vertical on the left side"
-msgstr "제목 표시 줄을 상단 가로에서 왼쪽 세로로 변경"
-
-#: dupeguru/qt/tabbed_window.py:45
-msgid "Show tab bar"
-msgstr "탭 표시 줄 표시"
-
-#: dupeguru/qt/app.py:308
-msgid "Results"
-msgstr "결과"
-
-#: dupeguru/qt/preferences_dialog.py:138
-msgid "General Interface"
-msgstr "일반 인터페이스"
-
-#: dupeguru/qt/preferences_dialog.py:168
-msgid "Result Table"
-msgstr "검색 결과"
-
-#: dupeguru/qt/preferences_dialog.py:189
-msgid "Details Window"
-msgstr "세부 정보 창"
-
-#: dupeguru/qt/preferences_dialog.py:295
-msgid "General"
-msgstr "일반"
-
-#: dupeguru/qt/preferences_dialog.py:296
-msgid "Display"
-msgstr "디스플레이"
-
-#: dupeguru/qt/se/preferences_dialog.py:79
-msgid "Partially hash files bigger than"
-msgstr "다음보다 큰 파일은 일부만 해시"
+#: dupeguru/qt/se/preferences_dialog.py:62
+msgid "Ignore files larger than"
+msgstr "다음보다 큰 파일 무시"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
 msgstr "MB"
 
-#: dupeguru/qt/preferences_dialog.py:154
-msgid "Use native OS dialogs"
-msgstr "OS 자체 인터페이스 사용"
+#: dupeguru/qt/se/preferences_dialog.py:79
+msgid "Partially hash files bigger than"
+msgstr "다음보다 큰 파일은 일부만 해시"
 
-#: dupeguru/qt/preferences_dialog.py:156
-msgid ""
-"For actions such as file/folder selection use the OS native dialogs.\n"
-"Some native dialogs have limited functionality."
-msgstr ""
-"파일 및 폴더 선택 등의 동작에 OS 자체 인터페이스를 사용합니다.\n"
-"일부 OS 자체 인터페이스는 기능이 제한적일 수 있습니다."
-
-#: dupeguru/qt/se/preferences_dialog.py:62
-msgid "Ignore files larger than"
-msgstr "다음보다 큰 파일 무시"
-
-#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
-msgid "Clear Cache"
-msgstr "캐시 제거"
-
-#: dupeguru/qt/app.py:358
-msgid ""
-"Do you really want to clear the cache? This will remove all cached file "
-"hashes and picture analysis."
-msgstr "캐시를 제거하시겠습니까? 캐시에는 파일 해시 및 이미지 분석 결과가 포함되어 있습니다."
-
-#: dupeguru/qt/app.py:363
-msgid "Cache cleared."
-msgstr "캐시를 제거했습니다."
-
-#: dupeguru/qt/preferences_dialog.py:160
-msgid "Use dark style"
-msgstr "다크 모드 사용"
-
-#: dupeguru/qt/preferences_dialog.py:223
-msgid "Profile scan operation"
-msgstr "프로파일 스캔 작업"
-
-#: dupeguru/qt/preferences_dialog.py:224
-msgid "Profile the scan operation and save logs for optimization."
-msgstr "최적화를 위해 스캔 프로파일 작업과 로그를 저장합니다."
-
-#: dupeguru/qt/preferences_dialog.py:298
-msgid "Debug"
-msgstr "디버그"
-
-#: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
-msgid "Checking for updates..."
-msgstr "업데이트 확인 중..."
-
-#: dupeguru/qt/about_box.py:67
-msgid "Licensed under GPLv3"
-msgstr "GPLv3 라이센스"
-
-#: dupeguru/qt/about_box.py:87
-msgid "No update available."
-msgstr "새 업데이트가 없습니다."
-
-#: dupeguru/qt/error_report_dialog.py:47
-msgid "Error Report"
-msgstr "오류보고"
-
-#: dupeguru/qt/error_report_dialog.py:52
-msgid "Something went wrong. How about reporting the error?"
-msgstr "예상치 못한 문제가 발생했습니다. 오류 보고를 추천드립니다."
-
-#: dupeguru/qt/error_report_dialog.py:60
-msgid ""
-"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
-"\n"
-"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
-"\n"
-"What usually really helps is if you add a description of how you got the error. Thanks!\n"
-"\n"
-"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
-msgstr ""
-"오류 보고서는 GitHub 문제로보고해야합니다. 위의 오류 추적을 복사하여 새 문제에 붙여 넣을 수 있습니다.\n"
-"\n"
-"이미 존재하는 문제에 대해 사전에 검색을 실행하십시오. 또한 경험하고있는 버그가 이미 패치되었을 수 있으므로 저장소에서 사용 가능한 최신 버전을 테스트해야합니다.\n"
-"\n"
-"일반적으로 실제로 도움이되는 것은 오류가 발생한 방법에 대한 설명을 추가하는 것입니다. 감사!\n"
-"\n"
-"이 오류 후에도 응용 프로그램이 계속 실행되어야하지만 불안정한 상태 일 수 있으므로 응용 프로그램을 다시 시작하는 것이 좋습니다."
-
-#: dupeguru/qt/error_report_dialog.py:83
-msgid "Go to GitHub"
-msgstr "GitHub로 이동"
-
-#: dupeguru/qt/preferences.py:26
-msgid "Czech"
-msgstr "체코어"
-
-#: dupeguru/qt/preferences.py:27
-msgid "German"
-msgstr "독일어"
-
-#: dupeguru/qt/preferences.py:28
-msgid "Greek"
-msgstr "그리스어"
-
-#: dupeguru/qt/preferences.py:29
-msgid "English"
-msgstr "영어"
-
-#: dupeguru/qt/preferences.py:30
-msgid "Spanish"
-msgstr "스페인어"
-
-#: dupeguru/qt/preferences.py:31
-msgid "French"
-msgstr "프랑스어"
-
-#: dupeguru/qt/preferences.py:32
-msgid "Armenian"
-msgstr "아르메니아어"
-
-#: dupeguru/qt/preferences.py:33
-msgid "Italian"
-msgstr "이탈리아어"
-
-#: dupeguru/qt/preferences.py:34
-msgid "Japanese"
-msgstr "일본어"
-
-#: dupeguru/qt/preferences.py:35
-msgid "Korean"
-msgstr "한국어"
-
-#: dupeguru/qt/preferences.py:36
-msgid "Malay"
-msgstr "말레이어"
-
-#: dupeguru/qt/preferences.py:37
-msgid "Dutch"
-msgstr "네덜란드어"
-
-#: dupeguru/qt/preferences.py:38
-msgid "Polish"
-msgstr "폴란드어"
-
-#: dupeguru/qt/preferences.py:40
-msgid "Russian"
-msgstr "러시아어"
-
-#: dupeguru/qt/preferences.py:41
-msgid "Turkish"
-msgstr "터키어"
-
-#: dupeguru/qt/preferences.py:42
-msgid "Ukrainian"
-msgstr "우크라이나어"
-
-#: dupeguru/qt/preferences.py:43
-msgid "Vietnamese"
-msgstr "베트남어"
-
-#: dupeguru/qt/preferences.py:44
-msgid "Chinese (Simplified)"
-msgstr "중국어 (간체)"
-
-#: dupeguru/qt/recent.py:54
-msgid "Clear List"
-msgstr "목록 지우기"
-
-#: dupeguru/qt/preferences_dialog.py:246
-msgid ""
-"These options are for advanced users or for very specific situations, most "
-"users should not have to modify these."
-msgstr "이 옵션은 고급 사용자나 매우 특수한 상황을 위한 것이며, 대부분의 사용자는 변경할 필요가 없습니다."
-
-#: dupeguru/qt/preferences_dialog.py:258
-msgid "Include existence check after scan completion"
-msgstr "스캔 완료 후 파일 존재 여부 확인 포함"
-
-#: dupeguru/qt/preferences_dialog.py:253
-msgid "Ignore difference in mtime when loading cached digests"
-msgstr "캐시된 다이제스트를 불러올 때 수정 시간(mtime) 차이 무시"
-
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "취소하시겠습니까?"
-
-#: dupeguru/qt/progress_window.py:65
-msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr "정말로 취소하시겠습니까? 모든 진행 상황이 사라집니다."
-
-#: dupeguru/qt/exclude_list_dialog.py:162
-msgid ""
-"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-msgstr ""
-"대소문자를 구분하는 이 파이썬 정규식은 스캔 중에 파일을 걸러냅니다.<br>디렉터리 이름이 선택한 정규식 중 하나와 일치하면 경로 탭에서 해당 디렉터리의 <strong>기본 상태</strong>도 제외로 설정됩니다.<br>수집된 각 파일에 대해 완전히 무시할지 판단하기 위해 두 가지 검사를 수행합니다.<br><li>1. 경로 구분 기호가 없는 정규식은 파일 이름과만 비교됩니다.</li>\n"
-"<li>2. 경로 구분 기호가 하나 이상 있는 정규식은 파일의 전체 경로와 비교됩니다.</li><br>예: \"My Pictures\" 디렉터리의 .PNG 파일만 걸러내려면:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>테스트 필드에 가짜 경로를 붙여 넣은 후 \"테스트 문자열\" 버튼으로 정규식을 테스트할 수 있습니다:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"일치하는 정규식은 강조 표시됩니다.<br>강조 표시가 하나 이상 있으면 테스트한 경로 또는 파일 이름은 스캔 중에 무시됩니다.<br><br>마침표 '.'로 시작하는 디렉터리와 파일은 기본적으로 걸러집니다.<br><br>"
-
-#: dupeguru/qt/pe/preferences_dialog.py:31
-msgid "Match pictures of different rotations"
-msgstr "회전 각도가 다른 이미지도 중복 여부 확인"
-
-#: dupeguru/qt/pe/preferences_dialog.py:33
-msgid "Scan speed:"
-msgstr "스캔 속도:"
-
-#: dupeguru/qt/pe/preferences_dialog.py:36
-msgid "Accurate (slow)"
-msgstr "정확 (느림)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:37
-msgid "Balanced (recommended)"
-msgstr "균형 (권장)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:38
-msgid "Turbo"
-msgstr "터보"
-
-#: dupeguru/qt/result_window.py:41
-msgid ""
-"Reference files get a mark box too, so that a whole group can be deleted.\n"
-"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
-msgstr ""
-"기준 파일에도 마크 상자가 있어 그룹 전체를 삭제할 수 있습니다.\n"
-"모든 파일 마크와 마크 목록 반전은 여전히 기준 파일을 건드리지 않으며, 기준 폴더의 파일은 절대 마크할 수 없고, 마크된 기준 파일에 대한 작업은 먼저 확인을 요청합니다."
-
-#: dupeguru/qt/shortcuts_dialog.py:49
-msgid "Action"
-msgstr "동작"
-
-#: dupeguru/qt/app.py:165
-msgid "Keyboard Shortcuts..."
-msgstr "키보드 단축키..."
-
-#: dupeguru/qt/directories_model.py:31
-msgid "A folder below this one is set to Reference or Excluded."
-msgstr "이 폴더 아래의 폴더가 기준 또는 제외로 설정되어 있습니다."
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "# of files"
-msgstr "파일 수"
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "Folder Path"
-msgstr "폴더 경로"
-
-#: dupeguru/qt/prioritize_dialog.py:258
-msgid "Include files in subfolders"
-msgstr "하위 폴더의 파일 포함"
-
-#: dupeguru/qt/prioritize_dialog.py:260
-msgid ""
-"Count the files in each folder's subfolders too: a folder's criterion "
-"applies to them as well."
-msgstr "각 폴더의 하위 폴더에 있는 파일도 함께 계산합니다. 폴더의 기준은 하위 폴더의 파일에도 적용됩니다."
-
-#: dupeguru/qt/prioritize_dialog.py:262
-msgid "Auto-size window when Folder selected"
-msgstr "폴더 선택 시 창 크기 자동 조정"
-
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
-msgid "Allow Marking References"
-msgstr "기준 파일 마크 허용"
+#: dupeguru/qt/search_edit.py:78
+msgid "Filter..."
+msgstr "필터..."
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
@@ -936,6 +1021,10 @@ msgid ""
 "Click a shortcut and press the keys to give the action. Clear Selected "
 "leaves an action without one."
 msgstr "단축키를 클릭한 다음 동작에 지정할 키를 누르세요. 선택 항목 지우기를 누르면 해당 동작에 단축키가 지정되지 않습니다."
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "동작"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
@@ -961,85 +1050,6 @@ msgstr "{keys}: {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "다음 단축키가 둘 이상의 동작에 지정되어 있습니다:"
 
-#: dupeguru/qt/preferences.py:39
-msgid "Portuguese (Brazil)"
-msgstr "포르투갈어 (브라질)"
-
-#: dupeguru/qt/preferences.py:45
-msgid "Chinese (Taiwan)"
-msgstr "중국어 (대만)"
-
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to the Recycle Bin, delete them directly. This "
-"option is usually used as a workaround when the normal deletion method "
-"doesn't work."
-msgstr "파일을 휴지통으로 보내지 않고 바로 삭제합니다. 파일을 휴지통으로 보낼 수 없는 경우 등에 사용할 수 있습니다."
-
-#: dupeguru/qt/search_edit.py:78
-msgid "Filter..."
-msgstr "필터..."
-
-#: dupeguru/qt/preferences.py:25
-msgid "Arabic"
-msgstr "아랍어"
-
-#: dupeguru/qt/language_dialog.py:22
-msgid "Select Language"
-msgstr "언어 선택"
-
-#: dupeguru/qt/language_dialog.py:29
-msgid "Please select your language:"
-msgstr "언어를 선택하십시오:"
-
-#: dupeguru/qt/app.py:474
-msgid ""
-"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
-msgstr ""
-"이 ZIP의 압축 해제된 내용이 큽니다({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"내부 분석을 계속하시겠습니까, 이 ZIP을 건너뛰시겠습니까, 아니면 전체 스캔을 취소하시겠습니까?"
-
-#: dupeguru/qt/app.py:480
-msgid "Large ZIP archive"
-msgstr "큰 ZIP 아카이브"
-
-#: dupeguru/qt/app.py:485
-msgid "Continue scanning"
-msgstr "스캔 계속"
-
-#: dupeguru/qt/app.py:486
-msgid "Skip this ZIP"
-msgstr "이 ZIP 건너뛰기"
-
-#: dupeguru/qt/app.py:487
-msgid "Cancel scan"
-msgstr "스캔 취소"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {application_name}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {version}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-
-#: dupeguru/qt/app.py:527
-msgid "{extension} file (*.{ext})"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{path}\">{path}</a>"
-msgstr ""
-
-#: dupeguru/qt/result_window.py:353
-msgid "{app_name} Results"
-msgstr ""
+#: dupeguru/qt/tabbed_window.py:45
+msgid "Show tab bar"
+msgstr "탭 표시 줄 표시"

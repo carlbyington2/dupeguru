@@ -9,6 +9,7 @@ import sys
 import os.path as op
 import os
 import gc
+import logging
 
 from PyQt6.QtCore import QDir
 from PyQt6.QtGui import QIcon
@@ -97,12 +98,13 @@ def main():
     if "--smoke-test" in sys.argv:
         QTimer.singleShot(1000, lambda: os._exit(0))
     result = app.exec()
-    # I was getting weird crashes when quitting under Windows, and manually deleting main app
-    # references with gc.collect() in between seems to fix the problem.
-    del dgapp
-    gc.collect()
-    del app
-    gc.collect()
+    # Everything is saved in DupeGuru.shutdown(). Tearing down the QApplication and the
+    # remaining top-level widgets one by one can crash in PyQt's cleanup (SEGV in
+    # sip_api_get_address under release_QApplication), so exit without it.
+    logging.shutdown()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(result)
     return result
 
 

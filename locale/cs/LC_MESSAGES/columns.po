@@ -1,10 +1,20 @@
+# Czech translations for dupeGuru (columns domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
 #
 msgid ""
 msgstr ""
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Czech\n"
 "Language: cs\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: utf-8\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 #: dupeguru/core/gui/ignore_list_table.py:19
 #: dupeguru/core/gui/ignore_list_table.py:20
@@ -102,6 +112,16 @@ msgstr "Použitá slova"
 msgid "Dupe Count"
 msgstr "Počet kopií"
 
+#: dupeguru/core/me/result_table.py:37 dupeguru/core/pe/result_table.py:28
+#: dupeguru/core/se/result_table.py:27
+msgid "# of files in folder"
+msgstr "Počet souborů ve složce"
+
+#: dupeguru/core/me/result_table.py:40 dupeguru/core/pe/result_table.py:31
+#: dupeguru/core/se/result_table.py:30
+msgid "# of files in folder (inc. subfolders)"
+msgstr "Počet souborů ve složce (včetně podsložek)"
+
 #: dupeguru/core/pe/prioritize.py:23 dupeguru/core/pe/result_table.py:23
 msgid "Dimensions"
 msgstr "Rozměry"
@@ -117,13 +137,3 @@ msgstr "Časové razítko EXIF"
 #: dupeguru/core/prioritize.py:243
 msgid "Size"
 msgstr "Velikost"
-
-#: dupeguru/core/me/result_table.py:37 dupeguru/core/pe/result_table.py:28
-#: dupeguru/core/se/result_table.py:27
-msgid "# of files in folder"
-msgstr "Počet souborů ve složce"
-
-#: dupeguru/core/me/result_table.py:40 dupeguru/core/pe/result_table.py:31
-#: dupeguru/core/se/result_table.py:30
-msgid "# of files in folder (inc. subfolders)"
-msgstr "Počet souborů ve složce (včetně podsložek)"

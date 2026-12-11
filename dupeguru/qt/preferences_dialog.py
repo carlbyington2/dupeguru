@@ -32,7 +32,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtGui import QPixmap, QIcon, QShowEvent
 from dupeguru.hscommon import desktop, plat
 
-from dupeguru.hscommon.trans import trget
+from dupeguru.hscommon.trans import trget, tr_in_lang
 from dupeguru.hscommon.plat import ISLINUX
 from dupeguru.qt.util import horizontal_wrap, move_to_screen_center
 from dupeguru.qt.preferences import get_langnames
@@ -391,10 +391,15 @@ most users should not have to modify these."),
         if old_lang_code not in self.supportedLanguages.keys():
             old_lang_code = "en"
         if lang_code != old_lang_code:
+            # Show the message in the language the UI is in now and in the newly chosen one, so
+            # that it can be read by whoever picked the new language.
+            # The literal must stay inside tr() so that the .pot extractor finds it.
+            current_msg = tr("dupeGuru has to restart for language changes to take effect.")
+            new_msg = tr_in_lang("dupeGuru has to restart for language changes to take effect.", lang_code, "ui")
             QMessageBox.information(
                 self,
                 "",
-                tr("dupeGuru has to restart for language changes to take effect."),
+                current_msg if new_msg == current_msg else f"{current_msg}\n\n{new_msg}",
             )
         self.app.prefs.language = lang_code
         self._save(prefs, ischecked)

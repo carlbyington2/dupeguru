@@ -21,7 +21,7 @@ from dupeguru.hscommon.notify import Broadcaster
 from dupeguru.hscommon.conflict import smart_move, smart_copy
 from dupeguru.hscommon.gui.progress_window import ProgressWindow
 from dupeguru.hscommon.util import delete_if_empty, first, escape, nonone, allsame
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import tr, trn
 from dupeguru.hscommon import desktop
 
 from dupeguru.core import se, me, pe
@@ -59,8 +59,42 @@ MSG_MANY_FILES_TO_OPEN = tr(
     "You're about to open many files at once. Depending on what those "
     "files are opened with, doing so can create quite a mess. Continue?"
 )
-MSG_MARKED_REFERENCES = tr("{reference_file_count} of the {total_file_count} marked files are reference files!")
-MSG_SELECTED_REFERENCES = tr("{reference_file_count} of the {total_file_count} selected files are reference files!")
+
+
+def _references_message(reference_file_count: int, of_files: str) -> str:
+    # TRANSLATORS: Plural form chosen by the number of reference files. {of_files} is the
+    # translation of "of the {total_file_count} marked file(s)" or "... selected file(s)".
+    return trn(
+        "{reference_file_count} {of_files} is a reference file!",
+        "{reference_file_count} {of_files} are reference files!",
+        reference_file_count,
+    ).format(reference_file_count=reference_file_count, of_files=of_files)
+
+
+def _marked_references_message(reference_file_count: int, total_file_count: int) -> str:
+    # TRANSLATORS: Inserted as {of_files} in "{reference_file_count} {of_files} is a reference
+    # file!". The count is the number of marked files, the other number is the number of
+    # reference files among them.
+    of_files = trn(
+        "of the {total_file_count} marked file",
+        "of the {total_file_count} marked files",
+        total_file_count,
+    ).format(total_file_count=total_file_count)
+    return _references_message(reference_file_count, of_files)
+
+
+def _selected_references_message(reference_file_count: int, total_file_count: int) -> str:
+    # TRANSLATORS: Inserted as {of_files} in "{reference_file_count} {of_files} is a reference
+    # file!". The count is the number of selected files, the other number is the number of
+    # reference files among them.
+    of_files = trn(
+        "of the {total_file_count} selected file",
+        "of the {total_file_count} selected files",
+        total_file_count,
+    ).format(total_file_count=total_file_count)
+    return _references_message(reference_file_count, of_files)
+
+
 MSG_NO_LINKS_TO_MARKED_REFERENCES = tr(
     "Deleted files can't be replaced with links while reference files are marked: "
     "the links would point to files being deleted. Nothing has been done."
@@ -459,12 +493,14 @@ class DupeGuru(Broadcaster):
         self.selected_dupes = dupes
         self.notify("dupes_selected")
 
-    def _confirm_references(self, ref_count: int, file_count: int, msg: str) -> bool:
+    def _confirm_references(self, ref_count: int, file_count: int, msg_func) -> bool:
         """Asks before an action on files proceeds with ``ref_count`` references among its
-        ``file_count`` files. True when there are none."""
+        ``file_count`` files. True when there are none.
+
+        ``msg_func(ref_count, file_count)`` returns the (plural-aware) question to ask."""
         if not ref_count:
             return True
-        return self.view.ask_proceed_cancel(msg.format(reference_file_count=ref_count, total_file_count=file_count))
+        return self.view.ask_proceed_cancel(msg_func(ref_count, file_count))
 
     # --- Protected
     def _get_fileclasses(self):
@@ -512,7 +548,11 @@ class DupeGuru(Broadcaster):
         if not dupes:
             self.view.show_message(MSG_NO_SELECTED_DUPES)
             return
-        msg = tr("All selected {count} matches are going to be ignored in all subsequent scans. Continue?")
+        msg = trn(
+            "The {count} selected match is going to be ignored in all subsequent scans. Continue?",
+            "All {count} selected matches are going to be ignored in all subsequent scans. Continue?",
+            len(dupes),
+        )
         if not self.view.ask_yes_no(msg.format(count=len(dupes))):
             return
         for dupe in dupes:
@@ -595,7 +635,7 @@ class DupeGuru(Broadcaster):
         if not file_count:
             self.view.show_message(MSG_NO_MARKED_DUPES)
             return
-        if not self._confirm_references(len(self.results.marked_refs), file_count, MSG_MARKED_REFERENCES):
+        if not self._confirm_references(len(self.results.marked_refs), file_count, _marked_references_message):
             return
         destination = self.view.select_dest_folder(
             tr("Select a directory to copy marked files to")
@@ -614,7 +654,7 @@ class DupeGuru(Broadcaster):
             self.view.show_message(MSG_NO_MARKED_DUPES)
             return
         ref_count = len(self.results.marked_refs)
-        if not self._confirm_references(ref_count, file_count, MSG_MARKED_REFERENCES):
+        if not self._confirm_references(ref_count, file_count, _marked_references_message):
             return
         if not self.deletion_options.show(file_count):
             return
@@ -687,7 +727,7 @@ class DupeGuru(Broadcaster):
             return
         refs = [self.results.get_group_of_duplicate(dupe).ref for dupe in dupes]
         ref_count = sum(1 for dupe, ref in zip(dupes, refs) if dupe is ref)
-        if not self._confirm_references(ref_count, len(dupes), MSG_SELECTED_REFERENCES):
+        if not self._confirm_references(ref_count, len(dupes), _selected_references_message):
             return
         for dupe, ref in zip(dupes, refs):
             # Tokenize the command template safely before substituting paths
@@ -695,7 +735,9 @@ class DupeGuru(Broadcaster):
                 cmd_parts = shlex.split(cmd)
             except ValueError as e:
                 logging.error("Invalid custom command syntax: %s", e)
-                self.view.show_message(tr("Invalid custom command syntax: {error_message}").format(error_message=str(e)))
+                self.view.show_message(
+                    tr("Invalid custom command syntax: {error_message}").format(error_message=str(e))
+                )
                 return
             # Replace placeholders in each token individually to prevent injection
             cmd_parts = [part.replace("%d", str(dupe.path)).replace("%r", str(ref.path)) for part in cmd_parts]
@@ -705,7 +747,9 @@ class DupeGuru(Broadcaster):
                 logging.info("Custom command %s: %s", cmd_parts, output)
             except OSError as e:
                 logging.error("Failed to execute custom command %s: %s", cmd_parts, e)
-                self.view.show_message(tr("Failed to execute custom command: {error_message}").format(error_message=str(e)))
+                self.view.show_message(
+                    tr("Failed to execute custom command: {error_message}").format(error_message=str(e))
+                )
 
     def load(self):
         """Load directory selection and ignore list from files in appdata.
@@ -852,7 +896,11 @@ class DupeGuru(Broadcaster):
         if not file_count:
             self.view.show_message(MSG_NO_MARKED_DUPES)
             return
-        msg = tr("You are about to remove {file_count} files from results. Continue?")
+        msg = trn(
+            "You are about to remove {file_count} file from results. Continue?",
+            "You are about to remove {file_count} files from results. Continue?",
+            file_count,
+        )
         if not self.view.ask_yes_no(msg.format(file_count=file_count)):
             return
         self.results.perform_on_marked(lambda x: None, True)
@@ -864,7 +912,11 @@ class DupeGuru(Broadcaster):
         if not dupes:
             self.view.show_message(MSG_NO_SELECTED_DUPES)
             return
-        msg = tr("You are about to remove {file_count} files from results. Continue?")
+        msg = trn(
+            "You are about to remove {file_count} file from results. Continue?",
+            "You are about to remove {file_count} files from results. Continue?",
+            len(dupes),
+        )
         if not self.view.ask_yes_no(msg.format(file_count=len(dupes))):
             return
         self.remove_duplicates(dupes)
@@ -903,7 +955,11 @@ class DupeGuru(Broadcaster):
             self.results.refresh_required = True
             self.results.forget_moved_ref_marks()
         self._results_changed()
-        msg = tr("{group_count} duplicate groups were changed by the re-prioritization.").format(group_count=count)
+        msg = trn(
+            "{group_count} duplicate group was changed by the re-prioritization.",
+            "{group_count} duplicate groups were changed by the re-prioritization.",
+            count,
+        ).format(group_count=count)
         self.view.show_message(msg)
 
     def reveal_selected(self):
@@ -985,7 +1041,9 @@ class DupeGuru(Broadcaster):
             for problem in scanner.zip_problems:
                 message = problem.message
                 if problem.member_path:
-                    message = tr("{error_message} Member: {member_name}").format(error_message=message, member_name=problem.member_path)
+                    message = tr("{error_message} Member: {member_name}").format(
+                        error_message=message, member_name=problem.member_path
+                    )
                 self.results.problems.append((problem.container, message))
             for hint in scanner.zip_subset_hints:
                 message = tr(
@@ -1060,8 +1118,13 @@ class DupeGuru(Broadcaster):
     def stat_line(self):
         result = self.results.stat_line
         if self.discarded_file_count:
-            result = tr("{message} ({file_count} discarded)").format(message=result,
-                                                                     file_count=self.discarded_file_count)
+            # TRANSLATORS: Appended to the results status line. {file_count} is the number of
+            # duplicate files discarded because they did not match every other file of their group.
+            result = trn(
+                "{message} ({file_count} discarded)",
+                "{message} ({file_count} discarded)",
+                self.discarded_file_count,
+            ).format(message=result, file_count=self.discarded_file_count)
         return result
 
     @property

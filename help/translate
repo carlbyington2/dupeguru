@@ -1,13 +1,5 @@
 # script to package files for translation by Claude
 
-cat >/tmp/xx <<EOF
-German de
-French fr
-Armenian hy
-Russian ru
-Ukrainian uk
-EOF
-
 # remove the developer stuff fron the index
 sed -i -e '/developer.index/d' en/index.rst
 
@@ -23,9 +15,11 @@ are in the .po files. Produce an output .zip file named $f with the
 translated .rst files, where the first level of the directory structure
 is the language code, using the following table
 
-EOF
-cat /tmp/xx
-cat <<EOF
+German de
+French fr
+Armenian hy
+Russian ru
+Ukrainian uk
 
 Explain your work in English.
 

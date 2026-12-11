@@ -5,7 +5,7 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
-from dupeguru.hscommon.trans import tr
+from dupeguru.hscommon.trans import trn
 from dupeguru.core.gui.ignore_list_table import IgnoreListTable
 
 
@@ -22,7 +22,13 @@ class IgnoreListDialog:
     def clear(self):
         if not self.ignore_list:
             return
-        msg = tr("Do you really want to remove all {count} items from the ignore list?").format(count=len(self.ignore_list))
+        msg = trn(
+            "Do you really want to remove the {count} item from the ignore list?",
+            "Do you really want to remove all {count} items from the ignore list?",
+            len(self.ignore_list),
+        ).format(
+            count=len(self.ignore_list)
+        )
         if self.app.view.ask_yes_no(msg):
             self.ignore_list.clear()
             self.refresh()

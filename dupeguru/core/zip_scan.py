@@ -375,7 +375,9 @@ class ZipAnalyzer:
             return None, self._problem(
                 container,
                 "unreadable_archive",
-                tr("ZIP internal analysis failed and was downgraded to external byte comparison: {error_message}").format(error_message=error),
+                tr(
+                    "ZIP internal analysis failed and was downgraded to external byte comparison: {error_message}"
+                ).format(error_message=error),
             )
 
     def _hash_member(self, archive, info, current_total, j):

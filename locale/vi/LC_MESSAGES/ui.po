@@ -1,10 +1,48 @@
+# Vietnamese translations for dupeGuru (ui domain).
+# Copyright (C) 2026 Hardcoded Software and the dupeGuru contributors
+# This file is distributed under the same license as the dupeGuru package.
 #
 msgid ""
 msgstr ""
+"Project-Id-Version: dupeGuru 4.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
+"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Vietnamese\n"
 "Language: vi\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: dupeguru/qt/about_box.py:39
+msgid "About {application_name}"
+msgstr "Về {application_name}"
+
+#: dupeguru/qt/about_box.py:60
+msgid "Version {version}"
+msgstr "Phiên bản {version}"
+
+#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
+msgid "Checking for updates..."
+msgstr "Đang kiểm tra bản cập nhật..."
+
+#: dupeguru/qt/about_box.py:69
+msgid "Licensed under GPLv3"
+msgstr "Được cấp phép theo GPLv3"
+
+#: dupeguru/qt/about_box.py:89
+msgid "No update available."
+msgstr "Không có bản cập nhật nào."
+
+#: dupeguru/qt/about_box.py:92
+msgid "New version {version} available, download <a href=\"{url}\">here</a>."
+msgstr "Đã có phiên bản mới {version}, tải xuống <a href=\"{url}\">tại đây</a>."
+
+#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
+msgid "Directories"
+msgstr "Thư mục"
 
 #: dupeguru/qt/app.py:131
 msgid "Quit"
@@ -19,6 +57,18 @@ msgstr "Tùy chọn"
 msgid "Ignore List"
 msgstr "Danh sách bỏ qua"
 
+#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
+msgid "Clear Cache"
+msgstr "Xóa bộ nhớ đệm"
+
+#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
+msgid "Exclusion Filters"
+msgstr "Bộ lọc Loại trừ"
+
+#: dupeguru/qt/app.py:165
+msgid "Keyboard Shortcuts..."
+msgstr "Phím tắt..."
+
 #: dupeguru/qt/app.py:168
 msgid "dupeGuru Help"
 msgstr "Trợ giúp"
@@ -30,6 +80,58 @@ msgstr "Giới thiệu về dupeGuru"
 #: dupeguru/qt/app.py:174
 msgid "Open Debug Log"
 msgstr "Mở nhật trình gỡ rối"
+
+#: dupeguru/qt/app.py:308
+msgid "Results"
+msgstr "Kết quả"
+
+#: dupeguru/qt/app.py:358
+msgid ""
+"Do you really want to clear the cache? This will remove all cached file "
+"hashes and picture analysis."
+msgstr ""
+"Bạn có thực sự muốn xóa bộ nhớ đệm không? Thao tác này sẽ loại bỏ toàn bộ mã"
+" băm tệp và kết quả phân tích hình ảnh đã được lưu."
+
+#: dupeguru/qt/app.py:363
+msgid "Cache cleared."
+msgstr "Đã xóa bộ nhớ đệm."
+
+#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
+msgid "Proceed"
+msgstr "Tiếp tục"
+
+#: dupeguru/qt/app.py:474
+msgid ""
+"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
+msgstr ""
+"Nội dung khi giải nén của tệp ZIP này lớn ({size:.1f} MiB):\n"
+"{path}\n"
+"\n"
+"Tiếp tục phân tích nội bộ, bỏ qua tệp ZIP này, hay hủy toàn bộ quá trình quét?"
+
+#: dupeguru/qt/app.py:480
+msgid "Large ZIP archive"
+msgstr "Tệp ZIP lớn"
+
+#: dupeguru/qt/app.py:485
+msgid "Continue scanning"
+msgstr "Tiếp tục quét"
+
+#: dupeguru/qt/app.py:486
+msgid "Skip this ZIP"
+msgstr "Bỏ qua tệp ZIP này"
+
+#: dupeguru/qt/app.py:487
+msgid "Cancel scan"
+msgstr "Hủy quét"
+
+#: dupeguru/qt/app.py:527
+msgid "{extension} file (*.{ext})"
+msgstr "Tập tin {extension} (*.{ext})"
 
 #: dupeguru/qt/deletion_options.py:31
 msgid "Deletion Options"
@@ -63,9 +165,15 @@ msgstr " (chưa được hỗ trợ)"
 msgid "Directly delete files"
 msgstr "Trực tiếp xóa các tập tin"
 
-#: dupeguru/qt/app.py:450 dupeguru/qt/deletion_options.py:60
-msgid "Proceed"
-msgstr "Tiếp tục"
+#: dupeguru/qt/deletion_options.py:52
+msgid ""
+"Instead of sending files to the Recycle Bin, delete them directly. This "
+"option is usually used as a workaround when the normal deletion method "
+"doesn't work."
+msgstr ""
+"Thay vì gửi các tập tin vào Thùng Rác, hãy xóa chúng trực tiếp. Tùy chọn này"
+" thường được dùng như một giải pháp thay thế khi phương thức xóa thông "
+"thường không hoạt động."
 
 #: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
 #: dupeguru/qt/progress_window.py:56
@@ -84,9 +192,21 @@ msgstr "Tham chiếu"
 msgid "Load Results..."
 msgstr "Tải kết quả..."
 
+#: dupeguru/qt/directories_dialog.py:91
+msgid "Scan Results"
+msgstr "Quét kết quả"
+
 #: dupeguru/qt/directories_dialog.py:94
 msgid "Add Folder..."
 msgstr "Thêm thư mục..."
+
+#: dupeguru/qt/directories_dialog.py:95
+msgid "Load Directories..."
+msgstr "Nạp Thư mục..."
+
+#: dupeguru/qt/directories_dialog.py:96
+msgid "Save Directories..."
+msgstr "Lưu các thư mục..."
 
 #: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
 #: dupeguru/qt/tabbed_window.py:90
@@ -167,6 +287,18 @@ msgstr "Tất cả tập tin (*.*)"
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "tập tin kết quả của dupeGuru (*.dupeguru)"
 
+#: dupeguru/qt/directories_dialog.py:348
+msgid "Select a directories file to load"
+msgstr "Chọn một tập tin thư mục để tải"
+
+#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
+msgid "dupeGuru Directories (*.dupegurudirs)"
+msgstr "dupeGuru Thư mục (*.dupegurudirs)"
+
+#: dupeguru/qt/directories_dialog.py:358
+msgid "Select a file to save your directories to"
+msgstr "Chọn một tệp để lưu các thư mục của bạn vào"
+
 #: dupeguru/qt/directories_dialog.py:368
 msgid "Start a new scan"
 msgstr "Bắt đầu quá trình quét mới"
@@ -192,18 +324,95 @@ msgstr "Loại trừ"
 msgid "Normal"
 msgstr "Bình thường"
 
-#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
-msgid "Remove Selected"
-msgstr "Loại bỏ phần đã chọn"
+#: dupeguru/qt/directories_model.py:31
+msgid "A folder below this one is set to Reference or Excluded."
+msgstr ""
+"Một thư mục bên dưới thư mục này được đặt là Tham chiếu hoặc Loại trừ."
 
-#: dupeguru/qt/ignore_list_dialog.py:56
-msgid "Clear"
-msgstr "Dọn dẹp"
+#: dupeguru/qt/error_report_dialog.py:47
+msgid "Error Report"
+msgstr "Báo cáo lỗi"
+
+#: dupeguru/qt/error_report_dialog.py:52
+msgid "Something went wrong. How about reporting the error?"
+msgstr "Đã xảy ra lỗi. Bạn có muốn báo cáo lỗi này không?"
+
+#: dupeguru/qt/error_report_dialog.py:60
+msgid ""
+"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
+"\n"
+"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
+"\n"
+"What usually really helps is if you add a description of how you got the error. Thanks!\n"
+"\n"
+"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
+msgstr ""
+"Các báo cáo lỗi phải được báo cáo dưới dạng sự cố GitHub. Bạn có thể sao chép các traceback lỗi trên và dán nó vào một vấn đề mới.\n"
+"\n"
+"Vui lòng đảm bảo chạy tìm kiếm bất kỳ vấn đề nào đã tồn tại trước đó. Ngoài ra, hãy đảm bảo kiểm tra phiên bản mới nhất có sẵn từ kho lưu trữ, vì lỗi bạn đang gặp phải có thể đã được vá.\n"
+"\n"
+"Điều thường thực sự hữu ích là nếu bạn thêm mô tả về cách bạn gặp lỗi. Cảm ơn!\n"
+"\n"
+"Mặc dù ứng dụng sẽ tiếp tục chạy sau lỗi này, nhưng nó có thể ở trạng thái không ổn định, vì vậy bạn nên khởi động lại ứng dụng."
 
 #: dupeguru/qt/error_report_dialog.py:78 dupeguru/qt/exclude_list_dialog.py:57
 #: dupeguru/qt/ignore_list_dialog.py:57 dupeguru/qt/problem_dialog.py:73
 msgid "Close"
 msgstr "Đóng lại"
+
+#: dupeguru/qt/error_report_dialog.py:83
+msgid "Go to GitHub"
+msgstr "Truy cập GitHub"
+
+#: dupeguru/qt/exclude_list_dialog.py:53
+msgid "Add"
+msgstr "Thêm vào"
+
+#: dupeguru/qt/exclude_list_dialog.py:54 dupeguru/qt/ignore_list_dialog.py:55
+msgid "Remove Selected"
+msgstr "Loại bỏ phần đã chọn"
+
+#: dupeguru/qt/exclude_list_dialog.py:55
+msgid "Restore defaults"
+msgstr "Khôi phục mặc định"
+
+#: dupeguru/qt/exclude_list_dialog.py:56
+msgid "Test string"
+msgstr "Thử nghiệm chuỗi ký tự"
+
+#: dupeguru/qt/exclude_list_dialog.py:92
+msgid "Type a python regular expression here..."
+msgstr "Nhập một biểu thức chính quy python tại đây..."
+
+#: dupeguru/qt/exclude_list_dialog.py:94
+msgid "Type a file system path or filename here..."
+msgstr "Nhập đường dẫn hệ thống tệp hoặc tên tệp tại đây..."
+
+#: dupeguru/qt/exclude_list_dialog.py:162
+msgid ""
+"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
+"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
+msgstr ""
+"Các biểu thức chính quy python (phân biệt chữ hoa chữ thường) này sẽ lọc ra các tệp trong quá trình quét.<br>Các thư mục cũng sẽ có <strong>trạng thái mặc định</strong> được đặt thành Loại trừ trong tab Thư mục nếu tên của chúng khớp với một trong các biểu thức chính quy đã chọn.<br>Đối với mỗi tệp được thu thập, hai bài kiểm tra được thực hiện để xác định xem có bỏ qua hoàn toàn tệp đó hay không:<br><li>1. Biểu thức chính quy không có dấu phân tách đường dẫn sẽ chỉ được so sánh với tên tệp.</li>\n"
+"<li>2. Biểu thức chính quy có ít nhất một dấu phân tách đường dẫn sẽ được so sánh với đường dẫn đầy đủ đến tệp.</li><br>Ví dụ: nếu bạn chỉ muốn lọc các tệp .PNG khỏi thư mục \"My Pictures\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Bạn có thể kiểm tra biểu thức chính quy bằng nút \"Thử nghiệm chuỗi ký tự\" sau khi dán một đường dẫn giả vào trường kiểm tra:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
+"Các biểu thức chính quy khớp sẽ được tô sáng.<br>Nếu có ít nhất một phần được tô sáng, đường dẫn hoặc tên tệp được kiểm tra sẽ bị bỏ qua trong quá trình quét.<br><br>Các thư mục và tệp bắt đầu bằng dấu chấm '.' mặc định sẽ bị lọc ra.<br><br>"
+
+#: dupeguru/qt/exclude_list_table.py:34
+msgid "Compilation error: "
+msgstr "Lỗi biên dịch: "
+
+#: dupeguru/qt/ignore_list_dialog.py:56
+msgid "Clear"
+msgstr "Dọn dẹp"
+
+#: dupeguru/qt/language_dialog.py:22
+msgid "Select Language"
+msgstr "Chọn ngôn ngữ"
+
+#: dupeguru/qt/language_dialog.py:29
+msgid "Please select your language:"
+msgstr "Vui lòng chọn ngôn ngữ của bạn:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
 #: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
@@ -273,13 +482,160 @@ msgstr "Loại bỏ các thư mục rỗng khi xóa hoặc di chuyển"
 msgid "Ignore duplicates hardlinking to the same file"
 msgstr "Bỏ qua các liên kết cứng đến phần trùng nhau trong cùng một tập tin"
 
-#: dupeguru/qt/preferences_dialog.py:222
-msgid "Debug mode (restart required)"
-msgstr "Chế độ gỡ rối (yêu cầu khởi động lại)"
+#: dupeguru/qt/pe/image_viewer.py:65
+msgid "Increase zoom"
+msgstr "Tăng thu phóng"
+
+#: dupeguru/qt/pe/image_viewer.py:76
+msgid "Decrease zoom"
+msgstr "Giảm thu phóng"
+
+#: dupeguru/qt/pe/image_viewer.py:81
+msgid "Ctrl+/"
+msgstr "Ctrl+/"
+
+#: dupeguru/qt/pe/image_viewer.py:87
+msgid "Normal size"
+msgstr "Kích thước bình thường"
+
+#: dupeguru/qt/pe/image_viewer.py:92
+msgid "Ctrl+*"
+msgstr "Ctrl+*"
+
+#: dupeguru/qt/pe/image_viewer.py:98
+msgid "Best fit"
+msgstr "Phù hợp nhất"
 
 #: dupeguru/qt/pe/preferences_dialog.py:29
 msgid "Match pictures of different dimensions"
 msgstr "Khớp các hình ảnh có kích thước khác nhau"
+
+#: dupeguru/qt/pe/preferences_dialog.py:31
+msgid "Match pictures of different rotations"
+msgstr "Khớp các hình ảnh có góc xoay khác nhau"
+
+#: dupeguru/qt/pe/preferences_dialog.py:33
+msgid "Scan speed:"
+msgstr "Tốc độ quét:"
+
+#: dupeguru/qt/pe/preferences_dialog.py:36
+msgid "Accurate (slow)"
+msgstr "Chính xác (chậm)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:37
+msgid "Balanced (recommended)"
+msgstr "Cân bằng (khuyên dùng)"
+
+#: dupeguru/qt/pe/preferences_dialog.py:38
+msgid "Turbo"
+msgstr "Turbo"
+
+#: dupeguru/qt/pe/preferences_dialog.py:56
+msgid "Override theme icons in viewer toolbar"
+msgstr "Ghi đè các biểu tượng chủ đề trong thanh công cụ của trình xem"
+
+#: dupeguru/qt/pe/preferences_dialog.py:58
+msgid ""
+"Use our own internal icons instead of those provided by the theme engine"
+msgstr ""
+"Sử dụng các biểu tượng nội bộ của riêng chúng tôi thay vì những biểu tượng "
+"được cung cấp bởi công cụ chủ đề"
+
+#: dupeguru/qt/pe/preferences_dialog.py:65
+msgid "Show scrollbars in image viewers"
+msgstr "Hiển thị thanh cuộn trong trình xem hình ảnh"
+
+#: dupeguru/qt/pe/preferences_dialog.py:66
+msgid ""
+"When the image displayed doesn't fit the viewport, show scrollbars to span "
+"the view around"
+msgstr ""
+"Khi hình ảnh được hiển thị không vừa với chế độ xem, hãy hiển thị các thanh "
+"cuộn để di chuyển chế độ xem xung quanh"
+
+#: dupeguru/qt/preferences.py:25
+msgid "Arabic"
+msgstr "Tiếng Ả Rập"
+
+#: dupeguru/qt/preferences.py:26
+msgid "Czech"
+msgstr "Tiếng Séc"
+
+#: dupeguru/qt/preferences.py:27
+msgid "German"
+msgstr "Tiếng Đức"
+
+#: dupeguru/qt/preferences.py:28
+msgid "Greek"
+msgstr "Ngôn ngữ Hy lạp"
+
+#: dupeguru/qt/preferences.py:29
+msgid "English"
+msgstr "Tiếng Anh"
+
+#: dupeguru/qt/preferences.py:30
+msgid "Spanish"
+msgstr "Tiếng Tây Ban Nha"
+
+#: dupeguru/qt/preferences.py:31
+msgid "French"
+msgstr "Tiếng Pháp"
+
+#: dupeguru/qt/preferences.py:32
+msgid "Armenian"
+msgstr "Tiếng Armenia"
+
+#: dupeguru/qt/preferences.py:33
+msgid "Italian"
+msgstr "Ngôn ngữ Ý"
+
+#: dupeguru/qt/preferences.py:34
+msgid "Japanese"
+msgstr "Tiếng Nhật"
+
+#: dupeguru/qt/preferences.py:35
+msgid "Korean"
+msgstr "Ngôn ngữ Hàn Quốc"
+
+#: dupeguru/qt/preferences.py:36
+msgid "Malay"
+msgstr "Tiếng Mã lai"
+
+#: dupeguru/qt/preferences.py:37
+msgid "Dutch"
+msgstr "Tiếng Hà Lan"
+
+#: dupeguru/qt/preferences.py:38
+msgid "Polish"
+msgstr "Ngôn ngữ Ba Lan"
+
+#: dupeguru/qt/preferences.py:39
+msgid "Portuguese (Brazil)"
+msgstr "Tiếng Bồ Đào Nha (Brazil)"
+
+#: dupeguru/qt/preferences.py:40
+msgid "Russian"
+msgstr "Ngôn ngữ Nga"
+
+#: dupeguru/qt/preferences.py:41
+msgid "Turkish"
+msgstr "Tiếng Thổ Nhĩ Kỳ"
+
+#: dupeguru/qt/preferences.py:42
+msgid "Ukrainian"
+msgstr "Tiếng Ukraina"
+
+#: dupeguru/qt/preferences.py:43
+msgid "Vietnamese"
+msgstr "Tiếng Việt"
+
+#: dupeguru/qt/preferences.py:44
+msgid "Chinese (Simplified)"
+msgstr "Ngôn ngữ Trung Quốc (giản thể)"
+
+#: dupeguru/qt/preferences.py:45
+msgid "Chinese (Taiwan)"
+msgstr "Tiếng Trung (Đài Loan)"
 
 #: dupeguru/qt/preferences_dialog.py:78
 msgid "Filter Hardness:"
@@ -292,14 +648,6 @@ msgstr "Nhiều kết quả hơn"
 #: dupeguru/qt/preferences_dialog.py:109
 msgid "Fewer Results"
 msgstr "Ít kết quả hơn"
-
-#: dupeguru/qt/preferences_dialog.py:171
-msgid "Font size:"
-msgstr "Kích thước kiểu chữ:"
-
-#: dupeguru/qt/preferences_dialog.py:140
-msgid "Language:"
-msgstr "Ngôn ngữ:"
 
 #: dupeguru/qt/preferences_dialog.py:124
 msgid "Copy and Move:"
@@ -321,11 +669,157 @@ msgstr "Tạo lại đường dẫn tuyệt đối"
 msgid "Custom Command (arguments: %d for dupe, %r for ref):"
 msgstr "Lệnh tùy chọn (đối số: %d cho trùng nhau, %r cho tham số):"
 
+#: dupeguru/qt/preferences_dialog.py:138
+msgid "General Interface"
+msgstr "Giao diện chung"
+
+#: dupeguru/qt/preferences_dialog.py:140
+msgid "Language:"
+msgstr "Ngôn ngữ:"
+
+#: dupeguru/qt/preferences_dialog.py:147
+msgid "Use default position for tab bar (requires restart)"
+msgstr "Sử dụng vị trí mặc định cho thanh tab (yêu cầu khởi động lại)"
+
+#: dupeguru/qt/preferences_dialog.py:149
+msgid ""
+"Place the tab bar below the main menu instead of next to it\n"
+"On MacOS, the tab bar will fill up the window's width instead."
+msgstr ""
+"Đặt thanh tab bên dưới menu chính thay vì bên cạnh nó.\n"
+"Trên MacOS, thay vào đó, thanh tab sẽ lấp đầy chiều rộng của cửa sổ."
+
+#: dupeguru/qt/preferences_dialog.py:154
+msgid "Use native OS dialogs"
+msgstr "Sử dụng hộp thoại gốc của hệ điều hành"
+
+#: dupeguru/qt/preferences_dialog.py:156
+msgid ""
+"For actions such as file/folder selection use the OS native dialogs.\n"
+"Some native dialogs have limited functionality."
+msgstr ""
+"Đối với các thao tác như chọn tệp/thư mục, hãy dùng hộp thoại gốc của hệ điều hành.\n"
+"Một số hộp thoại gốc có chức năng hạn chế."
+
+#: dupeguru/qt/preferences_dialog.py:160
+msgid "Use dark style"
+msgstr "Sử dụng kiểu giao diện tối"
+
+#: dupeguru/qt/preferences_dialog.py:168
+msgid "Result Table"
+msgstr "Bảng kết quả"
+
+#: dupeguru/qt/preferences_dialog.py:171
+msgid "Font size:"
+msgstr "Kích thước kiểu chữ:"
+
+#: dupeguru/qt/preferences_dialog.py:172
+msgid "Use bold font for references"
+msgstr "Sử dụng phông chữ đậm cho các tệp tham chiếu"
+
+#: dupeguru/qt/preferences_dialog.py:176
+msgid "Reference foreground color:"
+msgstr "Màu nền trước tham chiếu:"
+
+#: dupeguru/qt/preferences_dialog.py:178
+msgid "Reference background color:"
+msgstr "Màu nền tham chiếu:"
+
+#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
+msgid "Delta foreground color:"
+msgstr "Màu nền trước Delta:"
+
+#: dupeguru/qt/preferences_dialog.py:189
+msgid "Details Window"
+msgstr "Cửa sổ chi tiết"
+
+#: dupeguru/qt/preferences_dialog.py:193
+msgid "Show the title bar and can be docked"
+msgstr "Hiển thị thanh tiêu đề và có thể được gắn vào đế"
+
+#: dupeguru/qt/preferences_dialog.py:196
+msgid ""
+"While the title bar is hidden, use the modifier key to drag the floating "
+"window around"
+msgstr ""
+"Trong khi thanh tiêu đề bị ẩn, hãy sử dụng phím bổ trợ để kéo cửa sổ nổi "
+"xung quanh"
+
+#: dupeguru/qt/preferences_dialog.py:199
+msgid "The title bar can only be disabled while the window is docked"
+msgstr "Thanh tiêu đề chỉ có thể bị vô hiệu hóa khi cửa sổ được gắn vào đế"
+
+#: dupeguru/qt/preferences_dialog.py:202
+msgid "Vertical title bar"
+msgstr "Thanh tiêu đề dọc"
+
+#: dupeguru/qt/preferences_dialog.py:204
+msgid ""
+"Change the title bar from horizontal on top, to vertical on the left side"
+msgstr "Thay đổi thanh tiêu đề từ ngang ở trên, sang dọc ở bên trái"
+
+#: dupeguru/qt/preferences_dialog.py:222
+msgid "Debug mode (restart required)"
+msgstr "Chế độ gỡ rối (yêu cầu khởi động lại)"
+
+#: dupeguru/qt/preferences_dialog.py:223
+msgid "Profile scan operation"
+msgstr "Phân tích hiệu năng thao tác quét"
+
+#: dupeguru/qt/preferences_dialog.py:224
+msgid "Profile the scan operation and save logs for optimization."
+msgstr "Phân tích hiệu năng thao tác quét và lưu nhật trình để tối ưu hóa."
+
+#: dupeguru/qt/preferences_dialog.py:228
+msgid "Logs located in: <a href=\"{path}\">{path}</a>"
+msgstr "Nhật trình nằm tại: <a href=\"{path}\">{path}</a>"
+
+#: dupeguru/qt/preferences_dialog.py:246
+msgid ""
+"These options are for advanced users or for very specific situations, most "
+"users should not have to modify these."
+msgstr ""
+"Các tùy chọn này dành cho người dùng nâng cao hoặc cho những trường hợp rất "
+"đặc biệt, hầu hết người dùng không cần phải thay đổi chúng."
+
+#: dupeguru/qt/preferences_dialog.py:253
+msgid "Ignore difference in mtime when loading cached digests"
+msgstr ""
+"Bỏ qua sự khác biệt về mtime khi tải các mã băm đã lưu trong bộ nhớ đệm"
+
+#: dupeguru/qt/preferences_dialog.py:258
+msgid "Include existence check after scan completion"
+msgstr "Bao gồm bước kiểm tra sự tồn tại của tệp sau khi quét xong"
+
+#: dupeguru/qt/preferences_dialog.py:295
+msgid "General"
+msgstr "Chung"
+
+#: dupeguru/qt/preferences_dialog.py:296
+msgid "Display"
+msgstr "Hiển thị"
+
+#: dupeguru/qt/preferences_dialog.py:297
+msgid "Advanced"
+msgstr "Nâng cao"
+
+#: dupeguru/qt/preferences_dialog.py:298
+msgid "Debug"
+msgstr "Gỡ rối"
+
 #: dupeguru/qt/preferences_dialog.py:397
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr ""
 "dupeGuru phải khởi động lại để việc thay đổi ngôn ngữ giao diện được áp "
 "dụng."
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "# of files"
+msgstr "Số tệp"
+
+#: dupeguru/qt/prioritize_dialog.py:154
+msgid "Folder Path"
+msgstr "Đường dẫn thư mục"
 
 #: dupeguru/qt/prioritize_dialog.py:233
 msgid "Re-Prioritize duplicates"
@@ -340,6 +834,22 @@ msgstr ""
 "Thêm tiêu chí vào ô bên phải và nhấp OK để chuyển các mục trùng khớp nhất "
 "với các tiêu chí này đến vị trí tham chiếu của nhóm tương ứng. Đọc tệp trợ "
 "giúp để biết thêm thông tin."
+
+#: dupeguru/qt/prioritize_dialog.py:258
+msgid "Include files in subfolders"
+msgstr "Bao gồm các tệp trong thư mục con"
+
+#: dupeguru/qt/prioritize_dialog.py:260
+msgid ""
+"Count the files in each folder's subfolders too: a folder's criterion "
+"applies to them as well."
+msgstr ""
+"Cũng đếm các tệp trong thư mục con của mỗi thư mục: tiêu chí của một thư mục"
+" cũng áp dụng cho chúng."
+
+#: dupeguru/qt/prioritize_dialog.py:262
+msgid "Auto-size window when Folder selected"
+msgstr "Tự động điều chỉnh kích thước cửa sổ khi chọn Thư mục"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -359,6 +869,26 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Hiển thị phần được chọn"
 
+#: dupeguru/qt/progress_window.py:64
+msgid "Cancel?"
+msgstr "Hủy bỏ?"
+
+#: dupeguru/qt/progress_window.py:65
+msgid "Are you sure you want to cancel? All progress will be lost."
+msgstr "Bạn có chắc chắn muốn hủy bỏ không? Toàn bộ tiến trình sẽ bị mất."
+
+#: dupeguru/qt/recent.py:54
+msgid "Clear List"
+msgstr "Xóa danh sách"
+
+#: dupeguru/qt/result_window.py:41
+msgid ""
+"Reference files get a mark box too, so that a whole group can be deleted.\n"
+"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
+msgstr ""
+"Các tệp tham chiếu cũng có ô đánh dấu, để có thể xóa cả một nhóm.\n"
+"Đánh dấu tất cả và Chuyển đổi phần đánh dấu vẫn không đụng đến chúng, các tệp trong thư mục tham chiếu không bao giờ có thể được đánh dấu, và thao tác trên các tệp tham chiếu đã đánh dấu sẽ hỏi xác nhận trước."
+
 #: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
 #: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
 #: dupeguru/qt/tabbed_window.py:94
@@ -372,6 +902,10 @@ msgstr "Chỉ hiển thị trùng"
 #: dupeguru/qt/result_window.py:93
 msgid "Show Delta Values"
 msgstr "Hiển thị giá trị Delta"
+
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+msgid "Allow Marking References"
+msgstr "Cho phép đánh dấu tệp tham chiếu"
 
 #: dupeguru/qt/result_window.py:105
 msgid "Send Marked to Recycle Bin..."
@@ -461,6 +995,10 @@ msgstr "Cột"
 msgid "Reset to Defaults"
 msgstr "Thiết đặt lại về mặc định"
 
+#: dupeguru/qt/result_window.py:353
+msgid "{app_name} Results"
+msgstr "{app_name} Kết quả"
+
 #: dupeguru/qt/result_window.py:361
 msgid "Dupes Only"
 msgstr "Chỉ trùng nhau"
@@ -481,472 +1019,22 @@ msgstr "Bỏ qua các tập tin có kích thước nhỏ hơn"
 msgid "KB"
 msgstr "KB"
 
-#: dupeguru/qt/preferences_dialog.py:297
-msgid "Advanced"
-msgstr "Nâng cao"
-
-#: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
-msgid "Directories"
-msgstr "Thư mục"
-
-#: dupeguru/qt/app.py:158 dupeguru/qt/app.py:373
-msgid "Exclusion Filters"
-msgstr "Bộ lọc Loại trừ"
-
-#: dupeguru/qt/directories_dialog.py:91
-msgid "Scan Results"
-msgstr "Quét kết quả"
-
-#: dupeguru/qt/directories_dialog.py:95
-msgid "Load Directories..."
-msgstr "Nạp Thư mục..."
-
-#: dupeguru/qt/directories_dialog.py:96
-msgid "Save Directories..."
-msgstr "Lưu các thư mục..."
-
-#: dupeguru/qt/directories_dialog.py:348
-msgid "Select a directories file to load"
-msgstr "Chọn một tập tin thư mục để tải"
-
-#: dupeguru/qt/directories_dialog.py:358
-msgid "Select a file to save your directories to"
-msgstr "Chọn một tệp để lưu các thư mục của bạn vào"
-
-#: dupeguru/qt/directories_dialog.py:349 dupeguru/qt/directories_dialog.py:359
-msgid "dupeGuru Directories (*.dupegurudirs)"
-msgstr "dupeGuru Thư mục (*.dupegurudirs)"
-
-#: dupeguru/qt/exclude_list_dialog.py:53
-msgid "Add"
-msgstr "Thêm vào"
-
-#: dupeguru/qt/exclude_list_dialog.py:55
-msgid "Restore defaults"
-msgstr "Khôi phục mặc định"
-
-#: dupeguru/qt/exclude_list_dialog.py:56
-msgid "Test string"
-msgstr "Thử nghiệm chuỗi ký tự"
-
-#: dupeguru/qt/exclude_list_dialog.py:92
-msgid "Type a python regular expression here..."
-msgstr "Nhập một biểu thức chính quy python tại đây..."
-
-#: dupeguru/qt/exclude_list_dialog.py:94
-msgid "Type a file system path or filename here..."
-msgstr "Nhập đường dẫn hệ thống tệp hoặc tên tệp tại đây..."
-
-#: dupeguru/qt/exclude_list_table.py:34
-msgid "Compilation error: "
-msgstr "Lỗi biên dịch: "
-
-#: dupeguru/qt/pe/image_viewer.py:65
-msgid "Increase zoom"
-msgstr "Tăng thu phóng"
-
-#: dupeguru/qt/pe/image_viewer.py:76
-msgid "Decrease zoom"
-msgstr "Giảm thu phóng"
-
-#: dupeguru/qt/pe/image_viewer.py:81
-msgid "Ctrl+/"
-msgstr "Ctrl+/"
-
-#: dupeguru/qt/pe/image_viewer.py:87
-msgid "Normal size"
-msgstr "Kích thước bình thường"
-
-#: dupeguru/qt/pe/image_viewer.py:92
-msgid "Ctrl+*"
-msgstr "Ctrl+*"
-
-#: dupeguru/qt/pe/image_viewer.py:98
-msgid "Best fit"
-msgstr "Phù hợp nhất"
-
-#: dupeguru/qt/pe/preferences_dialog.py:56
-msgid "Override theme icons in viewer toolbar"
-msgstr "Ghi đè các biểu tượng chủ đề trong thanh công cụ của trình xem"
-
-#: dupeguru/qt/pe/preferences_dialog.py:58
-msgid ""
-"Use our own internal icons instead of those provided by the theme engine"
-msgstr ""
-"Sử dụng các biểu tượng nội bộ của riêng chúng tôi thay vì những biểu tượng "
-"được cung cấp bởi công cụ chủ đề"
-
-#: dupeguru/qt/pe/preferences_dialog.py:65
-msgid "Show scrollbars in image viewers"
-msgstr "Hiển thị thanh cuộn trong trình xem hình ảnh"
-
-#: dupeguru/qt/pe/preferences_dialog.py:66
-msgid ""
-"When the image displayed doesn't fit the viewport, show scrollbars to span "
-"the view around"
-msgstr ""
-"Khi hình ảnh được hiển thị không vừa với chế độ xem, hãy hiển thị các thanh "
-"cuộn để di chuyển chế độ xem xung quanh"
-
-#: dupeguru/qt/preferences_dialog.py:147
-msgid "Use default position for tab bar (requires restart)"
-msgstr "Sử dụng vị trí mặc định cho thanh tab (yêu cầu khởi động lại)"
-
-#: dupeguru/qt/preferences_dialog.py:149
-msgid ""
-"Place the tab bar below the main menu instead of next to it\n"
-"On MacOS, the tab bar will fill up the window's width instead."
-msgstr ""
-"Đặt thanh tab bên dưới menu chính thay vì bên cạnh nó.\n"
-"Trên MacOS, thay vào đó, thanh tab sẽ lấp đầy chiều rộng của cửa sổ."
-
-#: dupeguru/qt/preferences_dialog.py:172
-msgid "Use bold font for references"
-msgstr "Sử dụng phông chữ đậm cho các tệp tham chiếu"
-
-#: dupeguru/qt/preferences_dialog.py:176
-msgid "Reference foreground color:"
-msgstr "Màu nền trước tham chiếu:"
-
-#: dupeguru/qt/preferences_dialog.py:178
-msgid "Reference background color:"
-msgstr "Màu nền tham chiếu:"
-
-#: dupeguru/qt/preferences_dialog.py:180 dupeguru/qt/preferences_dialog.py:215
-msgid "Delta foreground color:"
-msgstr "Màu nền trước Delta:"
-
-#: dupeguru/qt/preferences_dialog.py:193
-msgid "Show the title bar and can be docked"
-msgstr "Hiển thị thanh tiêu đề và có thể được gắn vào đế"
-
-#: dupeguru/qt/preferences_dialog.py:196
-msgid ""
-"While the title bar is hidden, use the modifier key to drag the floating "
-"window around"
-msgstr ""
-"Trong khi thanh tiêu đề bị ẩn, hãy sử dụng phím bổ trợ để kéo cửa sổ nổi "
-"xung quanh"
-
-#: dupeguru/qt/preferences_dialog.py:199
-msgid "The title bar can only be disabled while the window is docked"
-msgstr "Thanh tiêu đề chỉ có thể bị vô hiệu hóa khi cửa sổ được gắn vào đế"
-
-#: dupeguru/qt/preferences_dialog.py:202
-msgid "Vertical title bar"
-msgstr "Thanh tiêu đề dọc"
-
-#: dupeguru/qt/preferences_dialog.py:204
-msgid ""
-"Change the title bar from horizontal on top, to vertical on the left side"
-msgstr "Thay đổi thanh tiêu đề từ ngang ở trên, sang dọc ở bên trái"
-
-#: dupeguru/qt/tabbed_window.py:45
-msgid "Show tab bar"
-msgstr "Hiển thị thanh tab"
-
-#: dupeguru/qt/app.py:308
-msgid "Results"
-msgstr "Kết quả"
-
-#: dupeguru/qt/preferences_dialog.py:138
-msgid "General Interface"
-msgstr "Giao diện chung"
-
-#: dupeguru/qt/preferences_dialog.py:168
-msgid "Result Table"
-msgstr "Bảng kết quả"
-
-#: dupeguru/qt/preferences_dialog.py:189
-msgid "Details Window"
-msgstr "Cửa sổ chi tiết"
-
-#: dupeguru/qt/preferences_dialog.py:295
-msgid "General"
-msgstr "Chung"
-
-#: dupeguru/qt/preferences_dialog.py:296
-msgid "Display"
-msgstr "Hiển thị"
-
-#: dupeguru/qt/se/preferences_dialog.py:79
-msgid "Partially hash files bigger than"
-msgstr "Băm một phần các tệp lớn hơn"
+#: dupeguru/qt/se/preferences_dialog.py:62
+msgid "Ignore files larger than"
+msgstr "Bỏ qua các tệp lớn hơn"
 
 #: dupeguru/qt/se/preferences_dialog.py:71
 #: dupeguru/qt/se/preferences_dialog.py:89
 msgid "MB"
 msgstr "MB"
 
-#: dupeguru/qt/preferences_dialog.py:154
-msgid "Use native OS dialogs"
-msgstr "Sử dụng hộp thoại gốc của hệ điều hành"
+#: dupeguru/qt/se/preferences_dialog.py:79
+msgid "Partially hash files bigger than"
+msgstr "Băm một phần các tệp lớn hơn"
 
-#: dupeguru/qt/preferences_dialog.py:156
-msgid ""
-"For actions such as file/folder selection use the OS native dialogs.\n"
-"Some native dialogs have limited functionality."
-msgstr ""
-"Đối với các thao tác như chọn tệp/thư mục, hãy dùng hộp thoại gốc của hệ điều hành.\n"
-"Một số hộp thoại gốc có chức năng hạn chế."
-
-#: dupeguru/qt/se/preferences_dialog.py:62
-msgid "Ignore files larger than"
-msgstr "Bỏ qua các tệp lớn hơn"
-
-#: dupeguru/qt/app.py:151 dupeguru/qt/app.py:357
-msgid "Clear Cache"
-msgstr "Xóa bộ nhớ đệm"
-
-#: dupeguru/qt/app.py:358
-msgid ""
-"Do you really want to clear the cache? This will remove all cached file "
-"hashes and picture analysis."
-msgstr ""
-"Bạn có thực sự muốn xóa bộ nhớ đệm không? Thao tác này sẽ loại bỏ toàn bộ mã"
-" băm tệp và kết quả phân tích hình ảnh đã được lưu."
-
-#: dupeguru/qt/app.py:363
-msgid "Cache cleared."
-msgstr "Đã xóa bộ nhớ đệm."
-
-#: dupeguru/qt/preferences_dialog.py:160
-msgid "Use dark style"
-msgstr "Sử dụng kiểu giao diện tối"
-
-#: dupeguru/qt/preferences_dialog.py:223
-msgid "Profile scan operation"
-msgstr "Phân tích hiệu năng thao tác quét"
-
-#: dupeguru/qt/preferences_dialog.py:224
-msgid "Profile the scan operation and save logs for optimization."
-msgstr "Phân tích hiệu năng thao tác quét và lưu nhật trình để tối ưu hóa."
-
-#: dupeguru/qt/preferences_dialog.py:298
-msgid "Debug"
-msgstr "Gỡ rối"
-
-#: dupeguru/qt/about_box.py:61 dupeguru/qt/about_box.py:94
-msgid "Checking for updates..."
-msgstr "Đang kiểm tra bản cập nhật..."
-
-#: dupeguru/qt/about_box.py:67
-msgid "Licensed under GPLv3"
-msgstr "Được cấp phép theo GPLv3"
-
-#: dupeguru/qt/about_box.py:87
-msgid "No update available."
-msgstr "Không có bản cập nhật nào."
-
-#: dupeguru/qt/error_report_dialog.py:47
-msgid "Error Report"
-msgstr "Báo cáo lỗi"
-
-#: dupeguru/qt/error_report_dialog.py:52
-msgid "Something went wrong. How about reporting the error?"
-msgstr "Đã xảy ra lỗi. Bạn có muốn báo cáo lỗi này không?"
-
-#: dupeguru/qt/error_report_dialog.py:60
-msgid ""
-"Error reports should be reported as GitHub issues. You can copy the error traceback above and paste it in a new issue.\n"
-"\n"
-"Please make sure to run a search for any already existing issues beforehand. Also make sure to test the very latest version available from the repository, since the bug you are experiencing might have already been patched.\n"
-"\n"
-"What usually really helps is if you add a description of how you got the error. Thanks!\n"
-"\n"
-"Although the application should continue to run after this error, it may be in an unstable state, so it is recommended that you restart the application."
-msgstr ""
-"Các báo cáo lỗi phải được báo cáo dưới dạng sự cố GitHub. Bạn có thể sao chép các traceback lỗi trên và dán nó vào một vấn đề mới.\n"
-"\n"
-"Vui lòng đảm bảo chạy tìm kiếm bất kỳ vấn đề nào đã tồn tại trước đó. Ngoài ra, hãy đảm bảo kiểm tra phiên bản mới nhất có sẵn từ kho lưu trữ, vì lỗi bạn đang gặp phải có thể đã được vá.\n"
-"\n"
-"Điều thường thực sự hữu ích là nếu bạn thêm mô tả về cách bạn gặp lỗi. Cảm ơn!\n"
-"\n"
-"Mặc dù ứng dụng sẽ tiếp tục chạy sau lỗi này, nhưng nó có thể ở trạng thái không ổn định, vì vậy bạn nên khởi động lại ứng dụng."
-
-#: dupeguru/qt/error_report_dialog.py:83
-msgid "Go to GitHub"
-msgstr "Truy cập GitHub"
-
-#: dupeguru/qt/preferences.py:26
-msgid "Czech"
-msgstr "Tiếng Séc"
-
-#: dupeguru/qt/preferences.py:27
-msgid "German"
-msgstr "Tiếng Đức"
-
-#: dupeguru/qt/preferences.py:28
-msgid "Greek"
-msgstr "Ngôn ngữ Hy lạp"
-
-#: dupeguru/qt/preferences.py:29
-msgid "English"
-msgstr "Tiếng Anh"
-
-#: dupeguru/qt/preferences.py:30
-msgid "Spanish"
-msgstr "Tiếng Tây Ban Nha"
-
-#: dupeguru/qt/preferences.py:31
-msgid "French"
-msgstr "Tiếng Pháp"
-
-#: dupeguru/qt/preferences.py:32
-msgid "Armenian"
-msgstr "Tiếng Armenia"
-
-#: dupeguru/qt/preferences.py:33
-msgid "Italian"
-msgstr "Ngôn ngữ Ý"
-
-#: dupeguru/qt/preferences.py:34
-msgid "Japanese"
-msgstr "Tiếng Nhật"
-
-#: dupeguru/qt/preferences.py:35
-msgid "Korean"
-msgstr "Ngôn ngữ Hàn Quốc"
-
-#: dupeguru/qt/preferences.py:36
-msgid "Malay"
-msgstr "Tiếng Mã lai"
-
-#: dupeguru/qt/preferences.py:37
-msgid "Dutch"
-msgstr "Tiếng Hà Lan"
-
-#: dupeguru/qt/preferences.py:38
-msgid "Polish"
-msgstr "Ngôn ngữ Ba Lan"
-
-#: dupeguru/qt/preferences.py:40
-msgid "Russian"
-msgstr "Ngôn ngữ Nga"
-
-#: dupeguru/qt/preferences.py:41
-msgid "Turkish"
-msgstr "Tiếng Thổ Nhĩ Kỳ"
-
-#: dupeguru/qt/preferences.py:42
-msgid "Ukrainian"
-msgstr "Tiếng Ukraina"
-
-#: dupeguru/qt/preferences.py:43
-msgid "Vietnamese"
-msgstr "Tiếng Việt"
-
-#: dupeguru/qt/preferences.py:44
-msgid "Chinese (Simplified)"
-msgstr "Ngôn ngữ Trung Quốc (giản thể)"
-
-#: dupeguru/qt/recent.py:54
-msgid "Clear List"
-msgstr "Xóa danh sách"
-
-#: dupeguru/qt/preferences_dialog.py:246
-msgid ""
-"These options are for advanced users or for very specific situations, most "
-"users should not have to modify these."
-msgstr ""
-"Các tùy chọn này dành cho người dùng nâng cao hoặc cho những trường hợp rất "
-"đặc biệt, hầu hết người dùng không cần phải thay đổi chúng."
-
-#: dupeguru/qt/preferences_dialog.py:258
-msgid "Include existence check after scan completion"
-msgstr "Bao gồm bước kiểm tra sự tồn tại của tệp sau khi quét xong"
-
-#: dupeguru/qt/preferences_dialog.py:253
-msgid "Ignore difference in mtime when loading cached digests"
-msgstr ""
-"Bỏ qua sự khác biệt về mtime khi tải các mã băm đã lưu trong bộ nhớ đệm"
-
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Hủy bỏ?"
-
-#: dupeguru/qt/progress_window.py:65
-msgid "Are you sure you want to cancel? All progress will be lost."
-msgstr "Bạn có chắc chắn muốn hủy bỏ không? Toàn bộ tiến trình sẽ bị mất."
-
-#: dupeguru/qt/exclude_list_dialog.py:162
-msgid ""
-"These (case sensitive) python regular expressions will filter out files during scans.<br>Directores will also have their <strong>default state</strong> set to Excluded in the Directories tab if their name happens to match one of the selected regular expressions.<br>For each file collected, two tests are performed to determine whether or not to completely ignore it:<br><li>1. Regular expressions with no path separator in them will be compared to the file name only.</li>\n"
-"<li>2. Regular expressions with at least one path separator in them will be compared to the full path to the file.</li><br>Example: if you want to filter out .PNG files from the \"My Pictures\" directory only:<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>You can test the regular expression with the \"test string\" button after pasting a fake path in the test field:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Matching regular expressions will be highlighted.<br>If there is at least one highlight, the path or filename tested will be ignored during scans.<br><br>Directories and files starting with a period '.' are filtered out by default.<br><br>"
-msgstr ""
-"Các biểu thức chính quy python (phân biệt chữ hoa chữ thường) này sẽ lọc ra các tệp trong quá trình quét.<br>Các thư mục cũng sẽ có <strong>trạng thái mặc định</strong> được đặt thành Loại trừ trong tab Thư mục nếu tên của chúng khớp với một trong các biểu thức chính quy đã chọn.<br>Đối với mỗi tệp được thu thập, hai bài kiểm tra được thực hiện để xác định xem có bỏ qua hoàn toàn tệp đó hay không:<br><li>1. Biểu thức chính quy không có dấu phân tách đường dẫn sẽ chỉ được so sánh với tên tệp.</li>\n"
-"<li>2. Biểu thức chính quy có ít nhất một dấu phân tách đường dẫn sẽ được so sánh với đường dẫn đầy đủ đến tệp.</li><br>Ví dụ: nếu bạn chỉ muốn lọc các tệp .PNG khỏi thư mục \"My Pictures\":<br><code>.*My\\sPictures\\\\.*\\.png</code><br><br>Bạn có thể kiểm tra biểu thức chính quy bằng nút \"Thử nghiệm chuỗi ký tự\" sau khi dán một đường dẫn giả vào trường kiểm tra:<br><code>C:\\\\User\\My Pictures\\test.png</code><br><br>\n"
-"Các biểu thức chính quy khớp sẽ được tô sáng.<br>Nếu có ít nhất một phần được tô sáng, đường dẫn hoặc tên tệp được kiểm tra sẽ bị bỏ qua trong quá trình quét.<br><br>Các thư mục và tệp bắt đầu bằng dấu chấm '.' mặc định sẽ bị lọc ra.<br><br>"
-
-#: dupeguru/qt/pe/preferences_dialog.py:31
-msgid "Match pictures of different rotations"
-msgstr "Khớp các hình ảnh có góc xoay khác nhau"
-
-#: dupeguru/qt/pe/preferences_dialog.py:33
-msgid "Scan speed:"
-msgstr "Tốc độ quét:"
-
-#: dupeguru/qt/pe/preferences_dialog.py:36
-msgid "Accurate (slow)"
-msgstr "Chính xác (chậm)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:37
-msgid "Balanced (recommended)"
-msgstr "Cân bằng (khuyên dùng)"
-
-#: dupeguru/qt/pe/preferences_dialog.py:38
-msgid "Turbo"
-msgstr "Turbo"
-
-#: dupeguru/qt/result_window.py:41
-msgid ""
-"Reference files get a mark box too, so that a whole group can be deleted.\n"
-"Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
-msgstr ""
-"Các tệp tham chiếu cũng có ô đánh dấu, để có thể xóa cả một nhóm.\n"
-"Đánh dấu tất cả và Chuyển đổi phần đánh dấu vẫn không đụng đến chúng, các tệp trong thư mục tham chiếu không bao giờ có thể được đánh dấu, và thao tác trên các tệp tham chiếu đã đánh dấu sẽ hỏi xác nhận trước."
-
-#: dupeguru/qt/shortcuts_dialog.py:49
-msgid "Action"
-msgstr "Thao tác"
-
-#: dupeguru/qt/app.py:165
-msgid "Keyboard Shortcuts..."
-msgstr "Phím tắt..."
-
-#: dupeguru/qt/directories_model.py:31
-msgid "A folder below this one is set to Reference or Excluded."
-msgstr ""
-"Một thư mục bên dưới thư mục này được đặt là Tham chiếu hoặc Loại trừ."
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "# of files"
-msgstr "Số tệp"
-
-#: dupeguru/qt/prioritize_dialog.py:154
-msgid "Folder Path"
-msgstr "Đường dẫn thư mục"
-
-#: dupeguru/qt/prioritize_dialog.py:258
-msgid "Include files in subfolders"
-msgstr "Bao gồm các tệp trong thư mục con"
-
-#: dupeguru/qt/prioritize_dialog.py:260
-msgid ""
-"Count the files in each folder's subfolders too: a folder's criterion "
-"applies to them as well."
-msgstr ""
-"Cũng đếm các tệp trong thư mục con của mỗi thư mục: tiêu chí của một thư mục"
-" cũng áp dụng cho chúng."
-
-#: dupeguru/qt/prioritize_dialog.py:262
-msgid "Auto-size window when Folder selected"
-msgstr "Tự động điều chỉnh kích thước cửa sổ khi chọn Thư mục"
-
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
-msgid "Allow Marking References"
-msgstr "Cho phép đánh dấu tệp tham chiếu"
+#: dupeguru/qt/search_edit.py:78
+msgid "Filter..."
+msgstr "Lọc..."
 
 #: dupeguru/qt/shortcuts_dialog.py:36 dupeguru/qt/shortcuts_dialog.py:113
 msgid "Keyboard Shortcuts"
@@ -959,6 +1047,10 @@ msgid ""
 msgstr ""
 "Nhấp vào một phím tắt rồi nhấn tổ hợp phím để gán cho thao tác. Xóa phần đã "
 "chọn sẽ để thao tác không có phím tắt."
+
+#: dupeguru/qt/shortcuts_dialog.py:49
+msgid "Action"
+msgstr "Thao tác"
 
 #: dupeguru/qt/shortcuts_dialog.py:49
 msgid "Default"
@@ -984,88 +1076,6 @@ msgstr "{keys}: {actions}"
 msgid "These shortcuts are given to more than one action:"
 msgstr "Các phím tắt này được gán cho nhiều hơn một thao tác:"
 
-#: dupeguru/qt/preferences.py:39
-msgid "Portuguese (Brazil)"
-msgstr "Tiếng Bồ Đào Nha (Brazil)"
-
-#: dupeguru/qt/preferences.py:45
-msgid "Chinese (Taiwan)"
-msgstr "Tiếng Trung (Đài Loan)"
-
-#: dupeguru/qt/deletion_options.py:52
-msgid ""
-"Instead of sending files to the Recycle Bin, delete them directly. This "
-"option is usually used as a workaround when the normal deletion method "
-"doesn't work."
-msgstr ""
-"Thay vì gửi các tập tin vào Thùng Rác, hãy xóa chúng trực tiếp. Tùy chọn này"
-" thường được dùng như một giải pháp thay thế khi phương thức xóa thông "
-"thường không hoạt động."
-
-#: dupeguru/qt/search_edit.py:78
-msgid "Filter..."
-msgstr "Lọc..."
-
-#: dupeguru/qt/preferences.py:25
-msgid "Arabic"
-msgstr "Tiếng Ả Rập"
-
-#: dupeguru/qt/language_dialog.py:22
-msgid "Select Language"
-msgstr "Chọn ngôn ngữ"
-
-#: dupeguru/qt/language_dialog.py:29
-msgid "Please select your language:"
-msgstr "Vui lòng chọn ngôn ngữ của bạn:"
-
-#: dupeguru/qt/app.py:474
-msgid ""
-"The uncompressed contents of this ZIP are large ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"Continue internal analysis, skip this ZIP, or cancel the entire scan?"
-msgstr ""
-"Nội dung khi giải nén của tệp ZIP này lớn ({size:.1f} MiB):\n"
-"{path}\n"
-"\n"
-"Tiếp tục phân tích nội bộ, bỏ qua tệp ZIP này, hay hủy toàn bộ quá trình quét?"
-
-#: dupeguru/qt/app.py:480
-msgid "Large ZIP archive"
-msgstr "Tệp ZIP lớn"
-
-#: dupeguru/qt/app.py:485
-msgid "Continue scanning"
-msgstr "Tiếp tục quét"
-
-#: dupeguru/qt/app.py:486
-msgid "Skip this ZIP"
-msgstr "Bỏ qua tệp ZIP này"
-
-#: dupeguru/qt/app.py:487
-msgid "Cancel scan"
-msgstr "Hủy quét"
-
-#: dupeguru/qt/about_box.py:38
-msgid "About {application_name}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:58
-msgid "Version {version}"
-msgstr ""
-
-#: dupeguru/qt/about_box.py:90
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-
-#: dupeguru/qt/app.py:527
-msgid "{extension} file (*.{ext})"
-msgstr ""
-
-#: dupeguru/qt/preferences_dialog.py:228
-msgid "Logs located in: <a href=\"{path}\">{path}</a>"
-msgstr ""
-
-#: dupeguru/qt/result_window.py:353
-msgid "{app_name} Results"
-msgstr ""
+#: dupeguru/qt/tabbed_window.py:45
+msgid "Show tab bar"
+msgstr "Hiển thị thanh tab"

@@ -1,6 +1,7 @@
 import os
 import os.path as op
 import shutil
+import subprocess
 import tempfile
 from typing import Any, List
 
@@ -19,7 +20,30 @@ def files_with_ext(folder: str, ext: str) -> List[str]:
     return [op.join(folder, fn) for fn in os.listdir(folder) if fn.endswith(ext)]
 
 
-def generate_pot(folders: List[str], outpath: str, keywords: Any, merge: bool = False) -> None:
+def dupeguru_header_info(domain: str) -> dict:
+    # Values for the standard .pot header (see pygettext.pot_header).
+    from dupeguru.core import __version__
+
+    return {
+        "package": "dupeGuru %s" % __version__,
+        "package_name": "dupeGuru",
+        "copyright_holder": "Hardcoded Software and the dupeGuru contributors",
+        "bugs_address": "https://github.com/carlbyington2/dupeguru/issues/",
+        "domain": domain,
+    }
+
+
+def generate_pot(
+    folders: List[str],
+    outpath: str,
+    keywords: Any,
+    merge: bool = False,
+    plural_keywords: Any = None,
+    header_info: Any = None,
+) -> None:
+    # ``plural_keywords`` name functions taking (singular, plural, n) arguments, which produce
+    # msgid/msgid_plural entries. When None, every keyword gets an "n"-suffixed plural counterpart
+    # ("tr" -> "trn").
     if merge and not op.exists(outpath):
         merge = False
     if merge:
@@ -31,7 +55,11 @@ def generate_pot(folders: List[str], outpath: str, keywords: Any, merge: bool = 
         for root, dirs, filenames in os.walk(folder):
             keep = [fn for fn in filenames if fn.endswith(".py")]
             pyfiles += [op.join(root, fn) for fn in keep]
-    pygettext.main(pyfiles, outpath=genpath, keywords=keywords)
+    if header_info is None:
+        header_info = dupeguru_header_info(op.splitext(op.basename(outpath))[0])
+    pygettext.main(
+        pyfiles, outpath=genpath, keywords=keywords, plural_keywords=plural_keywords, header_info=header_info
+    )
     if merge:
         merge_po_and_preserve(genpath, outpath)
         try:
@@ -61,20 +89,38 @@ def merge_locale_dir(target: str, mergeinto: str) -> None:
             shutil.copy(mofile, op.join(mergeinto, lang, LC_MESSAGES))
 
 
+def _run_gettext_tool(name: str, *args: str) -> None:
+    # Runs one of the GNU gettext command line tools (msgmerge, msgattrib, ...).
+    exe = shutil.which(name)
+    if exe is None:
+        raise RuntimeError(
+            "%s was not found. Install GNU gettext (e.g. the 'gettext' package) to merge .pot files into .po files."
+            % name
+        )
+    subprocess.run([exe, *args], check=True)
+
+
+def merge_pot_into_po(potfile: str, pofile: str) -> None:
+    """Updates ``pofile`` with the messages of ``potfile`` using GNU msgmerge.
+
+    msgmerge (unlike polib's ``POFile.merge()``) gives every new plural entry the number of
+    ``msgstr[n]`` slots required by the ``Plural-Forms`` header of ``pofile``. Existing translations
+    are kept, and obsolete entries are removed.
+    """
+    with tempfile.TemporaryDirectory() as tmpdir:
+        merged = op.join(tmpdir, "merged.po")
+        _run_gettext_tool("msgmerge", "--quiet", "--previous", "--no-fuzzy-matching", "--output-file=" + merged, pofile, potfile)
+        _run_gettext_tool("msgattrib", "--no-obsolete", "--output-file=" + pofile, merged)
+
+
 def merge_pots_into_pos(folder: str) -> None:
     # We're going to take all pot files in `folder` and for each lang, merge it with the po file
     # with the same name.
     potfiles = files_with_ext(folder, ".pot")
     for potfile in potfiles:
-        refpot = polib.pofile(potfile)
         refname = op.splitext(op.basename(potfile))[0]
         for lang in get_langs(folder):
-            po = polib.pofile(op.join(folder, lang, LC_MESSAGES, refname + ".po"))
-            po.merge(refpot)
-            # Remove obsolete entries in place
-            for entry in po.obsolete_entries():
-                po.remove(entry)
-            po.save()
+            merge_pot_into_po(potfile, op.join(folder, lang, LC_MESSAGES, refname + ".po"))
 
 
 def merge_po_and_preserve(source: str, dest: str) -> None:
