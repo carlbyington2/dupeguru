@@ -50,6 +50,9 @@ the following pull requests merged:
 * PR1449 - perf: Send marked references to the trash in the same batches
 * yyy-wqy/dupeguru - git 23d7f35 - add dialog to pick the language on first run
 * yyy-wqy/dupeguru - git cccc776 - feat: add ZIP internal duplicate scanning
+* PR1454 - fix: Keep marks and their counts right with a filter on
+* PR1455 - perf: Keep large selections in the results fast
+* git 47b9ea0 - Named variable localization and proper plural forms
 
 ## Other changes
 

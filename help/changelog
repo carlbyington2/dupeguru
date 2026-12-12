@@ -1,4 +1,4 @@
-=== 4.3.1^20261211git (2026-12-11)
+=== 4.3.1^20261212git (2026-12-12)
 * patch from yyy-wqy/dupeguru to set the language on the first run
 * patch from yyy-wqy/dupeguru adds internal .zip file scanning for duplicates
 * use consistent wording in the documentation, recycle bin rather than trash
@@ -7,6 +7,8 @@
 * fix: Keep marks and their counts right with a filter on
 * perf: Keep large selections in the results fast
 * Named variable localization and proper plural forms
+* Switching languages displays the restart message in both old and new languages
+* fix: crash on exit which depends on memory layout and the order of a list
 
 === 4.3.1^20261203git (2026-12-03)
 * cleanup packaging and documentation
