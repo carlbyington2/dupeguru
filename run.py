@@ -8,7 +8,6 @@
 import sys
 import os.path as op
 import os
-import gc
 import logging
 
 from PyQt6.QtCore import QDir
