@@ -26,9 +26,7 @@ class IgnoreListDialog:
             "Do you really want to remove the {count} item from the ignore list?",
             "Do you really want to remove all {count} items from the ignore list?",
             len(self.ignore_list),
-        ).format(
-            count=len(self.ignore_list)
-        )
+        ).format(count=len(self.ignore_list))
         if self.app.view.ask_yes_no(msg):
             self.ignore_list.clear()
             self.refresh()

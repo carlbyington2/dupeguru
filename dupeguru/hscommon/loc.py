@@ -109,7 +109,9 @@ def merge_pot_into_po(potfile: str, pofile: str) -> None:
     """
     with tempfile.TemporaryDirectory() as tmpdir:
         merged = op.join(tmpdir, "merged.po")
-        _run_gettext_tool("msgmerge", "--quiet", "--previous", "--no-fuzzy-matching", "--output-file=" + merged, pofile, potfile)
+        _run_gettext_tool(
+            "msgmerge", "--quiet", "--previous", "--no-fuzzy-matching", "--output-file=" + merged, pofile, potfile
+        )
         _run_gettext_tool("msgattrib", "--no-obsolete", "--output-file=" + pofile, merged)
 
 
