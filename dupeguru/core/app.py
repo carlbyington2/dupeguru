@@ -213,6 +213,9 @@ class DupeGuru(Broadcaster):
         fs.filesdb.connect(hash_cache_file)
         self.directories = directories.Directories(self.exclude_list)
         self.results = results.Results(self)
+        # The folders a delete, move or copy job changed on disk, for the folder count columns
+        # to read again once it ends.
+        self._changed_folders = set()
         # The criteria the duplicates of each group are kept sorted by, or None: see
         # sort_dupes_within_groups().
         self.dupe_order = None
@@ -395,6 +398,7 @@ class DupeGuru(Broadcaster):
         return outcomes
 
     def _do_delete_dupe(self, dupe, link_deleted, use_hardlinks, direct_deletion, trashed=None):
+        self._changed_folders.add(dupe.folder_path)
         outcome = _NOT_SENT if trashed is None else trashed.get(id(dupe), _NOT_SENT)
         str_path = str(dupe.path)
         if outcome is _NOT_SENT:
@@ -484,8 +488,15 @@ class DupeGuru(Broadcaster):
             if self.results.problems:
                 self.problem_dialog.refresh()
                 self.view.show_problem_dialog()
+        if jobid in {JobType.COPY, JobType.MOVE, JobType.DELETE}:
+            # Before the rows are made again, so that they read those folders anew.
+            self.results.forget_folder_listings(self._changed_folders)
+            self._changed_folders = set()
         if jobid in {JobType.MOVE, JobType.DELETE}:
             self._results_changed()
+        if jobid == JobType.COPY:
+            # The files copied stay in the results, but their destinations' counts changed.
+            self.notify("results_changed_but_keep_selection")
         if jobid == JobType.LOAD:
             self._recreate_result_table()
             self._results_changed()
@@ -654,6 +665,7 @@ class DupeGuru(Broadcaster):
             dest_path.mkdir(parents=True)
         # Add filename to dest_path. For file move/copy, it's not required, but for folders, yes.
         dest_path = dest_path.joinpath(source_path.name)
+        self._changed_folders.update([dest_path.parent] if copy else [dest_path.parent, source_path.parent])
         logging.debug("Copy/Move operation from '%s' to '%s'", source_path, dest_path)
         # Raises an EnvironmentError if there's a problem
         if copy:
