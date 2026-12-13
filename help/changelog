@@ -1,3 +1,6 @@
+=== 4.3.1^20261213git (2026-12-13)
+* feat: Sort the duplicates within each group
+
 === 4.3.1^20261212git (2026-12-12)
 * patch from yyy-wqy/dupeguru to set the language on the first run
 * patch from yyy-wqy/dupeguru adds internal .zip file scanning for duplicates
