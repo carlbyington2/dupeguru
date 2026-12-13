@@ -10,8 +10,21 @@ from PyQt6.QtCore import Qt, pyqtSignal, QItemSelectionModel, QModelIndex
 from PyQt6.QtGui import QBrush, QFont, QFontMetrics
 from PyQt6.QtWidgets import QTableView
 
+from dupeguru.hscommon.trans import trget
+
 from dupeguru.qt.table import Table
 from dupeguru.core.zip_scan import is_virtual_file
+
+tr = trget("ui")
+
+
+def folder_count_tooltip(include_subfolders: bool) -> str:
+    """The header tooltip of a folder count column, which says what its two numbers count."""
+    if include_subfolders:
+        return tr(
+            "How many files of this folder are in this list / Total files in this folder (both include subfolders)"
+        )
+    return tr("How many files of this folder are in this list / Total files in this folder")
 
 
 class ResultsModel(Table):

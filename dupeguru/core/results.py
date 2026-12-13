@@ -12,7 +12,8 @@ import os
 import os.path as op
 from errno import EISDIR, EACCES
 from itertools import combinations
-from typing import List
+from pathlib import Path
+from typing import List, Union
 from xml.etree import ElementTree as ET
 from defusedxml.ElementTree import parse as safe_parse
 
@@ -56,6 +57,8 @@ class Results(Markable):
         self.__filtered_groups = None
         # include_subfolders -> {folder: file count}, built when first asked for.
         self.__folder_file_counts = {}
+        # folder -> (number of files in it on disk or None if unreadable, its subfolders)
+        self.__folder_listings = {}
         # Marked references are kept apart from Markable's marks so that Mark All, Invert Marking
         # and marking the selection never mark a reference: only marking that one file does.
         self.__marked_refs = set()
@@ -198,6 +201,7 @@ class Results(Markable):
         self.__readonly_groups = []
         self.__group_of_duplicate = {}
         self.__folder_file_counts = {}
+        self.__folder_listings = {}
         for g in self.__groups:
             for dupe in g:
                 self.__group_of_duplicate[dupe] = g
@@ -285,6 +289,46 @@ class Results(Markable):
                 for counted in (folder, *folder.parents) if include_subfolders else (folder,):
                     counts[counted] = counts.get(counted, 0) + 1
         return counts.get(file.folder_path, 0)
+
+    def folder_disk_file_count(self, file: File, include_subfolders: bool) -> Union[int, None]:
+        """How many files are in ``file``'s folder on disk, and in the folders below it too if
+        ``include_subfolders``, whether they are in the results or not; None if the folder can't
+        be read. Each folder is listed once, until the results change."""
+        folder = file.folder_path
+        files, subfolders = self.__list_folder(folder)
+        if files is None or not include_subfolders:
+            return files
+        total = files
+        pending = list(subfolders)
+        while pending:
+            files, subfolders = self.__list_folder(pending.pop())
+            total += files or 0
+            pending.extend(subfolders)
+        return total
+
+    def __list_folder(self, folder):
+        listing = self.__folder_listings.get(folder)
+        if listing is None:
+            files = 0
+            subfolders = []
+            try:
+                with os.scandir(folder) as entries:
+                    for entry in entries:
+                        try:
+                            # Not into links to folders, nor into junctions, which can lead back
+                            # to a folder above.
+                            if entry.is_dir(follow_symlinks=False):
+                                if not getattr(entry, "is_junction", lambda: False)():
+                                    subfolders.append(Path(entry.path))
+                            elif entry.is_file():
+                                files += 1
+                        except OSError:
+                            pass
+                listing = (files, subfolders)
+            except OSError:
+                listing = (None, [])
+            self.__folder_listings[folder] = listing
+        return listing
 
     def get_group_of_duplicate(self, dupe):
         """Returns :class:`~core.engine.Group` in which ``dupe`` belongs."""
@@ -524,8 +568,10 @@ class Results(Markable):
 
         Also, remove the group from :attr:`groups` if it ends up empty.
         """
-        # Reset before the loop, which can return part way through.
+        # Reset before the loop, which can return part way through. The folders on disk are
+        # listed again too: the files may have been deleted or moved.
         self.__folder_file_counts = {}
+        self.__folder_listings = {}
         affected_groups = set()
         for dupe in dupes:
             group = self.get_group_of_duplicate(dupe)

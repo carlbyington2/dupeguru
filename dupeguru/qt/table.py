@@ -125,6 +125,8 @@ class Table(QAbstractTableModel):
             return column.display
         elif role == Qt.ItemDataRole.TextAlignmentRole:
             return column.alignment
+        elif role == Qt.ItemDataRole.ToolTipRole:
+            return column.tooltip
         else:
             return None
 
