@@ -635,7 +635,7 @@ class SortDupesDialog(PrioritizeDialog):
         )
         self.keepOrderCheckBox = QCheckBox(tr("Keep this order"))
         self.keepOrderCheckBox.setToolTip(
-            tr("Sort the duplicates again after each scan, re-prioritization and change of reference")
+            tr("Sorts after each scan, re-prioritization and change of reference, but not after restarts")
         )
         # On the buttons' row, just left of them. The buttons may stand alone in the dialog's
         # column, or already share a row (with the folder options, here); the layout holding them
