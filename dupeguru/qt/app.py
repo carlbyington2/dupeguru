@@ -446,9 +446,9 @@ class DupeGuru(QObject):
         return self.confirm("", prompt)
 
     def ask_proceed_cancel(self, prompt: str) -> bool:
-        box = QMessageBox(QMessageBox.Warning, "", prompt, parent=QApplication.activeWindow())
-        proceed = box.addButton(tr("Proceed"), QMessageBox.AcceptRole)
-        box.setDefaultButton(box.addButton(QMessageBox.Cancel))
+        box = QMessageBox(QMessageBox.Icon.Warning, "", prompt, parent=QApplication.activeWindow())
+        proceed = box.addButton(tr("Proceed"), QMessageBox.ButtonRole.AcceptRole)
+        box.setDefaultButton(box.addButton(QMessageBox.StandardButton.Cancel))
         box.exec()
         return box.clickedButton() == proceed
 

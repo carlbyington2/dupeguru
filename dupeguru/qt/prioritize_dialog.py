@@ -144,12 +144,12 @@ class CriteriaTable(QAbstractTableModel):
                 return self.model[index.row()]
         elif role == Qt.ItemDataRole.DisplayRole:
             return self.dialog_model.criteria_file_counts[index.row()]
-        elif role == Qt.TextAlignmentRole:
-            return int(Qt.AlignRight | Qt.AlignVCenter)
+        elif role == Qt.ItemDataRole.TextAlignmentRole:
+            return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         return None
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
-        if orientation != Qt.Horizontal or role != Qt.ItemDataRole.DisplayRole or not self.has_counts():
+        if orientation != Qt.Orientation.Horizontal or role != Qt.ItemDataRole.DisplayRole or not self.has_counts():
             return None
         return tr("# of files") if section == self.COUNT_COLUMN else tr("Folder Path")
 
@@ -166,10 +166,10 @@ class CriteriaTable(QAbstractTableModel):
         for row in self.model.selected_indexes:
             selection.select(self.index(row, 0), self.index(row, self.columnCount() - 1))
         selection_model = self.view.selectionModel()
-        selection_model.select(selection, QItemSelectionModel.ClearAndSelect)
+        selection_model.select(selection, QItemSelectionModel.SelectionFlag.ClearAndSelect)
         if self.model.selected_indexes:
             current = self.index(self.model.selected_indexes[0], 0)
-            selection_model.setCurrentIndex(current, QItemSelectionModel.NoUpdate)
+            selection_model.setCurrentIndex(current, QItemSelectionModel.SelectionFlag.NoUpdate)
             self.view.scrollTo(current)
 
     # --- view --> model
@@ -247,7 +247,7 @@ class PrioritizeDialog(QDialog):
         self.criteriaListView.setItemsExpandable(False)
         self.criteriaListView.setUniformRowHeights(True)
         self.criteriaListView.setAllColumnsShowFocus(True)
-        self.criteriaListView.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.criteriaListView.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.criteriaListView.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         header = self.criteriaListView.header()
         header.setSectionsMovable(False)
@@ -305,7 +305,7 @@ class PrioritizeDialog(QDialog):
         self.folderOptionsLayout.addWidget(self.autoSizeCheckbox)
         self.bottomLayout.addLayout(self.folderOptionsLayout)
         self.bottomLayout.addItem(horizontal_spacer())
-        self.bottomLayout.addWidget(self.buttonBox, 0, Qt.AlignBottom)
+        self.bottomLayout.addWidget(self.buttonBox, 0, Qt.AlignmentFlag.AlignBottom)
         self.mainLayout.addLayout(self.bottomLayout)
 
     # --- Criteria list
@@ -323,7 +323,7 @@ class PrioritizeDialog(QDialog):
         if category_changed and counts:
             # The order the category gives is ascending by folder; it isn't remembered.
             self._setting_sort = True
-            self.criteriaListView.header().setSortIndicator(1, Qt.AscendingOrder)
+            self.criteriaListView.header().setSortIndicator(1, Qt.SortOrder.AscendingOrder)
             self._setting_sort = False
         self._size_columns()
         self._set_list_minimum_height()
@@ -336,7 +336,7 @@ class PrioritizeDialog(QDialog):
         view = self.criteriaListView
         height = 0
         if self.criteriaTable.has_counts() and self.criteriaTable.rowCount():
-            scrollbar = self.style().pixelMetric(QStyle.PM_ScrollBarExtent)
+            scrollbar = self.style().pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent)
             rows = min(MIN_FOLDER_ROWS, self.criteriaTable.rowCount())
             height = 2 * view.frameWidth() + view.header().sizeHint().height() + scrollbar
             height += rows * view.sizeHintForRow(0)
@@ -351,9 +351,9 @@ class PrioritizeDialog(QDialog):
         option = QStyleOptionHeader()
         header.initStyleOption(option)
         option.section = column
-        option.text = self.criteriaTable.headerData(column, Qt.Horizontal) or ""
+        option.text = self.criteriaTable.headerData(column, Qt.Orientation.Horizontal) or ""
         option.rect = QRect(0, 0, 1000, header.sizeHint().height())
-        label_rect = header.style().subElementRect(QStyle.SE_HeaderLabel, option, header)
+        label_rect = header.style().subElementRect(QStyle.SubElement.SE_HeaderLabel, option, header)
         padding = option.rect.width() - label_rect.width()
         label_width = header.fontMetrics().horizontalAdvance(option.text) + padding
         return max(view.sizeHintForColumn(column), label_width)
@@ -364,7 +364,7 @@ class PrioritizeDialog(QDialog):
         header = view.header()
         width = 2 * view.frameWidth() + header.sectionSize(0) + header.sectionSize(1)
         if view.verticalScrollBar().maximum() > 0:
-            width += self.style().pixelMetric(QStyle.PM_ScrollBarExtent)
+            width += self.style().pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent)
         return width
 
     def _limit_left_side(self, *args):
@@ -391,13 +391,13 @@ class PrioritizeDialog(QDialog):
                 width = self._px(self.prefs.prioritize_count_column_width)
                 if not width:
                     width = self._content_width(0) + self._px(COUNT_COLUMN_EXTRA)
-                header.setSectionResizeMode(0, QHeaderView.Interactive)
+                header.setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
                 header.resizeSection(0, width)
                 # The paths' width is the longest path's; only the count column is the user's.
-                header.setSectionResizeMode(1, QHeaderView.Fixed)
+                header.setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
                 header.resizeSection(1, self._content_width(1))
             else:
-                header.setSectionResizeMode(0, QHeaderView.Interactive)
+                header.setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
         finally:
             self._sizing_columns = False
         self._limit_left_side()
@@ -407,14 +407,14 @@ class PrioritizeDialog(QDialog):
             return
         # Qt resizes the column itself too, to a new minimum width for one; only the user's drag
         # (or double-click) of its edge, made with the button down, is a width to remember.
-        if QApplication.mouseButtons() & Qt.LeftButton:
+        if QApplication.mouseButtons() & Qt.MouseButton.LeftButton:
             self.prefs.prioritize_count_column_width = max(1, round(new_size * 96 / self.logicalDpiY()))
         self._limit_left_side()
 
     def _sort_requested(self, logical_index, order):
         if not self._setting_sort:
             self.model.sort_criteria(
-                by_count=logical_index == CriteriaTable.COUNT_COLUMN, descending=order == Qt.DescendingOrder
+                by_count=logical_index == CriteriaTable.COUNT_COLUMN, descending=order == Qt.SortOrder.DescendingOrder
             )
 
     def _count_subfolders_toggled(self, checked):
@@ -539,7 +539,7 @@ class PrioritizeDialog(QDialog):
         doesn't shrink below its default size."""
         view = self.criteriaListView
         header = view.header()
-        scrollbar = self.style().pixelMetric(QStyle.PM_ScrollBarExtent)
+        scrollbar = self.style().pixelMetric(QStyle.PixelMetric.PM_ScrollBarExtent)
         screen = self._available_geometry()
         frame = self.frameGeometry()
         max_width = screen.width() - (frame.width() - self.width())
@@ -577,9 +577,9 @@ class PrioritizeDialog(QDialog):
         # A list sized to fit exactly keeps scrollbars it had while smaller: each takes the room
         # whose lack keeps the other shown. So those it won't need are off until it is laid out.
         if not scrolls_down:
-            view.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+            view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         if not scrolls_across:
-            view.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+            view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         QTimer.singleShot(0, lambda: self._set_auto_size_splitter(sizes))
         self._auto_sized = True
 
@@ -588,8 +588,8 @@ class PrioritizeDialog(QDialog):
         QTimer.singleShot(0, self._restore_scrollbars)
 
     def _restore_scrollbars(self):
-        self.criteriaListView.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
-        self.criteriaListView.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.criteriaListView.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.criteriaListView.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
 
     def _set_size(self, width: int, height: int) -> None:
         """Resize the dialog around its centre, kept on its screen."""

@@ -586,8 +586,8 @@ class GraphicsViewController(BaseController):
         if not self.referencePixmap.isNull():
             self.parent.verticalToolBar.buttonImgSwap.setEnabled(True)
         # else:
-        #     self.referenceViewer.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        #     self.referenceViewer.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        #     self.referenceViewer.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        #     self.referenceViewer.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
     def updateView(self, ref, dupe, group):
         # Keep current scale accross dupes from the same group
@@ -784,7 +784,7 @@ class QWidgetImageViewer(QWidget):
         if self.bestFit or not self.isEnabled():
             event.ignore()
             return
-        # if event.button() == Qt.LeftButton:
+        # if event.button() == Qt.MouseButton.LeftButton:
         self._drag = False
 
         self._app.restoreOverrideCursor()

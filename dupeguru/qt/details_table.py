@@ -90,6 +90,6 @@ class DetailsTable(QTableView):
         vheader.setVisible(True)
         vheader.setDefaultSectionSize(18)
         # hardcoded value above is not ideal, perhaps resize to contents first?
-        # vheader.setSectionResizeMode(QHeaderView.ResizeToContents)
+        # vheader.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         vheader.setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
         vheader.setSectionsMovable(True)

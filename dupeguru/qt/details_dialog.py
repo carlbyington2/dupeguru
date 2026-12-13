@@ -31,7 +31,7 @@ class DetailsDialog(QDockWidget):
         self.tableView.setModel(self.tableModel)
         self.model.view = self
         self.app.willSavePrefs.connect(self.appWillSavePrefs)
-        # self.setAttribute(Qt.WA_DeleteOnClose)
+        # self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         dock_area = Qt.DockWidgetArea.BottomDockWidgetArea
         if self._wasDocked:
             # PyQt6 is strict here: addDockWidget() requires Qt.DockWidgetArea,

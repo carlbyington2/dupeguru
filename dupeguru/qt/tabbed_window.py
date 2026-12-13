@@ -54,7 +54,7 @@ class TabWindow(QMainWindow):
         self.setWindowTitle(self.app.NAME)
         self.resize(640, 480)
         self.tabWidget = QTabWidget()
-        # self.tabWidget.setTabPosition(QTabWidget.South)
+        # self.tabWidget.setTabPosition(QTabWidget.TabPosition.South)
         self.tabWidget.setContentsMargins(0, 0, 0, 0)
         # self.tabWidget.setTabBarAutoHide(True)
         # This gets rid of the annoying margin around the TabWidget:
