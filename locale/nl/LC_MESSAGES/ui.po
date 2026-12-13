@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Dutch\n"
@@ -210,18 +210,18 @@ msgstr "Mappen laden ..."
 msgid "Save Directories..."
 msgstr "Mappen opslaan ..."
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:253
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Bestand"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:254
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:261
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Beeld"
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:256 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:263 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Help"
 
@@ -288,7 +288,7 @@ msgstr "Selecteer een resultaat bestand om te openen"
 msgid "All Files (*.*)"
 msgstr "Alle bestanden (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:526
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:539
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru resultaten (*.dupeguru)"
 
@@ -418,7 +418,7 @@ msgid "Please select your language:"
 msgstr "Selecteer je taal:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
+#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:368
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Details"
@@ -819,19 +819,19 @@ msgstr "Debug"
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "dupeGuru moet herstart worden om de taal wijziging door te voeren"
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "# of files"
 msgstr "Aantal bestanden"
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "Folder Path"
 msgstr "Mappad"
 
-#: dupeguru/qt/prioritize_dialog.py:233
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid "Re-Prioritize duplicates"
 msgstr "Dubbelingen opnieuw prioriteren"
 
-#: dupeguru/qt/prioritize_dialog.py:237
+#: dupeguru/qt/prioritize_dialog.py:241
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -841,11 +841,11 @@ msgstr ""
 "meeste overeenkomen met deze criteria te verplaatsen naar de overeenkomende "
 "referentiegroep. Lees het helpbestand voor meer informatie."
 
-#: dupeguru/qt/prioritize_dialog.py:258
+#: dupeguru/qt/prioritize_dialog.py:262
 msgid "Include files in subfolders"
 msgstr "Bestanden in submappen opnemen"
 
-#: dupeguru/qt/prioritize_dialog.py:260
+#: dupeguru/qt/prioritize_dialog.py:264
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
@@ -853,9 +853,36 @@ msgstr ""
 "Tel ook de bestanden in de submappen van elke map mee: het criterium van een"
 " map geldt ook voor die bestanden."
 
-#: dupeguru/qt/prioritize_dialog.py:262
+#: dupeguru/qt/prioritize_dialog.py:266
 msgid "Auto-size window when Folder selected"
 msgstr "Venstergrootte automatisch aanpassen bij het selecteren van een map"
+
+#: dupeguru/qt/prioritize_dialog.py:628
+msgid "Sort Duplicates Within Groups"
+msgstr "Dubbelingen binnen groepen sorteren"
+
+#: dupeguru/qt/prioritize_dialog.py:630
+msgid ""
+"Add criteria to the right box and click OK to sort the duplicates of each "
+"group by them, the first criterion deciding first. The reference of each "
+"group stays where it is. Read the help file for more information."
+msgstr ""
+"Voeg criteria toe aan de rechter kant en klik op OK om de dubbelingen van "
+"elke groep daarop te sorteren, waarbij het eerste criterium eerst beslist. "
+"De referentie van elke groep blijft op haar plaats. Lees het helpbestand "
+"voor meer informatie."
+
+#: dupeguru/qt/prioritize_dialog.py:636
+msgid "Keep this order"
+msgstr "Deze volgorde behouden"
+
+#: dupeguru/qt/prioritize_dialog.py:638
+msgid ""
+"Sorts after each scan, re-prioritization and change of reference, but not "
+"after restarts"
+msgstr ""
+"Sorteert opnieuw na elk onderzoek, opnieuw prioriteren en wijziging van "
+"referentie, maar niet na een herstart"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -895,8 +922,8 @@ msgstr ""
 "Referentiebestanden krijgen ook een markeervakje, zodat een hele groep verwijderd kan worden.\n"
 "Alles markeren en Markering omdraaien laten ze nog steeds ongemoeid, bestanden in referentiemappen kunnen nooit gemarkeerd worden, en bij acties op gemarkeerde referenties wordt eerst om bevestiging gevraagd."
 
-#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
-#: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
+#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:257
+#: dupeguru/qt/result_window.py:343 dupeguru/qt/result_window.py:367
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Acties"
@@ -909,7 +936,7 @@ msgstr "Alleen dubbelingen tonen"
 msgid "Show Delta Values"
 msgstr "Alleen het verschil tonen"
 
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:371
 msgid "Allow Marking References"
 msgstr "Markeren van referenties toestaan"
 
@@ -934,86 +961,90 @@ msgid "Re-Prioritize Results..."
 msgstr "Resultaten opnieuw prioriteren..."
 
 #: dupeguru/qt/result_window.py:140
+msgid "Sort Duplicates Within Groups..."
+msgstr "Dubbelingen binnen groepen sorteren..."
+
+#: dupeguru/qt/result_window.py:147
 msgid "Remove Selected from Results"
 msgstr "Verwijder geselecteerde uit het resultaat"
 
-#: dupeguru/qt/result_window.py:147
+#: dupeguru/qt/result_window.py:154
 msgid "Add Selected to Ignore List"
 msgstr "Voeg geselecteerde toe aan de overslaan lijst"
 
-#: dupeguru/qt/result_window.py:154
+#: dupeguru/qt/result_window.py:161
 msgid "Make Selected into Reference"
 msgstr "Maak van de selectie een referentie"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:168
 msgid "Open Selected with Default Application"
 msgstr "Open de selectie met de standaard toepassing"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:175
 msgid "Open Containing Folder of Selected"
 msgstr "Open de folder van de selectie"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:182
 msgid "Rename Selected"
 msgstr "Hernoem de selectie"
 
-#: dupeguru/qt/result_window.py:178
+#: dupeguru/qt/result_window.py:185
 msgid "Mark All"
 msgstr "Alles markeren"
 
-#: dupeguru/qt/result_window.py:183
+#: dupeguru/qt/result_window.py:190
 msgid "Mark None"
 msgstr "Niks markeren"
 
-#: dupeguru/qt/result_window.py:190
+#: dupeguru/qt/result_window.py:197
 msgid "Invert Marking"
 msgstr "Markering omdraaien"
 
-#: dupeguru/qt/result_window.py:197
+#: dupeguru/qt/result_window.py:204
 msgid "Mark Selected"
 msgstr "Geselecteerde markeren"
 
-#: dupeguru/qt/result_window.py:204
+#: dupeguru/qt/result_window.py:211
 msgid "Export To HTML"
 msgstr "Exporteer naar HTML"
 
-#: dupeguru/qt/result_window.py:211
+#: dupeguru/qt/result_window.py:218
 msgid "Export To CSV"
 msgstr "Exporteer naar CSV"
 
-#: dupeguru/qt/result_window.py:218
+#: dupeguru/qt/result_window.py:225
 msgid "Save Results..."
 msgstr "Resultaten opslaan..."
 
-#: dupeguru/qt/result_window.py:225
+#: dupeguru/qt/result_window.py:232
 msgid "Invoke Custom Command"
 msgstr "Voer aangepaste opdracht uit"
 
-#: dupeguru/qt/result_window.py:248 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:255 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Markeer"
 
-#: dupeguru/qt/result_window.py:252 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:259 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Kolommen"
 
-#: dupeguru/qt/result_window.py:331
+#: dupeguru/qt/result_window.py:339
 msgid "Reset to Defaults"
 msgstr "Terug naar standaard instellingen"
 
-#: dupeguru/qt/result_window.py:353
+#: dupeguru/qt/result_window.py:361
 msgid "{app_name} Results"
 msgstr "{app_name} resultaten"
 
-#: dupeguru/qt/result_window.py:361
+#: dupeguru/qt/result_window.py:369
 msgid "Dupes Only"
 msgstr "Alleen dubbelingen"
 
-#: dupeguru/qt/result_window.py:362
+#: dupeguru/qt/result_window.py:370
 msgid "Delta Values"
 msgstr "Verschillen"
 
-#: dupeguru/qt/result_window.py:525
+#: dupeguru/qt/result_window.py:538
 msgid "Select a file to save your results to"
 msgstr "Selecteer een bestand om het resultaat op te slaan"
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Ukrainian\n"
@@ -131,7 +131,7 @@ msgstr "Копіювання"
 msgid "Sending to the Recycle Bin"
 msgstr "Відправка до кошика"
 
-#: dupeguru/core/app.py:425
+#: dupeguru/core/app.py:439
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -139,35 +139,35 @@ msgstr ""
 "Попередню дію ще не закінчено. Ви покищо не можете розпочаті нову. Зачекайте"
 " кілька секунд, потім повторіть спробу."
 
-#: dupeguru/core/app.py:436
+#: dupeguru/core/app.py:450
 msgid "No duplicates found."
 msgstr "Не знайдено жодного дубліката"
 
-#: dupeguru/core/app.py:454
+#: dupeguru/core/app.py:468
 msgid "All marked files were copied successfully."
 msgstr "Усі позначені файли були скопійовані успішно."
 
-#: dupeguru/core/app.py:456
+#: dupeguru/core/app.py:470
 msgid "All marked files were moved successfully."
 msgstr "Усі позначені файли були переміщені успішно."
 
-#: dupeguru/core/app.py:458
+#: dupeguru/core/app.py:472
 msgid "All marked files were deleted successfully."
 msgstr "Усі позначені файли були видалені успішно."
 
-#: dupeguru/core/app.py:460
+#: dupeguru/core/app.py:474
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "Усі позначені файли були успішно відправлені до кошика."
 
-#: dupeguru/core/app.py:465
+#: dupeguru/core/app.py:479
 msgid "Could not load file: {error_message}"
 msgstr "Не вдалося завантажити файл: {error_message}"
 
-#: dupeguru/core/app.py:534
+#: dupeguru/core/app.py:548
 msgid "'{directory_name}' already is in the list."
 msgstr "'{directory_name}' вже є в списку."
 
-#: dupeguru/core/app.py:537
+#: dupeguru/core/app.py:551
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
@@ -175,11 +175,11 @@ msgstr ""
 "'{directory_name}' не вдалося прочитати. Можливо, він знаходиться на "
 "відключеному мережевому ресурсі, або у вас немає дозволу на доступ до нього."
 
-#: dupeguru/core/app.py:543
+#: dupeguru/core/app.py:557
 msgid "'{directory_name}' does not exist."
 msgstr "'{directory_name}' не існує."
 
-#: dupeguru/core/app.py:551
+#: dupeguru/core/app.py:565
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -195,35 +195,36 @@ msgstr[2] ""
 "Усі {count} обраних збігів будуть ігноруватися в усіх наступних пошуках. "
 "Продовжити?"
 
-#: dupeguru/core/app.py:641
+#: dupeguru/core/app.py:655
 msgid "Select a directory to copy marked files to"
 msgstr "Виберіть каталог для копіювання позначених файлів"
 
-#: dupeguru/core/app.py:643
+#: dupeguru/core/app.py:657
 msgid "Select a directory to move marked files to"
 msgstr "Виберіть каталог, куди ви хочете перемістити позначені файли"
 
-#: dupeguru/core/app.py:689
+#: dupeguru/core/app.py:703
 msgid "Select a destination for your exported CSV"
 msgstr "Виберіть місце призначення для експортованого CSV"
 
-#: dupeguru/core/app.py:695 dupeguru/core/app.py:991 dupeguru/core/app.py:1001
+#: dupeguru/core/app.py:709 dupeguru/core/app.py:1022
+#: dupeguru/core/app.py:1032
 msgid "Couldn't write to file: {error_message}"
 msgstr "Не вдалося записати у файл: {error_message}"
 
-#: dupeguru/core/app.py:722
+#: dupeguru/core/app.py:736
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "Власна команда не встановлена. Встановіть її у налаштуваннях."
 
-#: dupeguru/core/app.py:739
+#: dupeguru/core/app.py:753
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "Неправильний синтаксис власної команди: {error_message}"
 
-#: dupeguru/core/app.py:751
+#: dupeguru/core/app.py:765
 msgid "Failed to execute custom command: {error_message}"
 msgstr "Не вдалося виконати власну команду: {error_message}"
 
-#: dupeguru/core/app.py:899 dupeguru/core/app.py:915
+#: dupeguru/core/app.py:916 dupeguru/core/app.py:932
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
@@ -234,7 +235,7 @@ msgstr[1] ""
 msgstr[2] ""
 "Ви збираєтеся видалити з результатів {file_count} файлів. Продовжити?"
 
-#: dupeguru/core/app.py:958
+#: dupeguru/core/app.py:975
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
@@ -242,19 +243,19 @@ msgstr[0] "Під час зміни пріоритетів змінено {group
 msgstr[1] "Під час зміни пріоритетів змінено {group_count} групи дублікатів."
 msgstr[2] "Під час зміни пріоритетів змінено {group_count} груп дублікатів."
 
-#: dupeguru/core/app.py:1013
+#: dupeguru/core/app.py:1044
 msgid "The selected directories contain no scannable file."
 msgstr "Обрані папки не містять файлів придатних для пошуку."
 
-#: dupeguru/core/app.py:1029
+#: dupeguru/core/app.py:1060
 msgid "Collecting files to scan"
 msgstr "Збір файлів для пошуку"
 
-#: dupeguru/core/app.py:1044
+#: dupeguru/core/app.py:1075
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} Елемент: {member_name}"
 
-#: dupeguru/core/app.py:1049
+#: dupeguru/core/app.py:1080
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -266,7 +267,7 @@ msgstr ""
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1123
+#: dupeguru/core/app.py:1154
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message} ({file_count} відкинуто)"

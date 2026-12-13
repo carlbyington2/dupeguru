@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -191,18 +191,18 @@ msgstr ""
 msgid "Save Directories..."
 msgstr ""
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:253
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr ""
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:254
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:261
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr ""
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:256 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:263 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr ""
 
@@ -266,7 +266,7 @@ msgstr ""
 msgid "All Files (*.*)"
 msgstr ""
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:526
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:539
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr ""
 
@@ -386,7 +386,7 @@ msgid "Please select your language:"
 msgstr ""
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
+#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:368
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr ""
@@ -761,32 +761,48 @@ msgstr ""
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr ""
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "# of files"
 msgstr ""
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "Folder Path"
 msgstr ""
 
-#: dupeguru/qt/prioritize_dialog.py:233
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid "Re-Prioritize duplicates"
 msgstr ""
 
-#: dupeguru/qt/prioritize_dialog.py:237
+#: dupeguru/qt/prioritize_dialog.py:241
 msgid "Add criteria to the right box and click OK to send the dupes that correspond the best to these criteria to their respective group's reference position. Read the help file for more information."
 msgstr ""
 
-#: dupeguru/qt/prioritize_dialog.py:258
+#: dupeguru/qt/prioritize_dialog.py:262
 msgid "Include files in subfolders"
 msgstr ""
 
-#: dupeguru/qt/prioritize_dialog.py:260
+#: dupeguru/qt/prioritize_dialog.py:264
 msgid "Count the files in each folder's subfolders too: a folder's criterion applies to them as well."
 msgstr ""
 
-#: dupeguru/qt/prioritize_dialog.py:262
+#: dupeguru/qt/prioritize_dialog.py:266
 msgid "Auto-size window when Folder selected"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:628
+msgid "Sort Duplicates Within Groups"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:630
+msgid "Add criteria to the right box and click OK to sort the duplicates of each group by them, the first criterion deciding first. The reference of each group stays where it is. Read the help file for more information."
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:636
+msgid "Keep this order"
+msgstr ""
+
+#: dupeguru/qt/prioritize_dialog.py:638
+msgid "Sorts after each scan, re-prioritization and change of reference, but not after restarts"
 msgstr ""
 
 #: dupeguru/qt/problem_dialog.py:42
@@ -819,8 +835,8 @@ msgid ""
 "Mark All and Invert Marking still leave them alone, files in reference folders can never be marked, and acting on marked references asks first."
 msgstr ""
 
-#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
-#: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
+#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:257
+#: dupeguru/qt/result_window.py:343 dupeguru/qt/result_window.py:367
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr ""
@@ -833,7 +849,7 @@ msgstr ""
 msgid "Show Delta Values"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:371
 msgid "Allow Marking References"
 msgstr ""
 
@@ -858,86 +874,90 @@ msgid "Re-Prioritize Results..."
 msgstr ""
 
 #: dupeguru/qt/result_window.py:140
-msgid "Remove Selected from Results"
+msgid "Sort Duplicates Within Groups..."
 msgstr ""
 
 #: dupeguru/qt/result_window.py:147
-msgid "Add Selected to Ignore List"
+msgid "Remove Selected from Results"
 msgstr ""
 
 #: dupeguru/qt/result_window.py:154
-msgid "Make Selected into Reference"
+msgid "Add Selected to Ignore List"
 msgstr ""
 
 #: dupeguru/qt/result_window.py:161
-msgid "Open Selected with Default Application"
+msgid "Make Selected into Reference"
 msgstr ""
 
 #: dupeguru/qt/result_window.py:168
-msgid "Open Containing Folder of Selected"
+msgid "Open Selected with Default Application"
 msgstr ""
 
 #: dupeguru/qt/result_window.py:175
+msgid "Open Containing Folder of Selected"
+msgstr ""
+
+#: dupeguru/qt/result_window.py:182
 msgid "Rename Selected"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:178
+#: dupeguru/qt/result_window.py:185
 msgid "Mark All"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:183
+#: dupeguru/qt/result_window.py:190
 msgid "Mark None"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:190
+#: dupeguru/qt/result_window.py:197
 msgid "Invert Marking"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:197
+#: dupeguru/qt/result_window.py:204
 msgid "Mark Selected"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:204
+#: dupeguru/qt/result_window.py:211
 msgid "Export To HTML"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:211
+#: dupeguru/qt/result_window.py:218
 msgid "Export To CSV"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:218
+#: dupeguru/qt/result_window.py:225
 msgid "Save Results..."
 msgstr ""
 
-#: dupeguru/qt/result_window.py:225
+#: dupeguru/qt/result_window.py:232
 msgid "Invoke Custom Command"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:248 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:255 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:252 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:259 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:331
+#: dupeguru/qt/result_window.py:339
 msgid "Reset to Defaults"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:353
+#: dupeguru/qt/result_window.py:361
 msgid "{app_name} Results"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:361
+#: dupeguru/qt/result_window.py:369
 msgid "Dupes Only"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:362
+#: dupeguru/qt/result_window.py:370
 msgid "Delta Values"
 msgstr ""
 
-#: dupeguru/qt/result_window.py:525
+#: dupeguru/qt/result_window.py:538
 msgid "Select a file to save your results to"
 msgstr ""
 

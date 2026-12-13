@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Malay\n"
@@ -209,18 +209,18 @@ msgstr "Muatkan Direktori..."
 msgid "Save Directories..."
 msgstr "Simpan Direktori..."
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:253
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Fail"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:254
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:261
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Lihat"
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:256 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:263 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Bantuan"
 
@@ -286,7 +286,7 @@ msgstr "Pilih fail keputusan untuk dimuatkan"
 msgid "All Files (*.*)"
 msgstr "Semua Fail (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:526
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:539
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "Keputusan dupeGuru (*.dupeguru)"
 
@@ -419,7 +419,7 @@ msgid "Please select your language:"
 msgstr "Sila pilih bahasa anda:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
+#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:368
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Maklumat"
@@ -815,19 +815,19 @@ msgstr "Nyahpepijat"
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "dupeGuru perlu mula semula untuk menerima kesan perubahan bahasa."
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "# of files"
 msgstr "Bilangan fail"
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "Folder Path"
 msgstr "Laluan Folder"
 
-#: dupeguru/qt/prioritize_dialog.py:233
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid "Re-Prioritize duplicates"
 msgstr "Pengutamaan semula duplikasi"
 
-#: dupeguru/qt/prioritize_dialog.py:237
+#: dupeguru/qt/prioritize_dialog.py:241
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -837,11 +837,11 @@ msgstr ""
 "paling sepadan dengan kriteria tersebut ke kedudukan rujukan kumpulan "
 "masing-masing. Baca fail bantuan untuk maklumat lanjut."
 
-#: dupeguru/qt/prioritize_dialog.py:258
+#: dupeguru/qt/prioritize_dialog.py:262
 msgid "Include files in subfolders"
 msgstr "Sertakan fail dalam subfolder"
 
-#: dupeguru/qt/prioritize_dialog.py:260
+#: dupeguru/qt/prioritize_dialog.py:264
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
@@ -849,9 +849,36 @@ msgstr ""
 "Kira juga fail dalam subfolder bagi setiap folder: kriteria sesebuah folder "
 "turut terpakai kepada fail tersebut."
 
-#: dupeguru/qt/prioritize_dialog.py:262
+#: dupeguru/qt/prioritize_dialog.py:266
 msgid "Auto-size window when Folder selected"
 msgstr "Saiz tetingkap automatik apabila Folder dipilih"
+
+#: dupeguru/qt/prioritize_dialog.py:628
+msgid "Sort Duplicates Within Groups"
+msgstr "Isih Duplikasi Dalam Kumpulan"
+
+#: dupeguru/qt/prioritize_dialog.py:630
+msgid ""
+"Add criteria to the right box and click OK to sort the duplicates of each "
+"group by them, the first criterion deciding first. The reference of each "
+"group stays where it is. Read the help file for more information."
+msgstr ""
+"Tambah kriteria di kotak kanan dan klik OK untuk mengisih duplikasi dalam "
+"setiap kumpulan mengikut kriteria tersebut, dengan kriteria pertama "
+"menentukan dahulu. Rujukan setiap kumpulan kekal di tempatnya. Baca fail "
+"bantuan untuk maklumat lanjut."
+
+#: dupeguru/qt/prioritize_dialog.py:636
+msgid "Keep this order"
+msgstr "Kekalkan susunan ini"
+
+#: dupeguru/qt/prioritize_dialog.py:638
+msgid ""
+"Sorts after each scan, re-prioritization and change of reference, but not "
+"after restarts"
+msgstr ""
+"Mengisih semula selepas setiap imbasan, pengutamaan semula dan perubahan "
+"rujukan, tetapi tidak selepas dimulakan semula"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -891,8 +918,8 @@ msgstr ""
 "Fail rujukan turut mempunyai kotak tanda, supaya satu kumpulan penuh boleh dipadam.\n"
 "Tanda Semua dan Terbalikkan Penandaan masih tidak menyentuhnya, fail dalam folder rujukan tidak boleh ditandai sama sekali, dan bertindak ke atas rujukan yang ditandai akan meminta pengesahan dahulu."
 
-#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
-#: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
+#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:257
+#: dupeguru/qt/result_window.py:343 dupeguru/qt/result_window.py:367
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Tindakan"
@@ -905,7 +932,7 @@ msgstr "Tunjuk Duplikasi Sahaja"
 msgid "Show Delta Values"
 msgstr "Tunjuk Nilai Delta"
 
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:371
 msgid "Allow Marking References"
 msgstr "Benarkan Penandaan Rujukan"
 
@@ -930,86 +957,90 @@ msgid "Re-Prioritize Results..."
 msgstr "Pengutamaan Semula Keputusan..."
 
 #: dupeguru/qt/result_window.py:140
+msgid "Sort Duplicates Within Groups..."
+msgstr "Isih Duplikasi Dalam Kumpulan..."
+
+#: dupeguru/qt/result_window.py:147
 msgid "Remove Selected from Results"
 msgstr "Alih Keluar yang Dipilih dari Keputusan"
 
-#: dupeguru/qt/result_window.py:147
+#: dupeguru/qt/result_window.py:154
 msgid "Add Selected to Ignore List"
 msgstr "Tambah yang Dipilih ke Senarai Abai"
 
-#: dupeguru/qt/result_window.py:154
+#: dupeguru/qt/result_window.py:161
 msgid "Make Selected into Reference"
 msgstr "Jadikan yang Dipilih menjadi Rujukan"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:168
 msgid "Open Selected with Default Application"
 msgstr "Buka yang Dipilih dengan Aplikasi Lalai"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:175
 msgid "Open Containing Folder of Selected"
 msgstr "Buka Folder yang Mengandungi yang Dipilih"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:182
 msgid "Rename Selected"
 msgstr "Namakan Semula yang Dipilih"
 
-#: dupeguru/qt/result_window.py:178
+#: dupeguru/qt/result_window.py:185
 msgid "Mark All"
 msgstr "Tanda Semua"
 
-#: dupeguru/qt/result_window.py:183
+#: dupeguru/qt/result_window.py:190
 msgid "Mark None"
 msgstr "Nyahtanda Semua"
 
-#: dupeguru/qt/result_window.py:190
+#: dupeguru/qt/result_window.py:197
 msgid "Invert Marking"
 msgstr "Terbalikkan Penandaan"
 
-#: dupeguru/qt/result_window.py:197
+#: dupeguru/qt/result_window.py:204
 msgid "Mark Selected"
 msgstr "Tanda yang Dipilih"
 
-#: dupeguru/qt/result_window.py:204
+#: dupeguru/qt/result_window.py:211
 msgid "Export To HTML"
 msgstr "Eksport ke HTML"
 
-#: dupeguru/qt/result_window.py:211
+#: dupeguru/qt/result_window.py:218
 msgid "Export To CSV"
 msgstr "Eksport ke CSV"
 
-#: dupeguru/qt/result_window.py:218
+#: dupeguru/qt/result_window.py:225
 msgid "Save Results..."
 msgstr "Simpan Keputusan..."
 
-#: dupeguru/qt/result_window.py:225
+#: dupeguru/qt/result_window.py:232
 msgid "Invoke Custom Command"
 msgstr "Guna Perintah Tersuai"
 
-#: dupeguru/qt/result_window.py:248 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:255 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Tanda"
 
-#: dupeguru/qt/result_window.py:252 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:259 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Lajur"
 
-#: dupeguru/qt/result_window.py:331
+#: dupeguru/qt/result_window.py:339
 msgid "Reset to Defaults"
 msgstr "Tetap Semula ke Lalai"
 
-#: dupeguru/qt/result_window.py:353
+#: dupeguru/qt/result_window.py:361
 msgid "{app_name} Results"
 msgstr "{app_name} Keputusan"
 
-#: dupeguru/qt/result_window.py:361
+#: dupeguru/qt/result_window.py:369
 msgid "Dupes Only"
 msgstr "Duplikasi Sahaja"
 
-#: dupeguru/qt/result_window.py:362
+#: dupeguru/qt/result_window.py:370
 msgid "Delta Values"
 msgstr "Nilai Delta"
 
-#: dupeguru/qt/result_window.py:525
+#: dupeguru/qt/result_window.py:538
 msgid "Select a file to save your results to"
 msgstr "Pilih fail untuk simpan keputusan anda"
 

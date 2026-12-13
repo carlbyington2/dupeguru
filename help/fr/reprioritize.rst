@@ -31,3 +31,20 @@ critère est utilisé, et ainsi de suite. Par exemple, si vos arguments sont « 
 le plus gros fichier, et si deux fichiers ou plus ont la même taille, celui dont le nom de fichier
 ne se termine pas par un chiffre sera utilisé. Quand tous les critères aboutissent à une égalité, l'ordre dans lequel les doublons
 se trouvaient auparavant dans le groupe sera utilisé.
+
+Les critères ordonnent aussi le reste de chaque groupe : les doublons situés sous la référence sont
+listés dans le même ordre.
+
+Trier les doublons dans les groupes
+-----------------------------------
+
+Pour changer l'ordre des doublons de chaque groupe sans changer sa référence, utilisez « Trier les
+doublons dans les groupes » du menu « Voir ». Sa boîte de dialogue prend les critères de la même
+manière. Les groupes que le filtre masque sont triés aussi, puisque seul l'ordre d'affichage des
+fichiers change.
+
+Par défaut, les doublons sont triés une seule fois : le prochain scan ou la prochaine
+re-priorisation impose son propre ordre. Avec « Conserver cet ordre » coché, ils sont triés à
+nouveau après chaque scan, re-priorisation, chargement de résultats et changement de référence,
+jusqu'à la fermeture de dupeGuru ou jusqu'à ce que la boîte de dialogue soit de nouveau utilisée
+avec la case décochée. La boîte de dialogue s'ouvre sur l'ordre conservé, s'il y en a un.

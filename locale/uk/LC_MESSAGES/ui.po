@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Ukrainian\n"
@@ -209,18 +209,18 @@ msgstr "Завантажити каталоги..."
 msgid "Save Directories..."
 msgstr "Зберегти каталоги..."
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:253
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Файл"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:254
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:261
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Вид"
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:256 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:263 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Допомога"
 
@@ -284,7 +284,7 @@ msgstr "Виберіть файл результатів для завантаж
 msgid "All Files (*.*)"
 msgstr "Всі файли (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:526
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:539
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "Результати dupeGuru (*.dupeguru)"
 
@@ -414,7 +414,7 @@ msgid "Please select your language:"
 msgstr "Будь ласка, оберіть мову:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
+#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:368
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Деталі"
@@ -812,19 +812,19 @@ msgstr "Налагодження"
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "dupeGuru необхідно перезапустити для застосування зміни мови."
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "# of files"
 msgstr "Кількість файлів"
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "Folder Path"
 msgstr "Шлях до папки"
 
-#: dupeguru/qt/prioritize_dialog.py:233
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid "Re-Prioritize duplicates"
 msgstr "Змінити пріоритети дублікатів"
 
-#: dupeguru/qt/prioritize_dialog.py:237
+#: dupeguru/qt/prioritize_dialog.py:241
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
@@ -835,11 +835,11 @@ msgstr ""
 "відповідних груп. Прочитайте файл довідки для отримання додаткової "
 "інформації."
 
-#: dupeguru/qt/prioritize_dialog.py:258
+#: dupeguru/qt/prioritize_dialog.py:262
 msgid "Include files in subfolders"
 msgstr "Включати файли з підпапок"
 
-#: dupeguru/qt/prioritize_dialog.py:260
+#: dupeguru/qt/prioritize_dialog.py:264
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
@@ -847,9 +847,36 @@ msgstr ""
 "Враховувати також файли в підпапках кожної папки: критерій папки "
 "застосовується і до них."
 
-#: dupeguru/qt/prioritize_dialog.py:262
+#: dupeguru/qt/prioritize_dialog.py:266
 msgid "Auto-size window when Folder selected"
 msgstr "Автоматично підбирати розмір вікна, коли вибрано \"Папка\""
+
+#: dupeguru/qt/prioritize_dialog.py:628
+msgid "Sort Duplicates Within Groups"
+msgstr "Сортувати дублікати в групах"
+
+#: dupeguru/qt/prioritize_dialog.py:630
+msgid ""
+"Add criteria to the right box and click OK to sort the duplicates of each "
+"group by them, the first criterion deciding first. The reference of each "
+"group stays where it is. Read the help file for more information."
+msgstr ""
+"Додайте критерії в праве поле і натисніть кнопку ОК, щоб відсортувати за "
+"ними дублікати в кожній групі; першим вирішує перший критерій. Опорний файл "
+"кожної групи лишається на своєму місці. Прочитайте файл довідки для "
+"отримання додаткової інформації."
+
+#: dupeguru/qt/prioritize_dialog.py:636
+msgid "Keep this order"
+msgstr "Зберігати цей порядок"
+
+#: dupeguru/qt/prioritize_dialog.py:638
+msgid ""
+"Sorts after each scan, re-prioritization and change of reference, but not "
+"after restarts"
+msgstr ""
+"Сортує знову після кожного пошуку, зміни пріоритетів і зміни опорного файлу,"
+" але не після перезапуску"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -889,8 +916,8 @@ msgstr ""
 "Опорні файли також отримують прапорець позначення, щоб можна було видалити всю групу.\n"
 "«Позначити всі» та «Інвертувати позначення» як і раніше їх не зачіпають, файли в опорних каталогах ніколи не можна позначити, а дії з позначеними опорними файлами спершу запитують підтвердження."
 
-#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
-#: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
+#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:257
+#: dupeguru/qt/result_window.py:343 dupeguru/qt/result_window.py:367
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Дії"
@@ -903,7 +930,7 @@ msgstr "Показати тільки дублікати"
 msgid "Show Delta Values"
 msgstr "Показати різницю"
 
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:371
 msgid "Allow Marking References"
 msgstr "Дозволити позначати опорні файли"
 
@@ -928,86 +955,90 @@ msgid "Re-Prioritize Results..."
 msgstr "Змінити пріоритети результатів ..."
 
 #: dupeguru/qt/result_window.py:140
+msgid "Sort Duplicates Within Groups..."
+msgstr "Сортувати дублікати в групах..."
+
+#: dupeguru/qt/result_window.py:147
 msgid "Remove Selected from Results"
 msgstr "Видалити обране з результатів"
 
-#: dupeguru/qt/result_window.py:147
+#: dupeguru/qt/result_window.py:154
 msgid "Add Selected to Ignore List"
 msgstr "Додати обране в чорний список"
 
-#: dupeguru/qt/result_window.py:154
+#: dupeguru/qt/result_window.py:161
 msgid "Make Selected into Reference"
 msgstr "Зробити обране опорним"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:168
 msgid "Open Selected with Default Application"
 msgstr "Відкрити обране програмою за умовчанням"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:175
 msgid "Open Containing Folder of Selected"
 msgstr "Відкрити папку, що містить обране"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:182
 msgid "Rename Selected"
 msgstr "Перейменувати обране"
 
-#: dupeguru/qt/result_window.py:178
+#: dupeguru/qt/result_window.py:185
 msgid "Mark All"
 msgstr "Позначити всі"
 
-#: dupeguru/qt/result_window.py:183
+#: dupeguru/qt/result_window.py:190
 msgid "Mark None"
 msgstr "Скинути позначення"
 
-#: dupeguru/qt/result_window.py:190
+#: dupeguru/qt/result_window.py:197
 msgid "Invert Marking"
 msgstr "Інвертувати позначення"
 
-#: dupeguru/qt/result_window.py:197
+#: dupeguru/qt/result_window.py:204
 msgid "Mark Selected"
 msgstr "Позначити обране"
 
-#: dupeguru/qt/result_window.py:204
+#: dupeguru/qt/result_window.py:211
 msgid "Export To HTML"
 msgstr "Експорт в HTML"
 
-#: dupeguru/qt/result_window.py:211
+#: dupeguru/qt/result_window.py:218
 msgid "Export To CSV"
 msgstr "Експорт у CSV"
 
-#: dupeguru/qt/result_window.py:218
+#: dupeguru/qt/result_window.py:225
 msgid "Save Results..."
 msgstr "Зберегти результати ..."
 
-#: dupeguru/qt/result_window.py:225
+#: dupeguru/qt/result_window.py:232
 msgid "Invoke Custom Command"
 msgstr "Викликати власну команду"
 
-#: dupeguru/qt/result_window.py:248 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:255 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Позначити"
 
-#: dupeguru/qt/result_window.py:252 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:259 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Колонки"
 
-#: dupeguru/qt/result_window.py:331
+#: dupeguru/qt/result_window.py:339
 msgid "Reset to Defaults"
 msgstr "Відновити налаштування за замовчуванням"
 
-#: dupeguru/qt/result_window.py:353
+#: dupeguru/qt/result_window.py:361
 msgid "{app_name} Results"
 msgstr "{app_name} Результати"
 
-#: dupeguru/qt/result_window.py:361
+#: dupeguru/qt/result_window.py:369
 msgid "Dupes Only"
 msgstr "Тільки дублікати"
 
-#: dupeguru/qt/result_window.py:362
+#: dupeguru/qt/result_window.py:370
 msgid "Delta Values"
 msgstr "Різниця"
 
-#: dupeguru/qt/result_window.py:525
+#: dupeguru/qt/result_window.py:538
 msgid "Select a file to save your results to"
 msgstr "Оберіть файл у який слід зберегти ваші результати"
 

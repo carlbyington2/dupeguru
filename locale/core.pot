@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -111,111 +111,112 @@ msgstr ""
 msgid "Sending to the Recycle Bin"
 msgstr ""
 
-#: dupeguru/core/app.py:425
+#: dupeguru/core/app.py:439
 msgid "A previous action is still hanging in there. You can't start a new one yet. Wait a few seconds, then try again."
 msgstr ""
 
-#: dupeguru/core/app.py:436
+#: dupeguru/core/app.py:450
 msgid "No duplicates found."
 msgstr ""
 
-#: dupeguru/core/app.py:454
+#: dupeguru/core/app.py:468
 msgid "All marked files were copied successfully."
 msgstr ""
 
-#: dupeguru/core/app.py:456
+#: dupeguru/core/app.py:470
 msgid "All marked files were moved successfully."
 msgstr ""
 
-#: dupeguru/core/app.py:458
+#: dupeguru/core/app.py:472
 msgid "All marked files were deleted successfully."
 msgstr ""
 
-#: dupeguru/core/app.py:460
+#: dupeguru/core/app.py:474
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr ""
 
-#: dupeguru/core/app.py:465
+#: dupeguru/core/app.py:479
 msgid "Could not load file: {error_message}"
 msgstr ""
 
-#: dupeguru/core/app.py:534
+#: dupeguru/core/app.py:548
 msgid "'{directory_name}' already is in the list."
 msgstr ""
 
-#: dupeguru/core/app.py:537
+#: dupeguru/core/app.py:551
 msgid "'{directory_name}' could not be read. It might be on a disconnected network share, or you might not have the permission to access it."
 msgstr ""
 
-#: dupeguru/core/app.py:543
+#: dupeguru/core/app.py:557
 msgid "'{directory_name}' does not exist."
 msgstr ""
 
-#: dupeguru/core/app.py:551
+#: dupeguru/core/app.py:565
 msgid "The {count} selected match is going to be ignored in all subsequent scans. Continue?"
 msgid_plural "All {count} selected matches are going to be ignored in all subsequent scans. Continue?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dupeguru/core/app.py:641
+#: dupeguru/core/app.py:655
 msgid "Select a directory to copy marked files to"
 msgstr ""
 
-#: dupeguru/core/app.py:643
+#: dupeguru/core/app.py:657
 msgid "Select a directory to move marked files to"
 msgstr ""
 
-#: dupeguru/core/app.py:689
+#: dupeguru/core/app.py:703
 msgid "Select a destination for your exported CSV"
 msgstr ""
 
-#: dupeguru/core/app.py:695 dupeguru/core/app.py:991 dupeguru/core/app.py:1001
+#: dupeguru/core/app.py:709 dupeguru/core/app.py:1022
+#: dupeguru/core/app.py:1032
 msgid "Couldn't write to file: {error_message}"
 msgstr ""
 
-#: dupeguru/core/app.py:722
+#: dupeguru/core/app.py:736
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 
-#: dupeguru/core/app.py:739
+#: dupeguru/core/app.py:753
 msgid "Invalid custom command syntax: {error_message}"
 msgstr ""
 
-#: dupeguru/core/app.py:751
+#: dupeguru/core/app.py:765
 msgid "Failed to execute custom command: {error_message}"
 msgstr ""
 
-#: dupeguru/core/app.py:899 dupeguru/core/app.py:915
+#: dupeguru/core/app.py:916 dupeguru/core/app.py:932
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural "You are about to remove {file_count} files from results. Continue?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dupeguru/core/app.py:958
+#: dupeguru/core/app.py:975
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dupeguru/core/app.py:1013
+#: dupeguru/core/app.py:1044
 msgid "The selected directories contain no scannable file."
 msgstr ""
 
-#: dupeguru/core/app.py:1029
+#: dupeguru/core/app.py:1060
 msgid "Collecting files to scan"
 msgstr ""
 
-#: dupeguru/core/app.py:1044
+#: dupeguru/core/app.py:1075
 msgid "{error_message} Member: {member_name}"
 msgstr ""
 
-#: dupeguru/core/app.py:1049
+#: dupeguru/core/app.py:1080
 msgid "This ZIP's contents are a proper subset of '{superset_name}'. This is only a hint; no duplicate group was created."
 msgstr ""
 
 #. TRANSLATORS: Appended to the results status line. {file_count} is the number of
 #. duplicate files discarded because they did not match every other file of their group.
-#: dupeguru/core/app.py:1123
+#: dupeguru/core/app.py:1154
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] ""

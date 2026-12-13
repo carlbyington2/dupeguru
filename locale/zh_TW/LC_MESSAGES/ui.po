@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -201,18 +201,18 @@ msgstr "載入目錄..."
 msgid "Save Directories..."
 msgstr "儲存目錄..."
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:246
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:253
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "檔案"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:254
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:261
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "檢視"
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:256 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:263 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "說明"
 
@@ -276,7 +276,7 @@ msgstr "選擇一個結果檔案以載入"
 msgid "All Files (*.*)"
 msgstr "所有檔案 (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:526
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:539
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru 結果 (*.dupeguru)"
 
@@ -406,7 +406,7 @@ msgid "Please select your language:"
 msgstr "請選擇您的語言:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:360
+#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:368
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "詳細資訊"
@@ -791,38 +791,60 @@ msgstr "偵錯"
 msgid "dupeGuru has to restart for language changes to take effect."
 msgstr "dupeGuru 需要重新啟動以使語言修改生效。"
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "# of files"
 msgstr "檔案數"
 
-#: dupeguru/qt/prioritize_dialog.py:154
+#: dupeguru/qt/prioritize_dialog.py:156
 msgid "Folder Path"
 msgstr "資料夾路徑"
 
-#: dupeguru/qt/prioritize_dialog.py:233
+#: dupeguru/qt/prioritize_dialog.py:237
 msgid "Re-Prioritize duplicates"
 msgstr "重新排列重複檔案"
 
-#: dupeguru/qt/prioritize_dialog.py:237
+#: dupeguru/qt/prioritize_dialog.py:241
 msgid ""
 "Add criteria to the right box and click OK to send the dupes that correspond"
 " the best to these criteria to their respective group's reference position. "
 "Read the help file for more information."
 msgstr "在右側的方塊內新增規則然後按一下確定，以將最符合規則的檔案置於群組內來源檔案的位置。閱讀說明檔案以取得更多資訊。"
 
-#: dupeguru/qt/prioritize_dialog.py:258
+#: dupeguru/qt/prioritize_dialog.py:262
 msgid "Include files in subfolders"
 msgstr "包含子資料夾中的檔案"
 
-#: dupeguru/qt/prioritize_dialog.py:260
+#: dupeguru/qt/prioritize_dialog.py:264
 msgid ""
 "Count the files in each folder's subfolders too: a folder's criterion "
 "applies to them as well."
 msgstr "同時計算每個資料夾之子資料夾中的檔案：資料夾的條件也會套用到這些檔案。"
 
-#: dupeguru/qt/prioritize_dialog.py:262
+#: dupeguru/qt/prioritize_dialog.py:266
 msgid "Auto-size window when Folder selected"
 msgstr "選取「資料夾」時自動調整視窗大小"
+
+#: dupeguru/qt/prioritize_dialog.py:628
+msgid "Sort Duplicates Within Groups"
+msgstr "在群組內排列重複檔案"
+
+#: dupeguru/qt/prioritize_dialog.py:630
+msgid ""
+"Add criteria to the right box and click OK to sort the duplicates of each "
+"group by them, the first criterion deciding first. The reference of each "
+"group stays where it is. Read the help file for more information."
+msgstr ""
+"在右側的方塊內新增規則然後按一下確定，以按這些規則排列每個群組內的重複檔案，第一條規則優先。每個群組的來源檔案保持原位。閱讀說明檔案以取得更多資訊。"
+
+#: dupeguru/qt/prioritize_dialog.py:636
+msgid "Keep this order"
+msgstr "保持此順序"
+
+#: dupeguru/qt/prioritize_dialog.py:638
+msgid ""
+"Sorts after each scan, re-prioritization and change of reference, but not "
+"after restarts"
+msgstr "每次掃描、重新排列及變更來源檔案後都會重新排列，但重新啟動後不會"
 
 #: dupeguru/qt/problem_dialog.py:42
 msgid "Problems!"
@@ -859,8 +881,8 @@ msgstr ""
 "來源檔案也會有標記方塊，因此可以刪除整個群組。\n"
 "「全部標記」和「反轉檔案標記」仍然不會動到它們，位於來源資料夾中的檔案永遠無法被標記，對已標記的來源檔案執行操作時會先詢問。"
 
-#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:250
-#: dupeguru/qt/result_window.py:335 dupeguru/qt/result_window.py:359
+#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:257
+#: dupeguru/qt/result_window.py:343 dupeguru/qt/result_window.py:367
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "操作"
@@ -873,7 +895,7 @@ msgstr "僅顯示重複檔案"
 msgid "Show Delta Values"
 msgstr "顯示 Delta 值"
 
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:363
+#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:371
 msgid "Allow Marking References"
 msgstr "允許標記來源檔案"
 
@@ -898,86 +920,90 @@ msgid "Re-Prioritize Results..."
 msgstr "重新排列結果..."
 
 #: dupeguru/qt/result_window.py:140
+msgid "Sort Duplicates Within Groups..."
+msgstr "在群組內排列重複檔案..."
+
+#: dupeguru/qt/result_window.py:147
 msgid "Remove Selected from Results"
 msgstr "從結果中移除所選檔案"
 
-#: dupeguru/qt/result_window.py:147
+#: dupeguru/qt/result_window.py:154
 msgid "Add Selected to Ignore List"
 msgstr "將所選檔案新增到忽略清單中"
 
-#: dupeguru/qt/result_window.py:154
+#: dupeguru/qt/result_window.py:161
 msgid "Make Selected into Reference"
 msgstr "將所選檔案作為來源檔案"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:168
 msgid "Open Selected with Default Application"
 msgstr "使用預設程式開啟所選檔案"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:175
 msgid "Open Containing Folder of Selected"
 msgstr "開啟所選檔案所在的資料夾"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:182
 msgid "Rename Selected"
 msgstr "重新命名所選檔案"
 
-#: dupeguru/qt/result_window.py:178
+#: dupeguru/qt/result_window.py:185
 msgid "Mark All"
 msgstr "全部標記"
 
-#: dupeguru/qt/result_window.py:183
+#: dupeguru/qt/result_window.py:190
 msgid "Mark None"
 msgstr "全部取消標記"
 
-#: dupeguru/qt/result_window.py:190
+#: dupeguru/qt/result_window.py:197
 msgid "Invert Marking"
 msgstr "反轉檔案標記"
 
-#: dupeguru/qt/result_window.py:197
+#: dupeguru/qt/result_window.py:204
 msgid "Mark Selected"
 msgstr "標記所選檔案"
 
-#: dupeguru/qt/result_window.py:204
+#: dupeguru/qt/result_window.py:211
 msgid "Export To HTML"
 msgstr "匯出為 HTML"
 
-#: dupeguru/qt/result_window.py:211
+#: dupeguru/qt/result_window.py:218
 msgid "Export To CSV"
 msgstr "匯出為 CSV"
 
-#: dupeguru/qt/result_window.py:218
+#: dupeguru/qt/result_window.py:225
 msgid "Save Results..."
 msgstr "儲存結果..."
 
-#: dupeguru/qt/result_window.py:225
+#: dupeguru/qt/result_window.py:232
 msgid "Invoke Custom Command"
 msgstr "呼叫自訂命令"
 
-#: dupeguru/qt/result_window.py:248 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:255 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "標記"
 
-#: dupeguru/qt/result_window.py:252 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:259 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "顯示欄"
 
-#: dupeguru/qt/result_window.py:331
+#: dupeguru/qt/result_window.py:339
 msgid "Reset to Defaults"
 msgstr "重設為預設值"
 
-#: dupeguru/qt/result_window.py:353
+#: dupeguru/qt/result_window.py:361
 msgid "{app_name} Results"
 msgstr "{app_name} 結果"
 
-#: dupeguru/qt/result_window.py:361
+#: dupeguru/qt/result_window.py:369
 msgid "Dupes Only"
 msgstr "僅重複檔案"
 
-#: dupeguru/qt/result_window.py:362
+#: dupeguru/qt/result_window.py:370
 msgid "Delta Values"
 msgstr "Delta 值"
 
-#: dupeguru/qt/result_window.py:525
+#: dupeguru/qt/result_window.py:538
 msgid "Select a file to save your results to"
 msgstr "選擇一個檔案來儲存您的結果"
 

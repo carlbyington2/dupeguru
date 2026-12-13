@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-11 11:50-0700\n"
+"POT-Creation-Date: 2026-12-13 13:25-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese (China)\n"
@@ -119,51 +119,51 @@ msgstr "复制中"
 msgid "Sending to the Recycle Bin"
 msgstr "正在移至回收站"
 
-#: dupeguru/core/app.py:425
+#: dupeguru/core/app.py:439
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr "前一项操作还在执行，无法启动新操作。请等待几秒钟后再重试一次。"
 
-#: dupeguru/core/app.py:436
+#: dupeguru/core/app.py:450
 msgid "No duplicates found."
 msgstr "没有找到重复文件。"
 
-#: dupeguru/core/app.py:454
+#: dupeguru/core/app.py:468
 msgid "All marked files were copied successfully."
 msgstr "所有已标记的文件已复制成功。"
 
-#: dupeguru/core/app.py:456
+#: dupeguru/core/app.py:470
 msgid "All marked files were moved successfully."
 msgstr "所有已标记的文件已移动成功。"
 
-#: dupeguru/core/app.py:458
+#: dupeguru/core/app.py:472
 msgid "All marked files were deleted successfully."
 msgstr "所有已标记的文件已删除成功。"
 
-#: dupeguru/core/app.py:460
+#: dupeguru/core/app.py:474
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "所有已标记的文件已成功移至回收站。"
 
-#: dupeguru/core/app.py:465
+#: dupeguru/core/app.py:479
 msgid "Could not load file: {error_message}"
 msgstr "无法加载文件：{error_message}"
 
-#: dupeguru/core/app.py:534
+#: dupeguru/core/app.py:548
 msgid "'{directory_name}' already is in the list."
 msgstr "“{directory_name}”已在列表中。"
 
-#: dupeguru/core/app.py:537
+#: dupeguru/core/app.py:551
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
 msgstr "无法读取“{directory_name}”。它可能位于已断开连接的网络共享上，或者您没有访问它的权限。"
 
-#: dupeguru/core/app.py:543
+#: dupeguru/core/app.py:557
 msgid "'{directory_name}' does not exist."
 msgstr "“{directory_name}”不存在。"
 
-#: dupeguru/core/app.py:551
+#: dupeguru/core/app.py:565
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -172,59 +172,60 @@ msgid_plural ""
 "scans. Continue?"
 msgstr[0] "所选的 {count} 个匹配项将在之后的所有扫描中被忽略。是否继续？"
 
-#: dupeguru/core/app.py:641
+#: dupeguru/core/app.py:655
 msgid "Select a directory to copy marked files to"
 msgstr "请选择要将标记文件复制到的目录"
 
-#: dupeguru/core/app.py:643
+#: dupeguru/core/app.py:657
 msgid "Select a directory to move marked files to"
 msgstr "请选择要将标记文件移动到的目录"
 
-#: dupeguru/core/app.py:689
+#: dupeguru/core/app.py:703
 msgid "Select a destination for your exported CSV"
 msgstr "选择您导出 CSV 的目标文件夹"
 
-#: dupeguru/core/app.py:695 dupeguru/core/app.py:991 dupeguru/core/app.py:1001
+#: dupeguru/core/app.py:709 dupeguru/core/app.py:1022
+#: dupeguru/core/app.py:1032
 msgid "Couldn't write to file: {error_message}"
 msgstr "不能写入文件：{error_message}"
 
-#: dupeguru/core/app.py:722
+#: dupeguru/core/app.py:736
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "您没有设定自定义命令。请在设置中进行设定。"
 
-#: dupeguru/core/app.py:739
+#: dupeguru/core/app.py:753
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "自定义命令语法无效：{error_message}"
 
-#: dupeguru/core/app.py:751
+#: dupeguru/core/app.py:765
 msgid "Failed to execute custom command: {error_message}"
 msgstr "执行自定义命令失败：{error_message}"
 
-#: dupeguru/core/app.py:899 dupeguru/core/app.py:915
+#: dupeguru/core/app.py:916 dupeguru/core/app.py:932
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
 msgstr[0] "即将从结果中移除 {file_count} 个文件。是否继续？"
 
-#: dupeguru/core/app.py:958
+#: dupeguru/core/app.py:975
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr[0] "重新排列改变了 {group_count} 个重复文件组。"
 
-#: dupeguru/core/app.py:1013
+#: dupeguru/core/app.py:1044
 msgid "The selected directories contain no scannable file."
 msgstr "所选目录中不包含可供扫描的文件。"
 
-#: dupeguru/core/app.py:1029
+#: dupeguru/core/app.py:1060
 msgid "Collecting files to scan"
 msgstr "收集文件以供扫描"
 
-#: dupeguru/core/app.py:1044
+#: dupeguru/core/app.py:1075
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} 成员：{member_name}"
 
-#: dupeguru/core/app.py:1049
+#: dupeguru/core/app.py:1080
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -234,7 +235,7 @@ msgstr "此 ZIP 的内容是“{superset_name}”的真子集。这仅为提示�
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1123
+#: dupeguru/core/app.py:1154
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message}（已丢弃 {file_count} 个）"

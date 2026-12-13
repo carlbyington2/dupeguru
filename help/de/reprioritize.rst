@@ -31,3 +31,21 @@ Kriterium verwendet und so weiter. Wenn Ihre Argumente zum Beispiel „Größe (
 die größte Datei gewählt, und wenn zwei oder mehr Dateien dieselbe Größe haben, diejenige, deren Dateiname
 nicht mit einer Zahl endet. Wenn alle Kriterien zu einem Gleichstand führen, wird die Reihenfolge verwendet, in der die Duplikate
 zuvor in der Gruppe standen.
+
+Die Kriterien bestimmen auch die Reihenfolge im Rest jeder Gruppe: Die Duplikate unterhalb der
+Referenz werden in derselben Reihenfolge aufgeführt.
+
+Duplikate innerhalb der Gruppen sortieren
+-----------------------------------------
+
+Um die Reihenfolge der Duplikate in jeder Gruppe zu ändern, ohne ihre Referenz zu ändern, verwenden
+Sie „Duplikate innerhalb der Gruppen sortieren“ im Menü „Ansicht“. Sein Dialog nimmt Kriterien auf
+dieselbe Weise entgegen. Auch die Gruppen, die der Filter ausblendet, werden sortiert, da sich nur
+die Reihenfolge ändert, in der die Dateien angezeigt werden.
+
+Standardmäßig werden die Duplikate einmal sortiert: Beim nächsten Scan oder bei der nächsten
+Neupriorisierung entsteht wieder deren eigene Reihenfolge. Ist „Diese Reihenfolge beibehalten“
+angekreuzt, werden sie nach jedem Scan, jeder Neupriorisierung, jedem Laden von Ergebnissen und
+jedem Wechsel der Referenz erneut sortiert, bis dupeGuru geschlossen oder der Dialog erneut mit
+nicht angekreuztem Kästchen verwendet wird. Der Dialog öffnet sich mit der beibehaltenen
+Reihenfolge, falls es eine gibt.
