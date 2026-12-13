@@ -25,6 +25,11 @@ __all__ = [
 ]
 
 
+def _real_path(path) -> str:
+    """``path`` with its links resolved, in the form used to compare it with other folders."""
+    return os.path.normcase(os.path.realpath(path))
+
+
 class DirectoryState:
     """Enum describing how a folder should be considered.
 
@@ -104,23 +109,34 @@ class Directories:
             return DirectoryState.EXCLUDED
         return DirectoryState.NORMAL
 
-    def _get_files(self, from_path, fileclasses, j):
+    def _get_files(self, from_path, fileclasses, j, walked=None, linked=None):
         # Directory links (junctions on Windows, symlinks elsewhere) are followed, so a
         # link pointing back into one of its own parents makes this walk loop until the
         # interpreter stack overflows (#1188, #1275, #1430). Deep trees can exhaust the
         # stack as well, so walk iteratively and skip directories already handled.
-        visited = set()
+        # A folder reached through a symlink or a junction is the same folder as its target:
+        # walking both would list each of its files twice, and the scan would then offer to
+        # delete a file as a duplicate of itself. ``walked`` holds the real path of each folder
+        # walked, and the folders behind links wait in ``linked`` until everything else is
+        # walked, so that a file keeps its own path when it can be reached without a link.
+        # get_files() shares both between the added folders; on its own, a walk ends with
+        # the folders behind its links.
+        if walked is None:
+            walked = set()
+        own_linked = linked is None
+        if own_linked:
+            linked = []
         stack = [from_path]
-        while stack:
-            current_path = stack.pop()
+        while stack or (own_linked and linked):
+            current_path = stack.pop() if stack else linked.pop(0)
             try:
-                real_path = os.path.realpath(current_path)
+                real_path = _real_path(current_path)
             except OSError:
                 real_path = None
             if real_path is not None:
-                if real_path in visited:
+                if real_path in walked:
                     continue
-                visited.add(real_path)
+                walked.add(real_path)
             try:
                 with os.scandir(current_path) as iter:
                     root_path = Path(current_path)
@@ -137,7 +153,10 @@ class Directories:
                             if item.is_dir():
                                 if skip_dirs:
                                     continue
-                                subdirs.append(item.path)
+                                if fs.is_link(item):
+                                    linked.append(item.path)
+                                else:
+                                    subdirs.append(item.path)
                                 continue
                             elif state == DirectoryState.EXCLUDED:
                                 continue
@@ -224,8 +243,13 @@ class Directories:
         if fileclasses is None:
             fileclasses = [fs.File]
         file_count = 0
-        for path in self._dirs:
-            for file in self._get_files(path, fileclasses=fileclasses, j=j):
+        walked = set()
+        linked = []
+        # The added folders reached without a link first, as with the folders found in them.
+        paths = sorted(self._dirs, key=lambda path: _real_path(path) != os.path.normcase(os.path.abspath(path)))
+        while paths or linked:
+            path = paths.pop(0) if paths else linked.pop(0)
+            for file in self._get_files(path, fileclasses, j, walked, linked):
                 file_count += 1
                 if not isinstance(j, job.NullJob):
                     j.set_progress(
