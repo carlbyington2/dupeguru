@@ -54,6 +54,9 @@ the following pull requests merged:
 * PR1455 - perf: Keep large selections in the results fast
 * git 47b9ea0 - Named variable localization and proper plural forms
 * PR1458 - feat: Sort the duplicates within each group
+* PR1461 - fix: Keep the saved columns when a table never got its view
+* PR1462 - fix: List each file once when linked folders lead to it twice
+* PR1463 - feat: Mark linked files in the results with a symbol
 
 ## Other changes
 
