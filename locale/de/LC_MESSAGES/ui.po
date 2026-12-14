@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 13:25-0700\n"
+"POT-Creation-Date: 2026-12-13 19:14-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: German\n"
@@ -209,18 +209,18 @@ msgstr "Verzeichnisse laden..."
 msgid "Save Directories..."
 msgstr "Verzeichnisse speichern..."
 
-#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:253
+#: dupeguru/qt/directories_dialog.py:111 dupeguru/qt/result_window.py:259
 #: dupeguru/qt/tabbed_window.py:90
 msgid "File"
 msgstr "Datei"
 
-#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:261
+#: dupeguru/qt/directories_dialog.py:113 dupeguru/qt/result_window.py:267
 #: dupeguru/qt/tabbed_window.py:98
 msgid "View"
 msgstr "Ansicht"
 
 #: dupeguru/qt/directories_dialog.py:115 dupeguru/qt/exclude_list_dialog.py:58
-#: dupeguru/qt/result_window.py:263 dupeguru/qt/tabbed_window.py:100
+#: dupeguru/qt/result_window.py:269 dupeguru/qt/tabbed_window.py:100
 msgid "Help"
 msgstr "Hilfe"
 
@@ -285,7 +285,7 @@ msgstr "Wählen Sie eine Ergebnisdatei zum Laden aus"
 msgid "All Files (*.*)"
 msgstr "Alle Dateien (*.*)"
 
-#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:539
+#: dupeguru/qt/directories_dialog.py:341 dupeguru/qt/result_window.py:550
 msgid "dupeGuru Results (*.dupeguru)"
 msgstr "dupeGuru Suchergebnisse (*.dupeguru)"
 
@@ -419,7 +419,7 @@ msgid "Please select your language:"
 msgstr "Bitte wählen Sie Ihre Sprache:"
 
 #: dupeguru/qt/me/details_dialog.py:19 dupeguru/qt/pe/details_dialog.py:24
-#: dupeguru/qt/result_window.py:84 dupeguru/qt/result_window.py:368
+#: dupeguru/qt/result_window.py:90 dupeguru/qt/result_window.py:379
 #: dupeguru/qt/se/details_dialog.py:19
 msgid "Details"
 msgstr "Details"
@@ -859,11 +859,11 @@ msgstr ""
 msgid "Auto-size window when Folder selected"
 msgstr "Fenstergröße automatisch anpassen, wenn \"Ordner\" ausgewählt wird"
 
-#: dupeguru/qt/prioritize_dialog.py:628
+#: dupeguru/qt/prioritize_dialog.py:638
 msgid "Sort Duplicates Within Groups"
 msgstr "Duplikate innerhalb der Gruppen sortieren"
 
-#: dupeguru/qt/prioritize_dialog.py:630
+#: dupeguru/qt/prioritize_dialog.py:640
 msgid ""
 "Add criteria to the right box and click OK to sort the duplicates of each "
 "group by them, the first criterion deciding first. The reference of each "
@@ -874,11 +874,11 @@ msgstr ""
 "entscheidet. Die Referenz jeder Gruppe bleibt an ihrer Stelle. Lesen Sie die"
 " Hilfe für mehr Informationen."
 
-#: dupeguru/qt/prioritize_dialog.py:636
+#: dupeguru/qt/prioritize_dialog.py:646
 msgid "Keep this order"
 msgstr "Diese Reihenfolge beibehalten"
 
-#: dupeguru/qt/prioritize_dialog.py:638
+#: dupeguru/qt/prioritize_dialog.py:648
 msgid ""
 "Sorts after each scan, re-prioritization and change of reference, but not "
 "after restarts"
@@ -925,131 +925,150 @@ msgstr ""
 "Referenzdateien erhalten ebenfalls ein Markierungsfeld, sodass eine ganze Gruppe gelöscht werden kann.\n"
 "\"Alles markieren\" und \"Markierung umkehren\" lassen sie weiterhin unberührt, Dateien in Referenzordnern können nie markiert werden, und vor Aktionen mit markierten Referenzen wird zuerst nachgefragt."
 
-#: dupeguru/qt/result_window.py:85 dupeguru/qt/result_window.py:257
-#: dupeguru/qt/result_window.py:343 dupeguru/qt/result_window.py:367
+#: dupeguru/qt/result_window.py:91 dupeguru/qt/result_window.py:263
+#: dupeguru/qt/result_window.py:354 dupeguru/qt/result_window.py:378
 #: dupeguru/qt/tabbed_window.py:94
 msgid "Actions"
 msgstr "Aktionen"
 
-#: dupeguru/qt/result_window.py:90
+#: dupeguru/qt/result_window.py:96
 msgid "Show Dupes Only"
 msgstr "Nur Duplikate anzeigen"
 
-#: dupeguru/qt/result_window.py:93
+#: dupeguru/qt/result_window.py:99
 msgid "Show Delta Values"
 msgstr "Zeige Delta-Werte"
 
-#: dupeguru/qt/result_window.py:98 dupeguru/qt/result_window.py:371
+#: dupeguru/qt/result_window.py:104 dupeguru/qt/result_window.py:382
 msgid "Allow Marking References"
 msgstr "Markieren von Referenzen erlauben"
 
-#: dupeguru/qt/result_window.py:105
+#: dupeguru/qt/result_window.py:111
 msgid "Send Marked to Recycle Bin..."
 msgstr "Verschiebe Markierte in den Papierkorb..."
 
-#: dupeguru/qt/result_window.py:112
+#: dupeguru/qt/result_window.py:118
 msgid "Move Marked to..."
 msgstr "Verschiebe Markierte nach..."
 
-#: dupeguru/qt/result_window.py:119
+#: dupeguru/qt/result_window.py:125
 msgid "Copy Marked to..."
 msgstr "Kopiere Markierte nach..."
 
-#: dupeguru/qt/result_window.py:126
+#: dupeguru/qt/result_window.py:132
 msgid "Remove Marked from Results"
 msgstr "Entferne Markierte aus den Ergebnissen"
 
-#: dupeguru/qt/result_window.py:133
+#: dupeguru/qt/result_window.py:139
 msgid "Re-Prioritize Results..."
 msgstr "Re-priorisiere Ergebnisse..."
 
-#: dupeguru/qt/result_window.py:140
+#: dupeguru/qt/result_window.py:146
 msgid "Sort Duplicates Within Groups..."
 msgstr "Duplikate innerhalb der Gruppen sortieren..."
 
-#: dupeguru/qt/result_window.py:147
+#: dupeguru/qt/result_window.py:153
 msgid "Remove Selected from Results"
 msgstr "Entferne Auswahl aus den Ergebnissen"
 
-#: dupeguru/qt/result_window.py:154
+#: dupeguru/qt/result_window.py:160
 msgid "Add Selected to Ignore List"
 msgstr "Füge Auswahl der Ausnahmeliste hinzu"
 
-#: dupeguru/qt/result_window.py:161
+#: dupeguru/qt/result_window.py:167
 msgid "Make Selected into Reference"
 msgstr "Mache Auswahl zur Referenz"
 
-#: dupeguru/qt/result_window.py:168
+#: dupeguru/qt/result_window.py:174
 msgid "Open Selected with Default Application"
 msgstr "Öffne Auswahl mit Standard-Anwendung"
 
-#: dupeguru/qt/result_window.py:175
+#: dupeguru/qt/result_window.py:181
 msgid "Open Containing Folder of Selected"
 msgstr "Öffne den Über-Ordner der Auswahl"
 
-#: dupeguru/qt/result_window.py:182
+#: dupeguru/qt/result_window.py:188
 msgid "Rename Selected"
 msgstr "Auswahl umbenennen"
 
-#: dupeguru/qt/result_window.py:185
+#: dupeguru/qt/result_window.py:191
 msgid "Mark All"
 msgstr "Alles markieren"
 
-#: dupeguru/qt/result_window.py:190
+#: dupeguru/qt/result_window.py:196
 msgid "Mark None"
 msgstr "Nichts markieren"
 
-#: dupeguru/qt/result_window.py:197
+#: dupeguru/qt/result_window.py:203
 msgid "Invert Marking"
 msgstr "Markierung umkehren"
 
-#: dupeguru/qt/result_window.py:204
+#: dupeguru/qt/result_window.py:210
 msgid "Mark Selected"
 msgstr "Auswahl markieren"
 
-#: dupeguru/qt/result_window.py:211
+#: dupeguru/qt/result_window.py:217
 msgid "Export To HTML"
 msgstr "Exportiere als HTML..."
 
-#: dupeguru/qt/result_window.py:218
+#: dupeguru/qt/result_window.py:224
 msgid "Export To CSV"
 msgstr "Exportiere als CSV..."
 
-#: dupeguru/qt/result_window.py:225
+#: dupeguru/qt/result_window.py:231
 msgid "Save Results..."
 msgstr "Speichere Ergebnisse..."
 
-#: dupeguru/qt/result_window.py:232
+#: dupeguru/qt/result_window.py:238
 msgid "Invoke Custom Command"
 msgstr "Eigenen Befehl ausführen"
 
-#: dupeguru/qt/result_window.py:255 dupeguru/qt/tabbed_window.py:92
+#: dupeguru/qt/result_window.py:261 dupeguru/qt/tabbed_window.py:92
 msgid "Mark"
 msgstr "Markieren"
 
-#: dupeguru/qt/result_window.py:259 dupeguru/qt/tabbed_window.py:96
+#: dupeguru/qt/result_window.py:265 dupeguru/qt/tabbed_window.py:96
 msgid "Columns"
 msgstr "Spalten"
 
-#: dupeguru/qt/result_window.py:339
+#: dupeguru/qt/result_window.py:345
+msgid "Files in folder show percentages"
+msgstr "Anzahl der Dateien im Ordner mit Prozentanteil anzeigen"
+
+#: dupeguru/qt/result_window.py:350
 msgid "Reset to Defaults"
 msgstr "Auf Voreinstellung zurücksetzen"
 
-#: dupeguru/qt/result_window.py:361
+#: dupeguru/qt/result_window.py:372
 msgid "{app_name} Results"
 msgstr "{app_name} (Ergebnisse)"
 
-#: dupeguru/qt/result_window.py:369
+#: dupeguru/qt/result_window.py:380
 msgid "Dupes Only"
 msgstr "Nur Duplikate anzeigen"
 
-#: dupeguru/qt/result_window.py:370
+#: dupeguru/qt/result_window.py:381
 msgid "Delta Values"
 msgstr "Zeige Delta-Werte"
 
-#: dupeguru/qt/result_window.py:538
+#: dupeguru/qt/result_window.py:549
 msgid "Select a file to save your results to"
 msgstr "Datei zum Speichern der Suchergebnisse auswählen"
+
+#: dupeguru/qt/results_model.py:24
+msgid ""
+"How many files of this folder are in this list / Total files in this folder "
+"(both include subfolders)"
+msgstr ""
+"Wie viele Dateien dieses Ordners in dieser Liste sind / Dateien in diesem "
+"Ordner insgesamt (beides inkl. Unterordner)"
+
+#: dupeguru/qt/results_model.py:27
+msgid ""
+"How many files of this folder are in this list / Total files in this folder"
+msgstr ""
+"Wie viele Dateien dieses Ordners in dieser Liste sind / Dateien in diesem "
+"Ordner insgesamt"
 
 #: dupeguru/qt/se/preferences_dialog.py:44
 msgid "Ignore files smaller than"

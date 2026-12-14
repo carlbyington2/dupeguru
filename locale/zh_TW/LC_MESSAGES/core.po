@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 13:25-0700\n"
+"POT-Creation-Date: 2026-12-13 19:14-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -16,21 +16,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/core/app.py:55
+#: dupeguru/core/app.py:67
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr "沒有已標記的重複項目。無需任何操作。"
 
-#: dupeguru/core/app.py:56
+#: dupeguru/core/app.py:68
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "沒有已選定的重複項目。無需任何操作。"
 
-#: dupeguru/core/app.py:57
+#: dupeguru/core/app.py:69
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
 msgstr "此檔案不在「目錄」面板中的任何資料夾之下，無法重建相對路徑。"
 
-#: dupeguru/core/app.py:58
+#: dupeguru/core/app.py:70
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
@@ -40,7 +40,7 @@ msgstr "您即將一次開啟多個檔案。取決於這些檔案的預設開啟
 #. {of_files} is the
 #. translation of "of the {total_file_count} marked file(s)" or "... selected
 #. file(s)".
-#: dupeguru/core/app.py:67
+#: dupeguru/core/app.py:79
 msgid "{reference_file_count} {of_files} is a reference file!"
 msgid_plural "{reference_file_count} {of_files} are reference files!"
 msgstr[0] "{of_files}{reference_file_count} 個是來源檔案！"
@@ -50,7 +50,7 @@ msgstr[0] "{of_files}{reference_file_count} 個是來源檔案！"
 #. file!". The count is the number of marked files, the other number is the
 #. number of
 #. reference files among them.
-#: dupeguru/core/app.py:78
+#: dupeguru/core/app.py:90
 msgid "of the {total_file_count} marked file"
 msgid_plural "of the {total_file_count} marked files"
 msgstr[0] "在 {total_file_count} 個已標記的檔案中，"
@@ -60,110 +60,110 @@ msgstr[0] "在 {total_file_count} 個已標記的檔案中，"
 #. file!". The count is the number of selected files, the other number is the
 #. number of
 #. reference files among them.
-#: dupeguru/core/app.py:90
+#: dupeguru/core/app.py:102
 msgid "of the {total_file_count} selected file"
 msgid_plural "of the {total_file_count} selected files"
 msgstr[0] "在 {total_file_count} 個已選定的檔案中，"
 
-#: dupeguru/core/app.py:98
+#: dupeguru/core/app.py:110
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
 msgstr "標記了來源檔案時，無法以連結取代已刪除的檔案：這些連結將指向即將被刪除的檔案。未執行任何操作。"
 
-#: dupeguru/core/app.py:111
+#: dupeguru/core/app.py:123
 msgid "(X discarded)"
 msgstr "(X 項已捨棄)"
 
-#: dupeguru/core/app.py:112
+#: dupeguru/core/app.py:124
 msgid "EXIF"
 msgstr "EXIF"
 
-#: dupeguru/core/app.py:113
+#: dupeguru/core/app.py:125
 msgid "Filter"
 msgstr "過濾器"
 
-#: dupeguru/core/app.py:115
+#: dupeguru/core/app.py:127
 msgid "Folder (/some/folder)"
 msgstr "資料夾 (/某個/資料夾)"
 
-#: dupeguru/core/app.py:116
+#: dupeguru/core/app.py:128
 msgid "Size (Highest)"
 msgstr "大小 (最高)"
 
-#: dupeguru/core/app.py:117
+#: dupeguru/core/app.py:129
 msgid "Filename (Doesn't end with a number)"
 msgstr "檔案名稱 (不以數字結尾)"
 
-#: dupeguru/core/app.py:119
+#: dupeguru/core/app.py:131
 msgid "Custom Command"
 msgstr "自訂命令"
 
-#: dupeguru/core/app.py:143
+#: dupeguru/core/app.py:155
 msgid "Scanning for duplicates"
 msgstr "正在掃描重複內容"
 
-#: dupeguru/core/app.py:144
+#: dupeguru/core/app.py:156
 msgid "Loading"
 msgstr "載入中"
 
-#: dupeguru/core/app.py:145
+#: dupeguru/core/app.py:157
 msgid "Moving"
 msgstr "移動中"
 
-#: dupeguru/core/app.py:146
+#: dupeguru/core/app.py:158
 msgid "Copying"
 msgstr "複製中"
 
-#: dupeguru/core/app.py:147
+#: dupeguru/core/app.py:159
 msgid "Sending to the Recycle Bin"
 msgstr "正在移至資源回收筒"
 
-#: dupeguru/core/app.py:439
+#: dupeguru/core/app.py:486
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr "前一項操作仍在執行，無法啟動新操作。請等待幾秒鐘後再重試一次。"
 
-#: dupeguru/core/app.py:450
+#: dupeguru/core/app.py:497
 msgid "No duplicates found."
 msgstr "沒有找到重複檔案。"
 
-#: dupeguru/core/app.py:468
+#: dupeguru/core/app.py:522
 msgid "All marked files were copied successfully."
 msgstr "所有已標記的檔案已複製成功。"
 
-#: dupeguru/core/app.py:470
+#: dupeguru/core/app.py:524
 msgid "All marked files were moved successfully."
 msgstr "所有已標記的檔案已移動成功。"
 
-#: dupeguru/core/app.py:472
+#: dupeguru/core/app.py:526
 msgid "All marked files were deleted successfully."
 msgstr "所有已標記的檔案已刪除成功。"
 
-#: dupeguru/core/app.py:474
+#: dupeguru/core/app.py:528
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "所有已標記的檔案已成功移至資源回收筒。"
 
-#: dupeguru/core/app.py:479
+#: dupeguru/core/app.py:533
 msgid "Could not load file: {error_message}"
 msgstr "無法載入檔案: {error_message}"
 
-#: dupeguru/core/app.py:548
+#: dupeguru/core/app.py:602
 msgid "'{directory_name}' already is in the list."
 msgstr "'{directory_name}' 已在清單中。"
 
-#: dupeguru/core/app.py:551
+#: dupeguru/core/app.py:605
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
 msgstr "'{directory_name}' 無法讀取。它可能位於已中斷連線的網路共用上，或是您沒有存取它的權限。"
 
-#: dupeguru/core/app.py:557
+#: dupeguru/core/app.py:611
 msgid "'{directory_name}' does not exist."
 msgstr "'{directory_name}' 不存在。"
 
-#: dupeguru/core/app.py:565
+#: dupeguru/core/app.py:619
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -172,60 +172,60 @@ msgid_plural ""
 "scans. Continue?"
 msgstr[0] "所選的 {count} 個相符項目將在之後的所有掃描中被忽略。是否繼續？"
 
-#: dupeguru/core/app.py:655
+#: dupeguru/core/app.py:710
 msgid "Select a directory to copy marked files to"
 msgstr "請選擇要將標記檔案複製到的目錄"
 
-#: dupeguru/core/app.py:657
+#: dupeguru/core/app.py:712
 msgid "Select a directory to move marked files to"
 msgstr "請選擇要將標記檔案移動到的目錄"
 
-#: dupeguru/core/app.py:703
+#: dupeguru/core/app.py:758
 msgid "Select a destination for your exported CSV"
 msgstr "選擇您匯出 CSV 的目標資料夾"
 
-#: dupeguru/core/app.py:709 dupeguru/core/app.py:1022
-#: dupeguru/core/app.py:1032
+#: dupeguru/core/app.py:764 dupeguru/core/app.py:1077
+#: dupeguru/core/app.py:1087
 msgid "Couldn't write to file: {error_message}"
 msgstr "無法寫入檔案: {error_message}"
 
-#: dupeguru/core/app.py:736
+#: dupeguru/core/app.py:791
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "您沒有設定自訂命令。請在偏好設定中進行設定。"
 
-#: dupeguru/core/app.py:753
+#: dupeguru/core/app.py:808
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "自訂命令語法無效: {error_message}"
 
-#: dupeguru/core/app.py:765
+#: dupeguru/core/app.py:820
 msgid "Failed to execute custom command: {error_message}"
 msgstr "執行自訂命令失敗: {error_message}"
 
-#: dupeguru/core/app.py:916 dupeguru/core/app.py:932
+#: dupeguru/core/app.py:971 dupeguru/core/app.py:987
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
 msgstr[0] "即將從結果中移除 {file_count} 個檔案。是否繼續？"
 
-#: dupeguru/core/app.py:975
+#: dupeguru/core/app.py:1030
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr[0] "重新排列變更了 {group_count} 個重複檔案群組。"
 
-#: dupeguru/core/app.py:1044
+#: dupeguru/core/app.py:1099
 msgid "The selected directories contain no scannable file."
 msgstr "所選目錄中不包含可供掃描的檔案。"
 
-#: dupeguru/core/app.py:1060
+#: dupeguru/core/app.py:1115
 msgid "Collecting files to scan"
 msgstr "收集檔案以供掃描"
 
-#: dupeguru/core/app.py:1075
+#: dupeguru/core/app.py:1130
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} 成員：{member_name}"
 
-#: dupeguru/core/app.py:1080
+#: dupeguru/core/app.py:1135
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -235,7 +235,7 @@ msgstr "此 ZIP 的內容是「{superset_name}」的真子集。這僅為提示�
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1154
+#: dupeguru/core/app.py:1209
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message}（已捨棄 {file_count} 個）"
@@ -393,7 +393,7 @@ msgid "Oldest"
 msgstr "最舊"
 
 #. TRANSLATORS: Status line. The plural form is chosen by {total_count}.
-#: dupeguru/core/results.py:164
+#: dupeguru/core/results.py:167
 msgid ""
 "{mark_count} / {total_count} ({mark_size} / {total_size}) duplicate marked."
 msgid_plural ""
@@ -401,11 +401,11 @@ msgid_plural ""
 msgstr[0] ""
 "已標記 {mark_count} / {total_count} 個重複檔案（{mark_size} / {total_size}）。"
 
-#: dupeguru/core/results.py:176
+#: dupeguru/core/results.py:179
 msgid " Reference files marked: {mark_count} ({total_count})."
 msgstr " 已標記的來源檔案: {mark_count} ({total_count})。"
 
-#: dupeguru/core/results.py:181
+#: dupeguru/core/results.py:184
 msgid " filter: {filter}"
 msgstr " 過濾: {filter}"
 

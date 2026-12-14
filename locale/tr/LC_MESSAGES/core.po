@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 13:25-0700\n"
+"POT-Creation-Date: 2026-12-13 19:14-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Turkish\n"
@@ -16,15 +16,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dupeguru/core/app.py:55
+#: dupeguru/core/app.py:67
 msgid "There are no marked duplicates. Nothing has been done."
 msgstr "İmlenen kopya yok. İşlem yapılmadı."
 
-#: dupeguru/core/app.py:56
+#: dupeguru/core/app.py:68
 msgid "There are no selected duplicates. Nothing has been done."
 msgstr "Seçilen kopya yok. İşlem yapılmadı."
 
-#: dupeguru/core/app.py:57
+#: dupeguru/core/app.py:69
 msgid ""
 "The file is not under any folder in the Directories panel. Can't recreate "
 "relative path."
@@ -32,7 +32,7 @@ msgstr ""
 "Dosya, Dizinler panelindeki hiçbir klasörün altında değil. Göreceli yol "
 "yeniden oluşturulamıyor."
 
-#: dupeguru/core/app.py:58
+#: dupeguru/core/app.py:70
 msgid ""
 "You're about to open many files at once. Depending on what those files are "
 "opened with, doing so can create quite a mess. Continue?"
@@ -44,7 +44,7 @@ msgstr ""
 #. {of_files} is the
 #. translation of "of the {total_file_count} marked file(s)" or "... selected
 #. file(s)".
-#: dupeguru/core/app.py:67
+#: dupeguru/core/app.py:79
 msgid "{reference_file_count} {of_files} is a reference file!"
 msgid_plural "{reference_file_count} {of_files} are reference files!"
 msgstr[0] "{of_files} {reference_file_count} tanesi kaynak dosyadır!"
@@ -55,7 +55,7 @@ msgstr[1] "{of_files} {reference_file_count} tanesi kaynak dosyadır!"
 #. file!". The count is the number of marked files, the other number is the
 #. number of
 #. reference files among them.
-#: dupeguru/core/app.py:78
+#: dupeguru/core/app.py:90
 msgid "of the {total_file_count} marked file"
 msgid_plural "of the {total_file_count} marked files"
 msgstr[0] "İmlenen {total_file_count} dosyadan"
@@ -66,13 +66,13 @@ msgstr[1] "İmlenen {total_file_count} dosyadan"
 #. file!". The count is the number of selected files, the other number is the
 #. number of
 #. reference files among them.
-#: dupeguru/core/app.py:90
+#: dupeguru/core/app.py:102
 msgid "of the {total_file_count} selected file"
 msgid_plural "of the {total_file_count} selected files"
 msgstr[0] "Seçilen {total_file_count} dosyadan"
 msgstr[1] "Seçilen {total_file_count} dosyadan"
 
-#: dupeguru/core/app.py:98
+#: dupeguru/core/app.py:110
 msgid ""
 "Deleted files can't be replaced with links while reference files are marked:"
 " the links would point to files being deleted. Nothing has been done."
@@ -81,55 +81,55 @@ msgstr ""
 "değiştirilemez: bağlantılar silinmekte olan dosyalara işaret ederdi. Hiçbir "
 "şey yapılmadı."
 
-#: dupeguru/core/app.py:111
+#: dupeguru/core/app.py:123
 msgid "(X discarded)"
 msgstr "(X göz ardı edilen)"
 
-#: dupeguru/core/app.py:112
+#: dupeguru/core/app.py:124
 msgid "EXIF"
 msgstr "EXIF"
 
-#: dupeguru/core/app.py:113
+#: dupeguru/core/app.py:125
 msgid "Filter"
 msgstr "Süzgeç"
 
-#: dupeguru/core/app.py:115
+#: dupeguru/core/app.py:127
 msgid "Folder (/some/folder)"
 msgstr "Klasör (/bir/klasör)"
 
-#: dupeguru/core/app.py:116
+#: dupeguru/core/app.py:128
 msgid "Size (Highest)"
 msgstr "Boyut (En yüksek)"
 
-#: dupeguru/core/app.py:117
+#: dupeguru/core/app.py:129
 msgid "Filename (Doesn't end with a number)"
 msgstr "Dosya adı (Sayıyla bitmeyenler)"
 
-#: dupeguru/core/app.py:119
+#: dupeguru/core/app.py:131
 msgid "Custom Command"
 msgstr "Özel Komut"
 
-#: dupeguru/core/app.py:143
+#: dupeguru/core/app.py:155
 msgid "Scanning for duplicates"
 msgstr "Kopyalar aranıyor"
 
-#: dupeguru/core/app.py:144
+#: dupeguru/core/app.py:156
 msgid "Loading"
 msgstr "Yükleniyor"
 
-#: dupeguru/core/app.py:145
+#: dupeguru/core/app.py:157
 msgid "Moving"
 msgstr "Taşınıyor"
 
-#: dupeguru/core/app.py:146
+#: dupeguru/core/app.py:158
 msgid "Copying"
 msgstr "Kopyalanıyor"
 
-#: dupeguru/core/app.py:147
+#: dupeguru/core/app.py:159
 msgid "Sending to the Recycle Bin"
 msgstr "Geri Dönüşüm Kutusuna Gönderiliyor"
 
-#: dupeguru/core/app.py:439
+#: dupeguru/core/app.py:486
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -137,35 +137,35 @@ msgstr ""
 "Önceki işlem hala sürüyor. Yenisini başlatamazsınız. Birkaç saniye bekleyip "
 "yeniden deneyin."
 
-#: dupeguru/core/app.py:450
+#: dupeguru/core/app.py:497
 msgid "No duplicates found."
 msgstr "Kopya bulunamadı."
 
-#: dupeguru/core/app.py:468
+#: dupeguru/core/app.py:522
 msgid "All marked files were copied successfully."
 msgstr "İmlenen tüm dosyalar başarıyla kopyalandı."
 
-#: dupeguru/core/app.py:470
+#: dupeguru/core/app.py:524
 msgid "All marked files were moved successfully."
 msgstr "İmlenen tüm dosyalar başarıyla taşındı."
 
-#: dupeguru/core/app.py:472
+#: dupeguru/core/app.py:526
 msgid "All marked files were deleted successfully."
 msgstr "İmlenen tüm dosyalar başarıyla silindi."
 
-#: dupeguru/core/app.py:474
+#: dupeguru/core/app.py:528
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "İmlenen tüm dosyalar başarıyla Geri Dönüşüm Kutusuna gönderildi."
 
-#: dupeguru/core/app.py:479
+#: dupeguru/core/app.py:533
 msgid "Could not load file: {error_message}"
 msgstr "Dosya yüklenemedi: {error_message}"
 
-#: dupeguru/core/app.py:548
+#: dupeguru/core/app.py:602
 msgid "'{directory_name}' already is in the list."
 msgstr "'{directory_name}' çoktan listede."
 
-#: dupeguru/core/app.py:551
+#: dupeguru/core/app.py:605
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
@@ -173,11 +173,11 @@ msgstr ""
 "'{directory_name}' okunamadı. Bağlantısı kesilmiş bir ağ paylaşımında "
 "olabilir veya bu konuma erişim izniniz olmayabilir."
 
-#: dupeguru/core/app.py:557
+#: dupeguru/core/app.py:611
 msgid "'{directory_name}' does not exist."
 msgstr "'{directory_name}' bulunamadı."
 
-#: dupeguru/core/app.py:565
+#: dupeguru/core/app.py:619
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -191,36 +191,36 @@ msgstr[1] ""
 "Seçilen {count} eşleşme sonraki tüm taramalarda göz ardı edilecek. Devam "
 "edilsin mi?"
 
-#: dupeguru/core/app.py:655
+#: dupeguru/core/app.py:710
 msgid "Select a directory to copy marked files to"
 msgstr "İmlenen dosyaları kopyalamak için dizin seç"
 
-#: dupeguru/core/app.py:657
+#: dupeguru/core/app.py:712
 msgid "Select a directory to move marked files to"
 msgstr "İmlenen dosyaları taşımak için dizin seç"
 
-#: dupeguru/core/app.py:703
+#: dupeguru/core/app.py:758
 msgid "Select a destination for your exported CSV"
 msgstr "Dışa aktarılan CSV'niz için hedef seçin"
 
-#: dupeguru/core/app.py:709 dupeguru/core/app.py:1022
-#: dupeguru/core/app.py:1032
+#: dupeguru/core/app.py:764 dupeguru/core/app.py:1077
+#: dupeguru/core/app.py:1087
 msgid "Couldn't write to file: {error_message}"
 msgstr "Dosyaya yazılamadı: {error_message}"
 
-#: dupeguru/core/app.py:736
+#: dupeguru/core/app.py:791
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "Ayarlı özel komutunuz yok. Tercihlerinizden ayarlayınız."
 
-#: dupeguru/core/app.py:753
+#: dupeguru/core/app.py:808
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "Geçersiz özel komut sözdizimi: {error_message}"
 
-#: dupeguru/core/app.py:765
+#: dupeguru/core/app.py:820
 msgid "Failed to execute custom command: {error_message}"
 msgstr "Özel komut yürütülemedi: {error_message}"
 
-#: dupeguru/core/app.py:916 dupeguru/core/app.py:932
+#: dupeguru/core/app.py:971 dupeguru/core/app.py:987
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
@@ -229,26 +229,26 @@ msgstr[0] ""
 msgstr[1] ""
 "Sonuçlardan {file_count} dosya kaldırmak üzeresiniz. Devam edilsin mi?"
 
-#: dupeguru/core/app.py:975
+#: dupeguru/core/app.py:1030
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr[0] "Yeniden önceliklendirme ile {group_count} kopya grubu değişti."
 msgstr[1] "Yeniden önceliklendirme ile {group_count} kopya grubu değişti."
 
-#: dupeguru/core/app.py:1044
+#: dupeguru/core/app.py:1099
 msgid "The selected directories contain no scannable file."
 msgstr "Seçili dizinler taranabilir dosya içermiyor."
 
-#: dupeguru/core/app.py:1060
+#: dupeguru/core/app.py:1115
 msgid "Collecting files to scan"
 msgstr "Taranacak dosyalar toplanıyor"
 
-#: dupeguru/core/app.py:1075
+#: dupeguru/core/app.py:1130
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} Öğe: {member_name}"
 
-#: dupeguru/core/app.py:1080
+#: dupeguru/core/app.py:1135
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -260,7 +260,7 @@ msgstr ""
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1154
+#: dupeguru/core/app.py:1209
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message} ({file_count} tanesi atıldı)"
@@ -433,7 +433,7 @@ msgid "Oldest"
 msgstr "En eski"
 
 #. TRANSLATORS: Status line. The plural form is chosen by {total_count}.
-#: dupeguru/core/results.py:164
+#: dupeguru/core/results.py:167
 msgid ""
 "{mark_count} / {total_count} ({mark_size} / {total_size}) duplicate marked."
 msgid_plural ""
@@ -443,11 +443,11 @@ msgstr[0] ""
 msgstr[1] ""
 "{mark_count} / {total_count} ({mark_size} / {total_size}) kopya imlendi."
 
-#: dupeguru/core/results.py:176
+#: dupeguru/core/results.py:179
 msgid " Reference files marked: {mark_count} ({total_count})."
 msgstr " Referans dosyaları işaretlendi: {mark_count} ({total_count})."
 
-#: dupeguru/core/results.py:181
+#: dupeguru/core/results.py:184
 msgid " filter: {filter}"
 msgstr " süzgeç: {filter}"
 

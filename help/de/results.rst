@@ -52,7 +52,9 @@ Im normalen Modus sind die Ergebnisse von dupeGuru nach der **Referenzdatei** de
 Dateien im Ordner
 -----------------
 
-Die Spalte „Anzahl der Dateien im Ordner“, die Sie über das Menü „Spalten“ hinzufügen können, zeigt, wie viele Dateien der Ergebnisse, Referenzdateien eingeschlossen, im selben Ordner wie die jeweilige Datei liegen. „Anzahl der Dateien im Ordner (inkl. Unterordner)“ zählt auch die Dateien in den Ordnern darunter. Das Sortieren nach einer der beiden Spalten bringt die Dateien der Ordner mit den meisten Duplikaten zusammen. Gezählt werden die gesamten Ergebnisse, unabhängig vom angewendeten Filter, und im Modus Delta-Werte bleiben die Zahlen absolut; dort sind sie orange, wenn sie von denen der Referenz abweichen.
+Die Spalte „Anzahl der Dateien im Ordner“, die Sie über das Menü „Spalten“ hinzufügen können, zeigt für den Ordner jeder Datei zwei Zahlen: wie viele seiner Dateien in den Ergebnissen sind, Referenzdateien eingeschlossen, und wie viele Dateien er auf dem Datenträger insgesamt enthält, etwa „5 / 19“. „Anzahl der Dateien im Ordner (inkl. Unterordner)“ zählt bei beiden Zahlen auch die Dateien in den Ordnern darunter. Ein Ordner, der nicht gelesen werden kann, zeigt „?“ als zweite Zahl. Die Ordner werden gelesen, wenn eine Spalte sie zum ersten Mal anzeigt, und ein Ordner wird erneut gelesen, nachdem dupeGuru darin Dateien gelöscht, verschoben oder hineinkopiert hat; bei einem Ordner mit vielen Unterordnern kann das Zählen einen Moment dauern.
+
+Das Sortieren nach einer der beiden Spalten bringt die Dateien der Ordner mit den meisten Duplikaten zusammen. Mit „Anzahl der Dateien im Ordner mit Prozentanteil anzeigen“ im Menü „Spalten“ zeigt jede Zählung zuerst den Anteil des Ordners, der in den Ergebnissen ist, etwa „26% (5/19)“, und sortiert wird nach diesem Anteil. Gezählt werden die gesamten Ergebnisse, unabhängig vom angewendeten Filter, und im Modus Delta-Werte bleiben die Zahlen absolut; dort sind sie orange, wenn sie von denen der Referenz abweichen.
 
 .. _deltavalues:
 

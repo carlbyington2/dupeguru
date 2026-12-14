@@ -52,7 +52,9 @@ En mode normal, les résultats de dupeGuru sont triés selon le **fichier de ré
 Fichiers dans le dossier
 ------------------------
 
-La colonne « Nombre de fichiers dans le dossier », que vous pouvez ajouter avec le menu « Colonnes », indique combien de fichiers des résultats, fichiers de référence compris, se trouvent dans le même dossier que chaque fichier. « Nombre de fichiers dans le dossier (sous-dossiers inclus) » compte aussi les fichiers des dossiers situés en dessous. Trier par l'une ou l'autre regroupe les fichiers des dossiers contenant le plus de doublons. Les décomptes portent sur l'ensemble des résultats, quel que soit le filtre appliqué, et ils restent absolus en mode Delta, où ils sont en orange quand ils diffèrent de ceux de la référence.
+La colonne « Nombre de fichiers dans le dossier », que vous pouvez ajouter avec le menu « Colonnes », affiche deux nombres pour le dossier de chaque fichier : combien de ses fichiers se trouvent dans les résultats, fichiers de référence compris, et combien de fichiers il contient en tout sur le disque, par exemple « 5 / 19 ». « Nombre de fichiers dans le dossier (sous-dossiers inclus) » compte aussi les fichiers des dossiers situés en dessous, dans les deux nombres. Un dossier qui ne peut pas être lu affiche « ? » comme second nombre. Les dossiers sont lus la première fois qu'une colonne les affiche, et un dossier est relu après que dupeGuru y a supprimé, déplacé ou copié des fichiers ; compter un dossier contenant de nombreux sous-dossiers peut prendre un moment.
+
+Trier par l'une ou l'autre colonne regroupe les fichiers des dossiers contenant le plus de doublons. Avec « Afficher les pourcentages du nombre de fichiers dans le dossier », dans le menu « Colonnes », chaque décompte affiche d'abord la part du dossier qui se trouve dans les résultats, par exemple « 26% (5/19) », et le tri se fait selon cette part. Les décomptes portent sur l'ensemble des résultats, quel que soit le filtre appliqué, et ils restent absolus en mode Delta, où ils sont en orange quand ils diffèrent de ceux de la référence.
 
 .. _deltavalues:
 
