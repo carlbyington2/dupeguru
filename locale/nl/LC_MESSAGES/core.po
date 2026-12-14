@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 19:14-0700\n"
+"POT-Creation-Date: 2026-12-14 10:08-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Dutch\n"
@@ -130,7 +130,7 @@ msgstr "Kopiëren"
 msgid "Sending to the Recycle Bin"
 msgstr "Naar de prullenbak verplaatsen"
 
-#: dupeguru/core/app.py:486
+#: dupeguru/core/app.py:489
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -138,35 +138,35 @@ msgstr ""
 "Er is nog een vorige actie bezig. Je kan nu nog geen nieuwe actie starten. "
 "Wacht een paar seconden en probeer het opnieuw"
 
-#: dupeguru/core/app.py:497
+#: dupeguru/core/app.py:500
 msgid "No duplicates found."
 msgstr "Geen dubbelingen gevonden."
 
-#: dupeguru/core/app.py:522
+#: dupeguru/core/app.py:525
 msgid "All marked files were copied successfully."
 msgstr "Alle gemarkeerde bestanden zijn succesvol gekopieerd."
 
-#: dupeguru/core/app.py:524
+#: dupeguru/core/app.py:527
 msgid "All marked files were moved successfully."
 msgstr "Alle gemarkeerde bestanden zijn succesvol verplaatst."
 
-#: dupeguru/core/app.py:526
+#: dupeguru/core/app.py:529
 msgid "All marked files were deleted successfully."
 msgstr "Alle gemarkeerde bestanden zijn succesvol verwijderd."
 
-#: dupeguru/core/app.py:528
+#: dupeguru/core/app.py:531
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "Alle gemarkeerde bestanden zijn met succes in de prullenbak gedaan."
 
-#: dupeguru/core/app.py:533
+#: dupeguru/core/app.py:536
 msgid "Could not load file: {error_message}"
 msgstr "Kan bestand niet laden: {error_message}"
 
-#: dupeguru/core/app.py:602
+#: dupeguru/core/app.py:605
 msgid "'{directory_name}' already is in the list."
 msgstr "'{directory_name}' staat al in de lijst."
 
-#: dupeguru/core/app.py:605
+#: dupeguru/core/app.py:608
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
@@ -175,11 +175,11 @@ msgstr ""
 "een niet-verbonden netwerkshare, of u hebt geen toestemming om toegang te "
 "krijgen."
 
-#: dupeguru/core/app.py:611
+#: dupeguru/core/app.py:614
 msgid "'{directory_name}' does not exist."
 msgstr "'{directory_name}' bestaat niet."
 
-#: dupeguru/core/app.py:619
+#: dupeguru/core/app.py:622
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -193,40 +193,40 @@ msgstr[1] ""
 "Alle {count} geselecteerde overeenkomsten worden bij alle volgende "
 "onderzoeken overgeslagen. Doorgaan?"
 
-#: dupeguru/core/app.py:710
+#: dupeguru/core/app.py:713
 msgid "Select a directory to copy marked files to"
 msgstr ""
 "Selecteer een map waar u de gemarkeerde bestanden naartoe wilt kopiëren"
 
-#: dupeguru/core/app.py:712
+#: dupeguru/core/app.py:715
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Selecteer een map waar u de gemarkeerde bestanden naartoe wilt verplaatsen"
 
-#: dupeguru/core/app.py:758
+#: dupeguru/core/app.py:761
 msgid "Select a destination for your exported CSV"
 msgstr "Selecteer een locatie voor de CSV export"
 
-#: dupeguru/core/app.py:764 dupeguru/core/app.py:1077
-#: dupeguru/core/app.py:1087
+#: dupeguru/core/app.py:767 dupeguru/core/app.py:1082
+#: dupeguru/core/app.py:1092
 msgid "Couldn't write to file: {error_message}"
 msgstr "Kan niet schrijven naar bestand: {error_message}"
 
-#: dupeguru/core/app.py:791
+#: dupeguru/core/app.py:794
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Er is nog geen \"aangepaste opdracht\" ingericht. Je kan dit doen bij de "
 "voorkeuren."
 
-#: dupeguru/core/app.py:808
+#: dupeguru/core/app.py:811
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "Ongeldige syntaxis voor aangepaste opdracht: {error_message}"
 
-#: dupeguru/core/app.py:820
+#: dupeguru/core/app.py:823
 msgid "Failed to execute custom command: {error_message}"
 msgstr "Uitvoeren van aangepaste opdracht mislukt: {error_message}"
 
-#: dupeguru/core/app.py:971 dupeguru/core/app.py:987
+#: dupeguru/core/app.py:976 dupeguru/core/app.py:992
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
@@ -237,7 +237,7 @@ msgstr[1] ""
 "Je staat op het punt {file_count} bestanden uit het resultaat te "
 "verwijderen. Doorgaan?"
 
-#: dupeguru/core/app.py:1030
+#: dupeguru/core/app.py:1035
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
@@ -247,21 +247,21 @@ msgstr[1] ""
 "{group_count} groepen dubbelingen zijn gewijzigd door het opnieuw "
 "prioriteren."
 
-#: dupeguru/core/app.py:1099
+#: dupeguru/core/app.py:1104
 msgid "The selected directories contain no scannable file."
 msgstr ""
 "De geselecteerde folders bevatten geen bestanden die onderzocht kunnen "
 "worden."
 
-#: dupeguru/core/app.py:1115
+#: dupeguru/core/app.py:1120
 msgid "Collecting files to scan"
 msgstr "Bestanden aan het verzamelen om te onderzoeken"
 
-#: dupeguru/core/app.py:1130
+#: dupeguru/core/app.py:1136
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} Bestand in archief: {member_name}"
 
-#: dupeguru/core/app.py:1135
+#: dupeguru/core/app.py:1141
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -273,19 +273,19 @@ msgstr ""
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1209
+#: dupeguru/core/app.py:1215
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message} ({file_count} verworpen)"
 msgstr[1] "{message} ({file_count} verworpen)"
 
-#: dupeguru/core/directories.py:233
+#: dupeguru/core/directories.py:265
 msgid "Collected {file_count} file to scan"
 msgid_plural "Collected {file_count} files to scan"
 msgstr[0] "{file_count} bestand verzameld om te onderzoeken"
 msgstr[1] "{file_count} bestanden verzameld om te onderzoeken"
 
-#: dupeguru/core/directories.py:256
+#: dupeguru/core/directories.py:288
 msgid "Collected {folder_count} folder to scan"
 msgid_plural "Collected {folder_count} folders to scan"
 msgstr[0] "{folder_count} map verzameld om te onderzoeken"
@@ -327,6 +327,37 @@ msgstr[0] ""
 msgstr[1] ""
 "Weet je zeker dat je alle {count} items van de overslaan lijst wilt "
 "verwijderen?"
+
+#: dupeguru/core/links.py:129
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "en {count} meer"
+msgstr[1] "en {count} meer"
+
+#: dupeguru/core/links.py:212
+msgid "The same file is also in this group as:"
+msgstr "Hetzelfde bestand staat ook in deze groep als:"
+
+#. TRANSLATORS: {count} is 2 or more in English, but some languages use their
+#. first
+#. form for other counts too (21, 31... in Russian).
+#: dupeguru/core/links.py:217
+msgid "This file has {count} name (hard links)."
+msgid_plural "This file has {count} names (hard links)."
+msgstr[0] "Dit bestand heeft {count} naam (harde links)."
+msgstr[1] "Dit bestand heeft {count} namen (harde links)."
+
+#: dupeguru/core/links.py:223
+msgid "Its other names:"
+msgstr "De andere namen:"
+
+#: dupeguru/core/links.py:227
+msgid "Symlinks to this file in the scanned folders:"
+msgstr "Symbolische links naar dit bestand in de onderzochte mappen:"
+
+#: dupeguru/core/links.py:230
+msgid "Listed through the linked folder {link}, which leads to {target}."
+msgstr "Weergegeven via de gekoppelde map {link}, die naar {target} leidt."
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"

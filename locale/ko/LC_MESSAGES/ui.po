@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 19:14-0700\n"
+"POT-Creation-Date: 2026-12-14 10:08-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Korean\n"
@@ -1018,13 +1018,13 @@ msgstr "델타 값"
 msgid "Select a file to save your results to"
 msgstr "결과를 저장할 파일을 선택하십시오."
 
-#: dupeguru/qt/results_model.py:24
+#: dupeguru/qt/results_model.py:28
 msgid ""
 "How many files of this folder are in this list / Total files in this folder "
 "(both include subfolders)"
 msgstr "이 목록에 있는 이 폴더의 파일 수 / 이 폴더의 전체 파일 수 (둘 다 하위 폴더 포함)"
 
-#: dupeguru/qt/results_model.py:27
+#: dupeguru/qt/results_model.py:31
 msgid ""
 "How many files of this folder are in this list / Total files in this folder"
 msgstr "이 목록에 있는 이 폴더의 파일 수 / 이 폴더의 전체 파일 수"

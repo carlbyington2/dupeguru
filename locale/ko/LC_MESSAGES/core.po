@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 19:14-0700\n"
+"POT-Creation-Date: 2026-12-14 10:08-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Korean\n"
@@ -121,52 +121,52 @@ msgstr "복사중"
 msgid "Sending to the Recycle Bin"
 msgstr "휴지통으로 보내기"
 
-#: dupeguru/core/app.py:486
+#: dupeguru/core/app.py:489
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr "이전 작업이 아직 진행 중이어서 새 작업을 시작할 수 없습니다. 몇 초 후에 다시 시도해 보세요."
 
-#: dupeguru/core/app.py:497
+#: dupeguru/core/app.py:500
 msgid "No duplicates found."
 msgstr "중복 파일이 없습니다."
 
-#: dupeguru/core/app.py:522
+#: dupeguru/core/app.py:525
 msgid "All marked files were copied successfully."
 msgstr "마크된 모든 파일이 성공적으로 복사되었습니다."
 
-#: dupeguru/core/app.py:524
+#: dupeguru/core/app.py:527
 msgid "All marked files were moved successfully."
 msgstr "마크된 모든 파일이 성공적으로 이동되었습니다."
 
-#: dupeguru/core/app.py:526
+#: dupeguru/core/app.py:529
 msgid "All marked files were deleted successfully."
 msgstr "마크된 모든 파일이 성공적으로 삭제되었습니다."
 
-#: dupeguru/core/app.py:528
+#: dupeguru/core/app.py:531
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "마크된 모든 파일을 휴지통으로 보냈습니다."
 
-#: dupeguru/core/app.py:533
+#: dupeguru/core/app.py:536
 msgid "Could not load file: {error_message}"
 msgstr "파일을 불러올 수 없습니다: {error_message}"
 
-#: dupeguru/core/app.py:602
+#: dupeguru/core/app.py:605
 msgid "'{directory_name}' already is in the list."
 msgstr "'{directory_name}' 는 이미 목록에 있습니다."
 
-#: dupeguru/core/app.py:605
+#: dupeguru/core/app.py:608
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
 msgstr ""
 "'{directory_name}'을(를) 읽을 수 없습니다. 연결이 끊긴 네트워크 공유에 있거나 액세스 권한이 없을 수 있습니다."
 
-#: dupeguru/core/app.py:611
+#: dupeguru/core/app.py:614
 msgid "'{directory_name}' does not exist."
 msgstr "'{directory_name}' 가 존재하지 않습니다."
 
-#: dupeguru/core/app.py:619
+#: dupeguru/core/app.py:622
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -175,60 +175,60 @@ msgid_plural ""
 "scans. Continue?"
 msgstr[0] "선택한 일치 항목 {count}개는 이후의 모든 스캔에서 무시됩니다. 계속하시겠습니까?"
 
-#: dupeguru/core/app.py:710
+#: dupeguru/core/app.py:713
 msgid "Select a directory to copy marked files to"
 msgstr "마크하신 파일을 복사할 경로를 선택하세요:"
 
-#: dupeguru/core/app.py:712
+#: dupeguru/core/app.py:715
 msgid "Select a directory to move marked files to"
 msgstr "마크하신 파일을 이동할 경로를 선택하세요:"
 
-#: dupeguru/core/app.py:758
+#: dupeguru/core/app.py:761
 msgid "Select a destination for your exported CSV"
 msgstr "CSV 파일의 저장 경로를 지정해주세요"
 
-#: dupeguru/core/app.py:764 dupeguru/core/app.py:1077
-#: dupeguru/core/app.py:1087
+#: dupeguru/core/app.py:767 dupeguru/core/app.py:1082
+#: dupeguru/core/app.py:1092
 msgid "Couldn't write to file: {error_message}"
 msgstr "파일에 쓸 수 없습니다 : {error_message}"
 
-#: dupeguru/core/app.py:791
+#: dupeguru/core/app.py:794
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "사용자 지정 명령을 설정하지 않았습니다. 기본 설정에서 설정하십시오."
 
-#: dupeguru/core/app.py:808
+#: dupeguru/core/app.py:811
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "잘못된 사용자 지정 명령 구문: {error_message}"
 
-#: dupeguru/core/app.py:820
+#: dupeguru/core/app.py:823
 msgid "Failed to execute custom command: {error_message}"
 msgstr "사용자 지정 명령 실행 실패: {error_message}"
 
-#: dupeguru/core/app.py:971 dupeguru/core/app.py:987
+#: dupeguru/core/app.py:976 dupeguru/core/app.py:992
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
 msgstr[0] "결과 목록에서 파일 {file_count}개를 제외하려고 합니다. 계속하시겠습니까?"
 
-#: dupeguru/core/app.py:1030
+#: dupeguru/core/app.py:1035
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr[0] "우선 순위 재지정으로 중복 그룹 {group_count}개가 변경되었습니다."
 
-#: dupeguru/core/app.py:1099
+#: dupeguru/core/app.py:1104
 msgid "The selected directories contain no scannable file."
 msgstr "선택한 경로에 스캔 가능한 파일이 없습니다."
 
-#: dupeguru/core/app.py:1115
+#: dupeguru/core/app.py:1120
 msgid "Collecting files to scan"
 msgstr "스캔 가능 파일 수집중"
 
-#: dupeguru/core/app.py:1130
+#: dupeguru/core/app.py:1136
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} 항목: {member_name}"
 
-#: dupeguru/core/app.py:1135
+#: dupeguru/core/app.py:1141
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -239,17 +239,17 @@ msgstr ""
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1209
+#: dupeguru/core/app.py:1215
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message} ({file_count}개 제외됨)"
 
-#: dupeguru/core/directories.py:233
+#: dupeguru/core/directories.py:265
 msgid "Collected {file_count} file to scan"
 msgid_plural "Collected {file_count} files to scan"
 msgstr[0] "스캔할 파일 {file_count}개 수집됨"
 
-#: dupeguru/core/directories.py:256
+#: dupeguru/core/directories.py:288
 msgid "Collected {folder_count} folder to scan"
 msgid_plural "Collected {folder_count} folders to scan"
 msgstr[0] "스캔할 폴더 {folder_count}개 수집됨"
@@ -282,6 +282,35 @@ msgid "Do you really want to remove the {count} item from the ignore list?"
 msgid_plural ""
 "Do you really want to remove all {count} items from the ignore list?"
 msgstr[0] "무시 목록에서 항목 {count}개를 제거하시겠습니까?"
+
+#: dupeguru/core/links.py:129
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "외 {count}개"
+
+#: dupeguru/core/links.py:212
+msgid "The same file is also in this group as:"
+msgstr "같은 파일이 이 그룹에 다음 이름으로도 있습니다:"
+
+#. TRANSLATORS: {count} is 2 or more in English, but some languages use their
+#. first
+#. form for other counts too (21, 31... in Russian).
+#: dupeguru/core/links.py:217
+msgid "This file has {count} name (hard links)."
+msgid_plural "This file has {count} names (hard links)."
+msgstr[0] "이 파일에는 이름이 {count}개 있습니다(하드링크)."
+
+#: dupeguru/core/links.py:223
+msgid "Its other names:"
+msgstr "다른 이름:"
+
+#: dupeguru/core/links.py:227
+msgid "Symlinks to this file in the scanned folders:"
+msgstr "스캔한 폴더에 있는 이 파일의 심볼릭 링크:"
+
+#: dupeguru/core/links.py:230
+msgid "Listed through the linked folder {link}, which leads to {target}."
+msgstr "{target}(으)로 연결되는 링크된 폴더 {link}을(를) 통해 표시됩니다."
 
 #: dupeguru/core/me/scanner.py:20 dupeguru/core/se/scanner.py:16
 msgid "Filename"

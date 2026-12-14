@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 19:14-0700\n"
+"POT-Creation-Date: 2026-12-14 10:08-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: French\n"
@@ -1054,7 +1054,7 @@ msgstr "Delta"
 msgid "Select a file to save your results to"
 msgstr "Sélectionnez un fichier dans lequel sauvegarder les résultats"
 
-#: dupeguru/qt/results_model.py:24
+#: dupeguru/qt/results_model.py:28
 msgid ""
 "How many files of this folder are in this list / Total files in this folder "
 "(both include subfolders)"
@@ -1062,7 +1062,7 @@ msgstr ""
 "Nombre de fichiers de ce dossier présents dans cette liste / Nombre total de"
 " fichiers dans ce dossier (sous-dossiers inclus dans les deux)"
 
-#: dupeguru/qt/results_model.py:27
+#: dupeguru/qt/results_model.py:31
 msgid ""
 "How many files of this folder are in this list / Total files in this folder"
 msgstr ""

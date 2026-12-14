@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-13 19:14-0700\n"
+"POT-Creation-Date: 2026-12-14 10:08-0700\n"
 "PO-Revision-Date: 2026-12-11 11:30-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Malay\n"
@@ -1048,7 +1048,7 @@ msgstr "Nilai Delta"
 msgid "Select a file to save your results to"
 msgstr "Pilih fail untuk simpan keputusan anda"
 
-#: dupeguru/qt/results_model.py:24
+#: dupeguru/qt/results_model.py:28
 msgid ""
 "How many files of this folder are in this list / Total files in this folder "
 "(both include subfolders)"
@@ -1056,7 +1056,7 @@ msgstr ""
 "Bilangan fail folder ini yang ada dalam senarai ini / Jumlah fail dalam "
 "folder ini (kedua-duanya termasuk subfolder)"
 
-#: dupeguru/qt/results_model.py:27
+#: dupeguru/qt/results_model.py:31
 msgid ""
 "How many files of this folder are in this list / Total files in this folder"
 msgstr ""
