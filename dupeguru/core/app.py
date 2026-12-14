@@ -27,7 +27,7 @@ from dupeguru.hscommon import desktop
 from dupeguru.core import se, me, pe
 from dupeguru.core.pe.photo import get_delta_dimensions
 from dupeguru.core.util import cmp_value, fix_surrogate_encoding
-from dupeguru.core import directories, results, export, fs, prioritize
+from dupeguru.core import directories, results, export, fs, links, prioritize
 from dupeguru.core.ignore import IgnoreList
 from dupeguru.core.exclude import ExcludeDict as ExcludeList
 from dupeguru.core.scanner import ScanType
@@ -225,6 +225,7 @@ class DupeGuru(Broadcaster):
         fs.filesdb.connect(hash_cache_file)
         self.directories = directories.Directories(self.exclude_list)
         self.results = results.Results(self)
+        self.links = links.LinkInspector()
         # The folders a delete, move or copy job changed on disk, for the folder count columns
         # to read again once it ends.
         self._changed_folders = set()
@@ -472,6 +473,8 @@ class DupeGuru(Broadcaster):
             self.results.refresh_required = True
 
     def _results_changed(self):
+        # Deleting or moving files changes their links, and new results need none of the old.
+        self.links.clear()
         if self.dupe_order:
             # A scan, a load or a re-prioritization brings its own order of the duplicates.
             self._sort_dupes(self.dupe_order)
@@ -852,6 +855,8 @@ class DupeGuru(Broadcaster):
         """
 
         def do(j):
+            # The symlinks met by the last scan say nothing about results from a file.
+            self.links.symlinks = {}
             self.results.load_from_xml(filename, self._get_file, j)
 
         self._start_job(JobType.LOAD, do)
@@ -1117,6 +1122,7 @@ class DupeGuru(Broadcaster):
                 files = list(self.directories.get_folders(folderclass=se.fs.Folder, j=j))
             else:
                 files = list(self.directories.get_files(fileclasses=self.fileclasses, j=j))
+            self.links.symlinks = dict(self.directories.symlinks)
             if self.options["ignore_hardlink_matches"]:
                 files = self._remove_hardlink_dupes(files)
             logging.info("Scanning %d files" % len(files))

@@ -79,6 +79,10 @@ class Directories:
         # exclude list changes.
         self._default_states = set()
         self._exclude_list = exclude_list
+        #: The symlinks to files that the last :meth:`get_files` met, by the real path of
+        #: their target (``os.path.normcase``-d): the scan skips them, and the results
+        #: mark their targets.
+        self.symlinks = {}
 
     def __contains__(self, path):
         for p in self._dirs:
@@ -158,7 +162,10 @@ class Directories:
                                 else:
                                     subdirs.append(item.path)
                                 continue
-                            elif state == DirectoryState.EXCLUDED:
+                            if item.is_symlink():
+                                target = os.path.normcase(os.path.realpath(item.path))
+                                self.symlinks.setdefault(target, []).append(item.path)
+                            if state == DirectoryState.EXCLUDED:
                                 continue
                             # File excluding or not
                             if (
@@ -242,6 +249,7 @@ class Directories:
         """
         if fileclasses is None:
             fileclasses = [fs.File]
+        self.symlinks = {}
         file_count = 0
         walked = set()
         linked = []

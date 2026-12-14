@@ -12,10 +12,14 @@ from PyQt6.QtWidgets import QTableView
 
 from dupeguru.hscommon.trans import trget
 
+from dupeguru.qt.link_symbols import LinkSymbolDelegate
 from dupeguru.qt.table import Table
 from dupeguru.core.zip_scan import is_virtual_file
 
 tr = trget("ui")
+
+# The data role giving a row's core.links.LinkMark, for the delegate that draws it.
+LINK_MARK_ROLE = Qt.ItemDataRole.UserRole + 1
 
 
 def folder_count_tooltip(include_subfolders: bool) -> str:
@@ -43,12 +47,19 @@ class ResultsModel(Table):
         view.setFont(font)
         fm = QFontMetrics(font)
         view.verticalHeader().setDefaultSectionSize(fm.height() + 2)
+        self.link_symbol_delegate = LinkSymbolDelegate(self, "marked", LINK_MARK_ROLE)
+        view.setItemDelegate(self.link_symbol_delegate)
 
         app.willSavePrefs.connect(self.appWillSavePrefs)
         self.prefs = app.prefs
 
     def _getData(self, row, column, role):
         if column.name == "marked":
+            if role == LINK_MARK_ROLE:
+                return row.link_mark
+            if role == Qt.ItemDataRole.ToolTipRole:
+                mark = row.link_mark
+                return mark.tooltip if mark is not None else None
             if role == Qt.ItemDataRole.BackgroundRole and row.isref:
                 return QBrush(self.prefs.result_table_ref_background_color)
             if role == Qt.ItemDataRole.CheckStateRole and row.markable:
