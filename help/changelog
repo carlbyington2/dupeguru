@@ -1,10 +1,11 @@
-=== 4.3.1^20261214git (2026-12-14)
+=== 4.3.1^20261220git (2026-12-20)
 * feat: Sort the duplicates within each group
 * fix crash when selecting the Folder category in Re-Prioritize or Sort
   Duplicates Within Groups
 * fix: Keep the saved columns when a table never got its view
 * fix: List each file once when linked folders lead to it twice
 * feat: Mark linked files in the results with a symbol
+* Keep distinct files whose paths differ only by case
 
 === 4.3.1^20261212git (2026-12-12)
 * patch from yyy-wqy/dupeguru to set the language on the first run

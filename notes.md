@@ -57,6 +57,7 @@ the following pull requests merged:
 * PR1461 - fix: Keep the saved columns when a table never got its view
 * PR1462 - fix: List each file once when linked folders lead to it twice
 * PR1463 - feat: Mark linked files in the results with a symbol
+* PR1465 - Keep distinct files whose paths differ only by case
 
 ## Other changes
 
