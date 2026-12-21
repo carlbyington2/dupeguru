@@ -13,7 +13,7 @@ from pathlib import Path
 from dupeguru.hscommon.testutil import eq_
 from dupeguru.core.tests.directories_test import create_fake_fs
 
-from dupeguru.core import fs
+from dupeguru.core import engine, fs
 
 hasher: typing.Callable
 try:
@@ -111,3 +111,46 @@ def test_has_file_attrs(tmpdir):
     b = fs.Folder(Path(str(tmpdir)))
     assert b.mtime > 0
     eq_(b.extension, "")
+
+
+def test_unreadable_digests_never_match(tmpdir, monkeypatch):
+    # When a drive drops out while files are hashed, stat() fails in the digest cache. The digests
+    # used to be b"" then, so that two different files of the same size matched at 100%.
+    root = Path(str(tmpdir))
+    root.joinpath("a").write_bytes(b"a" * 5000)
+    root.joinpath("b").write_bytes(b"b" * 5000)
+    files = [fs.File(root.joinpath("a")), fs.File(root.joinpath("b"))]
+    for f in files:
+        f.is_ref = False
+        f.size  # read while the drive is still there
+
+    def stat(self, *args, **kwargs):
+        raise OSError(5, "Input/output error")
+
+    monkeypatch.setattr(Path, "stat", stat)
+    for f in files:
+        assert f.digest_partial is None
+        assert f.digest is None
+        assert f.digest_samples is None
+    eq_(engine.get_identical_sets(files), [])
+
+
+def test_folder_with_an_unreadable_file_has_no_digest(tmpdir, monkeypatch):
+    root = Path(str(tmpdir))
+    for name in ("one", "two"):
+        root.joinpath(name).mkdir()
+        root.joinpath(name, "file").write_bytes(b"x" * 100)
+    real_get = fs.FilesDB.get
+
+    def get(self, path, key):
+        if path.parent.name == "one":
+            raise OSError(5, "Input/output error")
+        return real_get(self, path, key)
+
+    monkeypatch.setattr(fs.FilesDB, "get", get)
+    one, two, one_again = (fs.Folder(root.joinpath(name)) for name in ("one", "two", "one"))
+    for folder in (one, two, one_again):
+        folder.is_ref = False
+    assert one.digest is None
+    assert two.digest is not None
+    eq_(engine.get_identical_sets([one, one_again]), [])

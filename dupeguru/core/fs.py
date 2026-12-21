@@ -212,7 +212,9 @@ filesdb = FilesDB()  # Singleton
 class File:
     """Represents a file and holds metadata to be used for scanning."""
 
-    INITIAL_INFO = {"size": 0, "mtime": 0, "digest": b"", "digest_partial": b"", "digest_samples": b""}
+    # A digest that couldn't be read is None, which never matches anything: a value such as b""
+    # would make every file whose digest failed match every other one of the same size.
+    INITIAL_INFO = {"size": 0, "mtime": 0, "digest": None, "digest_partial": None, "digest_samples": None}
     # Slots for File make us save quite a bit of memory. In a memory test I've made with a lot of
     # files, I saved 35% memory usage with "unread" files (no _read_info() call) and gains become
     # even greater when we take into account read attributes (70%!). Yeah, it's worth it.
@@ -403,14 +405,14 @@ class Folder(File):
             # digest are always added up in the same order, but we also want a
             # different digest if a file gets moved in a different subdirectory.
 
-            def get_dir_digest_concat():
-                items = self._all_items()
-                items.sort(key=lambda f: f.path)
-                digests = [getattr(f, field) for f in items]
-                return b"".join(digests)
-
-            digest = hasher(get_dir_digest_concat()).digest()
-            setattr(self, field, digest)
+            items = self._all_items()
+            items.sort(key=lambda f: f.path)
+            digests = [getattr(f, field) for f in items]
+            if any(digest is None for digest in digests):
+                # One of its files couldn't be read, so the folder can't match anything either.
+                setattr(self, field, None)
+            else:
+                setattr(self, field, hasher(b"".join(digests)).digest())
 
     @property
     def subfolders(self):
