@@ -11,7 +11,7 @@ from pathlib import Path
 from dupeguru.hscommon.testutil import eq_
 
 from dupeguru.core import fs
-from dupeguru.core.engine import getwords, Match
+from dupeguru.core.engine import getwords
 from dupeguru.core.ignore import IgnoreList
 from dupeguru.core.scanner import Scanner, ScanType, remove_dupe_paths
 from dupeguru.core.me.scanner import ScannerME
@@ -596,11 +596,11 @@ def test_dont_group_files_that_dont_exist(tmpdir):
         fp.write("foo")
     file1, file2 = fs.get_files(p)
 
-    def getmatches(*args, **kw):
+    def get_identical_sets(*args, **kw):
         file2.path.unlink()
-        return [Match(file1, file2, 100)]
+        return [[file1, file2]]
 
-    s._getmatches = getmatches
+    s._get_identical_sets = get_identical_sets
 
     assert not s.get_dupe_groups([file1, file2])
 

@@ -471,4 +471,10 @@ def is_virtual_file(file):
 
 
 def make_readonly_group(group):
-    return ReadOnlyGroup(list(group), group.matches)
+    matches = set(group.matches)
+    identical = [f for f in group if f in getattr(group, "identical", ())]
+    if len(identical) > 1:
+        # One match per file is enough to show its percentage, so no match for every pair.
+        first = identical[0]
+        matches.update(engine.Match(first, f, 100) for f in identical[1:])
+    return ReadOnlyGroup(list(group), matches)

@@ -1,0 +1,167 @@
+# This software is licensed under the "GPLv3" License as described in the "LICENSE" file,
+# which should be included with this package. The terms are also available at
+# http://www.gnu.org/licenses/gpl-3.0.html
+
+"""Contents scans group identical files without a match for each pair of them (#1208, #1440)."""
+
+import io
+import time
+from xml.etree import ElementTree as ET
+
+from dupeguru.hscommon.testutil import eq_
+
+from dupeguru.core import engine
+from dupeguru.core.ignore import IgnoreList
+from dupeguru.core.scanner import Scanner, ScanType
+from dupeguru.core.tests.base import DupeGuru, NamedObject
+
+
+def no(name, content=None, size=1, is_ref=False, folder=None):
+    f = NamedObject(name, size=size, folder=folder)
+    content = name if content is None else content
+    f.digest_partial = f.digest = f.digest_samples = content
+    f.is_ref = is_ref
+    f.exists = lambda: True
+    return f
+
+
+def names(groups):
+    return sorted(sorted(f.name for f in g) for g in groups)
+
+
+class TestGetIdenticalSets:
+    def test_groups_by_contents(self):
+        files = [no("a", "x"), no("b", "x"), no("c", "y"), no("d", "x", size=2), no("e", "x", size=2)]
+        eq_(names(engine.get_identical_sets(files)), [["a", "b"], ["d", "e"]])
+
+    def test_empty_files_are_never_hashed(self):
+        files = [no(str(i), size=0) for i in range(3)]
+        for f in files:
+            f.digest_partial = f.digest = None  # would keep them apart if read
+        eq_(names(engine.get_identical_sets(files)), [["0", "1", "2"]])
+
+    def test_only_refs_are_left_out_and_not_hashed_further(self):
+        files = [no("a", "x", is_ref=True), no("b", "x", is_ref=True)]
+        for f in files:
+            f.digest = None  # would fail the test if compared
+        eq_(engine.get_identical_sets(files), [])
+
+    def test_big_files_need_the_same_samples(self):
+        files = [no("a", "x", size=10), no("b", "x", size=10)]
+        files[1].digest_samples = "other"
+        eq_(engine.get_identical_sets(files, bigsize=5), [])
+        eq_(names(engine.get_identical_sets(files, bigsize=50)), [["a", "b"]])
+
+    def test_getmatches_by_contents_still_matches_every_pair_but_two_refs(self):
+        files = [no("a", "x", is_ref=True), no("b", "x", is_ref=True), no("c", "x"), no("d", "x")]
+        pairs = sorted(tuple(sorted((m.first.name, m.second.name))) for m in engine.getmatches_by_contents(files))
+        eq_(pairs, [("a", "c"), ("a", "d"), ("b", "c"), ("b", "d"), ("c", "d")])
+
+
+class TestGroup:
+    def test_identical_files_need_no_matches(self):
+        files = [no(str(i), "x") for i in range(4)]
+        g = engine.Group()
+        g.add_identical(files)
+        eq_(len(g), 4)
+        eq_(g.matches, set())
+        eq_(g.percentage, 100)
+        eq_([g.get_match_of(f).percentage for f in g.dupes], [100] * 3)
+        assert g.get_match_of(g.ref) is None
+        g.switch_ref(files[2])
+        assert files[2] in g.get_match_of(files[0])
+
+    def test_a_file_matching_them_all_joins(self):
+        files = [no("a", "x"), no("b", "x")]
+        other = no("c", "y")
+        g = engine.Group()
+        g.add_identical(files)
+        g.add_match(engine.Match(files[0], other, 90))
+        assert other not in g  # doesn't match b yet
+        g.add_match(engine.Match(files[1], other, 90))
+        assert other in g
+        eq_(g.get_match_of(other).percentage, 90)
+        eq_(g.percentage, 95)
+
+    def test_remove_dupe(self):
+        files = [no(str(i), "x") for i in range(3)]
+        g = engine.Group()
+        g.add_identical(files)
+        g.remove_dupe(files[1])
+        eq_(list(g), [files[0], files[2]])
+        assert files[1] not in g.identical
+        g.remove_dupe(files[2])
+        eq_(len(g), 0)
+
+    def test_get_groups_with_identical_sets_and_matches(self):
+        a, b, c, d = (no(n, "x") for n in "abcd")
+        e, f = no("e", "y"), no("f", "y")
+        groups = engine.get_groups([engine.Match(e, f, 100)], [[a, b, c, d]])
+        eq_(names(groups), [["a", "b", "c", "d"], ["e", "f"]])
+
+
+def scan(files, ignore_list=None, **options):
+    s = Scanner()
+    s.scan_type = ScanType.CONTENTS
+    s.scan_zip_contents = False
+    for name, value in options.items():
+        setattr(s, name, value)
+    return s.get_dupe_groups(files, ignore_list)
+
+
+class TestScanner:
+    def test_many_identical_files_quickly(self):
+        # 20,000 identical files were 200 million matches: hours and tens of GB.
+        files = [no(f"{i:05d}", "x", folder="f") for i in range(20000)]
+        start = time.monotonic()
+        groups = scan(files)
+        assert time.monotonic() - start < 30
+        eq_(len(groups), 1)
+        eq_(len(groups[0]), 20000)
+        eq_(groups[0].matches, set())
+
+    def test_kinds_are_not_mixed_unless_allowed(self):
+        files = [no("a.jpg", "x"), no("b.jpg", "x"), no("c.png", "x"), no("d.png", "x")]
+        eq_(names(scan(files, mix_file_kind=False)), [["a.jpg", "b.jpg"], ["c.png", "d.png"]])
+        eq_(len(scan(files, mix_file_kind=True)), 1)
+
+    def test_missing_files_are_left_out(self):
+        files = [no("a", "x"), no("b", "x"), no("c", "x")]
+        files[2].exists = lambda: False
+        eq_(names(scan(files)), [["a", "b"]])
+
+    def test_one_ref_per_group(self):
+        files = [no("b", "x", is_ref=True), no("a", "x", is_ref=True), no("c", "x")]
+        groups = scan(files)
+        eq_(names(groups), [["a", "c"]])  # the ref first by path
+        assert groups[0].ref.name == "a"
+
+    def test_ignored_pairs_are_not_grouped(self):
+        files = [no("a", "x", is_ref=True), no("b", "x"), no("c", "x")]
+        ignore_list = IgnoreList()
+        ignore_list.ignore(str(files[0].path), str(files[1].path))
+        eq_(names(scan(files, ignore_list)), [["a", "c"]])  # the ref stays
+
+
+class TestSaveAndLoad:
+    def test_round_trip_without_a_match_per_pair(self):
+        app = DupeGuru()
+        files = [no(f"{i:04d}", "x") for i in range(1000)]
+        other = no("other", "y")
+        group = engine.Group()
+        group.add_identical(files)
+        group.add_match(engine.Match(other, files[0], 80))  # a file that doesn't join the group
+        group.discard_matches()  # as get_groups() does
+        app.results.groups = [group]
+        f = io.BytesIO()
+        app.results.save_to_xml(f)
+        root = ET.fromstring(f.getvalue())
+        eq_(len(root.findall("group/match")), 0)
+        eq_(len([e for e in root.iter("file") if e.get("identical") == "y"]), 1000)
+        f.seek(0)
+        by_path = {str(x.path): x for x in files}
+        app.results.load_from_xml(f, lambda path: by_path[path])
+        loaded = app.results.groups[0]
+        eq_(list(loaded), files)
+        eq_(loaded.percentage, 100)
+        eq_(loaded.matches, set())

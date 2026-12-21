@@ -7,7 +7,7 @@
 import logging
 import re
 import os.path as op
-from collections import namedtuple
+from collections import defaultdict, namedtuple
 
 from dupeguru.hscommon.jobprogress import job
 from dupeguru.hscommon.util import dedupe, rem_file_ext, get_file_ext
@@ -132,6 +132,60 @@ class Scanner:
                 f.words = func(f)
             return engine.getmatches(files, j=j, **kw)
 
+    def _get_identical_sets(self, files, j):
+        """Lists of files with the same contents, for a Contents scan: see
+        :func:`~core.engine.get_identical_sets`. Unlike matching every pair of them, this takes
+        time and memory in proportion to the number of files."""
+        j = j.start_subjob([2, 8])
+        if self.size_threshold:
+            files = [f for f in files if f.size >= self.size_threshold]
+        if self.large_size_threshold:
+            files = [f for f in files if f.size <= self.large_size_threshold]
+        return engine.get_identical_sets(files, bigsize=self.big_file_size_threshold, j=j)
+
+    def _filter_identical_sets(self, identical_sets, ignore_list):
+        """Applies to lists of identical files what the scan applies to matches: kinds of files
+        aren't mixed unless allowed, missing files are left out, two ref files never match, and
+        neither do two files of the ignore list.
+
+        When one file of a pair has to go, the match pairs would have kept the other in the group:
+        the ref file, or else the one that comes first.
+        """
+        ignored = defaultdict(set)
+        for first, second in ignore_list or ():
+            ignored[first].add(second)
+            ignored[second].add(first)
+        result = []
+        for files in identical_sets:
+            if self.mix_file_kind:
+                subsets = [files]
+            else:
+                by_kind = defaultdict(list)
+                for f in files:
+                    by_kind[get_file_ext(f.name)].append(f)
+                subsets = list(by_kind.values())
+            for subset in subsets:
+                if self.include_exists_check:
+                    subset = [f for f in subset if f.exists()]
+                refs = [f for f in subset if f.is_ref]
+                if len(refs) > 1:
+                    kept_ref = min(refs, key=lambda f: str(f.path))
+                    subset = [f for f in subset if not f.is_ref or f is kept_ref]
+                if ignored:
+                    subset.sort(key=lambda f: not f.is_ref)  # stable, the ref first
+                    kept = []
+                    kept_paths = set()
+                    for f in subset:
+                        path = str(f.path)
+                        if path in ignored and not ignored[path].isdisjoint(kept_paths):
+                            continue
+                        kept.append(f)
+                        kept_paths.add(path)
+                    subset = kept
+                if len(subset) > 1 and any(not f.is_ref for f in subset):
+                    result.append(subset)
+        return result
+
     @staticmethod
     def _key_func(dupe):
         # Real filesystem objects must always precede read-only archive members.
@@ -180,9 +234,21 @@ class Scanner:
             zip_matches = analysis.equivalence_matches
             files.extend(analysis.virtual_members)
         logging.info("Getting matches. Scan type: %d", self.scan_type)
-        matches = self._getmatches(files, j)
+        identical_sets = []
+        if self.scan_type == ScanType.CONTENTS:
+            # Files with the same contents all match each other: as lists, not as a match for each
+            # of their pairs, whose number grows with the square of the number of files.
+            identical_sets = self._get_identical_sets(files, j)
+            matches = []
+        else:
+            matches = self._getmatches(files, j)
         matches.extend(zip_matches)
-        logging.info("Found %d matches" % len(matches))
+        logging.info(
+            "Found %d matches and %d sets of identical files (%d files)",
+            len(matches),
+            len(identical_sets),
+            sum(len(files) for files in identical_sets),
+        )
         j.set_progress(100, tr("Almost done! Fiddling with results..."))
         # In removing what we call here "false matches", we first want to remove, if we scan by
         # folders, we want to remove folder matches for which the parent is also in a match (they're
@@ -210,8 +276,9 @@ class Scanner:
             matches = [m for m in matches if not (m.first.is_ref and m.second.is_ref)]
         if ignore_list:
             matches = [m for m in matches if not ignore_list.are_ignored(str(m.first.path), str(m.second.path))]
+        identical_sets = self._filter_identical_sets(identical_sets, ignore_list)
         logging.info("Grouping matches")
-        groups = engine.get_groups(matches)
+        groups = engine.get_groups(matches, identical_sets)
         self.readonly_groups = [make_readonly_group(g) for g in groups if all(is_virtual_file(f) for f in g)]
         groups = [g for g in groups if any(not is_virtual_file(f) for f in g)]
         if self.scan_type in {

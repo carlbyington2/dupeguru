@@ -291,8 +291,28 @@ def getmatches(
     return result
 
 
-def getmatches_by_contents(files, bigsize=0, j=job.nulljob):
-    """Returns a list of :class:`Match` within ``files`` if their contents is the same.
+def _buckets(files, attrname):
+    """Splits ``files`` by the value of their ``attrname`` digest; returns the buckets with more
+    than one file. Files whose digest is None never match anything."""
+    buckets = defaultdict(list)
+    for f in files:
+        value = getattr(f, attrname)
+        if value is not None:
+            buckets[value].append(f)
+    return [bucket for bucket in buckets.values() if len(bucket) > 1]
+
+
+def _has_non_ref(files):
+    return any(not f.is_ref for f in files)
+
+
+def get_identical_sets(files, bigsize=0, j=job.nulljob):
+    """Returns lists of files from ``files`` whose contents are the same.
+
+    Every file of a list matches every other file of it: same size and same digests. Files are
+    grouped by size, then by digest, so the time taken grows with the number of files, not with the
+    number of pairs among files of the same size. A list made only of ref files is left out, and
+    the files of a size, or of a partial digest, that are all ref files are never hashed further.
 
     :param bigsize: The size in bytes over which files are first compared by samples taken at a
                     few places in them, so that big files that differ there are never read in full.
@@ -300,34 +320,59 @@ def getmatches_by_contents(files, bigsize=0, j=job.nulljob):
                     files are fully hashed as soon as their partial digests match.
     :param j: A :ref:`job progress instance <jobs>`.
     """
-    size2files = defaultdict(set)
+    size2files = defaultdict(dict)  # a dict keeps the files in order and each one once
     for f in files:
-        size2files[f.size].add(f)
+        size2files[f.size][f] = None
     del files
-    possible_matches = [files for files in size2files.values() if len(files) > 1]
+    possible_matches = [list(files) for files in size2files.values() if len(files) > 1]
     del size2files
     result = []
+    match_count = 0
     j.start_job(len(possible_matches), progress_message(0, 0))
     group_count = 0
     for group in possible_matches:
-        for first, second in itertools.combinations(group, 2):
-            if first.is_ref and second.is_ref:
-                continue  # Don't spend time comparing two ref pics together.
-            if first.size == 0 and second.size == 0:
+        if _has_non_ref(group):
+            if group[0].size == 0:
                 # skip hashing for zero length files
-                result.append(Match(first, second, 100))
-                continue
-            # if digests are the same (and not None) then files match
-            if first.digest_partial is not None and first.digest_partial == second.digest_partial:
-                if bigsize > 0 and first.size > bigsize:
-                    # Samples can only tell that big files differ: files that differ outside the
-                    # sampled parts have the same samples, so a match still needs the full digest.
-                    if first.digest_samples is None or first.digest_samples != second.digest_samples:
+                candidates = [group]
+            else:
+                candidates = []
+                for bucket in _buckets(group, "digest_partial"):
+                    if not _has_non_ref(bucket):
                         continue
-                if first.digest is not None and first.digest == second.digest:
-                    result.append(Match(first, second, 100))
+                    if bigsize > 0 and bucket[0].size > bigsize:
+                        # Samples can only tell that big files differ: files that differ outside the
+                        # sampled parts have the same samples, so a match still needs the full digest.
+                        candidates += [b for b in _buckets(bucket, "digest_samples") if _has_non_ref(b)]
+                    else:
+                        candidates.append(bucket)
+                candidates = [b for bucket in candidates for b in _buckets(bucket, "digest")]
+            for identical in candidates:
+                if _has_non_ref(identical):
+                    result.append(identical)
+                    ref_count = sum(1 for f in identical if f.is_ref)
+                    # Two ref files never match each other.
+                    match_count += len(identical) * (len(identical) - 1) // 2 - ref_count * (ref_count - 1) // 2
         group_count += 1
-        j.add_progress(desc=progress_message(len(result), group_count))
+        j.add_progress(desc=progress_message(match_count, group_count))
+    return result
+
+
+def getmatches_by_contents(files, bigsize=0, j=job.nulljob):
+    """Returns a list of :class:`Match` within ``files`` if their contents is the same.
+
+    The matches of each list from :func:`get_identical_sets`: every pair of its files, but two ref
+    files. Their number grows with the square of the number of identical files, so the scanner
+    builds groups from :func:`get_identical_sets` when it can.
+
+    :param bigsize: See :func:`get_identical_sets`.
+    :param j: A :ref:`job progress instance <jobs>`.
+    """
+    result = []
+    for identical in get_identical_sets(files, bigsize=bigsize, j=j):
+        for first, second in itertools.combinations(identical, 2):
+            if not (first.is_ref and second.is_ref):
+                result.append(Match(first, second, 100))
     return result
 
 
@@ -357,6 +402,10 @@ class Group:
     .. attribute:: percentage
 
         Average match percentage of match pairs containing :attr:`ref`.
+
+    Files added together with :meth:`add_identical` all match each other at 100% without a
+    :class:`Match` for each pair: :attr:`matches` only holds the other matches, and
+    :meth:`get_match_of` makes the match of such a file with :attr:`ref` when asked.
     """
 
     # ---Override
@@ -379,6 +428,8 @@ class Group:
     def _clear(self):
         self._percentage = None
         self._matches_for_ref = None
+        self._ref_match_of = None
+        self.identical = set()
         self.matches = set()
         self.candidates = defaultdict(set)
         self.ordered = []
@@ -387,10 +438,37 @@ class Group:
     def _get_matches_for_ref(self):
         if self._matches_for_ref is None:
             ref = self.ref
-            self._matches_for_ref = [match for match in self.matches if ref in match]
+            matches = [match for match in self.matches if ref in match]
+            ref_match_of = {(m.second if m.first is ref else m.first): m for m in matches}
+            if ref in self.identical:
+                for item in self.ordered:
+                    if item is not ref and item in self.identical and item not in ref_match_of:
+                        match = Match(ref, item, 100)
+                        matches.append(match)
+                        ref_match_of[item] = match
+            self._matches_for_ref = matches
+            self._ref_match_of = ref_match_of
         return self._matches_for_ref
 
+    def _invalidate(self):
+        self._percentage = None
+        self._matches_for_ref = None
+        self._ref_match_of = None
+
     # ---Public
+    def add_identical(self, files):
+        """Adds ``files``, which all match each other at 100%, to the group.
+
+        Unlike adding a :class:`Match` for each of their pairs, this takes time and memory in
+        proportion to the number of files. Only for a group that has no files yet.
+        """
+        assert not self.ordered, "add_identical() is only for an empty group"
+        files = list(dict.fromkeys(files))
+        self.ordered = files
+        self.unordered = set(files)
+        self.identical = set(files)
+        self._invalidate()
+
     def add_match(self, match):
         """Adds ``match`` to internal match list and possibly add duplicates to the group.
 
@@ -411,14 +489,15 @@ class Group:
 
         if match in self.matches:
             return
+        if match.first in self.identical and match.second in self.identical:
+            return  # they match already
         self.matches.add(match)
         first, second, _ = match
         if first not in self.unordered:
             add_candidate(first, second)
         if second not in self.unordered:
             add_candidate(second, first)
-        self._percentage = None
-        self._matches_for_ref = None
+        self._invalidate()
 
     def discard_matches(self):
         """Remove all recorded matches that didn't result in a duplicate being added to the group.
@@ -434,9 +513,8 @@ class Group:
         """Returns the match pair between ``item`` and :attr:`ref`."""
         if item is self.ref:
             return
-        for m in self._get_matches_for_ref():
-            if item in m:
-                return m
+        self._get_matches_for_ref()
+        return self._ref_match_of.get(item)
 
     def prioritize(self, key_func, tie_breaker=None):
         """Reorders :attr:`ordered` according to ``key_func``.
@@ -449,7 +527,9 @@ class Group:
         # Returns True if anything changed during prioritization.
         new_order = sorted(self.ordered, key=lambda x: (-x.is_ref, key_func(x)))
         changed = new_order != self.ordered
-        self.ordered = new_order
+        if changed:
+            self.ordered = new_order
+            self._invalidate()
         if tie_breaker is None:
             return changed
         ref = self.ref
@@ -468,8 +548,8 @@ class Group:
         try:
             self.ordered.remove(item)
             self.unordered.remove(item)
-            self._percentage = None
-            self._matches_for_ref = None
+            self.identical.discard(item)
+            self._invalidate()
             if (len(self) > 1) and any(not getattr(item, "is_ref", False) for item in self):
                 if discard_matches:
                     self.matches = {m for m in self.matches if item not in m}
@@ -500,8 +580,7 @@ class Group:
         try:
             self.ordered.remove(with_dupe)
             self.ordered.insert(0, with_dupe)
-            self._percentage = None
-            self._matches_for_ref = None
+            self._invalidate()
             return True
         except ValueError:
             return False
@@ -524,14 +603,26 @@ class Group:
             return self[0]
 
 
-def get_groups(matches):
+def get_groups(matches, identical_sets=()):
     """Returns a list of :class:`Group` from ``matches``.
 
     Create groups out of match pairs in the smartest way possible.
+
+    :param identical_sets: lists of files that all match each other at 100%, such as those of
+                           :func:`get_identical_sets`, each made into a group of its own first.
+                           A file must be in one list at most.
     """
     matches.sort(key=lambda match: -match.percentage)
     dupe2group = {}
     groups = []
+    for files in identical_sets:
+        if len(files) < 2:
+            continue
+        group = Group()
+        group.add_identical(files)
+        groups.append(group)
+        for f in group:
+            dupe2group[f] = group
     try:
         for match in matches:
             first, second, _ = match

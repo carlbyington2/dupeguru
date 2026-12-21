@@ -11,7 +11,6 @@ import re
 import os
 import os.path as op
 from errno import EISDIR, EACCES
-from itertools import combinations
 from pathlib import Path
 from typing import List, Union
 from xml.etree import ElementTree as ET
@@ -448,6 +447,7 @@ class Results(Markable):
         for group_elem in j.iter_with_progress(group_elems, every=100):
             group = engine.Group()
             dupes = []
+            identical = []
             for file_elem in group_elem.iter("file"):
                 words = file_elem.get("words", "")
                 file = load_file_element(file_elem)
@@ -456,8 +456,12 @@ class Results(Markable):
                 file.words = words.split(",")
                 file.is_ref = file_elem.get("is_ref") == "y" and not is_virtual_file(file)
                 dupes.append(file)
+                if file_elem.get("identical") == "y":
+                    identical.append(file)
                 if file_elem.get("marked") == "y" and not is_virtual_file(file):
                     marked.add(file)
+            if len(identical) >= 2:
+                group.add_identical(identical)
             for match_elem in group_elem.iter("match"):
                 try:
                     attrs = match_elem.attrib
@@ -468,9 +472,10 @@ class Results(Markable):
                 except (IndexError, KeyError, ValueError):
                     # Covers missing attr, non-int values and indexes out of bounds
                     pass
-            if (not group.matches) and (len(dupes) >= 2):
+            if (not group.matches) and (not group.identical) and (len(dupes) >= 2):
                 do_match(dupes[0], dupes[1:], group)
-            group.prioritize(lambda x: dupes.index(x))
+            dupe2index = {dupe: index for index, dupe in enumerate(dupes)}
+            group.prioritize(dupe2index.__getitem__)
             if len(group):
                 groups.append(group)
             j.add_progress()
@@ -480,7 +485,8 @@ class Results(Markable):
             dupes = [load_file_element(elem) for elem in group_elem.iter("file")]
             dupes = [dupe for dupe in dupes if dupe is not None and is_virtual_file(dupe)]
             if len(dupes) >= 2:
-                matches = [engine.Match(first, second, 100) for first, second in combinations(dupes, 2)]
+                # One match per file shows its percentage: no need for one per pair.
+                matches = [engine.Match(dupes[0], dupe, 100) for dupe in dupes[1:]]
                 readonly_groups.append(ReadOnlyGroup(dupes, matches))
         self.readonly_groups = readonly_groups
         for dupe_file in marked:
@@ -638,9 +644,13 @@ class Results(Markable):
         for g in self.groups:
             group_elem = ET.SubElement(root, "group")
             dupe2index = {}
+            identical = getattr(g, "identical", ())
             for index, d in enumerate(g):
                 dupe2index[d] = index
-                write_file_element(group_elem, d)
+                file_elem = write_file_element(group_elem, d)
+                if d in identical:
+                    # These files all match each other: saved as such, not as a match for each pair.
+                    file_elem.set("identical", "y")
             for match in g.matches:
                 match_elem = ET.SubElement(group_elem, "match")
                 match_elem.set("first", str(dupe2index[match.first]))
