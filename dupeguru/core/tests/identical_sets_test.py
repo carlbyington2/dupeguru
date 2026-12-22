@@ -2,16 +2,20 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
-"""Contents scans group identical files without a match for each pair of them (#1208, #1440)."""
+"""Contents and EXIF Timestamp scans group identical files without a match for each pair of them
+(#1208, #1440)."""
 
 import io
 import time
 from xml.etree import ElementTree as ET
 
+from dupeguru.hscommon.jobprogress.job import nulljob
 from dupeguru.hscommon.testutil import eq_
 
 from dupeguru.core import engine
 from dupeguru.core.ignore import IgnoreList
+from dupeguru.core.pe import matchexif
+from dupeguru.core.pe.scanner import ScannerPE
 from dupeguru.core.scanner import Scanner, ScanType
 from dupeguru.core.tests.base import DupeGuru, NamedObject
 
@@ -165,3 +169,61 @@ class TestSaveAndLoad:
         eq_(list(loaded), files)
         eq_(loaded.percentage, 100)
         eq_(loaded.matches, set())
+
+
+class Picture(NamedObject):
+    def __init__(self, name, timestamp, dimensions=(10, 10)):
+        super().__init__(name, folder="pictures")
+        self.exif_timestamp = timestamp
+        self._dimensions = dimensions
+        self.dimensions_read = False
+        self.is_ref = False
+        self.exists = lambda: True
+
+    @property
+    def dimensions(self):
+        self.dimensions_read = True
+        return self._dimensions
+
+
+class TestExifTimestamp:
+    def test_groups_by_timestamp(self):
+        pictures = [
+            Picture("a", "2026:12:22 11:48:00"),
+            Picture("b", "2026:12:22 11:48:00"),
+            Picture("c", "2026:12:22 11:48:01"),
+            Picture("d", ""),
+            Picture("e", ""),
+            Picture("f", "0000:00:00 00:00:00"),
+            Picture("g", "0000:00:00 00:00:00"),
+        ]
+        eq_(names(matchexif.get_identical_sets(pictures, False, nulljob)), [["a", "b"]])
+        assert not pictures[2].dimensions_read  # its timestamp is unique
+
+    def test_dimensions_must_match_unless_scaled(self):
+        pictures = [
+            Picture("a", "2026:12:22 11:48:00", (10, 10)),
+            Picture("b", "2026:12:22 11:48:00", (10, 10)),
+            Picture("c", "2026:12:22 11:48:00", (20, 10)),
+        ]
+        eq_(names(matchexif.get_identical_sets(pictures, False, nulljob)), [["a", "b"]])
+        eq_(names(matchexif.get_identical_sets(pictures, True, nulljob)), [["a", "b", "c"]])
+
+    def test_getmatches_still_matches_every_pair(self):
+        pictures = [Picture(name, "2026:12:22 11:48:00") for name in "abc"]
+        pairs = sorted(
+            tuple(sorted((m.first.name, m.second.name))) for m in matchexif.getmatches(pictures, True, nulljob)
+        )
+        eq_(pairs, [("a", "b"), ("a", "c"), ("b", "c")])
+
+    def test_a_long_burst_quickly(self):
+        # 20,000 pictures taken in the same second were 200 million matches.
+        pictures = [Picture(f"IMG_{i:05d}.jpg", "2026:12:22 11:48:00") for i in range(20000)]
+        s = ScannerPE()
+        s.scan_type = ScanType.EXIFTIMESTAMP
+        start = time.monotonic()
+        groups = s.get_dupe_groups(pictures)
+        assert time.monotonic() - start < 30
+        eq_(len(groups), 1)
+        eq_(len(groups[0]), 20000)
+        eq_(groups[0].matches, set())

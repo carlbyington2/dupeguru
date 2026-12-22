@@ -39,3 +39,8 @@ class ScannerPE(Scanner):
             return matchexif.getmatches(files, self.match_scaled, j)
         else:
             raise ValueError("Invalid scan type")
+
+    def _get_identical_sets(self, files, j):
+        if self.scan_type == ScanType.EXIFTIMESTAMP:
+            return matchexif.get_identical_sets(files, self.match_scaled, j)
+        return None

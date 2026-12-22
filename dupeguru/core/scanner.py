@@ -133,9 +133,14 @@ class Scanner:
             return engine.getmatches(files, j=j, **kw)
 
     def _get_identical_sets(self, files, j):
-        """Lists of files with the same contents, for a Contents scan: see
-        :func:`~core.engine.get_identical_sets`. Unlike matching every pair of them, this takes
-        time and memory in proportion to the number of files."""
+        """Lists of files that all match each other at 100%, for the scan types that find them
+        directly, or None for the others, which get matches from :meth:`_getmatches`.
+
+        Unlike a match for each pair of them, these lists take time and memory in proportion to the
+        number of files. For a Contents scan, see :func:`~core.engine.get_identical_sets`.
+        """
+        if self.scan_type != ScanType.CONTENTS:
+            return None
         j = j.start_subjob([2, 8])
         if self.size_threshold:
             files = [f for f in files if f.size >= self.size_threshold]
@@ -234,14 +239,14 @@ class Scanner:
             zip_matches = analysis.equivalence_matches
             files.extend(analysis.virtual_members)
         logging.info("Getting matches. Scan type: %d", self.scan_type)
-        identical_sets = []
-        if self.scan_type == ScanType.CONTENTS:
-            # Files with the same contents all match each other: as lists, not as a match for each
-            # of their pairs, whose number grows with the square of the number of files.
-            identical_sets = self._get_identical_sets(files, j)
-            matches = []
-        else:
+        # Files that all match each other at 100% come as lists, not as a match for each of their
+        # pairs, whose number grows with the square of the number of files.
+        identical_sets = self._get_identical_sets(files, j)
+        if identical_sets is None:
+            identical_sets = []
             matches = self._getmatches(files, j)
+        else:
+            matches = []
         matches.extend(zip_matches)
         logging.info(
             "Found %d matches and %d sets of identical files (%d files)",
