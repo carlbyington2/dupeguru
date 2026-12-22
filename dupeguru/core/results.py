@@ -651,7 +651,7 @@ class Results(Markable):
                 if d in identical:
                     # These files all match each other: saved as such, not as a match for each pair.
                     file_elem.set("identical", "y")
-            for match in g.matches:
+            for match in g.matches_to_save():
                 match_elem = ET.SubElement(group_elem, "match")
                 match_elem.set("first", str(dupe2index[match.first]))
                 match_elem.set("second", str(dupe2index[match.second]))

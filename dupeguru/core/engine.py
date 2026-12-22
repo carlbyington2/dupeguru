@@ -170,17 +170,25 @@ def merge_similar_words(word_dict):
             keys.remove(similar)
 
 
-def reduce_common_words(word_dict, threshold):
+def reduce_common_words(word_dict, threshold, weight=None):
     """Remove all objects from ``word_dict`` values where the object count >= ``threshold``
 
     ``word_dict`` has been built with :func:`build_word_dict`.
 
     The exception to this removal are the objects where all the words of the object are common.
     Because if we remove them, we will miss some duplicates!
+
+    :param weight: how many objects each object counts for, when it stands for a list of objects
+                   with the same words. 1 for each if None.
     """
-    uncommon_words = {word for word, objects in word_dict.items() if len(objects) < threshold}
+
+    def count(objects):
+        return len(objects) if weight is None else sum(weight[o] for o in objects)
+
+    counts = {word: count(objects) for word, objects in word_dict.items()}
+    uncommon_words = {word for word, word_count in counts.items() if word_count < threshold}
     for word, objects in list(word_dict.items()):
-        if len(objects) < threshold:
+        if counts[word] < threshold:
             continue
         reduced = set()
         for o in objects:
@@ -243,17 +251,19 @@ def getmatches(
     :param bool no_field_order: match :ref:`fields` regardless of their order.
     :param j: A :ref:`job progress instance <jobs>`.
     """
-    COMMON_WORD_THRESHOLD = 50
-    LIMIT = 5000000
-    j = j.start_subjob(2)
-    sj = j.start_subjob(2)
-    for o in objects:
-        if not hasattr(o, "words"):
-            o.words = getwords(o.name)
-    word_dict = build_word_dict(objects, sj)
-    reduce_common_words(word_dict, COMMON_WORD_THRESHOLD)
-    if match_similar_words:
-        merge_similar_words(word_dict)
+    matches, _ = get_word_matches(
+        [[o] for o in objects],
+        min_match_percentage=min_match_percentage,
+        match_similar_words=match_similar_words,
+        weight_words=weight_words,
+        no_field_order=no_field_order,
+        j=j,
+    )
+    return matches
+
+
+def word_match_flags(match_similar_words=False, weight_words=False, no_field_order=False):
+    """The flags of :func:`compare` for these options of :func:`getmatches`."""
     match_flags = []
     if weight_words:
         match_flags.append(WEIGHT_WORDS)
@@ -261,6 +271,51 @@ def getmatches(
         match_flags.append(MATCH_SIMILAR_WORDS)
     if no_field_order:
         match_flags.append(NO_FIELD_ORDER)
+    return match_flags
+
+
+def get_word_matches(
+    identical_sets,
+    min_match_percentage=0,
+    match_similar_words=False,
+    weight_words=False,
+    no_field_order=False,
+    j=job.nulljob,
+):
+    """Fuzzily matches the words of lists of objects, the objects of each list having the same words.
+
+    Returns ``(matches, identical_sets)``. Each match is between the first objects of two lists,
+    and stands for every pair of objects of these lists: their match percentage depends on their
+    words only. The identical sets are the lists of more than one object, whose objects all match
+    each other at 100%. A list whose objects don't, as a list of :ref:`fields` with an empty one
+    scores 0, is split into objects of their own.
+
+    Objects with the same words are compared once, so the time and memory taken grow with the
+    square of the number of different lists of words, not of objects. A word is common when the
+    objects having it, counting every object of each list, are many, as with one object per list.
+
+    The other parameters are those of :func:`getmatches`.
+    """
+    COMMON_WORD_THRESHOLD = 50
+    LIMIT = 5000000
+    j = j.start_subjob(2)
+    sj = j.start_subjob(2)
+    match_flags = word_match_flags(match_similar_words, weight_words, no_field_order)
+    sets = []
+    for objects in identical_sets:
+        for o in objects:
+            if not hasattr(o, "words"):
+                o.words = getwords(o.name)
+        if len(objects) > 1 and get_match(objects[0], objects[0], match_flags).percentage != 100:
+            sets += [[o] for o in objects]
+        else:
+            sets.append(list(objects))
+    weight = {objects[0]: len(objects) for objects in sets}
+    word_dict = build_word_dict(list(weight), sj)
+    reduce_common_words(word_dict, COMMON_WORD_THRESHOLD, weight)
+    if match_similar_words:
+        merge_similar_words(word_dict)
+    identical_sets = [objects for objects in sets if len(objects) > 1]
     j.start_job(len(word_dict), progress_message(0, 0))
     compared = defaultdict(set)
     result = []
@@ -279,7 +334,8 @@ def getmatches(
                     if m.percentage >= min_match_percentage:
                         result.append(m)
                         if len(result) >= LIMIT:
-                            return result
+                            logging.warning("Too many matches: stopped at %d, the results are incomplete", LIMIT)
+                            return result, identical_sets
             word_count += 1
             j.add_progress(desc=progress_message(len(result), word_count))
     except MemoryError:
@@ -287,8 +343,8 @@ def getmatches(
         # Just continue the process with an incomplete list of matches.
         del compared  # This should give us enough room to call logging.
         logging.warning("Memory Overflow. Matches: %d. Word dict: %d" % (len(result), len(word_dict)))
-        return result
-    return result
+        return result, identical_sets
+    return result, identical_sets
 
 
 def _buckets(files, attrname):
@@ -376,6 +432,10 @@ def getmatches_by_contents(files, bigsize=0, j=job.nulljob):
     return result
 
 
+# In Group.candidates, stands for the files added with Group.add_identical(): see add_match().
+_IDENTICAL = object()
+
+
 class Group:
     """A group of :class:`~core.fs.File` that match together.
 
@@ -405,7 +465,10 @@ class Group:
 
     Files added together with :meth:`add_identical` all match each other at 100% without a
     :class:`Match` for each pair: :attr:`matches` only holds the other matches, and
-    :meth:`get_match_of` makes the match of such a file with :attr:`ref` when asked.
+    :meth:`get_match_of` makes the match of such a file with :attr:`ref` when asked. These files
+    are the same for whatever matched them, such as their words or contents, so another file that
+    matches one of them matches them all, at the same percentage: one match with any of them is
+    enough for it to join the group.
     """
 
     # ---Override
@@ -430,6 +493,8 @@ class Group:
         self._matches_for_ref = None
         self._ref_match_of = None
         self.identical = set()
+        self._singles = set()  # the files of the group that aren't identical ones
+        self._identical_percentage = {}  # file -> its match percentage with the identical files
         self.matches = set()
         self.candidates = defaultdict(set)
         self.ordered = []
@@ -440,10 +505,19 @@ class Group:
             ref = self.ref
             matches = [match for match in self.matches if ref in match]
             ref_match_of = {(m.second if m.first is ref else m.first): m for m in matches}
-            if ref in self.identical:
+            if self.identical:
+                ref_is_identical = ref in self.identical
                 for item in self.ordered:
-                    if item is not ref and item in self.identical and item not in ref_match_of:
-                        match = Match(ref, item, 100)
+                    if item is ref or item in ref_match_of:
+                        continue
+                    if item in self.identical:
+                        percentage = 100 if ref_is_identical else self._identical_percentage.get(ref)
+                    elif ref_is_identical:
+                        percentage = self._identical_percentage.get(item)
+                    else:
+                        continue
+                    if percentage is not None:
+                        match = Match(ref, item, percentage)
                         matches.append(match)
                         ref_match_of[item] = match
             self._matches_for_ref = matches
@@ -480,19 +554,25 @@ class Group:
         :param tuple match: pair of :class:`~core.fs.File` to add
         """
 
-        def add_candidate(item, match):
+        def add_candidate(item, other):
             matches = self.candidates[item]
-            matches.add(match)
-            if self.unordered <= matches:
+            # A match with one identical file is a match with them all.
+            matches.add(_IDENTICAL if other in self.identical else other)
+            if self._singles <= matches and (_IDENTICAL in matches or not self.identical):
                 self.ordered.append(item)
                 self.unordered.add(item)
+                self._singles.add(item)
 
         if match in self.matches:
             return
-        if match.first in self.identical and match.second in self.identical:
-            return  # they match already
+        first, second, percentage = match
+        if first in self.identical:
+            if second in self.identical:
+                return  # they match already
+            self._identical_percentage[second] = percentage
+        elif second in self.identical:
+            self._identical_percentage[first] = percentage
         self.matches.add(match)
-        first, second, _ = match
         if first not in self.unordered:
             add_candidate(first, second)
         if second not in self.unordered:
@@ -507,6 +587,7 @@ class Group:
         discarded = {m for m in self.matches if not all(obj in self.unordered for obj in [m.first, m.second])}
         self.matches -= discarded
         self.candidates = defaultdict(set)
+        self._identical_percentage = {f: p for f, p in self._identical_percentage.items() if f in self.unordered}
         return discarded
 
     def get_match_of(self, item):
@@ -549,6 +630,8 @@ class Group:
             self.ordered.remove(item)
             self.unordered.remove(item)
             self.identical.discard(item)
+            self._singles.discard(item)
+            self._identical_percentage.pop(item, None)
             self._invalidate()
             if (len(self) > 1) and any(not getattr(item, "is_ref", False) for item in self):
                 if discard_matches:
@@ -584,6 +667,27 @@ class Group:
             return True
         except ValueError:
             return False
+
+    def matches_to_save(self):
+        """The matches to save so that loading them builds this group again: those between its
+        files, but one match per other file with one of the identical files still in the group,
+        as the identical file it matched may have been removed since.
+        """
+        unordered = self.unordered
+        identical = self.identical
+        result = [
+            m
+            for m in self.matches
+            if m.first in unordered and m.second in unordered and not (m.first in identical or m.second in identical)
+        ]
+        if identical:
+            some_identical = next(f for f in self.ordered if f in identical)
+            result += [
+                Match(f, some_identical, percentage)
+                for f, percentage in self._identical_percentage.items()
+                if f in unordered
+            ]
+        return result
 
     dupes = property(lambda self: self[1:])
 

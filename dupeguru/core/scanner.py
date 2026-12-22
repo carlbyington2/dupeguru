@@ -10,7 +10,7 @@ import os.path as op
 from collections import defaultdict, namedtuple
 
 from dupeguru.hscommon.jobprogress import job
-from dupeguru.hscommon.util import dedupe, rem_file_ext, get_file_ext
+from dupeguru.hscommon.util import rem_file_ext, get_file_ext
 from dupeguru.hscommon.trans import tr, trn
 
 from dupeguru.core import engine
@@ -79,6 +79,14 @@ def remove_dupe_paths(files):
     return result
 
 
+WORD_SCAN_TYPES = {ScanType.FILENAME, ScanType.FIELDS, ScanType.FIELDSNOORDER, ScanType.TAG}
+
+
+def _words_key(words):
+    """``words`` (a list of words, or of lists of words) as a key: equal for equal words."""
+    return tuple(tuple(w) if isinstance(w, list) else w for w in words)
+
+
 class Scanner:
     def __init__(self):
         self.discarded_file_count = 0
@@ -104,33 +112,132 @@ class Scanner:
         if self.scan_type in {ScanType.CONTENTS, ScanType.FOLDERS}:
             return engine.getmatches_by_contents(files, bigsize=self.big_file_size_threshold, j=j)
         else:
-            j = j.start_subjob([2, 8])
-            kw = {}
-            kw["match_similar_words"] = self.match_similar_words
-            kw["weight_words"] = self.word_weighting
-            kw["min_match_percentage"] = self.min_match_percentage
-            if self.scan_type == ScanType.FIELDSNOORDER:
-                self.scan_type = ScanType.FIELDS
-                kw["no_field_order"] = True
-            func = {
-                ScanType.FILENAME: lambda f: engine.getwords(rem_file_ext(f.name)),
-                ScanType.FIELDS: lambda f: engine.getfields(rem_file_ext(f.name)),
-                ScanType.TAG: lambda f: [
-                    engine.getwords(str(getattr(f, attrname)))
-                    for attrname in SCANNABLE_TAGS
-                    if attrname in self.scanned_tags
-                ],
-            }[self.scan_type]
-            # TRANSLATORS: The plural form is chosen by {total}.
-            progress_msg = trn(
-                "Read metadata from {count} of {total} file",
-                "Read metadata from {count} of {total} files",
-                len(files),
-            )
-            for f in j.iter_with_progress(files, progress_msg):
-                logging.debug("Reading metadata of %s", f.path)
-                f.words = func(f)
+            files, kw, j = self._prepare_word_scan(files, j)
             return engine.getmatches(files, j=j, **kw)
+
+    def _prepare_word_scan(self, files, j):
+        """Reads the words of ``files`` for a word-based scan type. Returns the files, the keyword
+        arguments of :func:`~core.engine.getmatches` and the job to give it."""
+        j = j.start_subjob([2, 8])
+        kw = {}
+        kw["match_similar_words"] = self.match_similar_words
+        kw["weight_words"] = self.word_weighting
+        kw["min_match_percentage"] = self.min_match_percentage
+        if self.scan_type == ScanType.FIELDSNOORDER:
+            self.scan_type = ScanType.FIELDS
+            kw["no_field_order"] = True
+        func = {
+            ScanType.FILENAME: lambda f: engine.getwords(rem_file_ext(f.name)),
+            ScanType.FIELDS: lambda f: engine.getfields(rem_file_ext(f.name)),
+            ScanType.TAG: lambda f: [
+                engine.getwords(str(getattr(f, attrname)))
+                for attrname in SCANNABLE_TAGS
+                if attrname in self.scanned_tags
+            ],
+        }[self.scan_type]
+        # TRANSLATORS: The plural form is chosen by {total}.
+        progress_msg = trn(
+            "Read metadata from {count} of {total} file",
+            "Read metadata from {count} of {total} files",
+            len(files),
+        )
+        for f in j.iter_with_progress(files, progress_msg):
+            logging.debug("Reading metadata of %s", f.path)
+            f.words = func(f)
+        return files, kw, j
+
+    def _get_word_matches(self, files, ignored, j):
+        """Matches for a word-based scan type, as ``(matches, identical_sets, matched_files)``.
+
+        Files with exactly the same words are a list that all match each other at 100%, split the
+        way :meth:`_split_identical_set` does; a file left out of its list stays, on its own. Only
+        one file of each list is compared with the others (see
+        :func:`~core.engine.get_word_matches`), so each match stands for every pair of files of its
+        two lists, and the rules on pairs of files apply to the lists: kinds of files aren't mixed
+        unless allowed, missing files are left out, and two lists can't be together when that
+        would put two ref files, or two files of the ignore list, together.
+
+        ``matched_files`` are the files that would have had a match left after these rules, had
+        every pair of files been matched: the files that :attr:`discarded_file_count` counts.
+        """
+        if self.size_threshold or self.large_size_threshold:
+            j = j.start_subjob([2, 8])
+            if self.size_threshold:
+                files = [f for f in files if f.size >= self.size_threshold]
+            if self.large_size_threshold:
+                files = [f for f in files if f.size <= self.large_size_threshold]
+        files, kw, j = self._prepare_word_scan(files, j)
+        words2files = defaultdict(list)
+        for f in files:
+            if f.words:  # without words, a file matches nothing
+                words2files[_words_key(f.words)].append(f)
+        flags = engine.word_match_flags(**{k: v for k, v in kw.items() if k != "min_match_percentage"})
+        lists = []
+        matched_files = set()
+        for same_words in words2files.values():
+            if len(same_words) == 1 or engine.compare(same_words[0].words, same_words[0].words, flags) != 100:
+                # Files with the same words that don't match each other at 100%, as an empty field
+                # of tags makes them score 0, are matched one by one.
+                lists += [[f] for f in same_words]
+                continue
+            kept, left_out = self._split_identical_set(same_words, ignored)
+            lists += kept
+            lists += [[f] for f in left_out]
+            # Which of them still have one of the others to match.
+            for subset in kept:
+                if len(subset) > 1:
+                    matched_files.update(subset)
+            if left_out:
+                kinds = defaultdict(list)
+                for subset in kept:
+                    kinds[self._kind(subset[0])] += subset
+                for f in left_out:
+                    kinds[self._kind(f)].append(f)
+                for f in left_out:
+                    if any(self._may_match(f, g, ignored) for g in kinds[self._kind(f)] if g is not f):
+                        matched_files.add(f)
+                        matched_files.update(g for g in kinds[self._kind(f)] if self._may_match(f, g, ignored))
+        matches, identical_sets = engine.get_word_matches(lists, j=j, **kw)
+        list_of = {files[0]: files for files in identical_sets}
+        kept_matches = []
+        for m in matches:
+            first, second = list_of.get(m.first, [m.first]), list_of.get(m.second, [m.second])
+            if not self.mix_file_kind and self._kind(m.first) != self._kind(m.second):
+                continue
+            if self.include_exists_check and not (m.first.exists() and m.second.exists()):
+                continue  # a single file: the files of lists exist already
+            refs = m.first.is_ref and m.second.is_ref  # a list starts with its ref file
+            blocked = refs or (ignored and self._any_ignored(first, second, ignored))
+            if not blocked:
+                kept_matches.append(m)
+                matched_files.update(first)
+                matched_files.update(second)
+            else:
+                # Not together, but the pairs that the rules allow still count as matched.
+                for a in first:
+                    for b in second:
+                        if self._may_match(a, b, ignored):
+                            matched_files.add(a)
+                            matched_files.add(b)
+        return kept_matches, identical_sets, matched_files
+
+    def _kind(self, f):
+        return get_file_ext(f.name) if not self.mix_file_kind else None
+
+    @staticmethod
+    def _may_match(a, b, ignored):
+        """Whether the rules leave the match of ``a`` and ``b``: they aren't both ref files, and not
+        a pair of the ignore list."""
+        if a.is_ref and b.is_ref:
+            return False
+        return str(b.path) not in ignored.get(str(a.path), ())
+
+    @staticmethod
+    def _any_ignored(first, second, ignored):
+        if len(first) > len(second):
+            first, second = second, first
+        second_paths = {str(f.path) for f in second}
+        return any(not ignored.get(str(f.path), set()).isdisjoint(second_paths) for f in first)
 
     def _get_identical_sets(self, files, j):
         """Lists of files that all match each other at 100%, for the scan types that find them
@@ -156,40 +263,60 @@ class Scanner:
         When one file of a pair has to go, the match pairs would have kept the other in the group:
         the ref file, or else the one that comes first.
         """
+        ignored = self._ignored_partners(ignore_list)
+        result = []
+        for files in identical_sets:
+            kept, _ = self._split_identical_set(files, ignored)
+            result += [subset for subset in kept if len(subset) > 1 and any(not f.is_ref for f in subset)]
+        return result
+
+    @staticmethod
+    def _ignored_partners(ignore_list):
+        """The ignore list as a dict: path -> the paths it is ignored with."""
         ignored = defaultdict(set)
         for first, second in ignore_list or ():
             ignored[first].add(second)
             ignored[second].add(first)
-        result = []
-        for files in identical_sets:
-            if self.mix_file_kind:
-                subsets = [files]
-            else:
-                by_kind = defaultdict(list)
-                for f in files:
-                    by_kind[get_file_ext(f.name)].append(f)
-                subsets = list(by_kind.values())
-            for subset in subsets:
-                if self.include_exists_check:
-                    subset = [f for f in subset if f.exists()]
-                refs = [f for f in subset if f.is_ref]
-                if len(refs) > 1:
-                    kept_ref = min(refs, key=lambda f: str(f.path))
-                    subset = [f for f in subset if not f.is_ref or f is kept_ref]
-                if ignored:
-                    subset.sort(key=lambda f: not f.is_ref)  # stable, the ref first
-                    kept = []
-                    kept_paths = set()
-                    for f in subset:
-                        path = str(f.path)
-                        if path in ignored and not ignored[path].isdisjoint(kept_paths):
-                            continue
-                        kept.append(f)
-                        kept_paths.add(path)
-                    subset = kept
-                if len(subset) > 1 and any(not f.is_ref for f in subset):
-                    result.append(subset)
-        return result
+        return ignored
+
+    def _split_identical_set(self, files, ignored):
+        """Splits a list of files that all match each other the way the scan would split their
+        matches. Returns ``(kept, left_out)``: the lists of files that can still be together, by
+        kind of file if kinds can't be mixed, and the existing files that can be with none of them:
+        a second ref file, or one ignored with a file kept. Each list starts with its ref file.
+        """
+        if self.mix_file_kind:
+            subsets = [files]
+        else:
+            by_kind = defaultdict(list)
+            for f in files:
+                by_kind[get_file_ext(f.name)].append(f)
+            subsets = list(by_kind.values())
+        kept = []
+        left_out = []
+        for subset in subsets:
+            if self.include_exists_check:
+                subset = [f for f in subset if f.exists()]
+            refs = [f for f in subset if f.is_ref]
+            if len(refs) > 1:
+                kept_ref = min(refs, key=lambda f: str(f.path))
+                left_out += [f for f in refs if f is not kept_ref]
+                subset = [f for f in subset if not f.is_ref or f is kept_ref]
+            subset.sort(key=lambda f: not f.is_ref)  # stable, the ref first
+            if ignored:
+                kept_files = []
+                kept_paths = set()
+                for f in subset:
+                    path = str(f.path)
+                    if path in ignored and not ignored[path].isdisjoint(kept_paths):
+                        left_out.append(f)
+                        continue
+                    kept_files.append(f)
+                    kept_paths.add(path)
+                subset = kept_files
+            if subset:
+                kept.append(subset)
+        return kept, left_out
 
     @staticmethod
     def _key_func(dupe):
@@ -241,12 +368,17 @@ class Scanner:
         logging.info("Getting matches. Scan type: %d", self.scan_type)
         # Files that all match each other at 100% come as lists, not as a match for each of their
         # pairs, whose number grows with the square of the number of files.
+        ignored = self._ignored_partners(ignore_list)
         identical_sets = self._get_identical_sets(files, j)
-        if identical_sets is None:
+        sets_filtered = False
+        if identical_sets is not None:
+            matches = []
+        elif self.scan_type in WORD_SCAN_TYPES:
+            matches, identical_sets, word_matched_files = self._get_word_matches(files, ignored, j)
+            sets_filtered = True
+        else:
             identical_sets = []
             matches = self._getmatches(files, j)
-        else:
-            matches = []
         matches.extend(zip_matches)
         logging.info(
             "Found %d matches and %d sets of identical files (%d files)",
@@ -281,7 +413,8 @@ class Scanner:
             matches = [m for m in matches if not (m.first.is_ref and m.second.is_ref)]
         if ignore_list:
             matches = [m for m in matches if not ignore_list.are_ignored(str(m.first.path), str(m.second.path))]
-        identical_sets = self._filter_identical_sets(identical_sets, ignore_list)
+        if not sets_filtered:
+            identical_sets = self._filter_identical_sets(identical_sets, ignore_list)
         logging.info("Grouping matches")
         groups = engine.get_groups(matches, identical_sets)
         self.readonly_groups = [make_readonly_group(g) for g in groups if all(is_virtual_file(f) for f in g)]
@@ -292,7 +425,10 @@ class Scanner:
             ScanType.FIELDSNOORDER,
             ScanType.TAG,
         }:
-            matched_files = dedupe([m.first for m in matches] + [m.second for m in matches])
+            if sets_filtered:
+                matched_files = word_matched_files
+            else:
+                matched_files = {m.first for m in matches} | {m.second for m in matches}
             self.discarded_file_count = len(matched_files) - sum(len(g) for g in groups)
         else:
             # Ticket #195
