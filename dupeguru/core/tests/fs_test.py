@@ -154,3 +154,76 @@ def test_folder_with_an_unreadable_file_has_no_digest(tmpdir, monkeypatch):
     assert one.digest is None
     assert two.digest is not None
     eq_(engine.get_identical_sets([one, one_again]), [])
+
+
+def test_hash_cache_commits_its_writes_together(tmpdir, monkeypatch):
+    # Committing each write made the disk sync each one: thousands of syncs on a first scan.
+    import sqlite3
+
+    root = Path(str(tmpdir))
+    db_path = str(root.joinpath("hash_cache.db"))
+    db = fs.FilesDB()
+    db.connect(db_path)
+    monkeypatch.setattr(db, "COMMIT_EVERY", 3)
+    monkeypatch.setattr(db, "COMMIT_AFTER", 3600)
+    paths = []
+    for i in range(4):
+        path = root.joinpath(f"file{i}")
+        path.write_bytes(b"x" * (i + 1))
+        paths.append(path)
+
+    def committed():
+        other = sqlite3.connect(db_path)
+        try:
+            return other.execute("SELECT count(*) FROM files").fetchone()[0]
+        finally:
+            other.close()
+
+    db.put(paths[0], "digest", b"d0")
+    db.put(paths[1], "digest", b"d1")
+    eq_(committed(), 0)
+    eq_(db.get(paths[0], "digest"), b"d0")  # read before it's committed, without committing it
+    eq_(committed(), 0)
+    db.put(paths[2], "digest", b"d2")  # the third write commits them
+    eq_(committed(), 3)
+    db.put(paths[3], "digest", b"d3")
+    eq_(committed(), 3)
+    db.commit()
+    eq_(committed(), 4)
+    db.put(paths[0], "digest_partial", b"p0")
+    db.close()  # commits too
+    other = sqlite3.connect(db_path)
+    eq_(other.execute("SELECT digest_partial FROM files WHERE path=?", (str(paths[0]),)).fetchone()[0], b"p0")
+    other.close()
+
+
+def test_hash_cache_commits_writes_waiting_for_a_while(tmpdir, monkeypatch):
+    import sqlite3
+
+    root = Path(str(tmpdir))
+    db_path = str(root.joinpath("hash_cache.db"))
+    db = fs.FilesDB()
+    db.connect(db_path)
+    clock = [100.0]
+    monkeypatch.setattr(fs.time, "monotonic", lambda: clock[0])
+    paths = []
+    for i in range(3):
+        path = root.joinpath(f"file{i}")
+        path.write_bytes(b"x" * (i + 1))
+        paths.append(path)
+
+    def committed():
+        other = sqlite3.connect(db_path)
+        try:
+            return other.execute("SELECT count(*) FROM files").fetchone()[0]
+        finally:
+            other.close()
+
+    db.put(paths[0], "digest", b"d0")
+    clock[0] += 0.5
+    db.put(paths[1], "digest", b"d1")
+    eq_(committed(), 0)
+    clock[0] += 0.6  # more than a second after the first one waiting
+    db.put(paths[2], "digest", b"d2")
+    eq_(committed(), 3)
+    db.close()

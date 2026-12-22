@@ -17,6 +17,7 @@ import stat
 from math import floor
 import logging
 import sqlite3
+import time
 from sys import platform
 from threading import Lock
 from typing import Any, AnyStr, Union, Callable
@@ -120,11 +121,27 @@ class FilesDB:
 
     ignore_mtime = False
 
+    # Writes are committed together, every this many or after this many seconds, and by commit():
+    # committing each one makes the disk sync it, which can take milliseconds, so that the first
+    # scan of many small files spent most of its time waiting on the disk. The time limit keeps
+    # the database from staying locked for long, for another dupeGuru that would write to it.
+    COMMIT_EVERY = 1000
+    COMMIT_AFTER = 1.0
+
     def __init__(self):
         self.conn = None
         self.lock = None
+        self._uncommitted = 0
+        self._first_uncommitted = 0.0
 
     def connect(self, path: Union[AnyStr, os.PathLike]) -> None:
+        if self.conn is not None:
+            # Its uncommitted writes would hold a lock on the database that the new connection may
+            # open again.
+            try:
+                self.close()
+            except sqlite3.Error:
+                pass
         if platform.startswith("gnu0"):
             self.conn = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         else:
@@ -162,13 +179,14 @@ class FilesDB:
         size = stat.st_size
         mtime_ns = stat.st_mtime_ns
         try:
-            with self.conn as conn:
+            # Not "with self.conn": leaving it would commit the writes waiting to be.
+            with self.lock:
                 if self.ignore_mtime:
-                    cursor = conn.execute(
+                    cursor = self.conn.execute(
                         self.select_query_ignore_mtime.format(key=key), {"path": str(path), "size": size}
                     )
                 else:
-                    cursor = conn.execute(
+                    cursor = self.conn.execute(
                         self.select_query.format(key=key),
                         {"path": str(path), "size": size, "mtime_ns": mtime_ns},
                     )
@@ -189,20 +207,33 @@ class FilesDB:
         size = stat.st_size
         mtime_ns = stat.st_mtime_ns
         try:
-            with self.lock, self.conn as conn:
-                conn.execute(
+            with self.lock:
+                self.conn.execute(
                     self.insert_query.format(key=key),
                     {"path": str(path), "size": size, "mtime_ns": mtime_ns, "value": value},
                 )
+                if not self._uncommitted:
+                    self._first_uncommitted = time.monotonic()
+                self._uncommitted += 1
+                if (
+                    self._uncommitted >= self.COMMIT_EVERY
+                    or time.monotonic() - self._first_uncommitted >= self.COMMIT_AFTER
+                ):
+                    self._commit()
         except Exception as ex:
             logging.warning(f"Couldn't put {key} for {path} w/{size}, {mtime_ns}: {ex}")
 
+    def _commit(self) -> None:
+        self.conn.commit()
+        self._uncommitted = 0
+
     def commit(self) -> None:
         with self.lock:
-            self.conn.commit()
+            self._commit()
 
     def close(self) -> None:
         with self.lock:
+            self._commit()
             self.conn.close()
 
 
