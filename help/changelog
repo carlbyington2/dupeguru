@@ -1,3 +1,7 @@
+=== 4.3.1^20261222git (2026-12-22)
+* perf: Group identical files in Contents scans without a match per pair
+* fix: Never match files whose digests couldn't be read
+
 === 4.3.1^20261220git (2026-12-20)
 * feat: Sort the duplicates within each group
 * fix crash when selecting the Folder category in Re-Prioritize or Sort

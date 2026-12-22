@@ -58,6 +58,8 @@ the following pull requests merged:
 * PR1462 - fix: List each file once when linked folders lead to it twice
 * PR1463 - feat: Mark linked files in the results with a symbol
 * PR1465 - Keep distinct files whose paths differ only by case
+* git db354bc - perf: Group identical files in Contents scans without a match per pair
+* git d29eb78 - fix: Never match files whose digests couldn't be read
 
 ## Other changes
 
@@ -81,6 +83,8 @@ is used to avoid hardcoding that in multiple places.
 
 Other github dupeguru forks with recent activity that I might
 think of merging here:
+
+* eugenesan / dupeguru - six major proposed updates; the image comparison update looks promising
 
 * greeng3/dupeguru - 43 commits ahead, released as 5.1.1, adds Windows code signing and MacOS signing & notarization.
 
