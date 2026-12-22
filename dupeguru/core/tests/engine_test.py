@@ -168,6 +168,14 @@ class TestCaseWordCompare:
     def test_with_fields(self):
         eq_(67, compare([["a", "b"], ["c", "d", "e"]], [["a", "b"], ["c", "d", "f"]]))
 
+    def test_similar_words_score_the_same_both_ways(self):
+        # "color" and "colour" are similar: matching them leaves "introd" twice in the second list
+        # one way, so that the order check gives 99, and 100 the other way. The higher one counts.
+        first = ["intro", "color", "introd"]
+        second = ["introd", "colour", "introd"]
+        eq_(100, compare(first, second, (MATCH_SIMILAR_WORDS,)))
+        eq_(100, compare(second, first, (MATCH_SIMILAR_WORDS,)))
+
     def test_propagate_flags_with_fields(self, monkeypatch):
         def mock_compare(first, second, flags):
             eq_((0, 1, 2, 3, 5), flags)
@@ -200,6 +208,14 @@ class TestCaseWordCompareWithFields:
         first = [["a", "b"], ["c", "d", "e"]]
         second = [["c", "d", "f"], ["a", "b"]]
         eq_(0, compare_fields(first, second))
+
+    def test_no_order_scores_the_same_both_ways(self):
+        # Each field is paired with the best one left: ["a", "b"] takes ["a", "b", "c"] one way,
+        # leaving ["a"] to ["a", "b", "c"] (50); the other way, the pairs are better (67).
+        first = [["a", "b"], ["a", "b", "c"]]
+        second = [["a", "b", "c"], ["a"]]
+        eq_(67, compare_fields(first, second, (NO_FIELD_ORDER,)))
+        eq_(67, compare_fields(second, first, (NO_FIELD_ORDER,)))
 
     def test_no_order(self):
         first = [["a", "b"], ["c", "d", "e"]]

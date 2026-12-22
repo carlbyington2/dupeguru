@@ -78,11 +78,23 @@ def compare(first, second, flags=()):
 
     The result is a ``int`` in the range 0..100.
     ``first`` and ``second`` can be either a string or a list (of words).
+
+    The result is the same whichever of them comes first. With ``MATCH_SIMILAR_WORDS``, a word of
+    ``first`` is matched with the most similar word of ``second`` left, which can score differently
+    the other way round: the higher of both scores is the result.
     """
     if not (first and second):
         return 0
     if any(isinstance(element, list) for element in first):
         return compare_fields(first, second, flags)
+    result = _compare_words(first, second, flags)
+    if MATCH_SIMILAR_WORDS in flags:
+        result = max(result, _compare_words(second, first, flags))
+    return result
+
+
+def _compare_words(first, second, flags):
+    """:func:`compare` for lists of words, in that order."""
     second = second[:]  # We must use a copy of second because we remove items from it
     match_similar = MATCH_SIMILAR_WORDS in flags
     weight_words = WEIGHT_WORDS in flags
@@ -111,7 +123,19 @@ def compare_fields(first, second, flags=()):
 
     ``first`` and ``second`` must be lists of lists of string. Each sub-list is then compared with
     :func:`compare`.
+
+    The result is the same whichever of them comes first. With ``NO_FIELD_ORDER``, each field of
+    ``first`` is paired with the best-matching field of ``second`` left, which can pair them
+    differently the other way round: the higher of both scores is the result.
     """
+    result = _compare_fields(first, second, flags)
+    if NO_FIELD_ORDER in flags:
+        result = max(result, _compare_fields(second, first, flags))
+    return result
+
+
+def _compare_fields(first, second, flags):
+    """:func:`compare_fields` with the fields of ``first`` paired in their order."""
     if len(first) != len(second):
         return 0
     if NO_FIELD_ORDER in flags:
