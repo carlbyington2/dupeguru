@@ -230,6 +230,22 @@ class SqliteCache:
             for rowid, blocks, blocks2, blocks3, blocks4, blocks5, blocks6, blocks7, blocks8 in cur
         )
 
+    def get_color_totals(self, rowids, orientations=1):
+        """Yields ``(rowid, block_count, totals)`` for the pictures of ``rowids``: ``totals`` holds,
+        for each of the first ``orientations`` stored orientations, the sum of the red, green and
+        blue values of all its blocks, read from the stored bytes without making colors of them.
+        """
+        columns = ["blocks", "blocks2", "blocks3", "blocks4", "blocks5", "blocks6", "blocks7", "blocks8"]
+        columns = ", ".join(columns[:orientations])
+        rowids = list(rowids)
+        for start in range(0, len(rowids), 500):
+            part = rowids[start : start + 500]
+            placeholders = ",".join("?" * len(part))
+            sql = f"select rowid, {columns} from pictures where rowid in ({placeholders})"
+            for row in self.con.execute(sql, part):
+                blobs = row[1:]
+                yield row[0], len(blobs[0] or b"") // 3, [sum(blob) for blob in blobs if blob]
+
     def purge_outdated(self):
         """Go through the cache and purge outdated records.
 

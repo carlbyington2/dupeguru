@@ -1,0 +1,93 @@
+# This software is licensed under the "GPLv3" License as described in the "LICENSE" file,
+# which should be included with this package. The terms are also available at
+# http://www.gnu.org/licenses/gpl-3.0.html
+
+"""Picture blocks scans only compare pictures that can match."""
+
+from pytest import skip
+
+from dupeguru.hscommon.testutil import eq_
+
+try:
+    from dupeguru.core.pe import matchblock
+    from dupeguru.core.pe.cache_sqlite import SqliteCache
+except ImportError:
+    skip("Can't import the picture modules, probably haven't been compiled.")
+
+
+class Picture:
+    def __init__(self, cache_id, dimensions=(200, 150)):
+        self.cache_id = cache_id
+        self.dimensions = dimensions
+
+
+def chunk_pairs_ids(chunk_pairs):
+    return [
+        (sorted(p.cache_id for p in chunk), None if other is None else sorted(p.cache_id for p in other))
+        for chunk, other in chunk_pairs
+    ]
+
+
+def test_color_totals(tmpdir):
+    c = SqliteCache(str(tmpdir.join("cache.db")))
+    c["a"] = [[(1, 2, 3), (4, 5, 6)]] + [[(0, 0, 0), (0, 0, 1)]] * 7
+    rowid = c.get_id("a")
+    eq_(list(c.get_color_totals([rowid])), [(rowid, 2, [21])])
+    eq_(list(c.get_color_totals([rowid], orientations=8)), [(rowid, 2, [21] + [1] * 7)])
+    c.close()
+
+
+def test_pictures_of_other_dimensions_or_block_counts_are_never_compared():
+    pictures = [Picture(1), Picture(2), Picture(3, (150, 200)), Picture(4), Picture(5)]
+    totals = {1: (225, [1000]), 2: (225, [1000]), 3: (225, [1000]), 4: (100, [1000]), 5: (0, [])}
+    pairs, _ = matchblock.get_comparison_chunks(pictures, totals, 95, match_scaled=False, match_rotated=False)
+    eq_(sorted(chunk_pairs_ids(pairs)), [([1, 2], None), ([3], None), ([4], None)])  # 5 has no blocks
+    pairs, _ = matchblock.get_comparison_chunks(pictures, totals, 95, match_scaled=False, match_rotated=True)
+    eq_(sorted(chunk_pairs_ids(pairs)), [([1, 2, 3], None), ([4], None)])
+    pairs, _ = matchblock.get_comparison_chunks(pictures, totals, 95, match_scaled=True, match_rotated=False)
+    eq_(sorted(chunk_pairs_ids(pairs)), [([1, 2, 3], None), ([4], None)])
+
+
+def test_chunks_of_far_colors_are_never_compared(monkeypatch):
+    monkeypatch.setattr(matchblock, "get_chunk_size", lambda count: 2)
+    # With a threshold of 95, two pictures of 10 blocks whose totals differ by 60 (6 a block) or
+    # more can't match.
+    pictures = [Picture(i) for i in range(1, 7)]
+    totals = {1: 0, 2: 10, 3: 69, 4: 80, 5: 500, 6: 510}
+    color_totals = {i: (10, [t]) for i, t in totals.items()}
+    pairs, extra = matchblock.get_comparison_chunks(pictures, color_totals, 95, False, False)
+    eq_(
+        chunk_pairs_ids(pairs),
+        [([1, 2], None), ([1, 2], [3, 4]), ([3, 4], None), ([5, 6], None)],  # 69 - 10 < 60
+    )
+    eq_(extra[3], (69, 69, 10))
+
+
+def test_async_compare_skips_pairs_too_far_to_match(tmpdir, monkeypatch):
+    db = str(tmpdir.join("cache.db"))
+    c = SqliteCache(db)
+    # 3 blocks. With a threshold of 95, a pair matches only if its blocks differ by 5 or less in all,
+    # on average: totals that differ by (5 + 1) * 3 = 18 or more can't.
+    c["base"] = [[(10, 10, 10)] * 3] * 8
+    c["near"] = [[(10, 10, 15)] * 3] * 8  # differs by 5 a block: matches
+    c["edge"] = [[(10, 10, 15), (10, 10, 15), (10, 10, 17)]] * 8  # total 17 away: compared, too far to match
+    c["far"] = [[(10, 10, 16)] * 3] * 8  # total 18 away: skipped
+    ids = {name: c.get_id(name) for name in ("base", "near", "edge", "far")}
+    totals = {rowid: (min(t), max(t), n) for rowid, n, t in c.get_color_totals(list(ids.values()))}
+    c.close()
+    picinfo = {rowid: ((10, 10), False) for rowid in ids.values()}
+    calls = []
+    real_avgdiff = matchblock.avgdiff
+
+    def avgdiff(first, second, limit, min_iterations):
+        calls.append(1)
+        return real_avgdiff(first, second, limit, min_iterations)
+
+    monkeypatch.setattr(matchblock, "avgdiff", avgdiff)
+    base, near, edge, far = ids["base"], ids["near"], ids["edge"], ids["far"]
+    result = matchblock.async_compare([base], [near, edge, far], db, 95, picinfo, totals=totals)
+    eq_(result, [(base, near, 95)])
+    eq_(len(calls), 2)  # near and edge, not far
+    calls.clear()
+    eq_(matchblock.async_compare([base], [near, edge, far], db, 95, picinfo), result)  # all compared
+    eq_(len(calls), 3)

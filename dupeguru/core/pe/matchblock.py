@@ -8,6 +8,7 @@
 
 import logging
 import multiprocessing
+from collections import defaultdict
 import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from itertools import combinations
@@ -135,19 +136,58 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
 
 
 def get_chunks(pictures):
+    chunk_size = get_chunk_size(len(pictures))
+    logging.info("Creating chunks with a chunk size of %d for %d pictures", chunk_size, len(pictures))
+    return [pictures[i : i + chunk_size] for i in range(0, len(pictures), chunk_size)]
+
+
+def get_comparison_chunks(pictures, color_totals, threshold, match_scaled, match_rotated):
+    """Returns ``(chunk_pairs, picinfo_extra)``: the pairs of chunks of ``pictures`` to compare,
+    a chunk paired with None being compared with itself, and, for each picture's cache id,
+    ``(lowest total, highest total, block count)``, for async_compare() to skip pairs.
+
+    Only pictures that can match are put in the same chunks, or chunks that are compared:
+    pictures with the same number of blocks, of the same dimensions unless ``match_scaled`` (or
+    rotated ones with ``match_rotated``); and with near color totals. The average difference of
+    two pictures' blocks, which has to be at most ``100 - threshold`` for them to match, is at
+    least the difference of their color totals over their number of blocks. Within each such set,
+    pictures are sorted by color total, so that only chunks of near pictures are compared.
+    """
+    limit = 100 - threshold
+    sets = defaultdict(list)
+    extra = {}
+    for picture in pictures:
+        block_count, totals = color_totals.get(picture.cache_id, (0, []))
+        if not block_count or not totals:
+            continue  # without blocks, a picture matches nothing
+        if match_scaled:
+            dimensions = None
+        elif match_rotated:
+            dimensions = tuple(sorted(picture.dimensions))
+        else:
+            dimensions = picture.dimensions
+        extra[picture.cache_id] = (min(totals), max(totals), block_count)
+        sets[(dimensions, block_count)].append(picture)
+    chunk_size = get_chunk_size(len(extra))
+    chunk_pairs = []
+    for (_, block_count), same in sets.items():
+        same.sort(key=lambda p: extra[p.cache_id][0])
+        reach = (limit + 1) * block_count  # a pair whose totals differ by this much can't match
+        chunks = [same[i : i + chunk_size] for i in range(0, len(same), chunk_size)]
+        for index, chunk in enumerate(chunks):
+            chunk_pairs.append((chunk, None))
+            highest = max(extra[p.cache_id][1] for p in chunk)
+            for other in chunks[index + 1 :]:
+                if extra[other[0].cache_id][0] - highest >= reach:
+                    break  # sorted: the chunks after it are even further
+                chunk_pairs.append((chunk, other))
+    return chunk_pairs, extra
+
+
+def get_chunk_size(picture_count):
     min_chunk_count = multiprocessing.cpu_count() * 2  # have enough chunks to feed all subprocesses
-    chunk_count = len(pictures) // DEFAULT_CHUNK_SIZE
-    chunk_count = max(min_chunk_count, chunk_count)
-    chunk_size = (len(pictures) // chunk_count) + 1
-    chunk_size = max(MIN_CHUNK_SIZE, chunk_size)
-    logging.info(
-        "Creating %d chunks with a chunk size of %d for %d pictures",
-        chunk_count,
-        chunk_size,
-        len(pictures),
-    )
-    chunks = [pictures[i : i + chunk_size] for i in range(0, len(pictures), chunk_size)]
-    return chunks
+    chunk_count = max(min_chunk_count, picture_count // DEFAULT_CHUNK_SIZE)
+    return max(MIN_CHUNK_SIZE, (picture_count // chunk_count) + 1)
 
 
 def get_match(first, second, percentage):
@@ -156,10 +196,12 @@ def get_match(first, second, percentage):
     return Match(first, second, percentage)
 
 
-def async_compare(ref_ids, other_ids, dbname, threshold, picinfo, match_rotated=False):
+def async_compare(ref_ids, other_ids, dbname, threshold, picinfo, match_rotated=False, totals=None):
     # The list of ids in ref_ids have to be compared to the list of ids in other_ids. other_ids
     # can be None. In this case, ref_ids has to be compared with itself
     # picinfo is a dictionary {pic_id: (dimensions, is_ref)}
+    # totals, if given, is a dictionary {pic_id: (lowest color total, highest, block count)}: pairs
+    # whose totals are too far apart to match are skipped (see get_comparison_chunks()).
     cache = get_cache(dbname, readonly=True)
     limit = 100 - threshold
     ref_pairs = list(cache.get_multiple(ref_ids))  # (rowid, [b, b2, ..., b8])
@@ -174,6 +216,12 @@ def async_compare(ref_ids, other_ids, dbname, threshold, picinfo, match_rotated=
         other_dimensions, other_is_ref = picinfo[other_id]
         if ref_is_ref and other_is_ref:
             continue
+        if totals is not None:
+            ref_low, ref_high, block_count = totals[ref_id]
+            other_low, other_high, _ = totals[other_id]
+            reach = (limit + 1) * block_count
+            if other_low - ref_high >= reach or ref_low - other_high >= reach:
+                continue
         if ref_dimensions != other_dimensions:
             if match_rotated:
                 rotated_ref_dimensions = (ref_dimensions[1], ref_dimensions[0])
@@ -244,13 +292,31 @@ def getmatches(
             pass
     cache.close()
     pictures = [p for p in pictures if hasattr(p, "cache_id")]
+    totals = None
+    if threshold > 0:
+        # Only near pictures are compared. With a threshold of 0, every pair matches, even pictures
+        # that can't be compared (0%), so every pair is compared as before.
+        cache = get_cache(cache_path)
+        orientations = 8 if match_rotated else 1
+        color_totals = {
+            rowid: (block_count, totals)
+            for rowid, block_count, totals in cache.get_color_totals([p.cache_id for p in pictures], orientations)
+        }
+        cache.close()
+        comparisons_to_do, totals = get_comparison_chunks(
+            pictures, color_totals, threshold, match_scaled, match_rotated
+        )
+        del color_totals
+        logging.info("%d chunk comparisons for %d pictures", len(comparisons_to_do), len(pictures))
+    else:
+        chunks = get_chunks(pictures)
+        # We add a None element at the end of the chunk list because each chunk has to be compared
+        # with itself. Thus, each chunk will show up as a ref_chunk having other_chunk set to None
+        # once.
+        comparisons_to_do = list(combinations(chunks + [None], 2))
     pool = multiprocessing.Pool()
     async_results = []
     matches = []
-    chunks = get_chunks(pictures)
-    # We add a None element at the end of the chunk list because each chunk has to be compared
-    # with itself. Thus, each chunk will show up as a ref_chunk having other_chunk set to None once.
-    comparisons_to_do = list(combinations(chunks + [None], 2))
     comparison_count = 0
     j.start_job(len(comparisons_to_do))
     try:
@@ -262,7 +328,10 @@ def getmatches(
                 picinfo.update({p.cache_id: get_picinfo(p) for p in other_chunk})
             else:
                 other_ids = None
-            args = (ref_ids, other_ids, cache_path, threshold, picinfo, match_rotated)
+            chunk_totals = None
+            if totals is not None:
+                chunk_totals = {pic_id: totals[pic_id] for pic_id in picinfo}
+            args = (ref_ids, other_ids, cache_path, threshold, picinfo, match_rotated, chunk_totals)
             async_results.append(pool.apply_async(async_compare, args))
             collect_results(len(comparisons_to_do))
         collect_results(len(comparisons_to_do), collect_all=True)
