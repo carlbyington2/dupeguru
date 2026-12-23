@@ -104,7 +104,7 @@ class Scanner:
                 ScanType.FOLDERS,
             }
         ):
-            j = j.start_subjob([2, 8])
+            j = j.start_subjob(1)
             if self.size_threshold:
                 files = [f for f in files if f.size >= self.size_threshold]
             if self.large_size_threshold:
@@ -161,7 +161,7 @@ class Scanner:
         every pair of files been matched: the files that :attr:`discarded_file_count` counts.
         """
         if self.size_threshold or self.large_size_threshold:
-            j = j.start_subjob([2, 8])
+            j = j.start_subjob(1)
             if self.size_threshold:
                 files = [f for f in files if f.size >= self.size_threshold]
             if self.large_size_threshold:
@@ -248,7 +248,7 @@ class Scanner:
         """
         if self.scan_type != ScanType.CONTENTS:
             return None
-        j = j.start_subjob([2, 8])
+        j = j.start_subjob(1)
         if self.size_threshold:
             files = [f for f in files if f.size >= self.size_threshold]
         if self.large_size_threshold:

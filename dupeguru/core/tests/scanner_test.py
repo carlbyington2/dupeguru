@@ -676,3 +676,36 @@ def test_prioritize_me(fake_fileexists):
     o2.bitrate = 2
     [group] = s.get_dupe_groups([o1, o2])
     assert group.ref is o2
+
+
+@pytest.mark.parametrize(
+    "scan_type, size_threshold",
+    [
+        (ScanType.CONTENTS, 0),
+        (ScanType.CONTENTS, 1),
+        (ScanType.FOLDERS, 0),
+        (ScanType.FILENAME, 0),
+        (ScanType.FILENAME, 1),
+    ],
+)
+def test_matching_uses_the_whole_progress_bar(fake_fileexists, scan_type, size_threshold):
+    # Finding the matches is the scan, so it moves the progress bar to its end, not to 20%: a step
+    # that read the size of files, for the first 20%, is gone. The bar stays at its end after it.
+    s = Scanner()
+    s.scan_type = scan_type
+    s.size_threshold = size_threshold
+    files = []
+    for i in range(10):
+        f = no(f"foo bar {i % 2}", size=10, path=f"dir{i}")
+        f.digest = f.digest_partial = f.digest_samples = b"same" if i % 2 else b"other"
+        files.append(f)
+    progress = []
+    almost_done = []
+
+    def callback(p, desc=""):
+        (almost_done if desc == "Almost done! Fiddling with results..." else progress).append(p)
+        return True
+
+    s.get_dupe_groups(files, j=job.Job(1, callback))
+    assert max(progress) >= 99, progress
+    eq_(almost_done, [100])
