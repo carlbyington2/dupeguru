@@ -371,15 +371,23 @@ def get_word_matches(
     return result, identical_sets
 
 
-def _buckets(files, attrname):
+def _buckets(files, attrname, after_each=None):
     """Splits ``files`` by the value of their ``attrname`` digest; returns the buckets with more
-    than one file. Files whose digest is None never match anything."""
+    than one file. Files whose digest is None never match anything. ``after_each(f)``, if given, is
+    called once each file's digest is read."""
     buckets = defaultdict(list)
     for f in files:
         value = getattr(f, attrname)
+        if after_each is not None:
+            after_each(f)
         if value is not None:
             buckets[value].append(f)
     return [bucket for bucket in buckets.values() if len(bucket) > 1]
+
+
+# For the progress of get_identical_sets(): what reading a file costs, in bytes, on top of the bytes
+# read. Reading the partial digest of a file costs this; reading its full digest, its size.
+FILE_PROGRESS_COST = 64 * 1024
 
 
 def _has_non_ref(files):
@@ -398,7 +406,9 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
                     few places in them, so that big files that differ there are never read in full.
                     Files whose samples match are still fully hashed before they can match. If 0,
                     files are fully hashed as soon as their partial digests match.
-    :param j: A :ref:`job progress instance <jobs>`.
+    :param j: A :ref:`job progress instance <jobs>`. Its progress moves as files are read, so that
+              a long stretch of reading, as for many big files of the same size, shows, and can be
+              cancelled within a file.
     """
     size2files = defaultdict(dict)  # a dict keeps the files in order and each one once
     for f in files:
@@ -408,16 +418,27 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
     del size2files
     result = []
     match_count = 0
-    j.start_job(len(possible_matches), progress_message(0, 0))
+    # Each file can cost FILE_PROGRESS_COST and its size: see after_partial() and after_full().
+    total = sum(len(group) * (FILE_PROGRESS_COST + group[0].size) for group in possible_matches)
+    j.start_job(total, progress_message(0, 0))
+    done = 0
     group_count = 0
     for group in possible_matches:
+        desc = progress_message(match_count, group_count)
+
+        def after_partial(f):
+            j.add_progress(FILE_PROGRESS_COST, desc)
+
+        def after_full(f):
+            j.add_progress(f.size, desc)
+
         if _has_non_ref(group):
             if group[0].size == 0:
                 # skip hashing for zero length files
                 candidates = [group]
             else:
                 candidates = []
-                for bucket in _buckets(group, "digest_partial"):
+                for bucket in _buckets(group, "digest_partial", after_partial):
                     if not _has_non_ref(bucket):
                         continue
                     if bigsize > 0 and bucket[0].size > bigsize:
@@ -426,7 +447,7 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
                         candidates += [b for b in _buckets(bucket, "digest_samples") if _has_non_ref(b)]
                     else:
                         candidates.append(bucket)
-                candidates = [b for bucket in candidates for b in _buckets(bucket, "digest")]
+                candidates = [b for bucket in candidates for b in _buckets(bucket, "digest", after_full)]
             for identical in candidates:
                 if _has_non_ref(identical):
                     result.append(identical)
@@ -434,7 +455,10 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
                     # Two ref files never match each other.
                     match_count += len(identical) * (len(identical) - 1) // 2 - ref_count * (ref_count - 1) // 2
         group_count += 1
-        j.add_progress(desc=progress_message(match_count, group_count))
+        # Up to the end of the group, for what wasn't read: files told apart by their partial
+        # digest, or that don't need reading at all.
+        done += len(group) * (FILE_PROGRESS_COST + group[0].size)
+        j.set_progress(done, progress_message(match_count, group_count))
     return result
 
 

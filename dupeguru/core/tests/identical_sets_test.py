@@ -339,3 +339,28 @@ class TestWordScan:
         }
         expanded |= {frozenset(p) for s in identical_sets for p in itertools.combinations(s, 2)}
         eq_({frozenset((m.first, m.second)) for m in old}, expanded)
+
+
+class TestProgress:
+    def test_progress_moves_within_a_size_group_and_can_be_cancelled(self):
+        # One size group of big identical files: the progress used to move once, at its end, and
+        # cancelling was only seen then.
+        from dupeguru.hscommon.jobprogress.job import Job, JobCancelled
+        from pytest import raises
+
+        files = [no(f"big{i}", "x", size=10 * 1024 * 1024) for i in range(20)]
+        progress = []
+        engine.get_identical_sets(files, j=Job(1, lambda p, desc="": progress.append(p) or True))
+        eq_(progress[-1], 100)
+        assert all(a <= b for a, b in zip(progress, progress[1:]))
+        assert len(set(progress)) > 20  # many steps for one group
+
+        updates = []
+
+        def cancel_after_10(p, desc=""):
+            updates.append(p)
+            return len(updates) < 10
+
+        with raises(JobCancelled):
+            engine.get_identical_sets(files, j=Job(1, cancel_after_10))
+        eq_(len(updates), 10)  # within the group
