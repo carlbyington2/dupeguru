@@ -8,6 +8,7 @@ import os
 import os.path as op
 import logging
 import sqlite3 as sqlite
+import time
 
 from dupeguru.core.pe.cache import bytes_to_colors, colors_to_bytes
 
@@ -27,11 +28,37 @@ class SqliteCache:
     drop_table_query = "DROP TABLE IF EXISTS pictures"
     drop_index_query = "DROP INDEX IF EXISTS idx_path"
 
+    # Writes are committed together, every this many or after this many seconds, and by commit()
+    # and close(): committing each one makes the disk sync it, which can take milliseconds. The
+    # time limit keeps the database from staying locked for long, for another dupeGuru that would
+    # write to it. Connections in other processes only see what was committed: close() commits
+    # before the scan's processes read the cache.
+    COMMIT_EVERY = 1000
+    COMMIT_AFTER = 1.0
+
     def __init__(self, db=":memory:", readonly=False):
         # readonly is not used in the sqlite version of the cache
         self.dbname = db
         self.con = None
+        self._uncommitted = 0
+        self._first_uncommitted = 0.0
         self._create_con()
+
+    def _write(self, sql, params=()):
+        """Executes a statement that writes, in a transaction committed with others."""
+        if not self.con.in_transaction:
+            self.con.execute("BEGIN")
+            self._uncommitted = 0
+            self._first_uncommitted = time.monotonic()
+        self.con.execute(sql, params)
+        self._uncommitted += 1
+        if self._uncommitted >= self.COMMIT_EVERY or time.monotonic() - self._first_uncommitted >= self.COMMIT_AFTER:
+            self.commit()
+
+    def commit(self):
+        if self.con is not None and self.con.in_transaction:
+            self.con.execute("COMMIT")
+        self._uncommitted = 0
 
     def __contains__(self, key):
         sql = "select count(*) from pictures where path = ?"
@@ -42,7 +69,7 @@ class SqliteCache:
         if key not in self:
             raise KeyError(key)
         sql = "delete from pictures where path = ?"
-        self.con.execute(sql, [key])
+        self._write(sql, [key])
 
     # Optimized
     def __getitem__(self, key):
@@ -93,7 +120,7 @@ class SqliteCache:
                 "values(?,?,?,?,?,?,?,?,?,?)"
             )
         try:
-            self.con.execute(sql, blocks + [mtime, path_str])
+            self._write(sql, blocks + [mtime, path_str])
         except sqlite.OperationalError:
             logging.warning("Picture cache could not set value for key %r", path_str)
         except sqlite.DatabaseError as e:
@@ -150,8 +177,19 @@ class SqliteCache:
             os.remove(self.dbname)
         self._create_con()
 
+    def __del__(self):
+        # A cache dropped without close() keeps its writes, as when each was committed.
+        try:
+            self.close()
+        except Exception:
+            pass
+
     def close(self):
         if self.con is not None:
+            try:
+                self.commit()
+            except sqlite.Error as e:
+                logging.warning("Picture cache could not commit its last writes: %s", str(e))
             self.con.close()
         self.con = None
 
@@ -211,4 +249,4 @@ class SqliteCache:
         if todelete:
             placeholders = ",".join("?" * len(todelete))
             sql = f"delete from pictures where rowid in ({placeholders})"
-            self.con.execute(sql, todelete)
+            self._write(sql, todelete)

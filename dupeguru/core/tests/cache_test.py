@@ -205,3 +205,57 @@ class TestCaseCacheSQLEscape:
             del c["foo'bar"]
         except KeyError:
             assert False
+
+
+class TestCaseSqliteCacheCommits:
+    # Committing each write made the disk sync each one: one sync per picture on a first scan.
+    def committed(self, dbname):
+        other = sqlite3.connect(dbname)
+        try:
+            return other.execute("SELECT count(*) FROM pictures").fetchone()[0]
+        finally:
+            other.close()
+
+    def test_writes_are_committed_together(self, tmpdir, monkeypatch):
+        dbname = str(tmpdir.join("cache.db"))
+        c = SqliteCache(dbname)
+        monkeypatch.setattr(c, "COMMIT_EVERY", 3)
+        monkeypatch.setattr(c, "COMMIT_AFTER", 3600)
+        c["a"] = [[(1, 2, 3)]] * 8
+        c["b"] = [[(1, 2, 3)]] * 8
+        eq_(self.committed(dbname), 0)
+        eq_(c["a"], [[(1, 2, 3)]] * 8)  # its own writes are seen before they're committed
+        c["c"] = [[(1, 2, 3)]] * 8  # the third write commits them
+        eq_(self.committed(dbname), 3)
+        del c["a"]
+        c["d"] = [[(1, 2, 3)]] * 8
+        eq_(self.committed(dbname), 3)
+        c.close()  # commits the rest, before the scan's processes read the cache
+        eq_(self.committed(dbname), 3)  # c and d, but not a
+        eq_(sorted(SqliteCache(dbname)), ["b", "c", "d"])
+
+    def test_writes_waiting_for_a_while_are_committed(self, tmpdir, monkeypatch):
+        from dupeguru.core.pe import cache_sqlite
+
+        dbname = str(tmpdir.join("cache.db"))
+        clock = [100.0]
+        monkeypatch.setattr(cache_sqlite.time, "monotonic", lambda: clock[0])
+        c = SqliteCache(dbname)
+        c["a"] = [[(1, 2, 3)]] * 8
+        clock[0] += 0.5
+        c["b"] = [[(1, 2, 3)]] * 8
+        eq_(self.committed(dbname), 0)
+        clock[0] += 0.6  # more than a second after the first one waiting
+        c["c"] = [[(1, 2, 3)]] * 8
+        eq_(self.committed(dbname), 3)
+        c.close()
+
+    def test_purge_outdated_is_committed_on_close(self, tmpdir):
+        dbname = str(tmpdir.join("cache.db"))
+        c = SqliteCache(dbname)
+        c["/no/such/picture.jpg"] = [[(1, 2, 3)]] * 8
+        c.close()
+        c = SqliteCache(dbname)
+        c.purge_outdated()
+        c.close()
+        eq_(self.committed(dbname), 0)
