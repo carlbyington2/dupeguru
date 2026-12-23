@@ -91,3 +91,28 @@ def test_async_compare_skips_pairs_too_far_to_match(tmpdir, monkeypatch):
     calls.clear()
     eq_(matchblock.async_compare([base], [near, edge, far], db, 95, picinfo), result)  # all compared
     eq_(len(calls), 3)
+
+
+def test_preparing_pictures_is_a_job_of_its_own(tmpdir, monkeypatch):
+    # It used to set its progress without starting its job: the progress was unknown while
+    # pictures were analyzed, and the comparing took the analyzing's share, ending at 27%.
+    from dupeguru.hscommon.jobprogress.job import Job
+
+    class Path:
+        def __init__(self, name):
+            self.path = self.unicode_path = str(tmpdir.join(name))
+
+    db = str(tmpdir.join("cache.db"))
+    monkeypatch.setattr(matchblock, "_extract_blocks", lambda picture, *args: (picture, [[(1, 2, 3)]] * 8))
+    pictures = [Path(f"{i}.jpg") for i in range(4)]
+    for cached in (False, True):
+        progress = []
+        top = Job(1, lambda p, desc="": progress.append(p) or True)
+        j = top.start_subjob([3, 7])  # as getmatches() does
+        eq_(len(matchblock.prepare_pictures(pictures, db, False, False, j=j)), 4)
+        assert -1 not in progress, cached
+        eq_(progress[-1], 30)  # its share, whether pictures were analyzed or already cached
+        j = j.start_subjob([9, 1])  # the comparing gets the other share
+        j.start_job(10)
+        j.set_progress(10)
+        eq_(progress[-1], 93)

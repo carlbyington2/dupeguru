@@ -106,6 +106,9 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                 prepared.append(picture)
         except (OSError, KeyError):
             needs_extraction.append(picture)
+    # This is a job of its own, even when there's nothing to extract: the matching that follows is
+    # the next one of the caller's subjob.
+    j.start_job(100)
     if needs_extraction:
         try:
             with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
@@ -131,6 +134,7 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                         prepared.append(picture)
         except MemoryError:
             logging.warning("Ran out of memory while preparing pictures")
+    j.set_progress(100)
     cache.close()
     return prepared
 
