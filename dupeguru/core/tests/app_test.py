@@ -567,3 +567,32 @@ class TestAppWithDirectoriesInTree:
         subnode = node[0]
         eq_(subnode.state, 1)
         self.dtree.view.check_gui_calls(["refresh_states"])
+
+
+class TestCaseClearPictureCache:
+    def test_clears_the_caches_of_every_prescale_and_their_sqlite_files(self, tmp_path):
+        app = TestApp().app
+        app.appdata = str(tmp_path)
+        names = [
+            f"cached_pictures{suffix}.db{side}"
+            for suffix in ["_accurate", "", "_turbo"]
+            for side in ["", "-wal", "-shm", "-journal"]
+        ]
+        for name in names + ["hash_cache.db", "debug.log", "cached_pictures_other.db"]:
+            (tmp_path / name).write_bytes(b"x")
+        app.clear_picture_cache()
+        eq_(sorted(p.name for p in tmp_path.iterdir()), ["cached_pictures_other.db", "debug.log", "hash_cache.db"])
+        app.clear_picture_cache()  # nothing left to delete is fine
+
+    def test_cache_path_follows_the_prescale_setting(self, tmp_path):
+        app = TestApp().app
+        app.appdata = str(tmp_path)
+        for prescale, name in [
+            (0, "cached_pictures_accurate.db"),
+            (1, "cached_pictures.db"),
+            (2, "cached_pictures_turbo.db"),
+        ]:
+            app.options["picture_prescale"] = prescale
+            eq_(app._get_picture_cache_path(), str(tmp_path / name))
+        del app.options["picture_prescale"]
+        eq_(app._get_picture_cache_path(), str(tmp_path / "cached_pictures.db"))

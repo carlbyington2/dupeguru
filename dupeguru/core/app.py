@@ -145,6 +145,14 @@ class JobType:
     DELETE = "job_delete"
 
 
+# The suffix of the picture cache's name for each ``picture_prescale`` setting: Accurate (0), Balanced
+# (1), Turbo (2). Balanced has none, so that it keeps using the caches made before the setting existed.
+PICTURE_CACHE_SUFFIXES = ["_accurate", "", "_turbo"]
+
+# The files SQLite keeps beside a database, in WAL or in rollback journal mode.
+SQLITE_SIDE_FILE_SUFFIXES = ["-wal", "-shm", "-journal"]
+
+
 class AppMode:
     STANDARD = 0
     MUSIC = 1
@@ -272,11 +280,12 @@ class DupeGuru(Broadcaster):
         self.result_table.connect()
         self.view.create_results_window()
 
-    def _get_picture_cache_path(self):
-        prescale = self.options.get("picture_prescale", 1)
-        # Balanced (1) = no suffix for backward compat with existing caches
-        suffixes = ["_accurate", "", "_turbo"]
-        cache_name = f"cached_pictures{suffixes[prescale]}.db"
+    def _get_picture_cache_path(self, prescale=None):
+        """The picture cache of the ``picture_prescale`` setting ``prescale``, or of the current one
+        if None: each setting has a cache of its own."""
+        if prescale is None:
+            prescale = self.options.get("picture_prescale", 1)
+        cache_name = f"cached_pictures{PICTURE_CACHE_SUFFIXES[prescale]}.db"
         return op.join(self.appdata, cache_name)
 
     def _get_dupe_sort_key(self, dupe, get_group, key, delta):
@@ -652,10 +661,16 @@ class DupeGuru(Broadcaster):
                 path = path.parent
 
     def clear_picture_cache(self):
-        try:
-            os.remove(self._get_picture_cache_path())
-        except FileNotFoundError:
-            pass  # we don't care
+        """Deletes the picture caches of every ``picture_prescale`` setting, not only the current
+        one, with the files SQLite may keep beside them, as a scan that didn't end cleanly leaves
+        them. Those go before the cache itself, so that none is left without its cache."""
+        for prescale in range(len(PICTURE_CACHE_SUFFIXES)):
+            path = self._get_picture_cache_path(prescale)
+            for filename in [path + suffix for suffix in SQLITE_SIDE_FILE_SUFFIXES] + [path]:
+                try:
+                    os.remove(filename)
+                except FileNotFoundError:
+                    pass  # we don't care
 
     def clear_hash_cache(self):
         fs.filesdb.clear()
