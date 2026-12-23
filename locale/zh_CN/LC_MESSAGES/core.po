@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-14 10:08-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-23 12:43-0700\n"
+"PO-Revision-Date: 2026-12-23 12:55-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
@@ -235,7 +235,7 @@ msgstr "此 ZIP 的内容是“{superset_name}”的真子集。这仅为提示�
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1215
+#: dupeguru/core/app.py:1218
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message}（已丢弃 {file_count} 个）"
@@ -263,6 +263,14 @@ msgstr[0] "从 {group_count} 个组中"
 msgid "{match_count} match found {from_groups}"
 msgid_plural "{match_count} matches found {from_groups}"
 msgstr[0] "{from_groups}找到 {match_count} 个匹配项"
+
+#. TRANSLATORS: Scan progress. {matches_found} is the translation of
+#. "{match_count} matches found
+#. {from_groups}". The plural form is chosen by {total}.
+#: dupeguru/core/engine.py:47
+msgid "{matches_found}, checked {count} of {total} file"
+msgid_plural "{matches_found}, checked {count} of {total} files"
+msgstr[0] "{matches_found}，已检查 {total} 个文件中的 {count} 个"
 
 #: dupeguru/core/gui/deletion_options.py:71
 msgid "You are sending {file_count} file to the Recycle Bin."
@@ -330,29 +338,29 @@ msgid "Contents"
 msgstr "内容"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:117
+#: dupeguru/core/pe/matchblock.py:121
 msgid "Analyzed {count} of {total} picture"
 msgid_plural "Analyzed {count} of {total} pictures"
 msgstr[0] "已分析 {total} 张图片中的 {count} 张"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:224
+#: dupeguru/core/pe/matchblock.py:276
 msgid "Performed {count} of {total} chunk match"
 msgid_plural "Performed {count} of {total} chunk matches"
 msgstr[0] "已执行 {total} 次块匹配中的 {count} 次"
 
-#: dupeguru/core/pe/matchblock.py:236
+#: dupeguru/core/pe/matchblock.py:288
 msgid "Preparing for matching"
 msgstr "准备进行匹配"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:284
+#: dupeguru/core/pe/matchblock.py:357
 msgid "Verified {count} of {total} match"
 msgid_plural "Verified {count} of {total} matches"
 msgstr[0] "已验证 {total} 个匹配项中的 {count} 个"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchexif.py:20
+#: dupeguru/core/pe/matchexif.py:28
 msgid "Read EXIF from {count} of {total} picture"
 msgid_plural "Read EXIF from {count} of {total} pictures"
 msgstr[0] "已读取 {total} 张图片中 {count} 张的 EXIF"
@@ -422,7 +430,7 @@ msgid "Oldest"
 msgstr "最旧"
 
 #. TRANSLATORS: Status line. The plural form is chosen by {total_count}.
-#: dupeguru/core/results.py:167
+#: dupeguru/core/results.py:166
 msgid ""
 "{mark_count} / {total_count} ({mark_size} / {total_size}) duplicate marked."
 msgid_plural ""
@@ -430,21 +438,21 @@ msgid_plural ""
 msgstr[0] ""
 "已标记 {mark_count} / {total_count} 个重复文件（{mark_size} / {total_size}）。"
 
-#: dupeguru/core/results.py:179
+#: dupeguru/core/results.py:178
 msgid " Reference files marked: {mark_count} ({total_count})."
 msgstr " 已标记的参考文件：{mark_count} ({total_count})。"
 
-#: dupeguru/core/results.py:184
+#: dupeguru/core/results.py:183
 msgid " filter: {filter}"
 msgstr " 过滤：{filter}"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/scanner.py:125
+#: dupeguru/core/scanner.py:139
 msgid "Read metadata from {count} of {total} file"
 msgid_plural "Read metadata from {count} of {total} files"
 msgstr[0] "已读取 {total} 个文件中 {count} 个的元数据"
 
-#: dupeguru/core/scanner.py:186
+#: dupeguru/core/scanner.py:389
 msgid "Almost done! Fiddling with results..."
 msgstr "即将完成！整理结果中..."
 

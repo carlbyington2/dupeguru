@@ -24,6 +24,12 @@ Les mots sont séparés par les espaces, toute la ponctuation est retirée (cert
 par rien) et tous les mots sont mis en minuscules. Par exemple, la chaîne « This guy's song(remix) » donne
 *this*, *guys*, *song* et *remix*.
 
+Pour que les scans restent rapides, un mot présent dans 50 fichiers ou plus ne sert pas à trouver
+quels fichiers comparer, sauf si tous les mots d'un fichier sont aussi courants. C'est pourquoi «
+untitled document copy » n'est pas comparé à des milliers de fichiers « untitled document ». Les
+fichiers comparés comptent toujours tous leurs mots dans le pourcentage de correspondance décrit
+ci-dessous.
+
 Une fois cela fait, le scan proprement dit commence. Trouver des doublons consiste seulement à trouver combien
 de mots deux chaînes données ont en commun. Si le :ref:`seuil du filtre <filter-hardness>` est,
 par exemple, de ``80``, cela signifie que 80 % des mots de deux chaînes doivent correspondre. Pour déterminer le
@@ -110,6 +116,15 @@ et dupeGuru confondrait alors les deux fichiers et vous supprimeriez peut-être
 l'original en pensant que le faux est un doublon. Ce
 scénario est très peu probable.
 
+Les empreintes sont conservées dans un cache des empreintes et réutilisées tant que la taille et la
+date de modification d'un fichier ne changent pas ; seul le premier scan d'un dossier lit donc ses
+fichiers en entier. **Fichier-->Vider le cache** le vide, ainsi que le cache des images.
+
+Les fichiers vides correspondent tous entre eux sans être lus, quand **Ignorer les fichiers plus
+petits que** est désactivé (il est activé par défaut).
+
+Les fichiers illisibles ne correspondent jamais, et sont listés dans le journal de débogage.
+
 La préférence :ref:`seuil du filtre <filter-hardness>` est ignorée pour ce scan.
 
 Dossiers
@@ -156,8 +171,12 @@ le fait est qu'à cause de la nature approximative de la tâche, nous devons qua
 à toutes les autres, ce qui rend l'algorithme quadratique (si ``N`` est le nombre d'images à comparer, le
 nombre de comparaisons à effectuer est ``N*N``).
 
-Cet algorithme est très naïf, mais en pratique, il fonctionne plutôt bien. Si vous maîtrisez un meilleur
-algorithme et que vous voulez améliorer dupeGuru, faites-le-moi savoir sans hésiter !
+Seules les images qui peuvent correspondre sont toutefois comparées. Les images sont réparties en
+ensembles selon leurs dimensions, sauf si « Comparer les images de tailles différentes » est activé
+; avec « Associer des images de différentes rotations » activé, une image et sa rotation sont dans
+le même ensemble. Dans un ensemble, deux images dont les couleurs globales sont trop éloignées pour
+atteindre le seuil ne sont jamais comparées. Cela rend les scans de grandes collections beaucoup
+plus rapides.
 
 Date EXIF
 ---------
@@ -167,6 +186,16 @@ Si ce tag est le même pour deux images, elles sont considérées comme des doub
 
 **Attention :** les images modifiées conservent souvent la même date EXIF ; méfiez-vous donc des faux positifs
 quand vous utilisez ce type de scan.
+
+La date ne compte que les secondes entières, donc des photos prises en rafale dans la même seconde
+correspondent entre elles.
+
+Un appareil dont l'horloge n'a jamais été réglée donne à toutes ses photos la même date par défaut.
+
+Les images dont la date n'est faite que de zéros (0000:00:00 00:00:00) ne correspondent jamais.
+
+Les images doivent aussi avoir les mêmes dimensions, sauf si « Comparer les images de tailles
+différentes » est activé.
 
 .. _distance de Levenshtein: http://en.wikipedia.org/wiki/Levenshtein_distance
 .. _get_close_matches: http://docs.python.org/3/library/difflib.html#difflib.get_close_matches

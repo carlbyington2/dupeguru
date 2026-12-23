@@ -23,7 +23,6 @@ dupeGuru-ն ծրագիր է՝ ձեր համակարգչում կրկնօրինա
 .. toctree::
     :maxdepth: 2
 
-    contribute
     quick_start
     folders
     preferences

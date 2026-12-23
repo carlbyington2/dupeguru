@@ -63,6 +63,9 @@ wirklich nicht das, was Sie wollen, oder? Daher verwirft dupeGuru in einem solch
 Übereinstimmung A-C (und zeigt einen Hinweis in der Statusleiste an). Wenn Sie also B löschen und erneut scannen, erhalten Sie
 in Ihren nächsten Ergebnissen eine Übereinstimmung A-C.
 
+Bei wortbasierten Scans zählt er auch die Referenzdateien, die weggelassen wurden, weil sie mit der
+Referenz der Gruppe identisch sind.
+
 Ich möchte alle Dateien aus einem bestimmten Ordner markieren. Was kann ich tun?
 --------------------------------------------------------------------------------
 
@@ -156,7 +159,8 @@ Warum ist der Inhalts-Scan im Modus Bild so langsam?
 
 Diese Scanmethode unterscheidet sich stark von den anderen Methoden. Sie kann doppelte Fotos erkennen, auch wenn sie
 nicht exakt gleich sind. Diese sehr praktische Fähigkeit hat ihren Preis: Zeit. Jedes Bild muss
-einzeln und unscharf mit allen anderen verglichen werden, und das kostet viel Rechenleistung.
+einzeln und unscharf mit allen anderen (zumindest allen anderen derselben Menge möglicher Treffer) verglichen
+werden, und das kostet viel Rechenleistung.
 
 Wenn Sie nur exakte Duplikate finden müssen, verwenden Sie einfach den Standardmodus von dupeGuru mit der
 Scanmethode Inhalt. Wenn Ihre Fotos EXIF-Tags haben, können Sie auch die Scanmethode „EXIF“ ausprobieren, die
@@ -168,13 +172,17 @@ Wo befinden sich die Benutzerdateien?
 Aus irgendeinem Grund möchten Sie die Benutzerdateien von dupeGuru (Debug-Protokolle, Caches usw.) entfernen oder bearbeiten.
 Wo sie sich befinden, hängt von Ihrer Plattform ab:
 
-* Linux: ``~/.local/share/data/Hardcoded Software/dupeGuru``
-* Mac OS X: ``~/Library/Application Support/dupeGuru``
+* Linux: ``~/.local/share/Hardcoded Software/dupeGuru``
+* Mac OS X: ``~/Library/Application Support/Hardcoded Software/dupeGuru``
+* Windows: ``%APPDATA%\Hardcoded Software\dupeGuru``
 
 Die Einstellungen werden an anderer Stelle gespeichert:
 
 * Linux: ``~/.config/Hardcoded Software/dupeGuru.conf``
-* Mac OS X: Im integrierten ``defaults``-System, als ``com.hardcoded-software.dupeguru``
+* Mac OS X: Im integrierten ``defaults``-System, als ``com.hardcoded-software.dupeGuru``
+* Windows: ``%APPDATA%\Hardcoded Software\dupeGuru\settings.ini``
+* Portable Kopie (eine Datei ``settings.ini`` neben dem Programm): der Ordner ``data`` neben dem
+  Programm, mit den Einstellungen in dieser ``settings.ini``
 
 .. _GitHub: https://github.com/carlbyington2/dupeguru
 .. _ein Issue eröffnen: https://github.com/carlbyington2/dupeguru/issues

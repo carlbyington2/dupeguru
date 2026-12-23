@@ -13,25 +13,36 @@ modes, the last is for the Picture mode. The scanning process is configured thro
 Worded scans
 ------------
 
-Worded scans extract a string from each file and split it into words. The string can come from two
-different sources: **Filename** or **Tags** (Music mode only).
+Worded scans extract a string from each file and split it into
+words. The string can come from two different sources: **Filename** or
+**Tags** (Music mode only).
 
-When our source is music tags, we have to choose which tags to use. If, for example, we choose to
-analyse *artist* and *title* tags, we'd end up with strings like
-"The White Stripes - Seven Nation Army".
+When our source is music tags, we have to choose which tags to
+use. If, for example, we choose to analyse *artist* and *title* tags,
+we'd end up with strings like "The White Stripes - Seven Nation Army".
 
-Words are split by space characters, with all punctuation removed (some are replaced by spaces, some
-by nothing) and all words lowercased. For example, the string "This guy's song(remix)" yields
+Words are split by space characters, with all punctuation removed
+(some are replaced by spaces, some by nothing) and all words
+lowercased. For example, the string "This guy's song(remix)" yields
 *this*, *guys*, *song* and *remix*.
 
-Once this is done, the scanning dance begins. Finding duplicates is only a matter of finding how
-many words in common two given strings have. If the :ref:`filter hardness <filter-hardness>` is,
-for example, ``80``, it means that 80% of the words of two strings must match. To determine the
-matching percentage, dupeGuru first counts the total number of words in **both** strings, then count
-the number of words matching (every word matching count as 2), and then divide the number of words
-matching by the total number of words. If the result is higher or equal than the filter hardness,
-we have a duplicate match. For example, "a b c d" and "c d e" have a matching percentage of 57
-(4 words matching, 7 total words).
+To keep scans fast, a word found in 50 or more files isn't used to
+find which files to compare, unless all of a file's words are that
+common. That's why "untitled document copy" isn't compared with
+thousands of "untitled document" files. Files that are compared still
+count all their words in the matching percentage below.
+
+Once this is done, the scanning dance begins. Finding duplicates is
+only a matter of finding how many words in common two given strings
+have. If the :ref:`filter hardness <filter-hardness>` is, for example,
+``80``, it means that 80% of the words of two strings must match. To
+determine the matching percentage, dupeGuru first counts the total
+number of words in **both** strings, then count the number of words
+matching (every word matching count as 2), and then divide the number
+of words matching by the total number of words. If the result is
+higher or equal than the filter hardness, we have a duplicate
+match. For example, "a b c d" and "c d e" have a matching percentage
+of 57 (4 words matching, 7 total words).
 
 Fields
 ^^^^^^
@@ -95,12 +106,15 @@ have found otherwise. The scan process also is significantly slower with this op
 Contents scans
 --------------
 
-Contents scans are much simpler than worded scans. We read files and if the content is exactly the
-same, we consider the two files duplicates.
+Contents scans are much simpler than worded scans. We read files and
+if the content is exactly the same, we consider the two files
+duplicates.
 
-This is, of course, quite longer than comparing filenames and, to avoid needlessly reading whole
-file contents, we start by looking at file sizes. After having grouped our files by size, we discard
-every file that is alone in its group. Then, we proceed to read the contents of our remaining files.
+This is, of course, quite longer than comparing filenames and, to
+avoid needlessly reading whole file contents, we start by looking at
+file sizes. After having grouped our files by size, we discard every
+file that is alone in its group. Then, we proceed to read the contents
+of our remaining files.
 
 xxhash hashes are used to compare contents. xxhash is not a
 cryptographic hash and so is vulnerable to malicious crafted
@@ -109,6 +123,16 @@ same size and hash as an original file, get you to install them both,
 and then dupeGuru would confuse the two files and you would perhaps
 delete the original thinking the fake one is a duplicate. That
 scenario is very unlikely.
+
+Digests are kept in a hash cache, and reused as long as a file's size
+and modification time don't change, so only the first scan of a folder
+reads its files in full. **File-->Clear Cache** empties it, along with
+the picture cache.
+
+Empty files all match each other without being read, when **Ignore
+files smaller than** is off (it is on by default).
+
+Files that can't be read never match, and are listed in the debug log.
 
 The :ref:`filter hardness <filter-hardness>` preference is ignored in this scan.
 
@@ -140,7 +164,7 @@ We start by opening every picture in RGB bitmap mode, then we "blockify" the pic
 It's very time consuming and the result is cached in a database (the "picture cache").
 
 Once we've done that, we can start comparing them. Each tile in the grid (an average color) is
-compared to its corresponding grid on the other picture and a color diff is computer (it's simply
+compared to its corresponding grid on the other picture and a color diff is computed (it's simply
 a sum of the difference of R, G and B on each side). All these sums are added up to a final "score".
 
 If that score is smaller or equal to ``100 - threshold``, we have a match.
@@ -156,17 +180,34 @@ the fact of the matter is that, due to the fuzziness of the task, we still have 
 to every other, making the algorithm quadratic (if ``N`` is the number of pictures to compare, the
 number of comparisons to perform is ``N*N``).
 
-This algorithm is very naive, but in the field, it works rather well. If you master a better
-algorithm and want to improve dupeGuru, by all means, let me know!
+Only pictures that could match are compared, though. Pictures are
+split into sets by their dimensions, unless "Match pictures of
+different dimensions" is on; with "Match pictures of different
+rotations" on, a picture and its rotation are in the same set. Within
+a set, two pictures whose overall colours are too far apart to reach
+the threshold are never compared.  This makes scans of large
+collections much faster.
 
 EXIF Timestamp
 --------------
 
-This one is easy. We read the EXIF information of every picture and extract the ``DateTimeOriginal``
-tag. If the tag is the same for two pictures, they're considered duplicates.
+This one is easy. We read the EXIF information of every picture and
+extract the ``DateTimeOriginal`` tag. If the tag is the same for two
+pictures, they're considered duplicates.
 
-**Warning:** Modified pictures often keep the same EXIF timestamp, so watch out for false positives
-when you use that scan type.
+**Warning:** Modified pictures often keep the same EXIF timestamp, so
+watch out for false positives when you use that scan type.
+
+The timestamp only counts whole seconds, so burst shots from the same
+second match each other.
+
+A camera whose clock was never set gives all its photos the same
+default date.
+
+Pictures whose timestamp is all zeros (0000:00:00 00:00:00) never match.
+
+Pictures must also have the same dimensions, unless "Match pictures of
+different dimensions" is on.
 
 .. _Levenshtein distance: http://en.wikipedia.org/wiki/Levenshtein_distance
 .. _get_close_matches: http://docs.python.org/3/library/difflib.html#difflib.get_close_matches

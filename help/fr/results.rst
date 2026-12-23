@@ -16,6 +16,10 @@ Quand tous les fichiers d'un groupe doivent partir, cochez **Autoriser le marqua
 
 Ce qui détermine quels fichiers sont des références et lesquels sont des doublons, c'est d'abord l'état de leur dossier. Un fichier d'un dossier de référence sera toujours la référence dans un groupe de doublons. Si tous les fichiers viennent de dossiers normaux, c'est la taille qui détermine quel fichier sera la référence d'un groupe de doublons. dupeGuru suppose que vous voulez toujours garder le plus gros fichier, donc les plus gros fichiers prennent la position de référence.
 
+Quand des fichiers ont la même taille, comme c'est toujours le cas dans un scan Contenu, dupeGuru préfère comme référence un fichier dont le nom ne contient pas « copy », puis un fichier dont le nom n'est pas le nom d'un autre suivi d'un numéro (comme « photo (2) »), puis celui qui est dans le dossier le plus profond, et enfin le premier par chemin.
+
+Un groupe n'a qu'un seul fichier d'un dossier de référence, puisque deux fichiers de référence ne correspondent jamais entre eux. Quand plusieurs fichiers de dossiers de référence sont identiques entre eux et à un doublon, le groupe garde le premier d'entre eux par chemin, dans l'ordre alphabétique de leurs chemins complets, et laisse les autres hors des résultats. Ces autres fichiers de référence ne sont ni perdus ni marqués ; ils n'apparaissent simplement pas, car la référence affichée les représente déjà tous.
+
 Vous pouvez changer manuellement le fichier de référence d'un groupe. Pour cela, sélectionnez le fichier en double que vous voulez
 promouvoir en référence, et cliquez sur **Actions-->Transformer les fichiers sélectionnés en références**.
 
@@ -32,6 +36,23 @@ Marquer et sélectionner
 -----------------------
 
 Un doublon **marqué** est un doublon dont la petite case à côté contient une coche. Un doublon **sélectionné** est un doublon en surbrillance. La sélection multiple se fait dans dupeGuru de la manière habituelle (clic avec Maj/Commande/Contrôle). Vous pouvez basculer l'état de marquage de tous les doublons sélectionnés en appuyant sur **espace**.
+
+Fichiers liés
+-------------
+
+Certains fichiers des résultats ne sont pas de simples copies : ce sont des liens en dur, des cibles de liens symboliques, ou des fichiers atteints par un dossier lié. En supprimer un n'a pas le même effet que supprimer une copie, c'est pourquoi dupeGuru signale leurs lignes par un petit symbole à droite de la colonne de marquage :
+
+* **Deux pages superposées** : le fichier est un lien en dur, un seul fichier avec plusieurs noms. Son espace disque n'est libéré qu'à la suppression de son dernier nom ; le supprimer comme doublon de ses autres noms ne libère donc rien.
+* **Une flèche pointant vers une page** : un lien symbolique des dossiers scannés pointe vers ce fichier. Supprimer ou déplacer le fichier casse ce lien. Les liens symboliques eux-mêmes n'apparaissent jamais dans les résultats.
+* **Un dossier avec une flèche** : le fichier a été atteint par un dossier lié, un lien symbolique (ou, sous Windows, une jonction) vers un dossier. Le même fichier peut alors apparaître deux fois, une fois sous son propre chemin et une fois par le lien.
+
+Un fichier qui relève de plusieurs de ces cas affiche le premier symbole de la liste.
+
+Survolez le symbole pour voir une info-bulle avec les autres chemins du fichier : les autres lignes de son groupe qui sont le même fichier, ses autres noms en tant que lien en dur, les liens symboliques vers lui, ou le dossier lié par lequel il a été atteint et l'endroit où mène ce dossier. Les autres noms d'un lien en dur ne peuvent être listés que sous Windows ; ailleurs, l'info-bulle en donne le nombre.
+
+Les lignes d'un groupe qui sont le même fichier ont des symboles de la même couleur, et chacun de ces ensembles dans un groupe a sa propre couleur. Un symbole gris signifie que le fichier n'est lié qu'à des fichiers hors de son groupe.
+
+Soyez prudent quand deux lignes d'un groupe sont le même fichier. Pour un fichier listé par un dossier lié, les deux lignes sont un seul et même fichier : en supprimer une le supprime pour les deux, et supprimer les deux lignes supprime la seule copie. Pour un lien en dur, supprimer un nom laisse le fichier sous ses autres noms et ne libère aucun espace. Avant de supprimer, vérifiez que ce que vous gardez est un fichier à part entière, et non un autre nom ou un autre chemin du fichier que vous supprimez.
 
 Ne pas montrer les références
 -----------------------------

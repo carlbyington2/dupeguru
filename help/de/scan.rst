@@ -24,6 +24,12 @@ Wörter werden an Leerzeichen getrennt, wobei alle Satzzeichen entfernt werden (
 durch nichts) und alle Wörter in Kleinbuchstaben umgewandelt werden. Die Zeichenkette „This guy's song(remix)“ ergibt zum Beispiel
 *this*, *guys*, *song* und *remix*.
 
+Damit Scans schnell bleiben, wird ein Wort, das in 50 oder mehr Dateien vorkommt, nicht verwendet,
+um zu finden, welche Dateien verglichen werden, es sei denn, alle Wörter einer Datei sind so häufig.
+Deshalb wird „untitled document copy“ nicht mit Tausenden von „untitled document“-Dateien
+verglichen. Verglichene Dateien zählen weiterhin alle ihre Wörter im unten beschriebenen
+Übereinstimmungsgrad.
+
 Danach beginnt der eigentliche Scan. Duplikate zu finden heißt nur herauszufinden, wie
 viele Wörter zwei gegebene Zeichenketten gemeinsam haben. Beträgt die :ref:`Filterempfindlichkeit <filter-hardness>`
 zum Beispiel ``80``, müssen 80 % der Wörter zweier Zeichenketten übereinstimmen. Um den
@@ -110,6 +116,16 @@ und dann würde dupeGuru die beiden Dateien verwechseln, und Sie würden viellei
 das Original löschen, weil Sie die Fälschung für ein Duplikat halten. Dieses
 Szenario ist sehr unwahrscheinlich.
 
+Die Hashes werden in einem Hash-Cache gespeichert und wiederverwendet, solange sich Größe und
+Änderungszeit einer Datei nicht ändern, sodass nur der erste Scan eines Ordners seine Dateien
+vollständig liest. **Datei-->Zwischenspeicher leeren** leert ihn, zusammen mit dem Bild-Cache.
+
+Leere Dateien passen alle zueinander, ohne gelesen zu werden, wenn **Ignoriere Dateien kleiner als**
+ausgeschaltet ist (standardmäßig ist es eingeschaltet).
+
+Dateien, die nicht gelesen werden können, passen nie zu anderen und werden im Debug-Protokoll
+aufgeführt.
+
 Die Einstellung :ref:`Filterempfindlichkeit <filter-hardness>` wird bei diesem Scan ignoriert.
 
 Ordner
@@ -156,8 +172,12 @@ Tatsache ist, dass wir wegen der Unschärfe der Aufgabe trotzdem jedes Bild
 mit jedem anderen vergleichen müssen, was den Algorithmus quadratisch macht (wenn ``N`` die Anzahl der zu vergleichenden Bilder ist, ist die
 Anzahl der durchzuführenden Vergleiche ``N*N``).
 
-Dieser Algorithmus ist sehr naiv, funktioniert in der Praxis aber recht gut. Wenn Sie einen besseren
-Algorithmus beherrschen und dupeGuru verbessern möchten, lassen Sie es mich unbedingt wissen!
+Verglichen werden allerdings nur Bilder, die übereinstimmen können. Die Bilder werden nach ihren
+Abmessungen in Mengen aufgeteilt, außer wenn „Gleiche Bilder mit unterschiedlicher Auflösung ab“
+eingeschaltet ist; bei eingeschaltetem „Gleiche Bilder mit unterschiedlicher Drehung ab“ liegen ein
+Bild und seine Drehung in derselben Menge. Innerhalb einer Menge werden zwei Bilder, deren
+Gesamtfarben zu weit auseinanderliegen, um den Schwellenwert zu erreichen, nie verglichen. Das macht
+Scans großer Sammlungen viel schneller.
 
 EXIF Zeitstempel
 ----------------
@@ -167,6 +187,16 @@ Ist dieser Tag bei zwei Bildern gleich, gelten sie als Duplikate.
 
 **Warnung:** Bearbeitete Bilder behalten oft denselben EXIF-Zeitstempel, achten Sie also auf falsche Treffer,
 wenn Sie diesen Scantyp verwenden.
+
+Der Zeitstempel zählt nur ganze Sekunden, daher passen Serienaufnahmen aus derselben Sekunde
+zueinander.
+
+Eine Kamera, deren Uhr nie gestellt wurde, gibt all ihren Fotos dasselbe Standarddatum.
+
+Bilder, deren Zeitstempel nur aus Nullen besteht (0000:00:00 00:00:00), passen nie.
+
+Bilder müssen außerdem dieselben Abmessungen haben, außer wenn „Gleiche Bilder mit unterschiedlicher
+Auflösung ab“ eingeschaltet ist.
 
 .. _Levenshtein-Distanz: http://en.wikipedia.org/wiki/Levenshtein_distance
 .. _get_close_matches: http://docs.python.org/3/library/difflib.html#difflib.get_close_matches

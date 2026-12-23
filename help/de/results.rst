@@ -16,6 +16,10 @@ Wenn alle Dateien einer Gruppe weg sollen, kreuzen Sie **Markieren von Referenze
 
 Welche Dateien Referenzen und welche Duplikate sind, wird zuerst durch den Zustand ihres Ordners bestimmt. Eine Datei aus einem Referenzordner ist in einer Duplikatgruppe immer die Referenz. Stammen alle Dateien aus normalen Ordnern, bestimmt die Größe, welche Datei die Referenz einer Duplikatgruppe ist. dupeGuru geht davon aus, dass Sie immer die größte Datei behalten möchten, daher nehmen die größten Dateien die Referenzposition ein.
 
+Haben Dateien dieselbe Größe, wie immer bei einem Inhalts-Scan, bevorzugt dupeGuru als Referenz eine Datei, deren Name nicht „copy“ enthält, dann eine, deren Name nicht der Name einer anderen Datei mit angehängter Zahl ist (wie bei „photo (2)“), dann die im tiefer liegenden Ordner und schließlich die erste nach Pfad.
+
+Eine Gruppe hat nur eine Datei aus einem Referenzordner, da zwei Referenzdateien nie zueinander passen. Sind mehrere Dateien aus Referenzordnern untereinander und mit einem Duplikat identisch, behält die Gruppe die erste davon nach Pfad, in alphabetischer Reihenfolge ihrer vollständigen Pfade, und lässt die anderen aus den Ergebnissen weg. Diese anderen Referenzdateien gehen nicht verloren und werden nicht markiert; sie erscheinen einfach nicht, weil die angezeigte Referenz bereits für alle steht.
+
 Sie können die Referenzdatei einer Gruppe manuell ändern. Wählen Sie dazu die Duplikatdatei aus, die Sie
 zur Referenz befördern möchten, und klicken Sie auf **Aktionen-->Mache Auswahl zur Referenz**.
 
@@ -32,6 +36,23 @@ Markieren und Auswählen
 -----------------------
 
 Ein **markiertes** Duplikat ist ein Duplikat, in dessen kleinem Kästchen daneben ein Häkchen steht. Ein **ausgewähltes** Duplikat ist ein hervorgehobenes Duplikat. Mehrfachauswahlen funktionieren in dupeGuru auf die übliche Weise (Klick mit Umschalt/Befehl/Strg). Sie können den Markierungsstatus aller ausgewählten Duplikate umschalten, indem Sie die **Leertaste** drücken.
+
+Verknüpfte Dateien
+------------------
+
+Manche Dateien in den Ergebnissen sind keine einfachen Kopien: Es sind Hardlinks, Ziele symbolischer Links oder Dateien, die über einen verknüpften Ordner erreicht wurden. Eine davon zu löschen bewirkt nicht dasselbe wie das Löschen einer Kopie, daher kennzeichnet dupeGuru ihre Zeilen mit einem kleinen Symbol rechts in der Markierungsspalte:
+
+* **Zwei überlappende Seiten**: Die Datei ist ein Hardlink, eine Datei mit mehreren Namen. Ihr Speicherplatz wird erst freigegeben, wenn ihr letzter Name gelöscht wird; sie als Duplikat ihrer anderen Namen zu löschen, gibt also nichts frei.
+* **Ein Pfeil, der auf eine Seite zeigt**: Ein symbolischer Link in den gescannten Ordnern zeigt auf diese Datei. Wird die Datei gelöscht oder verschoben, ist dieser Link defekt. Die symbolischen Links selbst erscheinen nie in den Ergebnissen.
+* **Ein Ordner mit einem Pfeil**: Die Datei wurde über einen verknüpften Ordner erreicht, einen symbolischen Link (oder unter Windows eine Verzeichnisverbindung) auf einen Ordner. Dieselbe Datei kann dann zweimal aufgeführt sein, einmal unter ihrem eigenen Pfad und einmal über den Link.
+
+Trifft mehr als eines davon auf eine Datei zu, zeigt sie das erste Symbol der Liste.
+
+Bewegen Sie den Mauszeiger über das Symbol, um einen Tooltip mit den anderen Pfaden der Datei zu sehen: den anderen Zeilen ihrer Gruppe, die dieselbe Datei sind, ihren anderen Namen als Hardlink, den symbolischen Links auf sie oder dem verknüpften Ordner, über den sie erreicht wurde, und wohin dieser Ordner führt. Die anderen Namen eines Hardlinks lassen sich nur unter Windows auflisten; anderswo nennt der Tooltip ihre Anzahl.
+
+Zeilen einer Gruppe, die dieselbe Datei sind, haben Symbole derselben Farbe, und jede solche Menge in einer Gruppe hat ihre eigene Farbe. Ein graues Symbol bedeutet, dass die Datei nur mit Dateien außerhalb ihrer Gruppe verknüpft ist.
+
+Vorsicht, wenn zwei Zeilen einer Gruppe dieselbe Datei sind. Bei einer Datei, die über einen verknüpften Ordner aufgeführt ist, sind beide Zeilen die eine Datei: Wird eine gelöscht, ist sie für beide gelöscht, und wer beide Zeilen löscht, löscht die einzige Kopie. Bei einem Hardlink lässt das Löschen eines Namens die Datei unter ihren anderen Namen bestehen und gibt keinen Platz frei. Prüfen Sie vor dem Löschen, dass das, was Sie behalten, eine eigene Datei ist und nicht ein anderer Name oder ein anderer Pfad der Datei, die Sie löschen.
 
 Nur Duplikate anzeigen
 ----------------------

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-14 10:08-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-23 12:43-0700\n"
+"PO-Revision-Date: 2026-12-23 12:55-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -271,7 +271,7 @@ msgstr ""
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1215
+#: dupeguru/core/app.py:1218
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message} ({file_count} отброшен)"
@@ -309,6 +309,16 @@ msgid_plural "{match_count} matches found {from_groups}"
 msgstr[0] "Найдено {match_count} совпадение {from_groups}"
 msgstr[1] "Найдено {match_count} совпадения {from_groups}"
 msgstr[2] "Найдено {match_count} совпадений {from_groups}"
+
+#. TRANSLATORS: Scan progress. {matches_found} is the translation of
+#. "{match_count} matches found
+#. {from_groups}". The plural form is chosen by {total}.
+#: dupeguru/core/engine.py:47
+msgid "{matches_found}, checked {count} of {total} file"
+msgid_plural "{matches_found}, checked {count} of {total} files"
+msgstr[0] "{matches_found}, проверено {count} из {total} файла"
+msgstr[1] "{matches_found}, проверено {count} из {total} файлов"
+msgstr[2] "{matches_found}, проверено {count} из {total} файлов"
 
 #: dupeguru/core/gui/deletion_options.py:71
 msgid "You are sending {file_count} file to the Recycle Bin."
@@ -389,7 +399,7 @@ msgid "Contents"
 msgstr "Содержание"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:117
+#: dupeguru/core/pe/matchblock.py:121
 msgid "Analyzed {count} of {total} picture"
 msgid_plural "Analyzed {count} of {total} pictures"
 msgstr[0] "Проанализировано {count} из {total} изображения"
@@ -397,19 +407,19 @@ msgstr[1] "Проанализировано {count} из {total} изображ�
 msgstr[2] "Проанализировано {count} из {total} изображений"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:224
+#: dupeguru/core/pe/matchblock.py:276
 msgid "Performed {count} of {total} chunk match"
 msgid_plural "Performed {count} of {total} chunk matches"
 msgstr[0] "Выполнено {count} из {total} сравнения блоков"
 msgstr[1] "Выполнено {count} из {total} сравнений блоков"
 msgstr[2] "Выполнено {count} из {total} сравнений блоков"
 
-#: dupeguru/core/pe/matchblock.py:236
+#: dupeguru/core/pe/matchblock.py:288
 msgid "Preparing for matching"
 msgstr "Подготовка для сравнения"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:284
+#: dupeguru/core/pe/matchblock.py:357
 msgid "Verified {count} of {total} match"
 msgid_plural "Verified {count} of {total} matches"
 msgstr[0] "Проверено {count} из {total} совпадения"
@@ -417,7 +427,7 @@ msgstr[1] "Проверено {count} из {total} совпадений"
 msgstr[2] "Проверено {count} из {total} совпадений"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchexif.py:20
+#: dupeguru/core/pe/matchexif.py:28
 msgid "Read EXIF from {count} of {total} picture"
 msgid_plural "Read EXIF from {count} of {total} pictures"
 msgstr[0] "Прочитаны данные EXIF {count} из {total} изображения"
@@ -489,7 +499,7 @@ msgid "Oldest"
 msgstr "Старейший"
 
 #. TRANSLATORS: Status line. The plural form is chosen by {total_count}.
-#: dupeguru/core/results.py:167
+#: dupeguru/core/results.py:166
 msgid ""
 "{mark_count} / {total_count} ({mark_size} / {total_size}) duplicate marked."
 msgid_plural ""
@@ -503,23 +513,23 @@ msgstr[2] ""
 "{mark_count} / {total_count} ({mark_size} / {total_size}) дубликатов "
 "отмечено."
 
-#: dupeguru/core/results.py:179
+#: dupeguru/core/results.py:178
 msgid " Reference files marked: {mark_count} ({total_count})."
 msgstr " Эталонные файлы отмечены: {mark_count} ({total_count})."
 
-#: dupeguru/core/results.py:184
+#: dupeguru/core/results.py:183
 msgid " filter: {filter}"
 msgstr " фильтр: {filter}"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/scanner.py:125
+#: dupeguru/core/scanner.py:139
 msgid "Read metadata from {count} of {total} file"
 msgid_plural "Read metadata from {count} of {total} files"
 msgstr[0] "Прочитаны метаданные {count} из {total} файла"
 msgstr[1] "Прочитаны метаданные {count} из {total} файлов"
 msgstr[2] "Прочитаны метаданные {count} из {total} файлов"
 
-#: dupeguru/core/scanner.py:186
+#: dupeguru/core/scanner.py:389
 msgid "Almost done! Fiddling with results..."
 msgstr "Почти готово! Вожусь с результатами..."
 

@@ -23,7 +23,6 @@ dupeGuru — це програма для пошуку дублікатів фа
 .. toctree::
     :maxdepth: 2
 
-    contribute
     quick_start
     folders
     preferences
