@@ -162,7 +162,7 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: dupeguru.${{ steps.version.outputs.full_version }}.arm64
-          retention-days: 2
+          retention-days: 10
           path: |
             dist/dupeguru.app
             dist/dupeguru.dmg

@@ -60,6 +60,16 @@ the following pull requests merged:
 * PR1465 - Keep distinct files whose paths differ only by case
 * git db354bc - perf: Group identical files in Contents scans without a match per pair
 * git d29eb78 - fix: Never match files whose digests couldn't be read
+* git 9d22a4e - perf: Group pictures with the same EXIF timestamp without a match per pair
+* git 42eb82e - perf: Match files with the same words once in word-based scans
+* git 032eb39 - fix: Score a pair of names the same whichever comes first
+* git cc4fb5c - perf: Commit the hash cache's writes together
+* git e41b6c7 - perf: Commit the picture cache's writes together
+* git 1d516b2 - perf: Compare only pictures that can match in picture blocks scans
+* git 71d2626 - fix: Fill the progress bar during picture blocks scans
+* git 0d813ff - feat: Move the progress of Contents scans file by file
+* git beec8b1 - fix: Let the matching of a scan move the progress bar to its end
+* git 4e5beac - feat: Count the files checked in the progress message of Contents scans
 
 ## Other changes
 

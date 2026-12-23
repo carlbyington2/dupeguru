@@ -147,7 +147,7 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: dupeguru.${{ steps.version.outputs.full_version }}
-          retention-days: 2
+          retention-days: 10
           path: release/*
 
       - name: Upload test results
@@ -155,5 +155,5 @@ jobs:
         if: always()
         with:
           name: test-results
-          retention-days: 2
+          retention-days: 10
           path: build/test-results.xml

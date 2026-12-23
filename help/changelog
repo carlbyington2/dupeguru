@@ -1,6 +1,16 @@
-=== 4.3.1^20261222git (2026-12-22)
+=== 4.3.1^20261223git (2026-12-23)
 * perf: Group identical files in Contents scans without a match per pair
 * fix: Never match files whose digests couldn't be read
+* perf: Group pictures with the same EXIF timestamp without a match per pair
+* perf: Match files with the same words once in word-based scans
+* fix: Score a pair of names the same whichever comes first
+* perf: Commit the hash cache's writes together
+* perf: Commit the picture cache's writes together
+* perf: Compare only pictures that can match in picture blocks scans
+* fix: Fill the progress bar during picture blocks scans
+* feat: Move the progress of Contents scans file by file
+* fix: Let the matching of a scan move the progress bar to its end
+* feat: Count the files checked in the progress message of Contents scans
 
 === 4.3.1^20261220git (2026-12-20)
 * feat: Sort the duplicates within each group
