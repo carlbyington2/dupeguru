@@ -39,6 +39,18 @@ def progress_message(match_count: int, group_count: int) -> str:
     ).format(match_count=match_count, from_groups=from_groups)
 
 
+def contents_progress_message(match_count: int, group_count: int, checked: int, total: int) -> str:
+    """The progress message of :func:`get_identical_sets`: :func:`progress_message`, and how many
+    of the files are checked: whose contents are known to match others or not."""
+    # TRANSLATORS: Scan progress. {matches_found} is the translation of "{match_count} matches found
+    # {from_groups}". The plural form is chosen by {total}.
+    return trn(
+        "{matches_found}, checked {count} of {total} file",
+        "{matches_found}, checked {count} of {total} files",
+        total,
+    ).format(matches_found=progress_message(match_count, group_count), count=checked, total=total)
+
+
 def getwords(s):
     # We decompose the string so that ascii letters with accents can be part of the word.
     s = normalize("NFD", s)
@@ -414,23 +426,29 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
     for f in files:
         size2files[f.size][f] = None
     del files
+    file_count = sum(len(files) for files in size2files.values())
     possible_matches = [list(files) for files in size2files.values() if len(files) > 1]
     del size2files
     result = []
     match_count = 0
+    # Files checked: whose contents are known to match others or not. A file whose size no other
+    # file has is checked from the start.
+    checked = file_count - sum(len(group) for group in possible_matches)
     # Each file can cost FILE_PROGRESS_COST and its size: see after_partial() and after_full().
     total = sum(len(group) * (FILE_PROGRESS_COST + group[0].size) for group in possible_matches)
-    j.start_job(total, progress_message(0, 0))
+    j.start_job(total, contents_progress_message(0, 0, checked, file_count))
     done = 0
     group_count = 0
     for group in possible_matches:
-        desc = progress_message(match_count, group_count)
+        checked_before = checked
 
         def after_partial(f):
-            j.add_progress(FILE_PROGRESS_COST, desc)
+            j.add_progress(FILE_PROGRESS_COST, contents_progress_message(match_count, group_count, checked, file_count))
 
         def after_full(f):
-            j.add_progress(f.size, desc)
+            nonlocal checked
+            checked += 1
+            j.add_progress(f.size, contents_progress_message(match_count, group_count, checked, file_count))
 
         if _has_non_ref(group):
             if group[0].size == 0:
@@ -447,6 +465,8 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
                         candidates += [b for b in _buckets(bucket, "digest_samples") if _has_non_ref(b)]
                     else:
                         candidates.append(bucket)
+                # Only the files left are read in full: the others are checked now.
+                checked += len(group) - sum(len(bucket) for bucket in candidates)
                 candidates = [b for bucket in candidates for b in _buckets(bucket, "digest", after_full)]
             for identical in candidates:
                 if _has_non_ref(identical):
@@ -458,7 +478,8 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
         # Up to the end of the group, for what wasn't read: files told apart by their partial
         # digest, or that don't need reading at all.
         done += len(group) * (FILE_PROGRESS_COST + group[0].size)
-        j.set_progress(done, progress_message(match_count, group_count))
+        checked = checked_before + len(group)
+        j.set_progress(done, contents_progress_message(match_count, group_count, checked, file_count))
     return result
 
 

@@ -364,3 +364,28 @@ class TestProgress:
         with raises(JobCancelled):
             engine.get_identical_sets(files, j=Job(1, cancel_after_10))
         eq_(len(updates), 10)  # within the group
+
+    def test_message_counts_the_files_checked_within_a_size_group(self):
+        # Within one size group, the matches found can't change before its end: the message also
+        # counts the files checked, which moves with every file read in full.
+        from dupeguru.hscommon.jobprogress.job import Job
+
+        files = [no(f"big{i}", "x", size=10 * 1024 * 1024) for i in range(5)]
+        files.append(no("other", "y", size=10 * 1024 * 1024))  # told apart by its partial digest
+        files.append(no("alone", "z", size=5))  # no other file has its size
+        messages = []
+        engine.get_identical_sets(files, j=Job(1, lambda p, desc="": messages.append(desc) or True))
+        messages = list(dict.fromkeys(messages))  # each once, in order
+        # "other" is checked with the partial digests, and shows with the first file read in full.
+        eq_(
+            messages,
+            [
+                "0 matches found from 0 groups, checked 1 of 7 files",
+                "0 matches found from 0 groups, checked 3 of 7 files",
+                "0 matches found from 0 groups, checked 4 of 7 files",
+                "0 matches found from 0 groups, checked 5 of 7 files",
+                "0 matches found from 0 groups, checked 6 of 7 files",
+                "0 matches found from 0 groups, checked 7 of 7 files",
+                "10 matches found from 1 group, checked 7 of 7 files",
+            ],
+        )
