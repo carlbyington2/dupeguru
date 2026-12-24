@@ -4,7 +4,7 @@
 
 """Picture blocks scans only compare pictures that can match."""
 
-from pytest import skip
+from pytest import raises, skip
 
 from dupeguru.hscommon.testutil import eq_
 
@@ -116,3 +116,40 @@ def test_preparing_pictures_is_a_job_of_its_own(tmpdir, monkeypatch):
         j.start_job(10)
         j.set_progress(10)
         eq_(progress[-1], 93)
+
+
+def test_cancelling_stops_the_workers(tmpdir, monkeypatch):
+    # Cancelling was only seen between chunks, and left the workers running until dupeGuru quit.
+    from dupeguru.hscommon.jobprogress.job import Job, JobCancelled
+
+    calls = []
+
+    class NeverReady:
+        def ready(self):
+            return False
+
+        def wait(self, timeout):
+            calls.append("wait")
+
+    class Pool:
+        def apply_async(self, func, args):
+            return NeverReady()
+
+        def __getattr__(self, name):
+            return lambda: calls.append(name)
+
+    dbname = str(tmpdir.join("cache.db"))
+    pictures = []
+    c = SqliteCache(dbname)
+    for i in range(3):
+        picture = Picture(None)
+        picture.unicode_path = f"p{i}"
+        picture.is_ref = False
+        c[picture.unicode_path] = [[(1, 2, 3)]] * 8
+        pictures.append(picture)
+    c.close()
+    monkeypatch.setattr(matchblock, "prepare_pictures", lambda pictures, *args, **kwargs: pictures)
+    monkeypatch.setattr(matchblock.multiprocessing, "Pool", Pool)
+    with raises(JobCancelled):
+        matchblock.getmatches(pictures, dbname, 95, j=Job(1, lambda *args: calls.count("wait") < 3))
+    eq_(calls, ["wait"] * 3 + ["terminate", "join"])

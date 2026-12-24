@@ -53,6 +53,10 @@ except Exception:
     logging.warning("Had problems to determine cpu count on launch.")
     RESULTS_QUEUE_LIMIT = 8
 
+# How long to wait for a result, in seconds, before looking at the others and whether the scan was
+# cancelled.
+RESULTS_WAIT = 0.05
+
 
 def get_cache(cache_path, readonly=False):
     return SqliteCache(cache_path, readonly=readonly)
@@ -266,6 +270,8 @@ def getmatches(
         nonlocal matches, comparison_count
         limit = 0 if collect_all else RESULTS_QUEUE_LIMIT
         while len(async_results) > limit:
+            async_results[0].wait(RESULTS_WAIT)
+            j.check_if_cancelled()
             ready, working = extract(lambda r: r.ready(), async_results)
             for result in ready:
                 matches += result.get()
@@ -351,6 +357,12 @@ def getmatches(
         )  # some wiggle room for the next statements
         logging.warning("Ran out of memory when scanning! We had %d matches.", len(matches))
         del matches[-len(matches) // 3 :]  # some wiggle room to ensure we don't run out of memory again.
+    except BaseException:
+        # The scan was cancelled, or failed. Without this, the workers would go on with the chunks
+        # they have, and stay until dupeGuru quits, when they'd fail to send their results.
+        pool.terminate()
+        pool.join()
+        raise
     pool.close()
     result = []
     # TRANSLATORS: The plural form is chosen by {total}.

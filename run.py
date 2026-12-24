@@ -9,6 +9,7 @@ import sys
 import os.path as op
 import os
 import logging
+import multiprocessing.util
 
 from PyQt6.QtCore import QDir
 from PyQt6.QtGui import QIcon
@@ -100,6 +101,9 @@ def main():
     # Everything is saved in DupeGuru.shutdown(). Tearing down the QApplication and the
     # remaining top-level widgets one by one can crash in PyQt's cleanup (SEGV in
     # sip_api_get_address under release_QApplication), so exit without it.
+    # That also skips what multiprocessing does at exit: stop the workers of a Picture scan that is
+    # still running, and release its semaphores.
+    multiprocessing.util._exit_function()
     logging.shutdown()
     sys.stdout.flush()
     sys.stderr.flush()
