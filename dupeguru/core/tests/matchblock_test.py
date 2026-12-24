@@ -93,7 +93,7 @@ def test_async_compare_skips_pairs_too_far_to_match(tmpdir, monkeypatch):
     eq_(len(calls), 3)
 
 
-def test_preparing_pictures_is_a_job_of_its_own(tmpdir, monkeypatch):
+def test_preparing_pictures_has_a_share_for_those_not_cached(tmpdir, monkeypatch):
     # It used to set its progress without starting its job: the progress was unknown while
     # pictures were analyzed, and the comparing took the analyzing's share, ending at 27%.
     from dupeguru.hscommon.jobprogress.job import Job
@@ -104,18 +104,21 @@ def test_preparing_pictures_is_a_job_of_its_own(tmpdir, monkeypatch):
 
     db = str(tmpdir.join("cache.db"))
     monkeypatch.setattr(matchblock, "_extract_blocks", lambda picture, *args: (picture, [[(1, 2, 3)]] * 8))
-    pictures = [Path(f"{i}.jpg") for i in range(4)]
-    for cached in (False, True):
-        progress = []
-        top = Job(1, lambda p, desc="": progress.append(p) or True)
-        j = top.start_subjob([3, 7])  # as getmatches() does
-        eq_(len(matchblock.prepare_pictures(pictures, db, False, False, j=j)), 4)
-        assert -1 not in progress, cached
-        eq_(progress[-1], 30)  # its share, whether pictures were analyzed or already cached
-        j = j.start_subjob([9, 1])  # the comparing gets the other share
+    monkeypatch.setattr(SqliteCache, "purge_outdated", lambda self: None)  # these files don't exist
+    pictures = [Path(f"{i}.jpg") for i in range(8)]
+    # Of 8 pictures, those analyzed: none in the cache, then half, then all.
+    for count, share in [(4, 90), (8, 45), (8, 0)]:
+        progress = [0]
+        j = Job(1, lambda p, desc="": progress.append(p) or True)
+        prepared, j = matchblock.prepare_pictures(pictures[:count], db, False, False, j=j)
+        eq_(len(prepared), count)
+        assert -1 not in progress, share
+        eq_(progress[-1], share)
+        j = j.start_subjob([9, 1])  # the comparing gets the rest
         j.start_job(10)
         j.set_progress(10)
-        eq_(progress[-1], 93)
+        eq_(progress[-1], share + (100 - share) * 9 // 10)
+        eq_(progress, sorted(progress))
 
 
 def test_cancelling_stops_the_workers(tmpdir, monkeypatch):
@@ -148,7 +151,7 @@ def test_cancelling_stops_the_workers(tmpdir, monkeypatch):
         c[picture.unicode_path] = [[(1, 2, 3)]] * 8
         pictures.append(picture)
     c.close()
-    monkeypatch.setattr(matchblock, "prepare_pictures", lambda pictures, *args, **kwargs: pictures)
+    monkeypatch.setattr(matchblock, "prepare_pictures", lambda pictures, *args, **kwargs: (pictures, kwargs["j"]))
     monkeypatch.setattr(matchblock.multiprocessing, "Pool", Pool)
     with raises(JobCancelled):
         matchblock.getmatches(pictures, dbname, 95, j=Job(1, lambda *args: calls.count("wait") < 3))
@@ -156,7 +159,8 @@ def test_cancelling_stops_the_workers(tmpdir, monkeypatch):
 
 
 def test_analysis_counts_the_pictures_in_the_cache(tmpdir, monkeypatch):
-    # A scan started again after it was cancelled goes on from the pictures analyzed before.
+    # A scan started again after it was cancelled goes on from the pictures analyzed before. The
+    # progress is of the pictures left, whose analysis has 90% of 3/10 of it.
     from dupeguru.hscommon.jobprogress.job import Job
 
     monkeypatch.setattr(matchblock, "_extract_blocks", lambda picture, *args: (picture, [[(1, 2, 3)]] * 8))
@@ -171,17 +175,17 @@ def test_analysis_counts_the_pictures_in_the_cache(tmpdir, monkeypatch):
     def analyze(pictures):
         updates = []
         j = Job(1, lambda progress, desc="": updates.append((progress, desc)) or True)
-        eq_(len(matchblock.prepare_pictures(pictures, dbname, False, False, j=j)), len(pictures))
+        eq_(len(matchblock.prepare_pictures(pictures, dbname, False, False, j=j)[0]), len(pictures))
         return [(progress, desc) for progress, desc in updates if desc]
 
     eq_(analyze(pictures[:7])[0], (0, "Analyzed 0 of 7 pictures"))
     eq_(
         analyze(pictures),
         [
-            (70, "Analyzed 7 of 10 pictures"),
-            (80, "Analyzed 8 of 10 pictures"),
-            (90, "Analyzed 9 of 10 pictures"),
-            (100, "Analyzed 10 of 10 pictures"),
+            (0, "Analyzed 7 of 10 pictures"),
+            (9, "Analyzed 8 of 10 pictures"),
+            (18, "Analyzed 9 of 10 pictures"),
+            (27, "Analyzed 10 of 10 pictures"),
         ],
     )
     eq_(analyze(pictures), [])  # nothing left to analyze

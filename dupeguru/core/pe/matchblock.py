@@ -93,6 +93,11 @@ def _extract_blocks(picture, with_dimensions, match_rotated, prescale_multiplier
 
 
 def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, picture_prescale=1, j=job.nulljob):
+    """Analyzes the ``pictures`` that aren't in the cache.
+
+    Returns the pictures that can be compared, and the job for comparing them. How ``j`` is shared
+    between the two depends on how many pictures were in the cache.
+    """
     prescale_multiplier = PRESCALE_MULTIPLIERS[picture_prescale]
     cache = get_cache(cache_path)
     cache.purge_outdated()
@@ -110,10 +115,12 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                 prepared.append(picture)
         except (OSError, KeyError):
             needs_extraction.append(picture)
-    # This is a job of its own, even when there's nothing to extract: the matching that follows is
-    # the next one of the caller's subjob.
-    j.start_job(100)
     if needs_extraction:
+        # Analyzing a picture takes much longer than matching it, so the analysis has 90% of the
+        # progress when no picture is in the cache, and less when some are.
+        share = max(1, 90 * len(needs_extraction) // (len(prepared) + len(needs_extraction)))
+        j = j.start_subjob([share, 100 - share])
+        j.start_job(len(needs_extraction))
         try:
             executor = ThreadPoolExecutor(max_workers=os.cpu_count())
             try:
@@ -121,8 +128,8 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                     executor.submit(_extract_blocks, pic, with_dimensions, match_rotated, prescale_multiplier): pic
                     for pic in needs_extraction
                 }
-                # Pictures in the cache count as analyzed, so that a scan started again after it was
-                # cancelled goes on from where it was.
+                # Pictures in the cache count as analyzed in the message, so that a scan started again
+                # after it was cancelled goes on from where it was. The progress is of those left.
                 cached = len(prepared)
                 total = cached + len(futures)
                 # TRANSLATORS: The plural form is chosen by {total}.
@@ -131,9 +138,9 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                     "Analyzed {count} of {total} pictures",
                     total,
                 )
-                j.set_progress(cached * 100 // total, progress_msg.format(count=cached, total=total))
+                j.set_progress(0, progress_msg.format(count=cached, total=total))
                 for count, future in enumerate(as_completed(futures), start=cached + 1):
-                    j.set_progress(count * 100 // total, progress_msg.format(count=count, total=total))
+                    j.set_progress(count - cached, progress_msg.format(count=count, total=total))
                     picture, blocks = future.result()
                     if blocks is not None:
                         cache[picture.unicode_path] = blocks
@@ -145,9 +152,11 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                 cache.commit()
         except MemoryError:
             logging.warning("Ran out of memory while preparing pictures")
-    j.set_progress(100)
+        j.set_progress(len(needs_extraction))
+    else:
+        j = j.start_subjob(1)
     cache.close()
-    return prepared
+    return prepared, j
 
 
 def get_chunks(pictures):
@@ -296,8 +305,7 @@ def getmatches(
         )  # NOQA
         j.set_progress(comparison_count, progress_msg)
 
-    j = j.start_subjob([3, 7])
-    pictures = prepare_pictures(pictures, cache_path, not match_scaled, match_rotated, picture_prescale, j=j)
+    pictures, j = prepare_pictures(pictures, cache_path, not match_scaled, match_rotated, picture_prescale, j=j)
     j = j.start_subjob([9, 1], tr("Preparing for matching"))
     cache = get_cache(cache_path)
     id2picture = {}

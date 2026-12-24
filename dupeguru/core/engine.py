@@ -186,7 +186,7 @@ def build_word_dict(objects, j=job.nulljob):
     return result
 
 
-def merge_similar_words(word_dict):
+def merge_similar_words(word_dict, j=job.nulljob):
     """Take all keys in ``word_dict`` that are similar, and merge them together.
 
     ``word_dict`` has been built with :func:`build_word_dict`. Similarity is computed with Python's
@@ -195,7 +195,12 @@ def merge_similar_words(word_dict):
     """
     keys = list(word_dict.keys())
     keys.sort(key=len)  # we want the shortest word to stay
+    count = len(keys)
+    j.start_job(count)
     while keys:
+        # Each word is compared to fewer words than the one before, but is as long or longer: the time
+        # taken stays about the same.
+        j.set_progress(count - len(keys))
         key = keys.pop(0)
         similars = difflib.get_close_matches(key, keys, 100, 0.8)
         if not similars:
@@ -205,6 +210,7 @@ def merge_similar_words(word_dict):
             objects |= word_dict[similar]
             del word_dict[similar]
             keys.remove(similar)
+    j.set_progress(max(1, count))
 
 
 def reduce_common_words(word_dict, threshold, weight=None):
@@ -335,8 +341,9 @@ def get_word_matches(
     """
     COMMON_WORD_THRESHOLD = 50
     LIMIT = 5000000
-    j = j.start_subjob(2)
-    sj = j.start_subjob(2)
+    # Shares of the time taken: preparing the words is quick, unless similar words are merged.
+    j = j.start_subjob([8, 2] if match_similar_words else [1, 5])
+    sj = j.start_subjob([1, 19] if match_similar_words else 1)
     match_flags = word_match_flags(match_similar_words, weight_words, no_field_order)
     sets = []
     for objects in identical_sets:
@@ -351,9 +358,11 @@ def get_word_matches(
     word_dict = build_word_dict(list(weight), sj)
     reduce_common_words(word_dict, COMMON_WORD_THRESHOLD, weight)
     if match_similar_words:
-        merge_similar_words(word_dict)
+        merge_similar_words(word_dict, sj)
     identical_sets = [objects for objects in sets if len(objects) > 1]
-    j.start_job(len(word_dict), progress_message(0, 0))
+    # The objects of a word are compared to each other. Counting words would have the progress race
+    # through the rare ones, which mostly come first, and crawl through the common ones.
+    j.start_job(sum(len(items) ** 2 for items in word_dict.values()), progress_message(0, 0))
     compared = defaultdict(set)
     result = []
     try:
@@ -361,6 +370,7 @@ def get_word_matches(
         # This whole 'popping' thing is there to avoid taking too much memory at the same time.
         while word_dict:
             items = word_dict.popitem()[1]
+            cost = len(items) ** 2
             while items:
                 ref = items.pop()
                 compared_already = compared[ref]
@@ -374,7 +384,7 @@ def get_word_matches(
                             logging.warning("Too many matches: stopped at %d, the results are incomplete", LIMIT)
                             return result, identical_sets
             word_count += 1
-            j.add_progress(desc=progress_message(len(result), word_count))
+            j.add_progress(cost, progress_message(len(result), word_count))
     except MemoryError:
         # This is the place where the memory usage is at its peak during the scan.
         # Just continue the process with an incomplete list of matches.

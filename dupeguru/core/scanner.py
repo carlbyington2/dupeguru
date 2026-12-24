@@ -118,7 +118,9 @@ class Scanner:
     def _prepare_word_scan(self, files, j):
         """Reads the words of ``files`` for a word-based scan type. Returns the files, the keyword
         arguments of :func:`~core.engine.getmatches` and the job to give it."""
-        j = j.start_subjob([2, 8])
+        # Shares of the time taken. Merging similar words, in engine.get_word_matches(), takes most of
+        # it. Otherwise, reading the words and matching them are both in proportion to the files.
+        j = j.start_subjob([1, 9] if self.match_similar_words else [45, 55])
         kw = {}
         kw["match_similar_words"] = self.match_similar_words
         kw["weight_words"] = self.word_weighting

@@ -7,6 +7,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 from dupeguru.hscommon.jobprogress import job
 from dupeguru.hscommon.util import first
 from dupeguru.hscommon.testutil import eq_, log_calls
@@ -969,3 +971,37 @@ class TestCaseGetGroups:
         assert B in g1
         assert C in g2
         assert D in g2
+
+
+@pytest.mark.parametrize("similar", [False, True])
+def test_word_matching_progress(similar):
+    # Merging similar words takes most of the time, and showed no progress. Without it, preparing
+    # the words takes almost no time, but had half of the progress.
+    files = [NamedObject(f"{chr(97 + i % 26) * 5}{i:05d}", True) for i in range(300)]
+    progress = []
+    before_matching = []
+
+    def callback(p, desc=""):
+        progress.append(p)
+        if not desc and "found" not in callback.desc:
+            before_matching.append(p)
+        callback.desc = desc or callback.desc
+        return True
+
+    callback.desc = ""
+    getmatches(files, match_similar_words=similar, j=job.Job(1, callback))
+    eq_(progress, sorted(progress))
+    eq_(progress[-1], 100)
+    if similar:
+        assert len(set(before_matching)) > 20
+        eq_(before_matching[-1], 80)
+    else:
+        assert before_matching[-1] <= 17
+
+
+def test_merging_similar_words_can_be_cancelled():
+    files = [NamedObject(f"{chr(97 + i % 26) * 5}{i:05d}", True) for i in range(300)]
+    updates = []
+    with pytest.raises(job.JobCancelled):
+        getmatches(files, match_similar_words=True, j=job.Job(1, lambda p, desc="": updates.append(p) or p < 20))
+    assert updates[-1] < 25
