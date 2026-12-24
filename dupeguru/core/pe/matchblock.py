@@ -77,6 +77,10 @@ def _extract_blocks(picture, with_dimensions, match_rotated, prescale_multiplier
         else:
             blocks = [[]] * 8
             blocks[max(picture.get_orientation() - 1, 0)] = picture.get_blocks(BLOCK_COUNT_PER_SIDE)
+        if not any(blocks):
+            # Not cached: a later version, or another plugin, may be able to read it.
+            logging.warning("Could not read picture %s", picture.unicode_path)
+            return (picture, None)
         return (picture, blocks)
     except (OSError, ValueError) as e:
         logging.warning(str(e))

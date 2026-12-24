@@ -278,3 +278,14 @@ class TestCaseSqliteCachePurge:
         c.purge_outdated()
         eq_(list(c), [str(kept)])
         c.close()
+
+    def test_purges_pictures_that_could_not_be_read(self, tmpdir):
+        # This version may be able to read them.
+        c = SqliteCache(str(tmpdir.join("cache.db")))
+        blocks = {"read": [[(1, 2, 3)]] + [[]] * 7, "turned": [[]] * 5 + [[(1, 2, 3)]] + [[]] * 2, "not read": [[]] * 8}
+        for name in blocks:
+            tmpdir.join(name).write("x")
+            c[str(tmpdir.join(name))] = blocks[name]
+        c.purge_outdated()
+        eq_(sorted(c), sorted(str(tmpdir.join(name)) for name in ["read", "turned"]))
+        c.close()

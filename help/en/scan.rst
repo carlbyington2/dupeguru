@@ -188,6 +188,15 @@ a set, two pictures whose overall colours are too far apart to reach
 the threshold are never compared.  This makes scans of large
 collections much faster.
 
+dupeGuru reads JPEG, PNG, GIF, BMP, TIFF and WebP pictures. It also reads HEIC, HEIF, AVIF, JPEG XL,
+JPEG 2000, Photoshop (``.psd``) and camera raw pictures (such as ``.cr2``, ``.cr3``, ``.nef``, ``.arw``
+and ``.dng``) when the Qt plugins for them are installed. On Linux, they are in the KDE image formats
+package: ``kf6-kimageformats`` on Fedora, ``kimageformat6-plugins`` on Debian and Ubuntu and
+``kimageformats`` on Arch Linux. Without its plugin, pictures of a format are left out of the scan.
+
+A raw picture and the JPEG picture taken with it may match, or not, as the camera processes its JPEG
+pictures in its own way. To keep both, turn off "Can mix file kind".
+
 EXIF Timestamp
 --------------
 

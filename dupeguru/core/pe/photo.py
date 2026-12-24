@@ -28,8 +28,16 @@ class Photo(fs.File):
     INITIAL_INFO.update({"dimensions": (0, 0), "exif_timestamp": ""})
     __slots__ = fs.File.__slots__ + tuple(INITIAL_INFO.keys())
 
+    # The formats of HANDLED_EXTS, RAW_EXTS and OPTIONAL_EXTS are listed in help/en/scan.rst, and in its
+    # translations: keep them the same.
+
     # These extensions are supported on all platforms
-    HANDLED_EXTS = {"png", "jpg", "jpeg", "gif", "bmp", "tiff", "tif", "webp"}
+    HANDLED_EXTS = {"png", "jpg", "jpeg", "jpe", "jfif", "gif", "bmp", "tiff", "tif", "webp"}
+    # Camera raw files
+    RAW_EXTS = {"3fr", "arw", "cr2", "cr3", "dcr", "dng", "erf", "fff", "iiq", "kdc", "mef", "mos", "mrw", "nef"}
+    RAW_EXTS |= {"nrw", "orf", "pef", "raf", "rw2", "rwl", "sr2", "srf", "srw", "x3f"}
+    # These need a plugin that may not be installed. See get_handled_exts().
+    OPTIONAL_EXTS = {"heic", "heif", "avif", "jxl", "jp2", "psd"} | RAW_EXTS
 
     def _plat_get_dimensions(self):
         raise NotImplementedError()
@@ -39,6 +47,11 @@ class Photo(fs.File):
 
     def get_orientation(self):
         if not hasattr(self, "_cached_orientation"):
+            if self.extension in self.OPTIONAL_EXTS:
+                # What reads them turns the picture upright. Some have EXIF data that tells the
+                # orientation too, and we'd turn it again.
+                self._cached_orientation = 0
+                return 0
             try:
                 with self.path.open("rb") as fp:
                     exifdata = exif.get_fields(fp)
@@ -59,8 +72,14 @@ class Photo(fs.File):
         return ""
 
     @classmethod
+    def get_handled_exts(cls):
+        """The extensions of the pictures to scan. A platform-specific subclass adds those of
+        ``OPTIONAL_EXTS`` that it can read."""
+        return cls.HANDLED_EXTS
+
+    @classmethod
     def can_handle(cls, path):
-        return fs.File.can_handle(path) and get_file_ext(path.name) in cls.HANDLED_EXTS
+        return fs.File.can_handle(path) and get_file_ext(path.name) in cls.get_handled_exts()
 
     def get_display_info(self, group, delta):
         size = self.size

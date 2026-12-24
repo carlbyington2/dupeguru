@@ -283,3 +283,22 @@ def test_running_out_of_memory_is_told(tmpdir, monkeypatch, step):
         on_incomplete=lambda: incomplete.append(True),
     )
     eq_((len(matches), incomplete), (0, [True]) if step else (3, []))
+
+
+@pytest.mark.parametrize("match_rotated", [False, True])
+def test_pictures_that_cannot_be_read_are_not_cached(tmpdir, monkeypatch, match_rotated):
+    # They were kept without any blocks, and never read again.
+    monkeypatch.setattr(SqliteCache, "purge_outdated", lambda self: None)
+    pictures = []
+    for name in ["good", "bad"]:
+        picture = Picture(None)
+        picture.path = picture.unicode_path = name
+        picture.get_orientation = lambda: 0
+        picture.get_blocks = lambda *args, name=name: [(1, 2, 3)] if name == "good" else []
+        pictures.append(picture)
+    dbname = str(tmpdir.join("cache.db"))
+    prepared, _ = matchblock.prepare_pictures(pictures, dbname, False, match_rotated)
+    eq_(prepared, pictures[:1])
+    c = SqliteCache(dbname)
+    eq_(list(c), ["good"])
+    c.close()

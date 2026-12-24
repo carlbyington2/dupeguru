@@ -2,12 +2,15 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
+import struct
+
 import pytest
 
 pytest.importorskip("PyQt6")
-from PyQt6.QtGui import QColor, QImage  # noqa: E402
+from PyQt6.QtGui import QColor, QImage, QImageReader  # noqa: E402
 
 try:
+    from dupeguru.qt.pe import photo as photo_module  # noqa: E402
     from dupeguru.qt.pe.photo import File  # noqa: E402
 except ImportError:
     pytest.skip("Can't import the block module, probably hasn't been compiled.", allow_module_level=True)
@@ -56,3 +59,43 @@ def test_blocks_are_those_of_the_upright_picture(tmp_path, orientation, prescale
     assert len(blocks) == len(upright)
     # Scaling a rotated picture may round differently.
     assert max(abs(a - b) for p, q in zip(blocks, upright) for a, b in zip(p, q)) <= 1
+
+
+def test_pictures_of_a_plugin_are_handled_when_it_is_installed(tmp_path, monkeypatch):
+    def handled(name):
+        path = tmp_path / name
+        path.write_bytes(b"x")
+        return File.can_handle(path)
+
+    monkeypatch.setattr(photo_module, "supported_exts", lambda: frozenset({"jpg", "ico", "svg"}))
+    assert handled("a.jpg") and handled("a.JFIF") and handled("a.jpe")
+    assert not handled("a.heic") and not handled("a.cr2")
+    assert not handled("a.ico") and not handled("a.svg")  # though Qt supports them
+    monkeypatch.setattr(photo_module, "supported_exts", lambda: frozenset({"jpg", "heic", "cr2", "eps"}))
+    assert handled("a.heic") and handled("a.CR2")
+    assert not handled("a.avif") and not handled("a.eps")
+
+
+def test_supported_exts():
+    assert {"png", "bmp"} <= photo_module.supported_exts()
+
+
+def test_the_orientation_of_a_picture_that_a_plugin_reads_is_left_to_it(tmp_path):
+    # Some have EXIF data in reach: we'd turn upright pictures.
+    tiff = b"II*\0" + struct.pack("<IHHHIII", 8, 1, 0x112, 3, 1, 6, 0)  # its only tag: Orientation = 6
+    exif = b"\xff\xd8\xff\xe1" + struct.pack(">H", len(tiff) + 8) + b"Exif\0\0" + tiff
+    for name, orientation in [("a.jpg", 6), ("a.raf", 0), ("a.JXL", 0)]:
+        path = tmp_path / name
+        path.write_bytes(exif)
+        assert File(path).get_orientation() == orientation
+
+
+def test_large_pictures_are_read(tmp_path):
+    # Of 95 megapixels: more than the 256 MB that Qt allows by default.
+    path = tmp_path / "large.png"
+    image = QImage(10000, 9500, QImage.Format.Format_Grayscale8)
+    image.fill(100)
+    image = image.convertToFormat(QImage.Format.Format_RGB888)
+    assert image.save(str(path))
+    assert QImageReader.allocationLimit() >= 1024
+    assert len(File(path).get_blocks(BLOCKS_PER_SIDE)) == BLOCKS_PER_SIDE**2

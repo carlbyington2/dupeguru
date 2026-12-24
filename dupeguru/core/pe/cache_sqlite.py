@@ -250,13 +250,16 @@ class SqliteCache:
         """Go through the cache and purge outdated records.
 
         A record is outdated if the picture doesn't exist or if its mtime is greater than the one in
-        the db.
+        the db. So is one without any blocks: older versions kept those of the pictures that they
+        couldn't read, which this one may be able to.
         """
         todelete = []
-        sql = "select rowid, path, mtime_ns from pictures"
+        columns = ["blocks", "blocks2", "blocks3", "blocks4", "blocks5", "blocks6", "blocks7", "blocks8"]
+        has_blocks = " or ".join(f"length({column}) > 0" for column in columns)
+        sql = f"select rowid, path, mtime_ns, {has_blocks} from pictures"
         cur = self.con.execute(sql)
-        for rowid, path_str, mtime_ns in cur:
-            if mtime_ns and op.exists(path_str):
+        for rowid, path_str, mtime_ns, readable in cur:
+            if readable and mtime_ns and op.exists(path_str):
                 picture_mtime = os.stat(path_str).st_mtime
                 if int(picture_mtime) <= mtime_ns:
                     # not outdated

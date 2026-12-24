@@ -5,6 +5,8 @@
 # http://www.gnu.org/licenses/gpl-3.0.html
 
 import logging
+import os
+from functools import lru_cache
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QImage, QImageReader, QTransform
@@ -13,8 +15,24 @@ from dupeguru.core.pe.photo import Photo as PhotoBase
 
 from dupeguru.qt.pe.block import getblocks
 
+# Qt refuses to read a picture that takes more memory than this, in MB. Its default of 256 is that of
+# 67 megapixels, less than some phones take. Each CPU core can read one at the same time.
+ALLOCATION_LIMIT = 1024
+if "QT_IMAGEIO_MAXALLOC" not in os.environ:  # what Qt has for users to set it
+    QImageReader.setAllocationLimit(ALLOCATION_LIMIT)
+
+
+@lru_cache(maxsize=None)
+def supported_exts():
+    return frozenset(bytes(ext).decode("ascii").lower() for ext in QImageReader.supportedImageFormats())
+
 
 class File(PhotoBase):
+    @classmethod
+    def get_handled_exts(cls):
+        # Not all that Qt supports, which has icons and drawings too.
+        return cls.HANDLED_EXTS | (cls.OPTIONAL_EXTS & supported_exts())
+
     def _plat_get_dimensions(self):
         try:
             ir = QImageReader(str(self.path))
