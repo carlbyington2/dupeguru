@@ -224,7 +224,8 @@ class FilesDB:
             logging.warning(f"Couldn't put {key} for {path} w/{size}, {mtime_ns}: {ex}")
 
     def _commit(self) -> None:
-        self.conn.commit()
+        if self.conn is not None:
+            self.conn.commit()
         self._uncommitted = 0
 
     def commit(self) -> None:
@@ -232,9 +233,12 @@ class FilesDB:
             self._commit()
 
     def close(self) -> None:
+        # May be called twice: quitting with Ctrl-C or SIGTERM runs DupeGuru.shutdown() twice.
         with self.lock:
             self._commit()
-            self.conn.close()
+            if self.conn is not None:
+                self.conn.close()
+                self.conn = None
 
 
 filesdb = FilesDB()  # Singleton

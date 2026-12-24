@@ -227,3 +227,18 @@ def test_hash_cache_commits_writes_waiting_for_a_while(tmpdir, monkeypatch):
     db.put(paths[2], "digest", b"d2")
     eq_(committed(), 3)
     db.close()
+
+
+def test_hash_cache_can_be_closed_twice(tmpdir):
+    # Quitting with Ctrl-C does it: it used to show the crash dialog.
+    root = Path(str(tmpdir))
+    path = root.joinpath("file")
+    path.write_bytes(b"x")
+    db = fs.FilesDB()
+    db.connect(str(root.joinpath("hash_cache.db")))
+    db.put(path, "digest", b"d")
+    db.close()
+    db.close()
+    db.connect(str(root.joinpath("hash_cache.db")))
+    eq_(db.get(path, "digest"), b"d")
+    db.close()
