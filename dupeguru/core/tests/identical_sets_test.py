@@ -403,3 +403,23 @@ class TestProgress:
                 "10 matches found from 1 group, checked 7 of 7 files",
             ],
         )
+
+
+def cancel_effects(run):
+    """What cancelling would do at each update of the progress of ``run(job)``, each once in order."""
+    from dupeguru.hscommon.jobprogress.job import Job
+
+    effects = []
+    j = Job(1, lambda p, desc="": effects.append(j.cancel_effect) or True)
+    run(j)
+    return list(dict.fromkeys(effects))
+
+
+def test_contents_scans_keep_their_progress_but_word_scans_lose_it():
+    files = [no(f"foo bar {i}", "x", size=10) for i in range(5)]
+    eq_(cancel_effects(lambda j: engine.get_identical_sets(files, j=j)), ["kept"])
+    for f in files:
+        f.exists = lambda: True
+    s = Scanner()
+    s.scan_type = ScanType.FILENAME
+    eq_(cancel_effects(lambda j: s.get_dupe_groups(files, j=j)), ["all_lost"])

@@ -35,7 +35,13 @@ class ThreadedJobPerformer:
         self.last_progress: Union[int, None] = -1
         self.last_desc = ""
         self.job_cancelled = False
-        return Job(1, self._update_progress)
+        self._job = Job(1, self._update_progress)
+        return self._job
+
+    @property
+    def cancel_effect(self) -> str:
+        """What cancelling the job would do now. See :class:`.CancelEffect`."""
+        return self._job.cancel_effect
 
     def _async_run(self, *args) -> None:
         target = args[0]

@@ -121,6 +121,7 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
         share = max(1, 90 * len(needs_extraction) // (len(prepared) + len(needs_extraction)))
         j = j.start_subjob([share, 100 - share])
         j.start_job(len(needs_extraction))
+        j.set_cancel_effect(job.CancelEffect.KEPT)
         try:
             executor = ThreadPoolExecutor(max_workers=os.cpu_count())
             try:
@@ -155,6 +156,7 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
         j.set_progress(len(needs_extraction))
     else:
         j = j.start_subjob(1)
+    j.set_cancel_effect(job.CancelEffect.STEP_LOST)  # the matching isn't kept, only the analysis
     cache.close()
     return prepared, j
 

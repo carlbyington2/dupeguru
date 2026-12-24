@@ -8,6 +8,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QKeySequence
 from PyQt6.QtWidgets import QDialog, QMessageBox, QVBoxLayout, QLabel, QProgressBar, QPushButton
 
+from dupeguru.hscommon.jobprogress.job import CancelEffect
 from dupeguru.hscommon.trans import tr
 
 
@@ -86,10 +87,22 @@ class ProgressWindow:
             self.close()
 
     def _confirm_cancel(self):
+        # The job goes on while the question is open. If it passes to another step, what this says of
+        # its progress until now stays true.
+        messages = {
+            CancelEffect.ALL_LOST: tr("Are you sure you want to cancel? All progress will be lost."),
+            CancelEffect.STEP_LOST: tr(
+                "Are you sure you want to cancel? Only the progress of the current step will be lost."
+            ),
+            CancelEffect.KEPT: tr(
+                "Are you sure you want to cancel? The files analyzed so far won't need to be analyzed again."
+            ),
+            CancelEffect.NOT_UNDONE: tr("Are you sure you want to cancel? What has been done so far won't be undone."),
+        }
         confirm_dialog = QMessageBox(
             QMessageBox.Icon.Question,
             tr("Cancel?"),
-            tr("Are you sure you want to cancel? All progress will be lost."),
+            messages[self.model.cancel_effect],
             QMessageBox.StandardButton.No | QMessageBox.StandardButton.Yes,
             self._window,
         )

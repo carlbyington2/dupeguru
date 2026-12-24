@@ -109,10 +109,20 @@ def test_preparing_pictures_has_a_share_for_those_not_cached(tmpdir, monkeypatch
     # Of 8 pictures, those analyzed: none in the cache, then half, then all.
     for count, share in [(4, 90), (8, 45), (8, 0)]:
         progress = [0]
-        j = Job(1, lambda p, desc="": progress.append(p) or True)
-        prepared, j = matchblock.prepare_pictures(pictures[:count], db, False, False, j=j)
+        effects = []
+
+        def callback(p, desc=""):
+            progress.append(p)
+            if desc and top.cancel_effect not in effects:
+                effects.append(top.cancel_effect)
+            return True
+
+        top = Job(1, callback)
+        prepared, j = matchblock.prepare_pictures(pictures[:count], db, False, False, j=top)
         eq_(len(prepared), count)
         assert -1 not in progress, share
+        eq_(effects, ["kept"] if share else [])
+        eq_(top.cancel_effect, "step_lost")  # the comparing isn't kept
         eq_(progress[-1], share)
         j = j.start_subjob([9, 1])  # the comparing gets the rest
         j.start_job(10)

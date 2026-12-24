@@ -22,6 +22,15 @@ class JobCountError(Exception):
     "The number of jobs started have exceeded the number of jobs allowed"
 
 
+class CancelEffect:
+    """What cancelling a job does to its progress, to tell the user who is asked to confirm it."""
+
+    ALL_LOST = "all_lost"  # it would start again from the beginning
+    STEP_LOST = "step_lost"  # the current step would start again, but not those before it
+    KEPT = "kept"  # what was analyzed is in a cache, and wouldn't be again
+    NOT_UNDONE = "not_undone"  # it changed files, and they stay that way
+
+
 class Job:
     """Manages a job's progression and return it's progression through a callback.
 
@@ -56,6 +65,8 @@ class Job:
         self._passed_jobs = 0
         self._progress = 0
         self._currmax = 1
+        self._parent = None
+        self.cancel_effect = CancelEffect.ALL_LOST
 
     # ---Private
     def _subjob_callback(self, progress: int, desc: str = "") -> bool:
@@ -136,7 +147,16 @@ class Job:
         returns the Job object
         """
         self.start_job(100, desc)
-        return Job(job_proportions, self._subjob_callback)
+        subjob = Job(job_proportions, self._subjob_callback)
+        subjob._parent = self
+        return subjob
+
+    def set_cancel_effect(self, effect: str) -> None:
+        """Tells what cancelling would do from now on, as a :class:`CancelEffect`. A subjob tells it
+        to the job that the user can cancel."""
+        self.cancel_effect = effect
+        if self._parent is not None:
+            self._parent.set_cancel_effect(effect)
 
     def set_progress(self, progress: int, desc: str = "") -> None:
         """Sets the progress of the current job to 'progress', and call the
@@ -162,6 +182,10 @@ class NullJob(Job):
         pass
 
     def start_job(self, *args, **kwargs) -> None:
+        # Null job does nothing
+        pass
+
+    def set_cancel_effect(self, *args, **kwargs) -> None:
         # Null job does nothing
         pass
 

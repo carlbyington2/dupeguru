@@ -376,6 +376,7 @@ class DupeGuru(Broadcaster):
         return "{} / {}".format(in_results, on_disk)
 
     def _do_delete(self, j, link_deleted, use_hardlinks, direct_deletion):
+        j.set_cancel_effect(job.CancelEffect.NOT_UNDONE)
         j.start_job(self.results.mark_count)
         trashed = {} if direct_deletion else self._send_marked_to_trash(j)
 
@@ -732,6 +733,7 @@ class DupeGuru(Broadcaster):
                 j.add_progress()
                 self.copy_or_move(dupe, copy, destination, desttype)
 
+            j.set_cancel_effect(job.CancelEffect.NOT_UNDONE)
             j.start_job(self.results.marked_file_count)
             self.results.perform_on_marked(op, not copy)
 
@@ -1158,7 +1160,10 @@ class DupeGuru(Broadcaster):
             if self.options["ignore_hardlink_matches"]:
                 files = self._remove_hardlink_dupes(files)
             logging.info("Scanning %d files" % len(files))
-            groups = scanner.get_dupe_groups(files, self.ignore_list, j)
+            try:
+                groups = scanner.get_dupe_groups(files, self.ignore_list, j)
+            finally:
+                fs.filesdb.commit()  # A cancelled scan keeps the digests it read.
             j.check_if_cancelled()  # A cancelled scan leaves no results.
             self.results.groups = groups
             self.results.readonly_groups = scanner.readonly_groups

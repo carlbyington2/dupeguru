@@ -433,6 +433,7 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
               a long stretch of reading, as for many big files of the same size, shows, and can be
               cancelled within a file.
     """
+    j.set_cancel_effect(job.CancelEffect.KEPT)  # the digests, in the hash cache
     size2files = defaultdict(dict)  # a dict keeps the files in order and each one once
     for f in files:
         size2files[f.size][f] = None

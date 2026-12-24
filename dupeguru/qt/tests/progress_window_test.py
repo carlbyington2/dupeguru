@@ -14,6 +14,7 @@ from PyQt6.QtTest import QTest  # noqa: E402
 from PyQt6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
 from dupeguru.hscommon.gui.progress_window import ProgressWindow as ProgressWindowModel  # noqa: E402
+from dupeguru.hscommon.jobprogress.job import CancelEffect  # noqa: E402
 from dupeguru.hscommon.testutil import eq_  # noqa: E402
 from dupeguru.qt import progress_window  # noqa: E402
 
@@ -100,3 +101,23 @@ def test_cancelling_a_job_that_ended_while_asked(monkeypatch, discarded, finishe
         job.model.pulse()
     eq_(job.finished, finished)
     assert job.window._window is None
+
+
+@pytest.mark.parametrize(
+    "effect, expected",
+    [
+        (None, "All progress will be lost."),
+        (CancelEffect.STEP_LOST, "Only the progress of the current step will be lost."),
+        (CancelEffect.KEPT, "The files analyzed so far won't need to be analyzed again."),
+        (CancelEffect.NOT_UNDONE, "What has been done so far won't be undone."),
+    ],
+)
+def test_the_question_tells_what_cancelling_does(monkeypatch, effect, expected):
+    job = RunningJob(monkeypatch, [NO])
+    texts = []
+    monkeypatch.setattr(progress_window.QMessageBox, "exec", lambda box: texts.append(box.text()) or NO)
+    if effect is not None:
+        job.model._job.start_subjob([3, 7]).start_subjob(1).set_cancel_effect(effect)
+    press_button(job.window)
+    job.end()
+    eq_(texts, [f"Are you sure you want to cancel? {expected}"])
