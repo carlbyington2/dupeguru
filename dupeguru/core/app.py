@@ -270,7 +270,9 @@ class DupeGuru(Broadcaster):
         self.stats_label = StatsLabel(self)
         self.result_table = None
         self.deletion_options = DeletionOptions()
-        self.progress_window = ProgressWindow(self._job_completed, self._job_error, self._job_discarded)
+        self.progress_window = ProgressWindow(
+            self._job_completed, self._job_error, self._job_discarded, self._job_cancelled
+        )
         children = [self.directory_tree, self.stats_label, self.details_panel]
         for child in children:
             child.connect()
@@ -389,7 +391,8 @@ class DupeGuru(Broadcaster):
 
     def _send_marked_to_trash(self, j) -> Dict[int, Optional[str]]:
         """Send the marked files to the trash in batches, before :meth:`_do_delete_dupe` finishes
-        each one.
+        each one. When the job is cancelled, the files left aren't sent, and those sent still have to
+        be finished.
 
         Each send2trash call costs a shell file operation, a large part of a second on Windows,
         whether it holds one file or many. Returns the outcome by ``id()`` of each file sent: None
@@ -423,7 +426,10 @@ class DupeGuru(Broadcaster):
                         outcomes[id(first)] = None
                     except OSError as e:
                         outcomes[id(first)] = str(e)
-            j.add_progress(len(batch))
+            try:
+                j.add_progress(len(batch))
+            except job.JobCancelled:
+                break
         return outcomes
 
     def _do_delete_dupe(self, dupe, link_deleted, use_hardlinks, direct_deletion, trashed=None):
@@ -519,24 +525,12 @@ class DupeGuru(Broadcaster):
             if self.results.problems:
                 self.problem_dialog.refresh()
                 self.view.show_problem_dialog()
-        if jobid in {JobType.COPY, JobType.MOVE, JobType.DELETE}:
-            # Before the rows are made again, so that they read those folders anew.
-            self.results.forget_folder_listings(self._changed_folders)
-            self._changed_folders = set()
-        if jobid in {JobType.MOVE, JobType.DELETE}:
-            self._results_changed()
-        if jobid == JobType.COPY:
-            # The files copied stay in the results, but their destinations' counts changed.
-            self.notify("results_changed_but_keep_selection")
         if jobid == JobType.LOAD:
             self._recreate_result_table()
             self._results_changed()
             self.view.show_results_window()
         if jobid in {JobType.COPY, JobType.MOVE, JobType.DELETE}:
-            if self.results.problems:
-                self.problem_dialog.refresh()
-                self.view.show_problem_dialog()
-            else:
+            if not self._show_changed_files(jobid):
                 if jobid == JobType.COPY:
                     msg = tr("All marked files were copied successfully.")
                 elif jobid == JobType.MOVE:
@@ -546,6 +540,25 @@ class DupeGuru(Broadcaster):
                 else:
                     msg = tr("All marked files were successfully sent to the Recycle Bin.")
                 self.view.show_message(msg)
+
+    def _show_changed_files(self, jobid):
+        """Shows what a copy, move or delete job did. Returns whether it had problems."""
+        # Before the rows are made again, so that they read those folders anew.
+        self.results.forget_folder_listings(self._changed_folders)
+        self._changed_folders = set()
+        if jobid == JobType.COPY:
+            # The files copied stay in the results, but their destinations' counts changed.
+            self.notify("results_changed_but_keep_selection")
+        else:
+            self._results_changed()
+        if self.results.problems:
+            self.problem_dialog.refresh()
+            self.view.show_problem_dialog()
+        return bool(self.results.problems)
+
+    def _job_cancelled(self, jobid):
+        if jobid in {JobType.COPY, JobType.MOVE, JobType.DELETE}:
+            self._show_changed_files(jobid)
 
     def _job_discarded(self, jobid):
         """The user cancelled a job that had just ended. A scan leaves no results then, as when it's

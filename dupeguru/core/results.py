@@ -16,7 +16,7 @@ from typing import List, Union
 from xml.etree import ElementTree as ET
 from defusedxml.ElementTree import parse as safe_parse
 
-from dupeguru.hscommon.jobprogress.job import nulljob
+from dupeguru.hscommon.jobprogress.job import JobCancelled, nulljob
 from dupeguru.hscommon.conflict import get_conflicted_name
 from dupeguru.hscommon.util import flatten, nonone, FileOrPath, format_size
 from dupeguru.hscommon.trans import tr, trn
@@ -519,10 +519,16 @@ class Results(Markable):
         If an ``EnvironmentError`` is raised during the call, the problematic dupe is added to
         self.problems.
 
+        If :class:`.JobCancelled` is raised, the dupe is left as it is, marked. ``func`` is still
+        called for the others, as it may have to finish some: it has to raise it for each one to be
+        left alone, which a job does once it's cancelled. The exception is raised again at the end.
+
         :param bool remove_from_results: If true, dupes which had ``func`` applied and didn't cause
                                          any problem.
         """
         self.problems = []
+        cancelled = None
+        left = []
         to_remove = []
         marked_refs = self.marked_refs
         marked = [dupe for dupe in self.dupes if self.is_marked(dupe)] + marked_refs
@@ -532,18 +538,23 @@ class Results(Markable):
                 to_remove.append(dupe)
             except (OSError, UnicodeEncodeError) as e:
                 self.problems.append((dupe, str(e)))
+            except JobCancelled as e:
+                cancelled = e
+                left.append(dupe)
         if remove_from_results:
             refs = set(marked_refs)
             # The duplicates go first: a reference's removal can dissolve its group.
             self.remove_duplicates([f for f in to_remove if f not in refs])
             self.__remove_refs([f for f in to_remove if f in refs])
             self.mark_none()
-            for dupe, _ in self.problems:
+            for dupe in [dupe for dupe, _ in self.problems] + left:
                 if dupe in refs:
                     self.mark_ref(dupe)
                 else:
                     # A duplicate that took the place of a removed reference stays unmarked.
                     self.mark(dupe)
+        if cancelled is not None:
+            raise cancelled
 
     def __remove_refs(self, refs: List[File]) -> None:
         """Remove references from their groups; the first duplicate of each takes the reference

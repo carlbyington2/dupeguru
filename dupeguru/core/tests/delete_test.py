@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from dupeguru.hscommon.jobprogress.job import Job
+from dupeguru.hscommon.jobprogress.job import Job, JobCancelled
 from dupeguru.hscommon.testutil import eq_
 
 from dupeguru.core import app as app_module
@@ -148,3 +148,77 @@ def test_direct_deletion_doesnt_use_the_trash(pairs, monkeypatch):
     eq_(job.added, 450)
     assert not any(p.exists() for p in marked)
     eq_(pairs.results.groups, [])
+
+
+def cancelled_after(count):
+    """A job cancelled at its update number ``count``, and from then on, as one the user cancels."""
+    updates = []
+    return Job(1, lambda progress, desc="": updates.append(progress) or len(updates) < count)
+
+
+def check_only_files_left_are_in_the_results(app, deleted):
+    """The first ``deleted`` duplicates are gone from the results, and the others still marked."""
+    dupes = app.results.dupes
+    eq_(len(dupes), 450 - deleted)
+    eq_(app.results.mark_count, 450 - deleted)
+    assert all(d.path.exists() and app.results.is_marked(d) for d in dupes)
+    eq_(app.results.problems, [])
+
+
+def test_cancelling_removes_the_files_deleted_from_the_results(pairs):
+    # They stayed in the results, marked, though they were gone.
+    with pytest.raises(JobCancelled):
+        pairs._do_delete(cancelled_after(12), False, False, True)
+    check_only_files_left_are_in_the_results(pairs, 10)  # start_job() is the first update
+
+
+def test_cancelling_finishes_the_files_in_the_trash(pairs, monkeypatch):
+    # Cancelled after the second batch of 200: these get their links too, which they never got.
+    trash = FakeTrash()
+    monkeypatch.setattr(app_module, "send2trash", trash)
+    dupes = pairs.results.dupes
+    with pytest.raises(JobCancelled):
+        pairs._do_delete(cancelled_after(3), True, False, False)
+    eq_(trash.calls, [200, 200])
+    check_only_files_left_are_in_the_results(pairs, 400)
+    assert all(d.path.is_symlink() for d in dupes[:400])
+    assert not any(d.path.is_symlink() for d in dupes[400:])
+
+
+def test_cancelling_lists_the_problems_met(pairs, monkeypatch):
+    bad = pairs.results.dupes[3]
+    monkeypatch.setattr(app_module, "send2trash", FakeTrash(bad=[bad.path.name]))
+    with pytest.raises(JobCancelled):
+        pairs._do_delete(cancelled_after(2), False, False, False)
+    eq_([d for d, _ in pairs.results.problems], [bad])
+    eq_(len(pairs.results.dupes), 450 - 199)
+    assert pairs.results.is_marked(bad)
+
+
+def test_cancelling_a_move_or_a_copy(pairs, tmp_path, monkeypatch):
+    dest = tmp_path / "dest"
+    dest.mkdir()
+    monkeypatch.setattr(pairs.view, "select_dest_folder", lambda prompt: str(dest), raising=False)
+    monkeypatch.setitem(pairs.options, "copymove_dest_type", app_module.DestType.DIRECT)
+
+    def run_now(jobid, func, args=()):
+        with pytest.raises(JobCancelled):
+            func(cancelled_after(6), *args)
+
+    monkeypatch.setattr(pairs, "_start_job", run_now)
+    pairs.copy_or_move_marked(True)
+    eq_(len(list(dest.iterdir())), 4)
+    check_only_files_left_are_in_the_results(pairs, 0)  # copied files stay
+    for f in dest.iterdir():
+        f.unlink()
+    pairs.copy_or_move_marked(False)
+    eq_(len(list(dest.iterdir())), 4)
+    check_only_files_left_are_in_the_results(pairs, 4)
+
+
+def test_cancelled_job_refreshes_the_results_without_a_success_message(pairs):
+    with pytest.raises(JobCancelled):
+        pairs._do_delete(cancelled_after(12), False, False, True)
+    pairs._job_cancelled(app_module.JobType.DELETE)
+    eq_(len(pairs.result_table), 2 * 440)
+    eq_(pairs.view.messages, [])

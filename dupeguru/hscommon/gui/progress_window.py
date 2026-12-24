@@ -5,6 +5,7 @@
 # http://www.gnu.org/licenses/gpl-3.0.html
 
 from typing import Callable, Tuple, Union
+from dupeguru.hscommon.jobprogress.job import CancelEffect
 from dupeguru.hscommon.jobprogress.performer import ThreadedJobPerformer
 from dupeguru.hscommon.gui.base import GUIObject
 from dupeguru.hscommon.gui.text_field import TextField
@@ -63,6 +64,9 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
                          ended while being asked to confirm it (see :meth:`confirm_cancel`). It
                          returns whether it threw away what the job did. If it didn't, or if it's not
                          specified, ``finish_func()`` is called.
+    :param cancelled_func: A function ``f(jobid)`` that is called when a cancelled job has stopped, if
+                           what it did isn't undone (:attr:`.CancelEffect.NOT_UNDONE`), so that you
+                           can show it.
     """
 
     def __init__(
@@ -70,6 +74,7 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
         finish_func: Callable[[Union[str, None]], None],
         error_func: Callable[[Union[str, None], Exception], bool] = None,
         discard_func: Callable[[Union[str, None]], bool] = None,
+        cancelled_func: Callable[[Union[str, None]], None] = None,
     ) -> None:
         # finish_func(jobid) is the function that is called when a job is completed.
         GUIObject.__init__(self)
@@ -77,6 +82,7 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
         self._finish_func = finish_func
         self._error_func = error_func
         self._discard_func = discard_func
+        self._cancelled_func = cancelled_func
         self._confirming = False
         #: :class:`.TextField`. It contains that title you gave the job on :meth:`run`.
         self.jobdesc_textfield = TextField()
@@ -97,9 +103,10 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
         """Cancels the job if ``ask_func()``, which asks the user to confirm it, returns ``True``.
 
         The job goes on while the user is asked. If it ends then, :meth:`pulse` waits for the answer
-        to finish it. Returns whether the job is cancelled: if so, the view has to close itself.
+        to finish it. Returns whether the view has to close itself. A job that changes files keeps it
+        open until it has stopped, and :meth:`pulse` closes it.
         """
-        if self._confirming:
+        if self._confirming or self.job_cancelled:
             return False
         self._confirming = True
         try:
@@ -110,7 +117,7 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
             return False
         if self._job_running:
             self.cancel()
-            return True
+            return self.cancel_effect != CancelEffect.NOT_UNDONE
         # Too late to cancel it, but a scan can still be forgotten.
         return self.last_error is None and self._discard_func is not None and self._discard_func(self.jobid)
 
@@ -137,7 +144,10 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
                     should_continue = self._error_func(self.jobid, err)
                 else:
                     raise err
-            if not self.job_cancelled and should_continue:
+            if self.job_cancelled:
+                if self._cancelled_func is not None:
+                    self._cancelled_func(self.jobid)
+            elif should_continue:
                 self._finish_func(self.jobid)
             return
         if self.job_cancelled:

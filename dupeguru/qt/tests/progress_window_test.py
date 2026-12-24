@@ -29,10 +29,11 @@ class RunningJob:
     def __init__(self, monkeypatch, answers, discard=None, end_while_asked=False):
         self.app = QApplication.instance() or QApplication([])
         self.finished = []
+        self.cancelled = []
         self.answers = answers
         self.end_while_asked = end_while_asked
         self._end = threading.Event()
-        self.model = ProgressWindowModel(self.finished.append, None, discard)
+        self.model = ProgressWindowModel(self.finished.append, None, discard, self.cancelled.append)
         self.window = progress_window.ProgressWindow(None, self.model)
         monkeypatch.setattr(progress_window.QMessageBox, "exec", lambda box: self._answer())
         self.model.run("job", "title", self._job)
@@ -121,3 +122,23 @@ def test_the_question_tells_what_cancelling_does(monkeypatch, effect, expected):
     press_button(job.window)
     job.end()
     eq_(texts, [f"Are you sure you want to cancel? {expected}"])
+
+
+def test_cancelling_a_job_that_changes_files_waits_for_it_to_stop(monkeypatch):
+    # Its window closed at once, while a file was still being copied, and nothing showed what it did.
+    job = RunningJob(monkeypatch, [YES])
+    stop = threading.Event()
+    job.model._job.set_cancel_effect(CancelEffect.NOT_UNDONE)
+    monkeypatch.setattr(job.model._job, "check_if_cancelled", lambda: stop.wait(5) and None)
+    press_button(job.window)
+    assert job.model.job_cancelled
+    job.model.pulse()
+    assert job.window._window.isVisible()
+    press_button(job.window)  # doesn't ask again
+    eq_(job.cancelled, [])
+    stop.set()
+    job.end()
+    job.model.pulse()
+    assert job.window._window is None
+    eq_(job.cancelled, ["job"])
+    eq_(job.finished, [])
