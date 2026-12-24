@@ -121,18 +121,19 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                     executor.submit(_extract_blocks, pic, with_dimensions, match_rotated, prescale_multiplier): pic
                     for pic in needs_extraction
                 }
-                total = len(futures)
+                # Pictures in the cache count as analyzed, so that a scan started again after it was
+                # cancelled goes on from where it was.
+                cached = len(prepared)
+                total = cached + len(futures)
                 # TRANSLATORS: The plural form is chosen by {total}.
                 progress_msg = trn(
                     "Analyzed {count} of {total} picture",
                     "Analyzed {count} of {total} pictures",
                     total,
                 )
-                for i, future in enumerate(as_completed(futures)):
-                    j.set_progress(
-                        (i + 1) * 100 // total,
-                        progress_msg.format(count=i + 1, total=total),
-                    )
+                j.set_progress(cached * 100 // total, progress_msg.format(count=cached, total=total))
+                for count, future in enumerate(as_completed(futures), start=cached + 1):
+                    j.set_progress(count * 100 // total, progress_msg.format(count=count, total=total))
                     picture, blocks = future.result()
                     if blocks is not None:
                         cache[picture.unicode_path] = blocks

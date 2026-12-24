@@ -155,6 +155,38 @@ def test_cancelling_stops_the_workers(tmpdir, monkeypatch):
     eq_(calls, ["wait"] * 3 + ["terminate", "join"])
 
 
+def test_analysis_counts_the_pictures_in_the_cache(tmpdir, monkeypatch):
+    # A scan started again after it was cancelled goes on from the pictures analyzed before.
+    from dupeguru.hscommon.jobprogress.job import Job
+
+    monkeypatch.setattr(matchblock, "_extract_blocks", lambda picture, *args: (picture, [[(1, 2, 3)]] * 8))
+    monkeypatch.setattr(SqliteCache, "purge_outdated", lambda self: None)
+    pictures = []
+    for i in range(10):
+        picture = Picture(None)
+        picture.path = picture.unicode_path = f"p{i}"
+        pictures.append(picture)
+    dbname = str(tmpdir.join("cache.db"))
+
+    def analyze(pictures):
+        updates = []
+        j = Job(1, lambda progress, desc="": updates.append((progress, desc)) or True)
+        eq_(len(matchblock.prepare_pictures(pictures, dbname, False, False, j=j)), len(pictures))
+        return [(progress, desc) for progress, desc in updates if desc]
+
+    eq_(analyze(pictures[:7])[0], (0, "Analyzed 0 of 7 pictures"))
+    eq_(
+        analyze(pictures),
+        [
+            (70, "Analyzed 7 of 10 pictures"),
+            (80, "Analyzed 8 of 10 pictures"),
+            (90, "Analyzed 9 of 10 pictures"),
+            (100, "Analyzed 10 of 10 pictures"),
+        ],
+    )
+    eq_(analyze(pictures), [])  # nothing left to analyze
+
+
 def test_cancelling_the_analysis_does_not_wait_for_the_pictures_left(tmpdir, monkeypatch):
     # Every picture left was analyzed before the scan ended, and a new one couldn't start until then.
     import time
@@ -179,13 +211,13 @@ def test_cancelling_the_analysis_does_not_wait_for_the_pictures_left(tmpdir, mon
     dbname = str(tmpdir.join("cache.db"))
     updates = []
 
-    def cancel_at_the_fourth(progress, desc=""):
+    def cancel_at_the_fourth_picture(progress, desc=""):
         if desc:
             updates.append(desc)
-        return len(updates) < 4
+        return len(updates) < 5  # the first is for none of them
 
     with raises(JobCancelled):
-        matchblock.prepare_pictures(pictures, dbname, False, False, j=Job(1, cancel_at_the_fourth))
+        matchblock.prepare_pictures(pictures, dbname, False, False, j=Job(1, cancel_at_the_fourth_picture))
     assert len(analyzed) < 100
     c = SqliteCache(dbname)
     eq_(len(c), 3)  # those analyzed so far are kept
