@@ -92,11 +92,14 @@ def _extract_blocks(picture, with_dimensions, match_rotated, prescale_multiplier
         return (picture, None)
 
 
-def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, picture_prescale=1, j=job.nulljob):
+def prepare_pictures(
+    pictures, cache_path, with_dimensions, match_rotated, picture_prescale=1, j=job.nulljob, on_incomplete=None
+):
     """Analyzes the ``pictures`` that aren't in the cache.
 
     Returns the pictures that can be compared, and the job for comparing them. How ``j`` is shared
-    between the two depends on how many pictures were in the cache.
+    between the two depends on how many pictures were in the cache. ``on_incomplete``, if given, is
+    called when pictures are left out for lack of memory.
     """
     prescale_multiplier = PRESCALE_MULTIPLIERS[picture_prescale]
     cache = get_cache(cache_path)
@@ -153,6 +156,8 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                 cache.commit()
         except MemoryError:
             logging.warning("Ran out of memory while preparing pictures")
+            if on_incomplete is not None:
+                on_incomplete()
         j.set_progress(len(needs_extraction))
     else:
         j = j.start_subjob(1)
@@ -275,7 +280,14 @@ def async_compare(ref_ids, other_ids, dbname, threshold, picinfo, match_rotated=
 
 
 def getmatches(
-    pictures, cache_path, threshold, match_scaled=False, match_rotated=False, picture_prescale=1, j=job.nulljob
+    pictures,
+    cache_path,
+    threshold,
+    match_scaled=False,
+    match_rotated=False,
+    picture_prescale=1,
+    j=job.nulljob,
+    on_incomplete=None,
 ):
     def get_picinfo(p):
         if match_scaled:
@@ -307,7 +319,9 @@ def getmatches(
         )  # NOQA
         j.set_progress(comparison_count, progress_msg)
 
-    pictures, j = prepare_pictures(pictures, cache_path, not match_scaled, match_rotated, picture_prescale, j=j)
+    pictures, j = prepare_pictures(
+        pictures, cache_path, not match_scaled, match_rotated, picture_prescale, j=j, on_incomplete=on_incomplete
+    )
     j = j.start_subjob([9, 1], tr("Preparing for matching"))
     cache = get_cache(cache_path)
     id2picture = {}
@@ -367,13 +381,11 @@ def getmatches(
         # some wiggle room, log about the incident, and stop matching right here. We then process
         # the matches we have. The rest of the process doesn't allocate much and we should be
         # alright.
-        del (
-            comparisons_to_do,
-            chunks,
-            pictures,
-        )  # some wiggle room for the next statements
+        comparisons_to_do = chunks = pictures = None  # some wiggle room for the next statements
         logging.warning("Ran out of memory when scanning! We had %d matches.", len(matches))
         del matches[-len(matches) // 3 :]  # some wiggle room to ensure we don't run out of memory again.
+        if on_incomplete is not None:
+            on_incomplete()
     except BaseException:
         # The scan was cancelled, or failed. Without this, the workers would go on with the chunks
         # they have, and stay until dupeGuru quits, when they'd fail to send their results.

@@ -317,6 +317,10 @@ def word_match_flags(match_similar_words=False, weight_words=False, no_field_ord
     return match_flags
 
 
+# get_word_matches() stops there, so as not to run out of memory.
+MAX_MATCHES = 5000000
+
+
 def get_word_matches(
     identical_sets,
     min_match_percentage=0,
@@ -324,6 +328,7 @@ def get_word_matches(
     weight_words=False,
     no_field_order=False,
     j=job.nulljob,
+    on_incomplete=None,
 ):
     """Fuzzily matches the words of lists of objects, the objects of each list having the same words.
 
@@ -337,10 +342,12 @@ def get_word_matches(
     square of the number of different lists of words, not of objects. A word is common when the
     objects having it, counting every object of each list, are many, as with one object per list.
 
+    ``on_incomplete``, if given, is called when the matching stops early, with :data:`MAX_MATCHES`
+    matches or out of memory, so that matches are missing.
+
     The other parameters are those of :func:`getmatches`.
     """
     COMMON_WORD_THRESHOLD = 50
-    LIMIT = 5000000
     # Shares of the time taken: preparing the words is quick, unless similar words are merged.
     j = j.start_subjob([8, 2] if match_similar_words else [1, 5])
     sj = j.start_subjob([1, 19] if match_similar_words else 1)
@@ -380,8 +387,10 @@ def get_word_matches(
                     m = get_match(ref, other, match_flags)
                     if m.percentage >= min_match_percentage:
                         result.append(m)
-                        if len(result) >= LIMIT:
-                            logging.warning("Too many matches: stopped at %d, the results are incomplete", LIMIT)
+                        if len(result) >= MAX_MATCHES:
+                            logging.warning("Too many matches: stopped at %d", len(result))
+                            if on_incomplete is not None:
+                                on_incomplete()
                             return result, identical_sets
             word_count += 1
             j.add_progress(cost, progress_message(len(result), word_count))
@@ -390,6 +399,8 @@ def get_word_matches(
         # Just continue the process with an incomplete list of matches.
         del compared  # This should give us enough room to call logging.
         logging.warning("Memory Overflow. Matches: %d. Word dict: %d" % (len(result), len(word_dict)))
+        if on_incomplete is not None:
+            on_incomplete()
         return result, identical_sets
     return result, identical_sets
 
@@ -788,7 +799,7 @@ class Group:
             return self[0]
 
 
-def get_groups(matches, identical_sets=()):
+def get_groups(matches, identical_sets=(), on_incomplete=None):
     """Returns a list of :class:`Group` from ``matches``.
 
     Create groups out of match pairs in the smartest way possible.
@@ -796,6 +807,7 @@ def get_groups(matches, identical_sets=()):
     :param identical_sets: lists of files that all match each other at 100%, such as those of
                            :func:`get_identical_sets`, each made into a group of its own first.
                            A file must be in one list at most.
+    :param on_incomplete: called, if given, when groups are missing for lack of memory.
     """
     matches.sort(key=lambda match: -match.percentage)
     dupe2group = {}
@@ -837,6 +849,8 @@ def get_groups(matches, identical_sets=()):
         del matches
         # should free enough memory to continue
         logging.warning(f"Memory Overflow. Groups: {len(groups)}")
+        if on_incomplete is not None:
+            on_incomplete()
     # Now that we have a group, we have to discard groups' matches and see if there're any "orphan"
     # matches, that is, matches that were candidate in a group but that none of their 2 files were
     # accepted in the group. With these orphan groups, it's safe to build additional groups
@@ -847,5 +861,7 @@ def get_groups(matches, identical_sets=()):
             m for m in group.discard_matches() if not any(obj in matched_files for obj in [m.first, m.second])
         }
     if groups and orphan_matches:
-        groups += get_groups(orphan_matches)  # no job, as it isn't supposed to take a long time
+        groups += get_groups(
+            orphan_matches, on_incomplete=on_incomplete
+        )  # no job, as it isn't supposed to take a long time
     return groups

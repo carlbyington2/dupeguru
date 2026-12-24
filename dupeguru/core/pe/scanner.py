@@ -34,6 +34,7 @@ class ScannerPE(Scanner):
                 match_rotated=self.match_rotated,
                 picture_prescale=self.picture_prescale,
                 j=j,
+                on_incomplete=self._set_incomplete,
             )
         elif self.scan_type == ScanType.EXIFTIMESTAMP:
             return matchexif.getmatches(files, self.match_scaled, j)

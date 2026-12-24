@@ -610,3 +610,50 @@ class TestCaseClearPictureCache:
             eq_(app._get_picture_cache_path(), str(tmp_path / name))
         del app.options["picture_prescale"]
         eq_(app._get_picture_cache_path(), str(tmp_path / "cached_pictures_v2.db"))
+
+
+class TestCaseIncompleteScan:
+    INCOMPLETE = "This scan was too large to finish."
+
+    @pytest.fixture
+    def scan(self, tmp_path, monkeypatch):
+        """Scans 5 files whose names all match, and returns the messages shown."""
+        app = TestApp().app
+        app.view.show_results_window = lambda: app.view.messages.append("results")
+
+        def run_now(jobid, func, args=()):
+            func(Job(1, lambda progress, desc="": True), *args)
+            app._job_completed(jobid)
+
+        monkeypatch.setattr(app, "_start_job", run_now)
+        monkeypatch.setitem(app.options, "scan_type", ScanType.FILENAME)
+        monkeypatch.setitem(app.options, "size_threshold", 0)
+        monkeypatch.setitem(app.options, "min_match_percentage", 50)
+        for i in range(5):
+            (tmp_path / f"foo bar {i}").write_bytes(b"x")
+        app.add_directory(str(tmp_path))
+
+        def scan():
+            app.view.messages.clear()
+            app.start_scanning()
+            return list(app.view.messages)
+
+        return scan
+
+    def test_incomplete_results(self, scan, monkeypatch):
+        monkeypatch.setattr(engine, "MAX_MATCHES", 3)
+        shown, message = scan()
+        eq_(shown, "results")
+        assert message.startswith(self.INCOMPLETE)
+        # The next scan is complete, and doesn't say so.
+        monkeypatch.setattr(engine, "MAX_MATCHES", 1000)
+        eq_(scan(), ["results"])
+
+    def test_no_results_because_incomplete(self, scan, monkeypatch):
+        # "No duplicates found." would be wrong: they weren't all looked for.
+        def out_of_memory(*args):
+            raise MemoryError()
+
+        monkeypatch.setattr(engine, "get_match", out_of_memory)
+        (message,) = scan()
+        assert message.startswith(self.INCOMPLETE)

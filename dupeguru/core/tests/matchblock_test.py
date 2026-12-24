@@ -4,6 +4,7 @@
 
 """Picture blocks scans only compare pictures that can match."""
 
+import pytest
 from pytest import raises, skip
 
 from dupeguru.hscommon.testutil import eq_
@@ -236,3 +237,49 @@ def test_cancelling_the_analysis_does_not_wait_for_the_pictures_left(tmpdir, mon
     c = SqliteCache(dbname)
     eq_(len(c), 3)  # those analyzed so far are kept
     c.close()
+
+
+@pytest.mark.parametrize("step", [None, "analysis", "matching"])
+def test_running_out_of_memory_is_told(tmpdir, monkeypatch, step):
+    def out_of_memory(*args):
+        raise MemoryError()
+
+    class Result:
+        def __init__(self, func, args):
+            self.get = lambda: out_of_memory() if step == "matching" else func(*args)
+
+        def ready(self):
+            return True
+
+        def wait(self, timeout):
+            pass
+
+    class Pool:
+        def apply_async(self, func, args):
+            return Result(func, args)
+
+        def __getattr__(self, name):
+            return lambda: None
+
+    def extract_blocks(picture, *args):
+        return out_of_memory() if step == "analysis" else (picture, [[(1, 2, 3)]] * 8)
+
+    monkeypatch.setattr(matchblock, "_extract_blocks", extract_blocks)
+    monkeypatch.setattr(matchblock.multiprocessing, "Pool", Pool)
+    monkeypatch.setattr(SqliteCache, "purge_outdated", lambda self: None)
+    pictures = []
+    for i in range(3):
+        picture = Picture(None)
+        picture.path = picture.unicode_path = f"p{i}"
+        picture.is_ref = False
+        picture.digest = b"same"
+        pictures.append(picture)
+    incomplete = []
+    matches = matchblock.getmatches(
+        pictures,
+        str(tmpdir.join("cache.db")),
+        95,
+        match_scaled=True,
+        on_incomplete=lambda: incomplete.append(True),
+    )
+    eq_((len(matches), incomplete), (0, [True]) if step else (3, []))

@@ -94,6 +94,9 @@ class Scanner:
         self.zip_subset_hints = []
         self.readonly_groups = []
 
+    def _set_incomplete(self):
+        self.incomplete = True
+
     def _getmatches(self, files, j):
         if (
             self.size_threshold
@@ -199,7 +202,7 @@ class Scanner:
                     if any(self._may_match(f, g, ignored) for g in kinds[self._kind(f)] if g is not f):
                         matched_files.add(f)
                         matched_files.update(g for g in kinds[self._kind(f)] if self._may_match(f, g, ignored))
-        matches, identical_sets = engine.get_word_matches(lists, j=j, **kw)
+        matches, identical_sets = engine.get_word_matches(lists, j=j, on_incomplete=self._set_incomplete, **kw)
         list_of = {files[0]: files for files in identical_sets}
         kept_matches = []
         for m in matches:
@@ -353,6 +356,7 @@ class Scanner:
         for f in (f for f in files if not hasattr(f, "is_ref")):
             f.is_ref = False
         files = remove_dupe_paths(files)
+        self.incomplete = False
         self.zip_problems = []
         self.zip_subset_hints = []
         self.readonly_groups = []
@@ -418,7 +422,7 @@ class Scanner:
         if not sets_filtered:
             identical_sets = self._filter_identical_sets(identical_sets, ignore_list)
         logging.info("Grouping matches")
-        groups = engine.get_groups(matches, identical_sets)
+        groups = engine.get_groups(matches, identical_sets, on_incomplete=self._set_incomplete)
         self.readonly_groups = [make_readonly_group(g) for g in groups if all(is_virtual_file(f) for f in g)]
         groups = [g for g in groups if any(not is_virtual_file(f) for f in g)]
         if self.scan_type in {
@@ -455,6 +459,9 @@ class Scanner:
             g.prioritize(self._key_func, self._tie_breaker)
         return groups
 
+    # Whether the last scan stopped early, for too many matches or too little memory: what it found is
+    # right, but duplicates are missing.
+    incomplete = False
     match_similar_words = False
     min_match_percentage = 80
     mix_file_kind = True

@@ -549,6 +549,28 @@ class TestCaseGetMatches:
         except MemoryError:
             self.fail("MemoryError must be handled")
         eq_(42, len(r))
+        incomplete = []
+        mocked_match.calls.clear()
+        engine.get_word_matches([[o] for o in objects], on_incomplete=lambda: incomplete.append(True))
+        eq_(incomplete, [True])
+
+    def test_stopping_at_the_maximum_of_matches_is_told(self, monkeypatch):
+        objects = [NamedObject("foo", True) for _ in range(5)]  # 10 matches
+        for maximum, count, told in [(11, 10, []), (4, 4, [True])]:
+            monkeypatch.setattr(engine, "MAX_MATCHES", maximum)
+            incomplete = []
+            r, _ = engine.get_word_matches([[o] for o in objects], on_incomplete=lambda: incomplete.append(True))
+            eq_((len(r), incomplete), (count, told))
+
+    def test_running_out_of_memory_for_groups_is_told(self, monkeypatch):
+        def add_match(self, match):
+            raise MemoryError()
+
+        monkeypatch.setattr(engine.Group, "add_match", add_match)
+        a, b = NamedObject("a"), NamedObject("b")
+        incomplete = []
+        engine.get_groups([Match(a, b, 100)], on_incomplete=lambda: incomplete.append(True))
+        eq_(incomplete, [True])
 
 
 class DigestCountingObject(NamedObject):

@@ -236,6 +236,7 @@ class DupeGuru(Broadcaster):
             os.makedirs(self.appdata)
         self.app_mode = AppMode.STANDARD
         self.discarded_file_count = 0
+        self.scan_incomplete = False  # see Scanner.incomplete
         self.exclude_list = ExcludeList()
         hash_cache_file = op.join(self.appdata, "hash_cache.db")
         fs.filesdb.connect(hash_cache_file)
@@ -518,10 +519,18 @@ class DupeGuru(Broadcaster):
         if jobid == JobType.SCAN:
             self._results_changed()
             fs.filesdb.commit()
-            if not self.results.groups and not self.results.readonly_groups:
-                self.view.show_message(tr("No duplicates found."))
-            else:
+            found = self.results.groups or self.results.readonly_groups
+            if found:
                 self.view.show_results_window()
+            if self.scan_incomplete:
+                self.view.show_message(
+                    tr(
+                        "This scan was too large to finish. Its results are correct, but some duplicates are missing. "
+                        "To find them all, raise the filter hardness or scan fewer folders."
+                    )
+                )
+            elif not found:
+                self.view.show_message(tr("No duplicates found."))
             if self.results.problems:
                 self.problem_dialog.refresh()
                 self.view.show_problem_dialog()
@@ -1196,6 +1205,7 @@ class DupeGuru(Broadcaster):
                 ).format(superset_name=hint.superset.name)
                 self.results.problems.append((hint.subset, message))
             self.discarded_file_count = scanner.discarded_file_count
+            self.scan_incomplete = scanner.incomplete
             if profile_scan:
                 pr.disable()
                 pr.dump_stats(op.join(self.appdata, f"{datetime.datetime.now():%Y-%m-%d_%H-%M-%S}.profile"))
