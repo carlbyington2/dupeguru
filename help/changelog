@@ -1,4 +1,4 @@
-=== 4.3.1^20261223git (2026-12-23)
+=== 4.3.1^20261224git (2026-12-24)
 * perf: Group identical files in Contents scans without a match per pair
 * fix: Never match files whose digests couldn't be read
 * perf: Group pictures with the same EXIF timestamp without a match per pair
@@ -11,6 +11,21 @@
 * feat: Move the progress of Contents scans file by file
 * fix: Let the matching of a scan move the progress bar to its end
 * feat: Count the files checked in the progress message of Contents scans
+* fix: Clear the picture caches of every prescale setting
+* fix: Compute the right blocks for pictures of orientations 5 and 7
+* fix: Don't crash when quitting with Ctrl-C or SIGTERM
+* fix: Stop the workers of a Picture scan that is cancelled
+* fix: Stop analyzing pictures when a Picture scan is cancelled
+* feat: Count the cached pictures in the analysis of a Picture scan
+* fix: Don't move the progress bar back at the end of a step
+* fix: Don't finish a scan that the user cancelled
+* feat: Share the progress of scans by the time their steps take
+* feat: Tell what cancelling a job really loses
+* fix: Remove the files already deleted or moved when it's cancelled
+* feat: Count the cached pictures in the analysis of a Picture scan
+* feat: Tell when the results of a scan are incomplete
+* fix: Purge any number of pictures from the picture cache
+* feat: Scan HEIC, AVIF, JPEG XL, raw and larger pictures
 
 === 4.3.1^20261220git (2026-12-20)
 * feat: Sort the duplicates within each group

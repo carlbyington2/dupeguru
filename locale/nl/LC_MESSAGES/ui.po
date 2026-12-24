@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -177,8 +177,8 @@ msgstr ""
 "direct verwijderd. Deze optie wordt normaal alleen gekozen als een oplossing"
 " als de normale verwijderingsmethode niet werkt."
 
-#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
-#: dupeguru/qt/progress_window.py:56
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:74
+#: dupeguru/qt/progress_window.py:81
 msgid "Cancel"
 msgstr "Afbreken"
 
@@ -902,13 +902,30 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Toon selectie"
 
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Afbreken?"
-
-#: dupeguru/qt/progress_window.py:65
+#: dupeguru/qt/progress_window.py:93
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr "Weet je zeker dat je wilt afbreken? Alle voortgang gaat verloren."
+
+#: dupeguru/qt/progress_window.py:94
+msgid ""
+"Are you sure you want to cancel? Only the progress of the current step will "
+"be lost."
+msgstr "Weet je zeker dat je wilt afbreken? Alleen de voortgang van de huidige stap gaat verloren."
+
+#: dupeguru/qt/progress_window.py:97
+msgid ""
+"Are you sure you want to cancel? The files analyzed so far won't need to be "
+"analyzed again."
+msgstr "Weet je zeker dat je wilt afbreken? De bestanden die al zijn geanalyseerd, hoeven niet opnieuw te worden geanalyseerd."
+
+#: dupeguru/qt/progress_window.py:100
+msgid ""
+"Are you sure you want to cancel? What has been done so far won't be undone."
+msgstr "Weet je zeker dat je wilt afbreken? Wat al is gedaan, wordt niet ongedaan gemaakt."
+
+#: dupeguru/qt/progress_window.py:104
+msgid "Cancel?"
+msgstr "Afbreken?"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"

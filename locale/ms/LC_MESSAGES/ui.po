@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Malay\n"
 "Language: ms\n"
@@ -176,8 +176,8 @@ msgstr ""
 " selalunya digunakan sebagai penyelesaian apabila kaedah pemadaman biasa "
 "tidak berjaya."
 
-#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
-#: dupeguru/qt/progress_window.py:56
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:74
+#: dupeguru/qt/progress_window.py:81
 msgid "Cancel"
 msgstr "Batal"
 
@@ -898,13 +898,30 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Dedahkan yang Dipilih"
 
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Batal?"
-
-#: dupeguru/qt/progress_window.py:65
+#: dupeguru/qt/progress_window.py:93
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr "Adakah anda pasti anda ingin batalkan? Semua kemajuan akan hilang."
+
+#: dupeguru/qt/progress_window.py:94
+msgid ""
+"Are you sure you want to cancel? Only the progress of the current step will "
+"be lost."
+msgstr "Adakah anda pasti anda ingin batalkan? Hanya kemajuan langkah semasa akan hilang."
+
+#: dupeguru/qt/progress_window.py:97
+msgid ""
+"Are you sure you want to cancel? The files analyzed so far won't need to be "
+"analyzed again."
+msgstr "Adakah anda pasti anda ingin batalkan? Fail yang telah dianalisis setakat ini tidak perlu dianalisis semula."
+
+#: dupeguru/qt/progress_window.py:100
+msgid ""
+"Are you sure you want to cancel? What has been done so far won't be undone."
+msgstr "Adakah anda pasti anda ingin batalkan? Apa yang telah dilakukan setakat ini tidak akan dibuat asal."
+
+#: dupeguru/qt/progress_window.py:104
+msgid "Cancel?"
+msgstr "Batal?"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"

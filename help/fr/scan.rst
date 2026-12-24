@@ -178,6 +178,18 @@ le même ensemble. Dans un ensemble, deux images dont les couleurs globales sont
 atteindre le seuil ne sont jamais comparées. Cela rend les scans de grandes collections beaucoup
 plus rapides.
 
+dupeGuru lit les images JPEG, PNG, GIF, BMP, TIFF et WebP. Il lit aussi les images HEIC, HEIF, AVIF,
+JPEG XL, JPEG 2000, Photoshop (``.psd``) et les fichiers bruts d'appareils photo (RAW, comme
+``.cr2``, ``.cr3``, ``.nef``, ``.arw`` et ``.dng``) quand les plugins Qt correspondants sont
+installés. Sous Linux, ils se trouvent dans le paquet des formats d'image de KDE :
+``kf6-kimageformats`` sous Fedora, ``kimageformat6-plugins`` sous Debian et Ubuntu, et
+``kimageformats`` sous Arch Linux. Sans le plugin d'un format, les images de ce format sont laissées
+hors du scan.
+
+Une image RAW et l'image JPEG prise en même temps peuvent correspondre ou non, car l'appareil traite
+ses images JPEG à sa façon. Pour garder les deux, désactivez « Comparer les fichiers de différents
+types ».
+
 Date EXIF
 ---------
 

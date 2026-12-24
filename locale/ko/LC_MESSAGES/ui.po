@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Korean\n"
 "Language: ko\n"
@@ -168,8 +168,8 @@ msgid ""
 "doesn't work."
 msgstr "파일을 휴지통으로 보내지 않고 바로 삭제합니다. 파일을 휴지통으로 보낼 수 없는 경우 등에 사용할 수 있습니다."
 
-#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
-#: dupeguru/qt/progress_window.py:56
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:74
+#: dupeguru/qt/progress_window.py:81
 msgid "Cancel"
 msgstr "취소"
 
@@ -868,13 +868,30 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "선택 항목 표시"
 
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "취소하시겠습니까?"
-
-#: dupeguru/qt/progress_window.py:65
+#: dupeguru/qt/progress_window.py:93
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr "정말로 취소하시겠습니까? 모든 진행 상황이 사라집니다."
+
+#: dupeguru/qt/progress_window.py:94
+msgid ""
+"Are you sure you want to cancel? Only the progress of the current step will "
+"be lost."
+msgstr "정말로 취소하시겠습니까? 현재 단계의 진행 상황만 사라집니다."
+
+#: dupeguru/qt/progress_window.py:97
+msgid ""
+"Are you sure you want to cancel? The files analyzed so far won't need to be "
+"analyzed again."
+msgstr "정말로 취소하시겠습니까? 지금까지 분석한 파일은 다시 분석할 필요가 없습니다."
+
+#: dupeguru/qt/progress_window.py:100
+msgid ""
+"Are you sure you want to cancel? What has been done so far won't be undone."
+msgstr "정말로 취소하시겠습니까? 이미 처리된 작업은 되돌려지지 않습니다."
+
+#: dupeguru/qt/progress_window.py:104
+msgid "Cancel?"
+msgstr "취소하시겠습니까?"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"

@@ -175,14 +175,14 @@ dupeGuru розміщено на `GitHub`_, і там же відстежуют�
 * Linux: ``~/.local/share/Hardcoded Software/dupeGuru``
 * Mac OS X: ``~/Library/Application Support/Hardcoded Software/dupeGuru``
 * Windows: ``%APPDATA%\Hardcoded Software\dupeGuru``
+* Windows, переносна версія (завантаження ``.zip``): папка ``data`` поруч із програмою
 
 Налаштування зберігаються в іншому місці:
 
 * Linux: ``~/.config/Hardcoded Software/dupeGuru.conf``
 * Mac OS X: у вбудованій системі ``defaults``, як ``com.hardcoded-software.dupeGuru``
 * Windows: ``%APPDATA%\Hardcoded Software\dupeGuru\settings.ini``
-* Переносна версія (файл ``settings.ini`` поруч із програмою): папка ``data`` поруч із програмою, а
-  налаштування — у цьому ``settings.ini``
+* Windows, переносна версія: файл ``settings.ini`` поруч із програмою
 
 .. _GitHub: https://github.com/carlbyington2/dupeguru
 .. _створити issue: https://github.com/carlbyington2/dupeguru/issues

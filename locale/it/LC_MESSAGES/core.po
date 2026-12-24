@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-23 12:55-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Italian\n"
 "Language: it\n"
@@ -110,27 +110,27 @@ msgstr "Nome del file (non termina con un numero)"
 msgid "Custom Command"
 msgstr "Comando personalizzato"
 
-#: dupeguru/core/app.py:155
+#: dupeguru/core/app.py:171
 msgid "Scanning for duplicates"
 msgstr "Scansione per i duplicati"
 
-#: dupeguru/core/app.py:156
+#: dupeguru/core/app.py:172
 msgid "Loading"
 msgstr "Caricamento"
 
-#: dupeguru/core/app.py:157
+#: dupeguru/core/app.py:173
 msgid "Moving"
 msgstr "Spostamento"
 
-#: dupeguru/core/app.py:158
+#: dupeguru/core/app.py:174
 msgid "Copying"
 msgstr "Copia in corso"
 
-#: dupeguru/core/app.py:159
+#: dupeguru/core/app.py:175
 msgid "Sending to the Recycle Bin"
 msgstr "Spostamento nel Cestino"
 
-#: dupeguru/core/app.py:489
+#: dupeguru/core/app.py:512
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -138,35 +138,42 @@ msgstr ""
 "Un'azione precedente è ancora in corso. Non puoi cominciarne una nuova. "
 "Aspetta qualche secondo e quindi riprova."
 
-#: dupeguru/core/app.py:500
+#: dupeguru/core/app.py:527
+msgid ""
+"This scan was too large to finish. Its results are correct, but some "
+"duplicates are missing. To find them all, raise the filter hardness or scan "
+"fewer folders."
+msgstr "Questa scansione era troppo grande per essere completata. I risultati sono corretti, ma mancano alcuni duplicati. Per trovarli tutti, aumenta la durezza del filtro o scansiona meno cartelle."
+
+#: dupeguru/core/app.py:533
 msgid "No duplicates found."
 msgstr "Non sono stati trovati dei duplicati."
 
-#: dupeguru/core/app.py:525
+#: dupeguru/core/app.py:544
 msgid "All marked files were copied successfully."
 msgstr "Tutti i file marcati sono stati copiati correttamente."
 
-#: dupeguru/core/app.py:527
+#: dupeguru/core/app.py:546
 msgid "All marked files were moved successfully."
 msgstr "Tutti i file marcati sono stati spostati correttamente."
 
-#: dupeguru/core/app.py:529
+#: dupeguru/core/app.py:548
 msgid "All marked files were deleted successfully."
 msgstr "Tutti i file marcati sono stati cancellati correttamente."
 
-#: dupeguru/core/app.py:531
+#: dupeguru/core/app.py:550
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "Tutti i file marcati sono stati spostati nel Cestino."
 
-#: dupeguru/core/app.py:536
+#: dupeguru/core/app.py:583
 msgid "Could not load file: {error_message}"
 msgstr "Impossibile caricare il file: {error_message}"
 
-#: dupeguru/core/app.py:605
+#: dupeguru/core/app.py:652
 msgid "'{directory_name}' already is in the list."
 msgstr "'{directory_name}' è già nella lista."
 
-#: dupeguru/core/app.py:608
+#: dupeguru/core/app.py:655
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
@@ -175,11 +182,11 @@ msgstr ""
 "condivisione di rete disconnessa o potresti non disporre dell'autorizzazione"
 " per accedervi."
 
-#: dupeguru/core/app.py:614
+#: dupeguru/core/app.py:661
 msgid "'{directory_name}' does not exist."
 msgstr "'{directory_name}' non esiste."
 
-#: dupeguru/core/app.py:622
+#: dupeguru/core/app.py:669
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -193,46 +200,46 @@ msgstr[1] ""
 "Tutte le {count} corrispondenze selezionate verranno ignorate in tutte le "
 "scansioni successive. Continuare?"
 
-#: dupeguru/core/app.py:713
+#: dupeguru/core/app.py:769
 msgid "Select a directory to copy marked files to"
 msgstr "Seleziona una directory in cui desideri copiare i file contrassegnati"
 
-#: dupeguru/core/app.py:715
+#: dupeguru/core/app.py:771
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Seleziona una directory in cui desideri spostare i file contrassegnati"
 
-#: dupeguru/core/app.py:761
+#: dupeguru/core/app.py:817
 msgid "Select a destination for your exported CSV"
 msgstr "Seleziona una destinazione per il file CSV"
 
-#: dupeguru/core/app.py:767 dupeguru/core/app.py:1082
-#: dupeguru/core/app.py:1092
+#: dupeguru/core/app.py:823 dupeguru/core/app.py:1138
+#: dupeguru/core/app.py:1148
 msgid "Couldn't write to file: {error_message}"
 msgstr "Impossibile scrivere sul file: {error_message}"
 
-#: dupeguru/core/app.py:794
+#: dupeguru/core/app.py:850
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Non hai impostato nessun comando personalizzato. Impostalo nelle tue "
 "preferenze."
 
-#: dupeguru/core/app.py:811
+#: dupeguru/core/app.py:867
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "Sintassi del comando personalizzato non valida: {error_message}"
 
-#: dupeguru/core/app.py:823
+#: dupeguru/core/app.py:879
 msgid "Failed to execute custom command: {error_message}"
 msgstr "Impossibile eseguire il comando personalizzato: {error_message}"
 
-#: dupeguru/core/app.py:976 dupeguru/core/app.py:992
+#: dupeguru/core/app.py:1032 dupeguru/core/app.py:1048
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
 msgstr[0] "Stai per rimuovere {file_count} file dai risultati. Continuare?"
 msgstr[1] "Stai per rimuovere {file_count} file dai risultati. Continuare?"
 
-#: dupeguru/core/app.py:1035
+#: dupeguru/core/app.py:1091
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
@@ -242,19 +249,19 @@ msgstr[1] ""
 "{group_count} gruppi di duplicati sono stati modificati dal cambio di "
 "priorità."
 
-#: dupeguru/core/app.py:1104
+#: dupeguru/core/app.py:1160
 msgid "The selected directories contain no scannable file."
 msgstr "Le cartelle selezionate non contengono file da scansionare."
 
-#: dupeguru/core/app.py:1120
+#: dupeguru/core/app.py:1176
 msgid "Collecting files to scan"
 msgstr "Raccolta file da scansionare"
 
-#: dupeguru/core/app.py:1136
+#: dupeguru/core/app.py:1197
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} Membro: {member_name}"
 
-#: dupeguru/core/app.py:1141
+#: dupeguru/core/app.py:1202
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -266,7 +273,7 @@ msgstr ""
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1218
+#: dupeguru/core/app.py:1280
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message} ({file_count} scartato)"
@@ -382,25 +389,25 @@ msgid "Contents"
 msgstr "Contenuti"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:121
+#: dupeguru/core/pe/matchblock.py:144
 msgid "Analyzed {count} of {total} picture"
 msgid_plural "Analyzed {count} of {total} pictures"
 msgstr[0] "Analizzata {count} di {total} immagine"
 msgstr[1] "Analizzate {count} di {total} immagini"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:276
+#: dupeguru/core/pe/matchblock.py:316
 msgid "Performed {count} of {total} chunk match"
 msgid_plural "Performed {count} of {total} chunk matches"
 msgstr[0] "Eseguito {count} di {total} confronto di blocchi"
 msgstr[1] "Eseguiti {count} di {total} confronti di blocchi"
 
-#: dupeguru/core/pe/matchblock.py:288
+#: dupeguru/core/pe/matchblock.py:329
 msgid "Preparing for matching"
 msgstr "Preparazione per la comparazione"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:357
+#: dupeguru/core/pe/matchblock.py:402
 msgid "Verified {count} of {total} match"
 msgid_plural "Verified {count} of {total} matches"
 msgstr[0] "Verificata {count} di {total} corrispondenza"
@@ -497,13 +504,13 @@ msgid " filter: {filter}"
 msgstr " filtro: {filter}"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/scanner.py:139
+#: dupeguru/core/scanner.py:144
 msgid "Read metadata from {count} of {total} file"
 msgid_plural "Read metadata from {count} of {total} files"
 msgstr[0] "Letti i metadati di {count} di {total} file"
 msgstr[1] "Letti i metadati di {count} di {total} file"
 
-#: dupeguru/core/scanner.py:389
+#: dupeguru/core/scanner.py:395
 msgid "Almost done! Fiddling with results..."
 msgstr "Quasi finito! Sto organizzando i risultati..."
 

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Italian\n"
 "Language: it\n"
@@ -177,8 +177,8 @@ msgstr ""
 "di solito è usata come alternativa al sistema di eliminazione standard "
 "quando non funziona."
 
-#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
-#: dupeguru/qt/progress_window.py:56
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:74
+#: dupeguru/qt/progress_window.py:81
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -909,13 +909,30 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Mostra i selezionati"
 
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Annullare?"
-
-#: dupeguru/qt/progress_window.py:65
+#: dupeguru/qt/progress_window.py:93
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr "Vuoi davvero annullare? Tutti i progressi andranno persi."
+
+#: dupeguru/qt/progress_window.py:94
+msgid ""
+"Are you sure you want to cancel? Only the progress of the current step will "
+"be lost."
+msgstr "Vuoi davvero annullare? Andranno persi solo i progressi del passaggio corrente."
+
+#: dupeguru/qt/progress_window.py:97
+msgid ""
+"Are you sure you want to cancel? The files analyzed so far won't need to be "
+"analyzed again."
+msgstr "Vuoi davvero annullare? Non sarà necessario analizzare di nuovo i file già analizzati."
+
+#: dupeguru/qt/progress_window.py:100
+msgid ""
+"Are you sure you want to cancel? What has been done so far won't be undone."
+msgstr "Vuoi davvero annullare? Ciò che è già stato fatto non verrà annullato."
+
+#: dupeguru/qt/progress_window.py:104
+msgid "Cancel?"
+msgstr "Annullare?"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"

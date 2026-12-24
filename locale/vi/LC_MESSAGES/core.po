@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-23 12:55-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -108,27 +108,27 @@ msgstr "Tên tệp (Tận cùng không chứa số)"
 msgid "Custom Command"
 msgstr "Lệnh tùy chỉnh"
 
-#: dupeguru/core/app.py:155
+#: dupeguru/core/app.py:171
 msgid "Scanning for duplicates"
 msgstr "Đang quét các phần trùng nhau"
 
-#: dupeguru/core/app.py:156
+#: dupeguru/core/app.py:172
 msgid "Loading"
 msgstr "Đang tải"
 
-#: dupeguru/core/app.py:157
+#: dupeguru/core/app.py:173
 msgid "Moving"
 msgstr "Đang di chuyển"
 
-#: dupeguru/core/app.py:158
+#: dupeguru/core/app.py:174
 msgid "Copying"
 msgstr "Đang sao chép"
 
-#: dupeguru/core/app.py:159
+#: dupeguru/core/app.py:175
 msgid "Sending to the Recycle Bin"
 msgstr "Đang gửi vào Thùng Rác"
 
-#: dupeguru/core/app.py:489
+#: dupeguru/core/app.py:512
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
@@ -136,36 +136,43 @@ msgstr ""
 "Hiện đã có một tiến trình đang được tiến hành. Bạn không thể bắt đầu một "
 "phần khác. Hãy đợi trong vài giây, và sau đó thử lại lần nữa."
 
-#: dupeguru/core/app.py:500
+#: dupeguru/core/app.py:527
+msgid ""
+"This scan was too large to finish. Its results are correct, but some "
+"duplicates are missing. To find them all, raise the filter hardness or scan "
+"fewer folders."
+msgstr "Lần quét này quá lớn nên không thể hoàn tất. Kết quả là chính xác, nhưng còn thiếu một số thành phần trùng nhau. Để tìm thấy tất cả, hãy tăng độ nghiêm ngặt của bộ lọc hoặc quét ít thư mục hơn."
+
+#: dupeguru/core/app.py:533
 msgid "No duplicates found."
 msgstr "Không tìm thấy thành phần trùng nhau."
 
-#: dupeguru/core/app.py:525
+#: dupeguru/core/app.py:544
 msgid "All marked files were copied successfully."
 msgstr "Tất cả tập tin được đánh dấu đã được sao chép thành công."
 
-#: dupeguru/core/app.py:527
+#: dupeguru/core/app.py:546
 msgid "All marked files were moved successfully."
 msgstr "Tất cả các tập tin được đánh dấu đã được di chuyển thành công."
 
-#: dupeguru/core/app.py:529
+#: dupeguru/core/app.py:548
 msgid "All marked files were deleted successfully."
 msgstr "Tất cả các tập tin được đánh dấu đã được xóa thành công."
 
-#: dupeguru/core/app.py:531
+#: dupeguru/core/app.py:550
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr ""
 "Tất cả các tập tin được đánh dấu đã được gửi đến Thùng Rác thành công."
 
-#: dupeguru/core/app.py:536
+#: dupeguru/core/app.py:583
 msgid "Could not load file: {error_message}"
 msgstr "Không thể tải tệp: {error_message}"
 
-#: dupeguru/core/app.py:605
+#: dupeguru/core/app.py:652
 msgid "'{directory_name}' already is in the list."
 msgstr "'{directory_name}' đã tồn tại trong danh sách."
 
-#: dupeguru/core/app.py:608
+#: dupeguru/core/app.py:655
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
@@ -173,11 +180,11 @@ msgstr ""
 "Không thể đọc được '{directory_name}'. Tệp có thể nằm trên một chia sẻ mạng "
 "đã ngắt kết nối hoặc bạn không có quyền truy cập vào tệp đó."
 
-#: dupeguru/core/app.py:614
+#: dupeguru/core/app.py:661
 msgid "'{directory_name}' does not exist."
 msgstr "'{directory_name}' không tồn tại."
 
-#: dupeguru/core/app.py:622
+#: dupeguru/core/app.py:669
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -188,64 +195,64 @@ msgstr[0] ""
 "{count} mục khớp được chọn sẽ bị bỏ qua trong tất cả các lần quét sau. Tiếp "
 "tục?"
 
-#: dupeguru/core/app.py:713
+#: dupeguru/core/app.py:769
 msgid "Select a directory to copy marked files to"
 msgstr ""
 "Vui lòng chọn một thư mục mà bạn muốn sao chép các tệp đã đánh dấu vào"
 
-#: dupeguru/core/app.py:715
+#: dupeguru/core/app.py:771
 msgid "Select a directory to move marked files to"
 msgstr ""
 "Vui lòng chọn một thư mục mà bạn muốn di chuyển các tệp đã đánh dấu đến"
 
-#: dupeguru/core/app.py:761
+#: dupeguru/core/app.py:817
 msgid "Select a destination for your exported CSV"
 msgstr "Chọn nơi lưu tệp CSV xuất ra"
 
-#: dupeguru/core/app.py:767 dupeguru/core/app.py:1082
-#: dupeguru/core/app.py:1092
+#: dupeguru/core/app.py:823 dupeguru/core/app.py:1138
+#: dupeguru/core/app.py:1148
 msgid "Couldn't write to file: {error_message}"
 msgstr "Không thể ghi vào tệp: {error_message}"
 
-#: dupeguru/core/app.py:794
+#: dupeguru/core/app.py:850
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr ""
 "Bạn vẫn chưa chỉnh sửa phần thiết lập dòng lệnh. Hãy sử dụng tính năng này "
 "trong phần tùy biến của bạn."
 
-#: dupeguru/core/app.py:811
+#: dupeguru/core/app.py:867
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "Cú pháp lệnh tùy chỉnh không hợp lệ: {error_message}"
 
-#: dupeguru/core/app.py:823
+#: dupeguru/core/app.py:879
 msgid "Failed to execute custom command: {error_message}"
 msgstr "Không thể thực thi lệnh tùy chỉnh: {error_message}"
 
-#: dupeguru/core/app.py:976 dupeguru/core/app.py:992
+#: dupeguru/core/app.py:1032 dupeguru/core/app.py:1048
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
 msgstr[0] "Bạn sắp loại bỏ {file_count} tập tin khỏi kết quả. Tiếp tục?"
 
-#: dupeguru/core/app.py:1035
+#: dupeguru/core/app.py:1091
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr[0] "{group_count} nhóm trùng lặp đã được thay đổi do tái ưu tiên."
 
-#: dupeguru/core/app.py:1104
+#: dupeguru/core/app.py:1160
 msgid "The selected directories contain no scannable file."
 msgstr "Các thư mục được chọn không chứa tập tin nào có thể quét."
 
-#: dupeguru/core/app.py:1120
+#: dupeguru/core/app.py:1176
 msgid "Collecting files to scan"
 msgstr "Đang thu thập các tập tin để quét"
 
-#: dupeguru/core/app.py:1136
+#: dupeguru/core/app.py:1197
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} Thành phần: {member_name}"
 
-#: dupeguru/core/app.py:1141
+#: dupeguru/core/app.py:1202
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -257,7 +264,7 @@ msgstr ""
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1218
+#: dupeguru/core/app.py:1280
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message} ({file_count} bị loại)"
@@ -360,23 +367,23 @@ msgid "Contents"
 msgstr "Nội dung"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:121
+#: dupeguru/core/pe/matchblock.py:144
 msgid "Analyzed {count} of {total} picture"
 msgid_plural "Analyzed {count} of {total} pictures"
 msgstr[0] "Đã phân tích {count} trên {total} hình ảnh"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:276
+#: dupeguru/core/pe/matchblock.py:316
 msgid "Performed {count} of {total} chunk match"
 msgid_plural "Performed {count} of {total} chunk matches"
 msgstr[0] "Đã thực hiện {count} trên {total} lần so khớp khối"
 
-#: dupeguru/core/pe/matchblock.py:288
+#: dupeguru/core/pe/matchblock.py:329
 msgid "Preparing for matching"
 msgstr "Đang chuẩn bị phần khớp nhau"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:357
+#: dupeguru/core/pe/matchblock.py:402
 msgid "Verified {count} of {total} match"
 msgid_plural "Verified {count} of {total} matches"
 msgstr[0] "Đã xác minh {count} trên {total} mục khớp"
@@ -470,12 +477,12 @@ msgid " filter: {filter}"
 msgstr " bộ lọc: {filter}"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/scanner.py:139
+#: dupeguru/core/scanner.py:144
 msgid "Read metadata from {count} of {total} file"
 msgid_plural "Read metadata from {count} of {total} files"
 msgstr[0] "Đã đọc siêu dữ liệu của {count} trên {total} tập tin"
 
-#: dupeguru/core/scanner.py:389
+#: dupeguru/core/scanner.py:395
 msgid "Almost done! Fiddling with results..."
 msgstr "Sắp xong! Loay hoay với kết quả..."
 

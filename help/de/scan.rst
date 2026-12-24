@@ -179,6 +179,17 @@ Bild und seine Drehung in derselben Menge. Innerhalb einer Menge werden zwei Bil
 Gesamtfarben zu weit auseinanderliegen, um den Schwellenwert zu erreichen, nie verglichen. Das macht
 Scans großer Sammlungen viel schneller.
 
+dupeGuru liest Bilder in den Formaten JPEG, PNG, GIF, BMP, TIFF und WebP. Es liest auch HEIC, HEIF,
+AVIF, JPEG XL, JPEG 2000, Photoshop (``.psd``) und Kamera-Rohdaten (RAW, etwa ``.cr2``, ``.cr3``,
+``.nef``, ``.arw`` und ``.dng``), wenn die Qt-Plugins dafür installiert sind. Unter Linux sind sie
+im Paket der KDE-Bildformate enthalten: ``kf6-kimageformats`` unter Fedora,
+``kimageformat6-plugins`` unter Debian und Ubuntu und ``kimageformats`` unter Arch Linux. Fehlt das
+Plugin für ein Format, werden Bilder dieses Formats beim Scan ausgelassen.
+
+Ein RAW-Bild und das zugleich aufgenommene JPEG-Bild können übereinstimmen oder auch nicht, da die
+Kamera ihre JPEG-Bilder auf eigene Weise verarbeitet. Um beide zu behalten, schalten Sie „Dateitypen
+dürfen gemischt werden“ aus.
+
 EXIF Zeitstempel
 ----------------
 

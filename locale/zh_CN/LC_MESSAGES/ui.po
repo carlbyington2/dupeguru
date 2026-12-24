@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
@@ -171,8 +171,8 @@ msgid ""
 "doesn't work."
 msgstr "直接将文件删除，而不是将其移至回收站。此选项通常作为常规删除方法不起作用时的替代方案。"
 
-#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
-#: dupeguru/qt/progress_window.py:56
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:74
+#: dupeguru/qt/progress_window.py:81
 msgid "Cancel"
 msgstr "取消"
 
@@ -863,13 +863,30 @@ msgstr "在处理部分（或全部）文件时出现问题。产生问题的原
 msgid "Reveal Selected"
 msgstr "显示已选择的文件"
 
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "取消？"
-
-#: dupeguru/qt/progress_window.py:65
+#: dupeguru/qt/progress_window.py:93
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr "确定要取消吗？这将会导致所有进展都付诸东流。"
+
+#: dupeguru/qt/progress_window.py:94
+msgid ""
+"Are you sure you want to cancel? Only the progress of the current step will "
+"be lost."
+msgstr "确定要取消吗？只会丢失当前步骤的进度。"
+
+#: dupeguru/qt/progress_window.py:97
+msgid ""
+"Are you sure you want to cancel? The files analyzed so far won't need to be "
+"analyzed again."
+msgstr "确定要取消吗？已分析的文件无需重新分析。"
+
+#: dupeguru/qt/progress_window.py:100
+msgid ""
+"Are you sure you want to cancel? What has been done so far won't be undone."
+msgstr "确定要取消吗？已完成的操作不会被撤销。"
+
+#: dupeguru/qt/progress_window.py:104
+msgid "Cancel?"
+msgstr "取消？"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"

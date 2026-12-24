@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Armenian\n"
 "Language: hy\n"
@@ -176,8 +176,8 @@ msgstr ""
 "սովորաբար օգտագործվում է որպես լուծում, երբ ջնջման սովորական մեթոդը չի "
 "գործում:"
 
-#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
-#: dupeguru/qt/progress_window.py:56
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:74
+#: dupeguru/qt/progress_window.py:81
 msgid "Cancel"
 msgstr "Չեղարկել"
 
@@ -896,13 +896,30 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Ցուցադրել ընտրվածը"
 
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Չեղարկե՞լ"
-
-#: dupeguru/qt/progress_window.py:65
+#: dupeguru/qt/progress_window.py:93
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Ամբողջ առաջընթացը կկորչի:"
+
+#: dupeguru/qt/progress_window.py:94
+msgid ""
+"Are you sure you want to cancel? Only the progress of the current step will "
+"be lost."
+msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Կկորչի միայն ընթացիկ քայլի առաջընթացը:"
+
+#: dupeguru/qt/progress_window.py:97
+msgid ""
+"Are you sure you want to cancel? The files analyzed so far won't need to be "
+"analyzed again."
+msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Մինչ այժմ վերլուծված ֆայլերը նորից վերլուծելու կարիք չի լինի:"
+
+#: dupeguru/qt/progress_window.py:100
+msgid ""
+"Are you sure you want to cancel? What has been done so far won't be undone."
+msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Այն, ինչ արդեն արվել է, հետ չի շրջվի:"
+
+#: dupeguru/qt/progress_window.py:104
+msgid "Cancel?"
+msgstr "Չեղարկե՞լ"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"

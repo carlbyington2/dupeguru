@@ -175,14 +175,14 @@ Leur emplacement dépend de votre plateforme :
 * Linux : ``~/.local/share/Hardcoded Software/dupeGuru``
 * Mac OS X : ``~/Library/Application Support/Hardcoded Software/dupeGuru``
 * Windows : ``%APPDATA%\Hardcoded Software\dupeGuru``
+* Windows, copie portable (le téléchargement ``.zip``) : le dossier ``data`` à côté du programme
 
 Les préférences sont stockées ailleurs :
 
 * Linux : ``~/.config/Hardcoded Software/dupeGuru.conf``
 * Mac OS X : dans le système intégré ``defaults``, sous ``com.hardcoded-software.dupeGuru``
 * Windows : ``%APPDATA%\Hardcoded Software\dupeGuru\settings.ini``
-* Copie portable (un fichier ``settings.ini`` à côté du programme) : le dossier ``data`` à côté du
-  programme, avec les préférences dans ce ``settings.ini``
+* Windows, copie portable : le fichier ``settings.ini`` à côté du programme
 
 .. _GitHub: https://github.com/carlbyington2/dupeguru
 .. _ouvrir un ticket: https://github.com/carlbyington2/dupeguru/issues

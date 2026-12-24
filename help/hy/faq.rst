@@ -175,14 +175,14 @@ A-C համընկնումը (և ծանուցում է ավելացնում վիճ
 * Linux. ``~/.local/share/Hardcoded Software/dupeGuru``
 * Mac OS X. ``~/Library/Application Support/Hardcoded Software/dupeGuru``
 * Windows. ``%APPDATA%\Hardcoded Software\dupeGuru``
+* Windows, շարժական տարբերակ (``.zip`` ներբեռնումը). ``data`` թղթապանակը ծրագրի կողքին
 
 Կարգավորումները պահվում են այլ տեղում՝
 
 * Linux. ``~/.config/Hardcoded Software/dupeGuru.conf``
 * Mac OS X. ներկառուցված ``defaults`` համակարգում՝ որպես ``com.hardcoded-software.dupeGuru``
 * Windows. ``%APPDATA%\Hardcoded Software\dupeGuru\settings.ini``
-* Շարժական տարբերակ (``settings.ini`` ֆայլ ծրագրի կողքին). ``data`` թղթապանակը ծրագրի կողքին, իսկ
-  կարգավորումները՝ այդ ``settings.ini``-ում
+* Windows, շարժական տարբերակ. ``settings.ini`` ֆայլը ծրագրի կողքին
 
 .. _GitHub: https://github.com/carlbyington2/dupeguru
 .. _issue բացելն: https://github.com/carlbyington2/dupeguru/issues

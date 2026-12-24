@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-23 12:55-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -101,72 +101,79 @@ msgstr "ファイル名（数字で終わっていない）"
 msgid "Custom Command"
 msgstr "カスタムコマンド"
 
-#: dupeguru/core/app.py:155
+#: dupeguru/core/app.py:171
 msgid "Scanning for duplicates"
 msgstr "重複のスキャン"
 
-#: dupeguru/core/app.py:156
+#: dupeguru/core/app.py:172
 msgid "Loading"
 msgstr "読み込み中"
 
-#: dupeguru/core/app.py:157
+#: dupeguru/core/app.py:173
 msgid "Moving"
 msgstr "移動中"
 
-#: dupeguru/core/app.py:158
+#: dupeguru/core/app.py:174
 msgid "Copying"
 msgstr "コピー中"
 
-#: dupeguru/core/app.py:159
+#: dupeguru/core/app.py:175
 msgid "Sending to the Recycle Bin"
 msgstr "ごみ箱に移動中"
 
-#: dupeguru/core/app.py:489
+#: dupeguru/core/app.py:512
 msgid ""
 "A previous action is still hanging in there. You can't start a new one yet. "
 "Wait a few seconds, then try again."
 msgstr "前の操作がまだ実行中です。まだ新しい操作を開始できません。数秒待ってから、もう一度お試しください。"
 
-#: dupeguru/core/app.py:500
+#: dupeguru/core/app.py:527
+msgid ""
+"This scan was too large to finish. Its results are correct, but some "
+"duplicates are missing. To find them all, raise the filter hardness or scan "
+"fewer folders."
+msgstr "このスキャンは規模が大きすぎるため、完了できませんでした。結果は正確ですが、一部の重複が含まれていません。すべてを見つけるには、フィルタの強さを上げるか、スキャンするフォルダを減らしてください。"
+
+#: dupeguru/core/app.py:533
 msgid "No duplicates found."
 msgstr "重複は見つかりませんでした。"
 
-#: dupeguru/core/app.py:525
+#: dupeguru/core/app.py:544
 msgid "All marked files were copied successfully."
 msgstr "チェックを入れたファイルをすべてコピーしました。"
 
-#: dupeguru/core/app.py:527
+#: dupeguru/core/app.py:546
 msgid "All marked files were moved successfully."
 msgstr "チェックを入れたファイルをすべて移動しました。"
 
-#: dupeguru/core/app.py:529
+#: dupeguru/core/app.py:548
 msgid "All marked files were deleted successfully."
 msgstr "チェックを入れたファイルをすべて削除しました。"
 
-#: dupeguru/core/app.py:531
+#: dupeguru/core/app.py:550
 msgid "All marked files were successfully sent to the Recycle Bin."
 msgstr "チェックを入れたファイルをすべてごみ箱に移動しました。"
 
-#: dupeguru/core/app.py:536
+#: dupeguru/core/app.py:583
 msgid "Could not load file: {error_message}"
 msgstr "ファイルを読み込めませんでした：{error_message}"
 
-#: dupeguru/core/app.py:605
+#: dupeguru/core/app.py:652
 msgid "'{directory_name}' already is in the list."
 msgstr "「{directory_name}」は既にリストに含まれています。"
 
-#: dupeguru/core/app.py:608
+#: dupeguru/core/app.py:655
 msgid ""
 "'{directory_name}' could not be read. It might be on a disconnected network "
 "share, or you might not have the permission to access it."
 msgstr ""
 "「{directory_name}」を読み込めませんでした。接続されていないネットワーク共有上にあるか、アクセス権限がない可能性があります。"
 
-#: dupeguru/core/app.py:614
+#: dupeguru/core/app.py:661
 msgid "'{directory_name}' does not exist."
 msgstr "「{directory_name}」は存在しません。"
 
-#: dupeguru/core/app.py:622
+#: dupeguru/core/app.py:669
 msgid ""
 "The {count} selected match is going to be ignored in all subsequent scans. "
 "Continue?"
@@ -175,60 +182,60 @@ msgid_plural ""
 "scans. Continue?"
 msgstr[0] "選択した{count}件の一致は、今後のすべてのスキャンで無視されます。続行しますか？"
 
-#: dupeguru/core/app.py:713
+#: dupeguru/core/app.py:769
 msgid "Select a directory to copy marked files to"
 msgstr "マークされたファイルをコピーするディレクトリを選択してください"
 
-#: dupeguru/core/app.py:715
+#: dupeguru/core/app.py:771
 msgid "Select a directory to move marked files to"
 msgstr "マークされたファイルを移動するディレクトリを選択してください"
 
-#: dupeguru/core/app.py:761
+#: dupeguru/core/app.py:817
 msgid "Select a destination for your exported CSV"
 msgstr "エクスポートしたCSVの宛先を選択します。"
 
-#: dupeguru/core/app.py:767 dupeguru/core/app.py:1082
-#: dupeguru/core/app.py:1092
+#: dupeguru/core/app.py:823 dupeguru/core/app.py:1138
+#: dupeguru/core/app.py:1148
 msgid "Couldn't write to file: {error_message}"
 msgstr "ファイルに書き込めませんでした：{error_message}"
 
-#: dupeguru/core/app.py:794
+#: dupeguru/core/app.py:850
 msgid "You have no custom command set up. Set it up in your preferences."
 msgstr "カスタムコマンドは設定されていません。 お好みで設定してください。"
 
-#: dupeguru/core/app.py:811
+#: dupeguru/core/app.py:867
 msgid "Invalid custom command syntax: {error_message}"
 msgstr "カスタムコマンドの構文が無効です: {error_message}"
 
-#: dupeguru/core/app.py:823
+#: dupeguru/core/app.py:879
 msgid "Failed to execute custom command: {error_message}"
 msgstr "カスタムコマンドの実行に失敗しました：{error_message}"
 
-#: dupeguru/core/app.py:976 dupeguru/core/app.py:992
+#: dupeguru/core/app.py:1032 dupeguru/core/app.py:1048
 msgid "You are about to remove {file_count} file from results. Continue?"
 msgid_plural ""
 "You are about to remove {file_count} files from results. Continue?"
 msgstr[0] "{file_count}件のファイルを結果から削除しようとしています。続行しますか？"
 
-#: dupeguru/core/app.py:1035
+#: dupeguru/core/app.py:1091
 msgid "{group_count} duplicate group was changed by the re-prioritization."
 msgid_plural ""
 "{group_count} duplicate groups were changed by the re-prioritization."
 msgstr[0] "再優先付けにより{group_count}個の重複グループが変更されました。"
 
-#: dupeguru/core/app.py:1104
+#: dupeguru/core/app.py:1160
 msgid "The selected directories contain no scannable file."
 msgstr "選択したディレクトリにはスキャン可能なファイルが含まれていません。"
 
-#: dupeguru/core/app.py:1120
+#: dupeguru/core/app.py:1176
 msgid "Collecting files to scan"
 msgstr "スキャンするファイルを収集しています"
 
-#: dupeguru/core/app.py:1136
+#: dupeguru/core/app.py:1197
 msgid "{error_message} Member: {member_name}"
 msgstr "{error_message} メンバー: {member_name}"
 
-#: dupeguru/core/app.py:1141
+#: dupeguru/core/app.py:1202
 msgid ""
 "This ZIP's contents are a proper subset of '{superset_name}'. This is only a"
 " hint; no duplicate group was created."
@@ -238,7 +245,7 @@ msgstr "このZIPの内容は「{superset_name}」の真部分集合です。こ
 #. number of
 #. duplicate files discarded because they did not match every other file of
 #. their group.
-#: dupeguru/core/app.py:1218
+#: dupeguru/core/app.py:1280
 msgid "{message} ({file_count} discarded)"
 msgid_plural "{message} ({file_count} discarded)"
 msgstr[0] "{message}（{file_count}件を破棄）"
@@ -341,23 +348,23 @@ msgid "Contents"
 msgstr "内容"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:121
+#: dupeguru/core/pe/matchblock.py:144
 msgid "Analyzed {count} of {total} picture"
 msgid_plural "Analyzed {count} of {total} pictures"
 msgstr[0] "{total}枚中{count}枚の画像を解析しました"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:276
+#: dupeguru/core/pe/matchblock.py:316
 msgid "Performed {count} of {total} chunk match"
 msgid_plural "Performed {count} of {total} chunk matches"
 msgstr[0] "{total}件中{count}件のチャンク照合を実行しました"
 
-#: dupeguru/core/pe/matchblock.py:288
+#: dupeguru/core/pe/matchblock.py:329
 msgid "Preparing for matching"
 msgstr "マッチングの準備"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/pe/matchblock.py:357
+#: dupeguru/core/pe/matchblock.py:402
 msgid "Verified {count} of {total} match"
 msgid_plural "Verified {count} of {total} matches"
 msgstr[0] "{total}件中{count}件の一致を検証しました"
@@ -450,12 +457,12 @@ msgid " filter: {filter}"
 msgstr " フィルタ: {filter}"
 
 #. TRANSLATORS: The plural form is chosen by {total}.
-#: dupeguru/core/scanner.py:139
+#: dupeguru/core/scanner.py:144
 msgid "Read metadata from {count} of {total} file"
 msgid_plural "Read metadata from {count} of {total} files"
 msgstr[0] "{total}件中{count}件のファイルからメタデータを読み込みました"
 
-#: dupeguru/core/scanner.py:389
+#: dupeguru/core/scanner.py:395
 msgid "Almost done! Fiddling with results..."
 msgstr "ほぼ完了しました！ 結果をいじっています..."
 

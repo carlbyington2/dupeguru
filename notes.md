@@ -70,6 +70,22 @@ the following pull requests merged:
 * git 0d813ff - feat: Move the progress of Contents scans file by file
 * git beec8b1 - fix: Let the matching of a scan move the progress bar to its end
 * git 4e5beac - feat: Count the files checked in the progress message of Contents scans
+* git a57aa11 - fix: Clear the picture caches of every prescale setting
+* git cf4623e - fix: Compute the right blocks for pictures of orientations 5 and 7
+* git a301e80 - fix: Don't crash when quitting with Ctrl-C or SIGTERM
+* git 59a09e0 - fix: Stop the workers of a Picture scan that is cancelled
+* git f919d9d - fix: Stop analyzing pictures when a Picture scan is cancelled
+* git 7b2d9c9 - feat: Count the cached pictures in the analysis of a Picture scan
+* git a665a76 - fix: Don't move the progress bar back at the end of a step
+* git f548c78 - fix: Don't finish a scan that the user cancelled
+* git aa96ffe - feat: Share the progress of scans by the time their steps take
+* git 5c3c367 - feat: Tell what cancelling a job really loses
+* git 828c6d5 - fix: Remove the files already deleted or moved when it's cancelled
+* git 7b2d9c9 - feat: Count the cached pictures in the analysis of a Picture scan
+* git 0f1d06e - feat: Tell when the results of a scan are incomplete
+* git 8e55068 - fix: Purge any number of pictures from the picture cache
+* git d7993e7 - feat: Scan HEIC, AVIF, JPEG XL, raw and larger pictures
+
 
 ## Other changes
 

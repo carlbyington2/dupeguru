@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-23 12:43-0700\n"
-"PO-Revision-Date: 2026-12-11 11:30-0700\n"
+"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -176,8 +176,8 @@ msgstr ""
 "löschen. Diese Option wird in der Regel genutzt, falls die normale "
 "Löschmethode nicht funktioniert."
 
-#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:49
-#: dupeguru/qt/progress_window.py:56
+#: dupeguru/qt/deletion_options.py:61 dupeguru/qt/progress_window.py:74
+#: dupeguru/qt/progress_window.py:81
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -904,14 +904,31 @@ msgstr ""
 msgid "Reveal Selected"
 msgstr "Zeige Markierte"
 
-#: dupeguru/qt/progress_window.py:64
-msgid "Cancel?"
-msgstr "Abbrechen?"
-
-#: dupeguru/qt/progress_window.py:65
+#: dupeguru/qt/progress_window.py:93
 msgid "Are you sure you want to cancel? All progress will be lost."
 msgstr ""
 "Möchten Sie wirklich abbrechen? Der gesamte Fortschritt geht verloren."
+
+#: dupeguru/qt/progress_window.py:94
+msgid ""
+"Are you sure you want to cancel? Only the progress of the current step will "
+"be lost."
+msgstr "Möchten Sie wirklich abbrechen? Nur der Fortschritt des aktuellen Schritts geht verloren."
+
+#: dupeguru/qt/progress_window.py:97
+msgid ""
+"Are you sure you want to cancel? The files analyzed so far won't need to be "
+"analyzed again."
+msgstr "Möchten Sie wirklich abbrechen? Die bisher analysierten Dateien müssen nicht erneut analysiert werden."
+
+#: dupeguru/qt/progress_window.py:100
+msgid ""
+"Are you sure you want to cancel? What has been done so far won't be undone."
+msgstr "Möchten Sie wirklich abbrechen? Was bisher erledigt wurde, wird nicht rückgängig gemacht."
+
+#: dupeguru/qt/progress_window.py:104
+msgid "Cancel?"
+msgstr "Abbrechen?"
 
 #: dupeguru/qt/recent.py:54
 msgid "Clear List"
