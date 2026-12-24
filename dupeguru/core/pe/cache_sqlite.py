@@ -262,7 +262,7 @@ class SqliteCache:
                     # not outdated
                     continue
             todelete.append(rowid)
-        if todelete:
-            placeholders = ",".join("?" * len(todelete))
-            sql = f"delete from pictures where rowid in ({placeholders})"
-            self._write(sql, todelete)
+        for start in range(0, len(todelete), 500):  # SQLite limits the parameters of a query
+            part = todelete[start : start + 500]
+            placeholders = ",".join("?" * len(part))
+            self._write(f"delete from pictures where rowid in ({placeholders})", part)

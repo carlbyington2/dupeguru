@@ -259,3 +259,22 @@ class TestCaseSqliteCacheCommits:
         c.purge_outdated()
         c.close()
         eq_(self.committed(dbname), 0)
+
+
+class TestCaseSqliteCachePurge:
+    def test_purges_any_number_of_pictures(self, tmpdir):
+        # It failed for more than SQLite allows as parameters of a query, from 32,766 to 250,000.
+        c = SqliteCache(str(tmpdir.join("cache.db")))
+        kept = tmpdir.join("kept.png")
+        kept.write("x")
+        c[str(kept)] = [[(1, 2, 3)]] * 8
+        c.commit()
+        c.con.execute("BEGIN")
+        c.con.executemany(
+            "INSERT INTO pictures(path, mtime_ns, blocks) VALUES (?, 1, x'010203')",
+            ((f"/gone/{i}.png",) for i in range(260000)),
+        )
+        c.con.execute("COMMIT")
+        c.purge_outdated()
+        eq_(list(c), [str(kept)])
+        c.close()
