@@ -46,11 +46,6 @@ class File(PhotoBase):
                     e,
                 )
                 return getblocks(image, block_count_per_side)
-        # MYSTERY TO SOLVE: For reasons I cannot explain, orientations 5 and 7 don't work for
-        # duplicate scanning. The transforms seems to work fine (if I try to save the image after
-        # the transform, we see that the image has been correctly flipped and rotated), but the
-        # analysis part yields wrong blocks. I spent enought time with this feature, so I'll leave
-        # like that for now. (by the way, orientations 5 and 7 work fine under Cocoa)
         if 2 <= orientation <= 8:
             t = QTransform()
             if orientation == 2:
@@ -69,7 +64,9 @@ class File(PhotoBase):
                 t.rotate(270)
             elif orientation == 8:
                 t.rotate(270)
-            image = image.transformed(t)
+            # getblocks() reads 3 bytes per pixel. Qt keeps the format for a flip or a rotation, but
+            # returns 4 bytes per pixel for both together, as orientations 5 and 7 are.
+            image = image.transformed(t).convertToFormat(QImage.Format.Format_RGB888)
         prescale_multiplier = getattr(self, "_prescale_multiplier", 30)
         if prescale_multiplier > 0:
             target_size = block_count_per_side * prescale_multiplier

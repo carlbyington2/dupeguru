@@ -574,7 +574,8 @@ class TestCaseClearPictureCache:
         app = TestApp().app
         app.appdata = str(tmp_path)
         names = [
-            f"cached_pictures{suffix}.db{side}"
+            f"{prefix}{suffix}.db{side}"
+            for prefix in ["cached_pictures_v2", "cached_pictures"]  # the second is of older versions
             for suffix in ["_accurate", "", "_turbo"]
             for side in ["", "-wal", "-shm", "-journal"]
         ]
@@ -588,11 +589,11 @@ class TestCaseClearPictureCache:
         app = TestApp().app
         app.appdata = str(tmp_path)
         for prescale, name in [
-            (0, "cached_pictures_accurate.db"),
-            (1, "cached_pictures.db"),
-            (2, "cached_pictures_turbo.db"),
+            (0, "cached_pictures_v2_accurate.db"),
+            (1, "cached_pictures_v2.db"),
+            (2, "cached_pictures_v2_turbo.db"),
         ]:
             app.options["picture_prescale"] = prescale
             eq_(app._get_picture_cache_path(), str(tmp_path / name))
         del app.options["picture_prescale"]
-        eq_(app._get_picture_cache_path(), str(tmp_path / "cached_pictures.db"))
+        eq_(app._get_picture_cache_path(), str(tmp_path / "cached_pictures_v2.db"))
