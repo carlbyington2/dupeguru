@@ -270,7 +270,7 @@ class DupeGuru(Broadcaster):
         self.stats_label = StatsLabel(self)
         self.result_table = None
         self.deletion_options = DeletionOptions()
-        self.progress_window = ProgressWindow(self._job_completed, self._job_error)
+        self.progress_window = ProgressWindow(self._job_completed, self._job_error, self._job_discarded)
         children = [self.directory_tree, self.stats_label, self.details_panel]
         for child in children:
             child.connect()
@@ -545,6 +545,15 @@ class DupeGuru(Broadcaster):
                 else:
                     msg = tr("All marked files were successfully sent to the Recycle Bin.")
                 self.view.show_message(msg)
+
+    def _job_discarded(self, jobid):
+        """The user cancelled a job that had just ended. A scan leaves no results then, as when it's
+        cancelled earlier. What the other jobs did is done, and has to be shown."""
+        if jobid != JobType.SCAN:
+            return False
+        self.results.groups = []
+        self.results.problems = []
+        return True
 
     def _job_error(self, jobid, err):
         if jobid == JobType.LOAD:
@@ -1149,7 +1158,9 @@ class DupeGuru(Broadcaster):
             if self.options["ignore_hardlink_matches"]:
                 files = self._remove_hardlink_dupes(files)
             logging.info("Scanning %d files" % len(files))
-            self.results.groups = scanner.get_dupe_groups(files, self.ignore_list, j)
+            groups = scanner.get_dupe_groups(files, self.ignore_list, j)
+            j.check_if_cancelled()  # A cancelled scan leaves no results.
+            self.results.groups = groups
             self.results.readonly_groups = scanner.readonly_groups
             self.results.zip_subset_hints = scanner.zip_subset_hints
             self.results.problems = []

@@ -1,0 +1,102 @@
+# This software is licensed under the "GPLv3" License as described in the "LICENSE" file,
+# which should be included with this package. The terms are also available at
+# http://www.gnu.org/licenses/gpl-3.0.html
+
+"""Cancelling a job from its progress window, while it runs and just after it ended."""
+
+import threading
+
+import pytest
+
+pytest.importorskip("PyQt6")
+from PyQt6.QtCore import Qt  # noqa: E402
+from PyQt6.QtTest import QTest  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QMessageBox  # noqa: E402
+
+from dupeguru.hscommon.gui.progress_window import ProgressWindow as ProgressWindowModel  # noqa: E402
+from dupeguru.hscommon.testutil import eq_  # noqa: E402
+from dupeguru.qt import progress_window  # noqa: E402
+
+YES = QMessageBox.StandardButton.Yes
+NO = QMessageBox.StandardButton.No
+
+
+class RunningJob:
+    """A job that runs until ``end()``, and its window. ``answers`` are those to the confirmation,
+    asked once each."""
+
+    def __init__(self, monkeypatch, answers, discard=None, end_while_asked=False):
+        self.app = QApplication.instance() or QApplication([])
+        self.finished = []
+        self.answers = answers
+        self.end_while_asked = end_while_asked
+        self._end = threading.Event()
+        self.model = ProgressWindowModel(self.finished.append, None, discard)
+        self.window = progress_window.ProgressWindow(None, self.model)
+        monkeypatch.setattr(progress_window.QMessageBox, "exec", lambda box: self._answer())
+        self.model.run("job", "title", self._job)
+
+    def _job(self, j):
+        while not self._end.wait(0.005):
+            j.check_if_cancelled()
+
+    def _answer(self):
+        if self.end_while_asked:
+            self.end()
+        self.model.pulse()  # as the timer does while the question is open
+        eq_(self.finished, [])
+        return self.answers.pop(0)
+
+    def end(self):
+        self._end.set()
+        self.wait()
+
+    def wait(self):
+        for _ in range(400):
+            if not self.model._job_running:
+                return
+            QTest.qWait(5)
+        raise AssertionError("still running")
+
+
+def press_button(window):
+    window._cancel_button.click()
+
+
+def press_escape(window):
+    QTest.keyClick(window._window, Qt.Key.Key_Escape)
+
+
+@pytest.mark.parametrize("cancel", [press_button, press_escape])
+def test_cancel(monkeypatch, cancel):
+    # Escape used to hide the window, without cancelling the job.
+    job = RunningJob(monkeypatch, [NO, YES])
+    cancel(job.window)
+    assert job.window._window.isVisible()
+    assert job.model._job_running
+    cancel(job.window)
+    assert job.window._window is None
+    job.wait()
+    eq_(job.finished, [])
+    eq_(job.answers, [])
+
+
+def test_job_that_ends_while_asked_is_finished_after_the_answer(monkeypatch):
+    # It was finished at once, with its messages over the question, and answering Yes then crashed.
+    job = RunningJob(monkeypatch, [NO], end_while_asked=True)
+    press_button(job.window)
+    job.model.pulse()
+    eq_(job.finished, ["job"])
+    assert job.window._window is None
+
+
+@pytest.mark.parametrize("discarded, finished", [(True, []), (False, ["job"])])
+def test_cancelling_a_job_that_ended_while_asked(monkeypatch, discarded, finished):
+    asked = []
+    job = RunningJob(monkeypatch, [YES], lambda jobid: asked.append(jobid) or discarded, end_while_asked=True)
+    press_button(job.window)
+    eq_(asked, ["job"])
+    if not discarded:
+        job.model.pulse()
+    eq_(job.finished, finished)
+    assert job.window._window is None

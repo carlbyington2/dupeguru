@@ -19,6 +19,7 @@ from dupeguru.hscommon.jobprogress.job import Job
 from dupeguru.core.tests.base import TestApp
 from dupeguru.core.tests.results_test import GetTestGroups
 from dupeguru.core import app, fs, engine
+from dupeguru.core.app import JobType
 from dupeguru.core.scanner import ScanType
 
 
@@ -459,6 +460,18 @@ class TestCaseDupeGuruWithResults:
         add_fake_files_to_directories(app.directories, self.objects)  # We want the scan to at least start
         app.start_scanning()  # will be cancelled immediately
         eq_(len(app.result_table), 0)
+
+    def test_cancelling_a_scan_that_just_ended_leaves_no_results(self, do_setup):
+        app = self.app
+        assert app.results.groups
+        assert app._job_discarded(JobType.SCAN)
+        eq_(app.results.groups, [])
+        eq_(app.view.messages, [])
+
+    def test_cancelling_another_job_that_just_ended_keeps_the_results(self, do_setup):
+        app = self.app
+        assert not app._job_discarded(JobType.MOVE)
+        assert app.results.groups
 
     def test_selected_dupes_after_removal(self, do_setup):
         # Purge the app's `selected_dupes` attribute when removing dupes, or else it might cause a

@@ -59,18 +59,25 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
                        main thread. If it's specified, it's your responsibility to raise the error
                        if you want to. If the function returns ``True``, ``finish_func()`` will be
                        called as if the job terminated normally.
+    :param discard_func: A function ``f(jobid)`` that is called when the user cancels a job that
+                         ended while being asked to confirm it (see :meth:`confirm_cancel`). It
+                         returns whether it threw away what the job did. If it didn't, or if it's not
+                         specified, ``finish_func()`` is called.
     """
 
     def __init__(
         self,
         finish_func: Callable[[Union[str, None]], None],
         error_func: Callable[[Union[str, None], Exception], bool] = None,
+        discard_func: Callable[[Union[str, None]], bool] = None,
     ) -> None:
         # finish_func(jobid) is the function that is called when a job is completed.
         GUIObject.__init__(self)
         ThreadedJobPerformer.__init__(self)
         self._finish_func = finish_func
         self._error_func = error_func
+        self._discard_func = discard_func
+        self._confirming = False
         #: :class:`.TextField`. It contains that title you gave the job on :meth:`run`.
         self.jobdesc_textfield = TextField()
         #: :class:`.TextField`. It contains the job textual update that the function might yield
@@ -86,6 +93,27 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
         if self._job_running:
             self.job_cancelled = True
 
+    def confirm_cancel(self, ask_func: Callable[[], bool]) -> bool:
+        """Cancels the job if ``ask_func()``, which asks the user to confirm it, returns ``True``.
+
+        The job goes on while the user is asked. If it ends then, :meth:`pulse` waits for the answer
+        to finish it. Returns whether the job is cancelled: if so, the view has to close itself.
+        """
+        if self._confirming:
+            return False
+        self._confirming = True
+        try:
+            confirmed = ask_func()
+        finally:
+            self._confirming = False
+        if not confirmed:
+            return False
+        if self._job_running:
+            self.cancel()
+            return True
+        # Too late to cancel it, but a scan can still be forgotten.
+        return self.last_error is None and self._discard_func is not None and self._discard_func(self.jobid)
+
     def pulse(self) -> None:
         """Update progress reports in the GUI.
 
@@ -99,6 +127,8 @@ class ProgressWindow(GUIObject, ThreadedJobPerformer):
         last_progress = self.last_progress
         last_desc = self.last_desc
         if not self._job_running or last_progress is None:
+            if self._confirming:
+                return
             self.view.close()
             should_continue = True
             if self.last_error is not None:

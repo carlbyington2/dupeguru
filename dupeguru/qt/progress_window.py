@@ -5,9 +5,33 @@
 # http://www.gnu.org/licenses/gpl-3.0.html
 
 from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtGui import QKeySequence
 from PyQt6.QtWidgets import QDialog, QMessageBox, QVBoxLayout, QLabel, QProgressBar, QPushButton
 
 from dupeguru.hscommon.trans import tr
+
+
+class ProgressDialog(QDialog):
+    """Escape and closing the window do what the Cancel button does. QDialog would only hide the
+    window, and leave the job running."""
+
+    def __init__(self, parent, flags, cancel_func):
+        super().__init__(parent, flags)
+        self._cancel_func = cancel_func
+
+    def keyPressEvent(self, event):
+        if event.matches(QKeySequence.StandardKey.Cancel):
+            self._cancel_func()
+        else:
+            super().keyPressEvent(event)
+
+    def closeEvent(self, event):
+        # Only when the user closes it, not when ProgressWindow.close() does, or dupeGuru quitting.
+        if event.spontaneous():
+            event.ignore()
+            QTimer.singleShot(0, self._cancel_func)
+        else:
+            super().closeEvent(event)
 
 
 class ProgressWindow:
@@ -37,7 +61,7 @@ class ProgressWindow:
 
     def show(self):
         flags = Qt.WindowType.CustomizeWindowHint | Qt.WindowType.WindowTitleHint | Qt.WindowType.WindowSystemMenuHint
-        self._window = QDialog(self.parent, flags)
+        self._window = ProgressDialog(self.parent, flags, self.cancel)
         self._setup_ui()
         self._window.setModal(True)
         self._timer = QTimer(self._window)
@@ -58,19 +82,19 @@ class ProgressWindow:
         vertical_layout.addWidget(self._cancel_button)
 
     def cancel(self):
-        if self._window is not None:
-            confirm_dialog = QMessageBox(
-                QMessageBox.Icon.Question,
-                tr("Cancel?"),
-                tr("Are you sure you want to cancel? All progress will be lost."),
-                QMessageBox.StandardButton.No | QMessageBox.StandardButton.Yes,
-                self._window,
-            )
-            confirm_dialog.setDefaultButton(QMessageBox.StandardButton.No)
-            result = confirm_dialog.exec()
-            if result != QMessageBox.StandardButton.Yes:
-                return
-        self.close()
+        if self._window is not None and self.model.confirm_cancel(self._confirm_cancel):
+            self.close()
+
+    def _confirm_cancel(self):
+        confirm_dialog = QMessageBox(
+            QMessageBox.Icon.Question,
+            tr("Cancel?"),
+            tr("Are you sure you want to cancel? All progress will be lost."),
+            QMessageBox.StandardButton.No | QMessageBox.StandardButton.Yes,
+            self._window,
+        )
+        confirm_dialog.setDefaultButton(QMessageBox.StandardButton.No)
+        return confirm_dialog.exec() == QMessageBox.StandardButton.Yes
 
     def close(self):
         # it seems it is possible for close to be called without a corresponding
@@ -81,4 +105,3 @@ class ProgressWindow:
             self._window.close()
             self._window.setParent(None)
             self._window = None
-            self.model.cancel()
