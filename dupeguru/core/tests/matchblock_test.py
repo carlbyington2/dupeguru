@@ -153,3 +153,40 @@ def test_cancelling_stops_the_workers(tmpdir, monkeypatch):
     with raises(JobCancelled):
         matchblock.getmatches(pictures, dbname, 95, j=Job(1, lambda *args: calls.count("wait") < 3))
     eq_(calls, ["wait"] * 3 + ["terminate", "join"])
+
+
+def test_cancelling_the_analysis_does_not_wait_for_the_pictures_left(tmpdir, monkeypatch):
+    # Every picture left was analyzed before the scan ended, and a new one couldn't start until then.
+    import time
+
+    from dupeguru.hscommon.jobprogress.job import Job, JobCancelled
+
+    analyzed = []
+
+    def extract_blocks(picture, *args):
+        time.sleep(0.005)
+        analyzed.append(picture)
+        return (picture, [[(1, 2, 3)]] * 8)
+
+    monkeypatch.setattr(matchblock, "_extract_blocks", extract_blocks)
+    monkeypatch.setattr(matchblock.os, "cpu_count", lambda: 2)
+    monkeypatch.setattr(SqliteCache, "purge_outdated", lambda self: None)
+    pictures = []
+    for i in range(300):
+        picture = Picture(None)
+        picture.path = picture.unicode_path = f"p{i}"
+        pictures.append(picture)
+    dbname = str(tmpdir.join("cache.db"))
+    updates = []
+
+    def cancel_at_the_fourth(progress, desc=""):
+        if desc:
+            updates.append(desc)
+        return len(updates) < 4
+
+    with raises(JobCancelled):
+        matchblock.prepare_pictures(pictures, dbname, False, False, j=Job(1, cancel_at_the_fourth))
+    assert len(analyzed) < 100
+    c = SqliteCache(dbname)
+    eq_(len(c), 3)  # those analyzed so far are kept
+    c.close()

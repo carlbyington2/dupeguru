@@ -115,7 +115,8 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
     j.start_job(100)
     if needs_extraction:
         try:
-            with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
+            executor = ThreadPoolExecutor(max_workers=os.cpu_count())
+            try:
                 futures = {
                     executor.submit(_extract_blocks, pic, with_dimensions, match_rotated, prescale_multiplier): pic
                     for pic in needs_extraction
@@ -136,6 +137,11 @@ def prepare_pictures(pictures, cache_path, with_dimensions, match_rotated, pictu
                     if blocks is not None:
                         cache[picture.unicode_path] = blocks
                         prepared.append(picture)
+            finally:
+                # When the scan is cancelled, don't wait for the pictures left: "with executor" does.
+                executor.shutdown(cancel_futures=True)
+                # Those analyzed so far stay in the cache.
+                cache.commit()
         except MemoryError:
             logging.warning("Ran out of memory while preparing pictures")
     j.set_progress(100)
