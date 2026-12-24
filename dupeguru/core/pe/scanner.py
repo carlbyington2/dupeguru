@@ -42,5 +42,6 @@ class ScannerPE(Scanner):
 
     def _get_identical_sets(self, files, j):
         if self.scan_type == ScanType.EXIFTIMESTAMP:
-            return matchexif.get_identical_sets(files, self.match_scaled, j)
+            # A subjob, so that the scanner can set the progress of its own job to 100 afterwards.
+            return matchexif.get_identical_sets(files, self.match_scaled, j.start_subjob(1))
         return None

@@ -243,6 +243,20 @@ class TestExifTimestamp:
         eq_(len(groups[0]), 20000)
         eq_(groups[0].matches, set())
 
+    def test_progress_ends_at_its_end(self):
+        # For more than 100 pictures, it went back: to 6% for 1500 of them.
+        from dupeguru.hscommon.jobprogress.job import Job
+
+        s = ScannerPE()
+        s.scan_type = ScanType.EXIFTIMESTAMP
+        progress = []
+        s.get_dupe_groups(
+            [Picture(f"{i}.jpg", str(i)) for i in range(1500)],
+            j=Job(1, lambda p, desc="": progress.append(p) or True),
+        )
+        eq_(progress, sorted(progress))
+        eq_(progress[-1], 100)
+
 
 def word_scan(files, ignore_list=None, scan_type=ScanType.FILENAME, **options):
     s = Scanner()

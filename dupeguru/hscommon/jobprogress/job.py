@@ -111,7 +111,7 @@ class Job:
                 self.add_progress(progress=every, desc=desc)
         if desc_format:
             desc = desc_format.format(count=count, total=count)
-        self.set_progress(100, desc)
+        self.set_progress(max(1, count), desc)  # the maximum start_job() has set
 
     def start_job(self, max_progress: int = 100, desc: str = "") -> None:
         """Begin work on the next job. You must not call start_job more than

@@ -179,7 +179,8 @@ def build_word_dict(objects, j=job.nulljob):
     The result will be a dict with words as keys, lists of objects as values.
     """
     result = defaultdict(set)
-    for object in j.iter_with_progress(objects, "Prepared %d/%d files", JOB_REFRESH_RATE):
+    # Without a message: this is quick, and ``objects`` may be fewer than the files scanned.
+    for object in j.iter_with_progress(objects, every=JOB_REFRESH_RATE):
         for word in unpack_fields(object.words):
             result[word].add(object)
     return result
