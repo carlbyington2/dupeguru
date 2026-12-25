@@ -297,8 +297,8 @@ def read_changelog_file(filename: os.PathLike) -> List[Dict[str, Any]]:
 def fix_qt_resource_file(path: os.PathLike) -> None:
     # rcc under Windows, if the locale is non-english, can produce a source file with a date
     # containing accented characters. If it does, the encoding is wrong and it prevents the file
-    # from being correctly frozen by cx_freeze. To work around that, we open the file, strip all
-    # comments, and save.
+    # from being correctly frozen by cx_freeze. To work around that, we open the file, strip the
+    # comments at its start, and save. Only those: lines of the data can start with "#" too.
     with open(path, "rb") as fp:
         contents = fp.read()
     # Depending on the Qt toolchain version, rcc can generate imports for
@@ -306,6 +306,7 @@ def fix_qt_resource_file(path: os.PathLike) -> None:
     contents = contents.replace(b"PySide2", b"PyQt6")
     contents = contents.replace(b"PySide6", b"PyQt6")
     lines = contents.split(b"\n")
-    lines = [line for line in lines if not line.startswith(b"#")]
+    while lines and lines[0].startswith(b"#"):
+        del lines[0]
     with open(path, "wb") as fp:
         fp.write(b"\n".join(lines))
