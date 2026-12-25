@@ -7,17 +7,20 @@
 import os.path as op
 from dupeguru.hscommon.plat import ISWINDOWS, ISOSX, ISLINUX
 
-if op.exists(__file__):
-    # We want to get the absolute path or our root folder. We know that in that folder we're
-    # inside qt/, so we just go back one level.
-    BASE_PATH = op.abspath(op.join(op.dirname(__file__), ".."))
-else:
-    # Should be a frozen environment
-    if ISOSX:
-        BASE_PATH = op.abspath(op.join(op.dirname(__file__), "..", "..", "Resources"))
-    else:
-        # For others our base path is ''.
-        BASE_PATH = ""
+
+def find_base_path(package_path):
+    """Returns the folder with our "locale" and "help" folders.
+
+    They're in the dupeguru folder when installed with pip, and beside it in the Debian package, after
+    "make install" and in the frozen Windows and macOS programs.
+    """
+    parent = op.dirname(package_path)
+    if not op.isdir(op.join(package_path, "locale")) and op.isdir(op.join(parent, "locale")):
+        return parent
+    return package_path
+
+
+BASE_PATH = find_base_path(op.dirname(op.dirname(op.abspath(__file__))))
 HELP_PATH = op.join(BASE_PATH, "help", "en")
 
 if ISWINDOWS:
