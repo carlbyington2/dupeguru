@@ -1,7 +1,7 @@
 PYTHON ?= python3
 PYTHON_VERSION_MINOR := $(shell ${PYTHON} -c "import sys; print(sys.version_info.minor)")
 RCC ?= pyside6-rcc
-REQ_MINOR_VERSION = 7
+REQ_MINOR_VERSION = 12
 PREFIX ?= /usr/local
 
 # Window compatability via Msys2
