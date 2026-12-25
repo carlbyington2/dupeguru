@@ -1,6 +1,16 @@
 [build-system]
 # older releases reject the license format used below
-requires = ["setuptools>=77.0.3"]
+# sphinx and polib build the help and the translations. The developer pages of the help are made by
+# importing dupeguru.core, which needs the last four.
+requires = [
+    "setuptools>=77.0.3",
+    "sphinx>=5.3.0,<10.0.0",
+    "polib>=1.1.0,<2.0.0",
+    "defusedxml>=0.7.1,<1.0.0",
+    "mutagen>=1.46.0,<2.0.0",
+    "semantic-version>=2.0.0,<3.0.0",
+    "Send2Trash>=1.8.2,<3.0.0",
+]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -48,6 +58,9 @@ version = { attr = "dupeguru.core.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["dupeguru*"]
+
+[tool.setuptools.exclude-package-data]
+"dupeguru.qt" = ["dg.qrc"]
 
 [tool.black]
 line-length = 120

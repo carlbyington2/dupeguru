@@ -56,6 +56,7 @@ def parse_args():
         dest="modules",
         help="Build the python modules.",
     )
+    parser.add_option("--icons", action="store_true", dest="icons", help="Build only the icons (dg_rc.py)")
     options, args = parser.parse_args()
     return options
 
@@ -121,6 +122,15 @@ def build_pe_modules():
     subprocess.check_call([sys.executable, "setup.py", "build_ext", "--inplace"])
 
 
+def build_icons():
+    print("Building Qt stuff")
+    Path("dupeguru", "qt", "dg_rc.py").unlink(missing_ok=True)
+    print_and_do(
+        "pyside6-rcc -g python {} -o {}".format(Path("dupeguru", "qt", "dg.qrc"), Path("dupeguru", "qt", "dg_rc.py"))
+    )
+    fix_qt_resource_file(Path("dupeguru", "qt", "dg_rc.py"))
+
+
 def build_normal():
     print("Building dupeGuru with UI qt")
     add_to_pythonpath(".")
@@ -128,12 +138,7 @@ def build_normal():
     build_pe_modules()
     print("Building localizations")
     build_localizations()
-    print("Building Qt stuff")
-    Path("dupeguru", "qt", "dg_rc.py").unlink(missing_ok=True)
-    print_and_do(
-        "pyside6-rcc -g python {} -o {}".format(Path("dupeguru", "qt", "dg.qrc"), Path("dupeguru", "qt", "dg_rc.py"))
-    )
-    fix_qt_resource_file(Path("dupeguru", "qt", "dg_rc.py"))
+    build_icons()
     build_help()
 
 
@@ -159,6 +164,8 @@ def main():
         build_normpo()
     elif options.modules:
         build_pe_modules()
+    elif options.icons:
+        build_icons()
     else:
         build_normal()
 

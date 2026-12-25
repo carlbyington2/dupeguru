@@ -3,3 +3,6 @@ recursive-include dupeguru/core *.m
 include run.py
 graft locale
 graft help
+include build.py
+graft images
+include dupeguru/qt/dg.qrc
