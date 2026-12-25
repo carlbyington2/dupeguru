@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Japanese\n"
@@ -16,29 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "{application_name}について"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "バージョン {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "更新を確認しています..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "GPLv3のもとでライセンスされています"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "利用可能な更新はありません。"
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr "新しいバージョン {version} が利用可能です。<a href=\"{url}\">こちら</a>からダウンロードしてください。"
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"

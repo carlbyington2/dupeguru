@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Czech\n"
@@ -16,31 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "O {application_name}"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "Verze {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "Kontroluji aktualizace..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "Licencován pod GPLv3"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "Není k dispozici žádná aktualizace."
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-"K dispozici je nová verze {version}, stáhnout ji můžete <a "
-"href=\"{url}\">zde</a>."
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
@@ -905,7 +891,9 @@ msgstr "Opravdu chcete zrušit? Ztracen bude pouze průběh aktuálního kroku."
 msgid ""
 "Are you sure you want to cancel? The files analyzed so far won't need to be "
 "analyzed again."
-msgstr "Opravdu chcete zrušit? Dosud analyzované soubory nebude nutné analyzovat znovu."
+msgstr ""
+"Opravdu chcete zrušit? Dosud analyzované soubory nebude nutné analyzovat "
+"znovu."
 
 #: dupeguru/qt/progress_window.py:100
 msgid ""

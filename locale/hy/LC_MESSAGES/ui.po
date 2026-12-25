@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Armenian\n"
@@ -16,30 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "{application_name}-ի մասին"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "Տարբերակ {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "Թարմացումների ստուգում..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "Լիցենզավորված է GPLv3-ով"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "Թարմացումներ առկա չեն:"
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-"Հասանելի է նոր տարբերակ՝ {version}, ներբեռնեք <a href=\"{url}\">այստեղ</a>:"
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
@@ -904,18 +891,24 @@ msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: 
 msgid ""
 "Are you sure you want to cancel? Only the progress of the current step will "
 "be lost."
-msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Կկորչի միայն ընթացիկ քայլի առաջընթացը:"
+msgstr ""
+"Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Կկորչի միայն ընթացիկ քայլի "
+"առաջընթացը:"
 
 #: dupeguru/qt/progress_window.py:97
 msgid ""
 "Are you sure you want to cancel? The files analyzed so far won't need to be "
 "analyzed again."
-msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Մինչ այժմ վերլուծված ֆայլերը նորից վերլուծելու կարիք չի լինի:"
+msgstr ""
+"Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Մինչ այժմ վերլուծված ֆայլերը նորից "
+"վերլուծելու կարիք չի լինի:"
 
 #: dupeguru/qt/progress_window.py:100
 msgid ""
 "Are you sure you want to cancel? What has been done so far won't be undone."
-msgstr "Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Այն, ինչ արդեն արվել է, հետ չի շրջվի:"
+msgstr ""
+"Համոզվա՞ծ եք, որ ցանկանում եք չեղարկել: Այն, ինչ արդեն արվել է, հետ չի "
+"շրջվի:"
 
 #: dupeguru/qt/progress_window.py:104
 msgid "Cancel?"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Arabic\n"
@@ -16,29 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "حول {application_name}"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "الإصدار {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "جارٍ التحقق من وجود تحديثات..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "مرخص بموجب GPLv3"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "لا يوجد تحديث متاح."
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr "يتوفر إصدار جديد {version}، قم بتنزيله <a href=\"{url}\">من هنا</a>."
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
@@ -897,7 +885,9 @@ msgstr "هل أنت متأكد أنك تريد الإلغاء؟ سيتم فقد�
 msgid ""
 "Are you sure you want to cancel? The files analyzed so far won't need to be "
 "analyzed again."
-msgstr "هل أنت متأكد أنك تريد الإلغاء؟ لن تحتاج الملفات التي تم تحليلها حتى الآن إلى التحليل مرة أخرى."
+msgstr ""
+"هل أنت متأكد أنك تريد الإلغاء؟ لن تحتاج الملفات التي تم تحليلها حتى الآن إلى"
+" التحليل مرة أخرى."
 
 #: dupeguru/qt/progress_window.py:100
 msgid ""

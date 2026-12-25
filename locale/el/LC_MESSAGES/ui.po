@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Greek\n"
@@ -16,29 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "Σχετικά με το {application_name}"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "Έκδοση {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "Έλεγχος για ενημερώσεις..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "Άδεια χρήσης βάσει GPLv3"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "Δεν υπάρχει διαθέσιμη ενημέρωση."
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr "Διαθέσιμη νέα έκδοση {version}, κάντε λήψη <a href=\"{url}\">εδώ</a>."
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
@@ -914,18 +902,24 @@ msgstr "Είστε βέβαιοι ότι θέλετε να ακυρώσετε; �
 msgid ""
 "Are you sure you want to cancel? Only the progress of the current step will "
 "be lost."
-msgstr "Είστε βέβαιοι ότι θέλετε να ακυρώσετε; Θα χαθεί μόνο η πρόοδος του τρέχοντος βήματος."
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να ακυρώσετε; Θα χαθεί μόνο η πρόοδος του τρέχοντος"
+" βήματος."
 
 #: dupeguru/qt/progress_window.py:97
 msgid ""
 "Are you sure you want to cancel? The files analyzed so far won't need to be "
 "analyzed again."
-msgstr "Είστε βέβαιοι ότι θέλετε να ακυρώσετε; Τα αρχεία που έχουν αναλυθεί μέχρι τώρα δεν θα χρειαστεί να αναλυθούν ξανά."
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να ακυρώσετε; Τα αρχεία που έχουν αναλυθεί μέχρι "
+"τώρα δεν θα χρειαστεί να αναλυθούν ξανά."
 
 #: dupeguru/qt/progress_window.py:100
 msgid ""
 "Are you sure you want to cancel? What has been done so far won't be undone."
-msgstr "Είστε βέβαιοι ότι θέλετε να ακυρώσετε; Ό,τι έχει γίνει μέχρι τώρα δεν θα αναιρεθεί."
+msgstr ""
+"Είστε βέβαιοι ότι θέλετε να ακυρώσετε; Ό,τι έχει γίνει μέχρι τώρα δεν θα "
+"αναιρεθεί."
 
 #: dupeguru/qt/progress_window.py:104
 msgid "Cancel?"

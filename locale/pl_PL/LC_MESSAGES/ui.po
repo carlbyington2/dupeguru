@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Polish\n"
@@ -16,29 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "O {application_name}"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "Wersja {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "Sprawdzanie aktualizacji..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "Licencjonowany w ramach GPLv3"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "Brak dostępnych aktualizacji."
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr "Dostępna nowa wersja {version}, pobierz ją <a href=\"{url}\">tutaj</a>."
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
@@ -903,18 +891,24 @@ msgstr "Czy na pewno chcesz anulować? Cały postęp zostanie utracony."
 msgid ""
 "Are you sure you want to cancel? Only the progress of the current step will "
 "be lost."
-msgstr "Czy na pewno chcesz anulować? Utracony zostanie tylko postęp bieżącego kroku."
+msgstr ""
+"Czy na pewno chcesz anulować? Utracony zostanie tylko postęp bieżącego "
+"kroku."
 
 #: dupeguru/qt/progress_window.py:97
 msgid ""
 "Are you sure you want to cancel? The files analyzed so far won't need to be "
 "analyzed again."
-msgstr "Czy na pewno chcesz anulować? Plików przeanalizowanych do tej pory nie trzeba będzie analizować ponownie."
+msgstr ""
+"Czy na pewno chcesz anulować? Plików przeanalizowanych do tej pory nie "
+"trzeba będzie analizować ponownie."
 
 #: dupeguru/qt/progress_window.py:100
 msgid ""
 "Are you sure you want to cancel? What has been done so far won't be undone."
-msgstr "Czy na pewno chcesz anulować? To, co już zostało zrobione, nie zostanie cofnięte."
+msgstr ""
+"Czy na pewno chcesz anulować? To, co już zostało zrobione, nie zostanie "
+"cofnięte."
 
 #: dupeguru/qt/progress_window.py:104
 msgid "Cancel?"

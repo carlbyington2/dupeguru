@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Ukrainian\n"
@@ -16,30 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "Про {application_name}"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "Версія {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "Перевірка оновлень..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "Ліцензовано згідно з GPLv3"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "Оновлень немає."
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-"Доступна нова версія {version}, завантажити можна <a href=\"{url}\">тут</a>."
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
@@ -904,18 +891,23 @@ msgstr "Ви впевнені, що хочете скасувати? Увесь 
 msgid ""
 "Are you sure you want to cancel? Only the progress of the current step will "
 "be lost."
-msgstr "Ви впевнені, що хочете скасувати? Буде втрачено лише прогрес поточного кроку."
+msgstr ""
+"Ви впевнені, що хочете скасувати? Буде втрачено лише прогрес поточного "
+"кроку."
 
 #: dupeguru/qt/progress_window.py:97
 msgid ""
 "Are you sure you want to cancel? The files analyzed so far won't need to be "
 "analyzed again."
-msgstr "Ви впевнені, що хочете скасувати? Уже проаналізовані файли не доведеться аналізувати знову."
+msgstr ""
+"Ви впевнені, що хочете скасувати? Уже проаналізовані файли не доведеться "
+"аналізувати знову."
 
 #: dupeguru/qt/progress_window.py:100
 msgid ""
 "Are you sure you want to cancel? What has been done so far won't be undone."
-msgstr "Ви впевнені, що хочете скасувати? Те, що вже зроблено, не буде скасовано."
+msgstr ""
+"Ви впевнені, що хочете скасувати? Те, що вже зроблено, не буде скасовано."
 
 #: dupeguru/qt/progress_window.py:104
 msgid "Cancel?"

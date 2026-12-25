@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dupeGuru 4.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/carlbyington2/dupeguru/issues/\n"
-"POT-Creation-Date: 2026-12-24 15:55-0700\n"
+"POT-Creation-Date: 2026-12-25 16:06-0700\n"
 "PO-Revision-Date: 2026-12-24 16:00-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Malay\n"
@@ -16,30 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dupeguru/qt/about_box.py:39
+#: dupeguru/qt/about_box.py:38
 msgid "About {application_name}"
 msgstr "Mengenai {application_name}"
 
-#: dupeguru/qt/about_box.py:60
+#: dupeguru/qt/about_box.py:59
 msgid "Version {version}"
 msgstr "Versi {version}"
 
-#: dupeguru/qt/about_box.py:63 dupeguru/qt/about_box.py:98
-msgid "Checking for updates..."
-msgstr "Memeriksa kemas kini..."
-
-#: dupeguru/qt/about_box.py:69
+#: dupeguru/qt/about_box.py:63
 msgid "Licensed under GPLv3"
 msgstr "Dilesenkan bawah GPLv3"
-
-#: dupeguru/qt/about_box.py:89
-msgid "No update available."
-msgstr "Tiada kemas kini tersedia."
-
-#: dupeguru/qt/about_box.py:92
-msgid "New version {version} available, download <a href=\"{url}\">here</a>."
-msgstr ""
-"Versi baharu {version} tersedia, muat turun <a href=\"{url}\">di sini</a>."
 
 #: dupeguru/qt/app.py:85 dupeguru/qt/app.py:144
 msgid "Directories"
@@ -906,18 +893,24 @@ msgstr "Adakah anda pasti anda ingin batalkan? Semua kemajuan akan hilang."
 msgid ""
 "Are you sure you want to cancel? Only the progress of the current step will "
 "be lost."
-msgstr "Adakah anda pasti anda ingin batalkan? Hanya kemajuan langkah semasa akan hilang."
+msgstr ""
+"Adakah anda pasti anda ingin batalkan? Hanya kemajuan langkah semasa akan "
+"hilang."
 
 #: dupeguru/qt/progress_window.py:97
 msgid ""
 "Are you sure you want to cancel? The files analyzed so far won't need to be "
 "analyzed again."
-msgstr "Adakah anda pasti anda ingin batalkan? Fail yang telah dianalisis setakat ini tidak perlu dianalisis semula."
+msgstr ""
+"Adakah anda pasti anda ingin batalkan? Fail yang telah dianalisis setakat "
+"ini tidak perlu dianalisis semula."
 
 #: dupeguru/qt/progress_window.py:100
 msgid ""
 "Are you sure you want to cancel? What has been done so far won't be undone."
-msgstr "Adakah anda pasti anda ingin batalkan? Apa yang telah dilakukan setakat ini tidak akan dibuat asal."
+msgstr ""
+"Adakah anda pasti anda ingin batalkan? Apa yang telah dilakukan setakat ini "
+"tidak akan dibuat asal."
 
 #: dupeguru/qt/progress_window.py:104
 msgid "Cancel?"
