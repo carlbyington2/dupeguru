@@ -82,7 +82,9 @@ python3 -m venv --system-site-packages /tmp/.venv
 export PATH="/tmp/.venv/bin:$PATH"
 
 echo "=== 6. Install Python build dependencies ==="
-python -m pip install --only-binary :all: -r requirements.txt -r requirements-extra.txt
+python -m pip install --upgrade pip
+python -m pip install --only-binary :all: --only-deps .
+python -m pip install --only-binary :all: --group dev
 
 echo "=== 7. Check feature formatting and lint ==="
 python -m black --check .

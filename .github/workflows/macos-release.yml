@@ -61,7 +61,8 @@ jobs:
         run: |
           echo "*** Install Python build dependencies"
           python -m pip install --upgrade pip
-          python -m pip install --only-binary :all: -r requirements.txt -r requirements-extra.txt PySide6-Essentials
+          python -m pip install --only-binary :all: --only-deps .
+          python -m pip install --only-binary :all: --group dev PySide6-Essentials
 
       - name: Check feature formatting and lint
         run: |

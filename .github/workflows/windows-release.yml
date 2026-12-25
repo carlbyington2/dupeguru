@@ -53,7 +53,9 @@ jobs:
       - name: Install build dependencies
         run: |
           echo "*** Install Python build dependencies"
-          python -m pip install -r requirements.txt -r requirements-extra.txt setuptools PySide6-Essentials
+          python -m pip install --upgrade pip
+          python -m pip install --only-deps .
+          python -m pip install --group dev PySide6-Essentials
           echo "*** Install nsis"
           choco install nsis --no-progress --verbose -y
           echo "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append

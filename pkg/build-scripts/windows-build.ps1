@@ -53,7 +53,8 @@ Write-Host "Version: $Version | Full Version: $FullVersion" -ForegroundColor Gre
 
 Write-Host "*** Install Python build dependencies" -ForegroundColor Cyan
 Invoke-Checked { python -m pip install --upgrade pip }
-Invoke-Checked { python -m pip install -r requirements.txt -r requirements-extra.txt setuptools PySide6-Essentials }
+Invoke-Checked { python -m pip install --only-deps . }
+Invoke-Checked { python -m pip install --group dev PySide6-Essentials }
 
 Write-Host "*** Ensure NSIS is installed and on PATH" -ForegroundColor Cyan
 $nsisDir = "C:\Program Files (x86)\NSIS"

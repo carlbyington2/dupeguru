@@ -94,7 +94,9 @@ jobs:
       - name: Install Python build dependencies
         run: |
           echo "*** Install Python build dependencies"
-          python -m pip install --only-binary :all: -r requirements.txt -r requirements-extra.txt
+          python -m pip install --upgrade pip
+          python -m pip install --only-binary :all: --only-deps .
+          python -m pip install --only-binary :all: --group dev
 
       - name: Check feature formatting and lint
         run: |

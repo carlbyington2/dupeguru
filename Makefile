@@ -67,7 +67,10 @@ env: | reqs
 ifndef NO_VENV
 	@echo "Creating our virtualenv"
 	${PYTHON} -m venv env
-	$(VENV_PYTHON) -m pip install -r requirements.txt
+# --only-deps needs pip 26.2
+	$(VENV_PYTHON) -m pip install --upgrade pip
+	$(VENV_PYTHON) -m pip install --only-deps .
+	$(VENV_PYTHON) -m pip install --group build
 # We can't use the "--system-site-packages" flag on creation because otherwise we end up with
 # the system's pip and that messes up things in some cases (notably in Gentoo).
 	${PYTHON} -m venv --upgrade ${VENV_OPTIONS} env

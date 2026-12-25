@@ -30,7 +30,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Desktop Environment :: File Managers",
 ]
-# keep these the same as requirements.txt and pkg/debian/control
+# keep these the same as pkg/debian/control
 dependencies = [
     "defusedxml>=0.7.1,<1.0.0",
     "distro>=1.8.0,<2.0.0",
@@ -39,6 +39,25 @@ dependencies = [
     "pywin32>=304; sys_platform == 'win32'",
     "Send2Trash>=1.8.2,<3.0.0",
     "xxhash>=3.0.0,<5.0.0",
+]
+
+# To install the packages needed to work on dupeGuru (this needs pip 26.2 or later):
+#   python -m pip install --only-deps .
+#   python -m pip install --group dev
+[dependency-groups]
+build = [
+    "setuptools>=77.0.3",
+    # setuptools uses the installed version, and that of Ubuntu 24.04 can't read our license
+    "packaging>=24.2",
+    "sphinx>=5.3.0,<10.0.0",
+    "polib>=1.1.0,<2.0.0",
+]
+dev = [
+    { include-group = "build" },
+    "pytest>=7,<8",
+    "flake8>=7",
+    "black>=26.5",
+    "pyinstaller>=5.6,<7.0; sys_platform != 'linux'",
 ]
 
 [project.scripts]
