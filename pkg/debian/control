@@ -10,7 +10,7 @@ Vcs-Git: https://github.com/carlbyington2/dupeguru.git
 
 Package: {pkgname}
 Architecture: {arch}
-Depends: ${shlibs:Depends}, ${misc:Depends}, python3 (>=3.12), python3 (<<3.15), python3-defusedxml, python3-pyqt6, python3-mutagen, python3-semantic-version, python3-send2trash, python3-xxhash
+Depends: ${shlibs:Depends}, ${misc:Depends}, python3 (>=3.12), python3 (<<3.16), python3-defusedxml, python3-pyqt6, python3-mutagen, python3-semantic-version, python3-send2trash, python3-xxhash
 Recommends: x-www-browser
 Provides: dupeguru
 Replaces: dupeguru
