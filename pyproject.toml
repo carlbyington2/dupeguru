@@ -1,8 +1,61 @@
 [build-system]
-requires = ["setuptools"]
+# older releases reject the license format used below
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "dupeGuru"
+dynamic = ["version"]
+description = "dupeGuru is a tool to find duplicate files on your computer."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Virgil Dupras" }]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Desktop Environment :: File Managers",
+]
+# keep these the same as requirements.txt and pkg/debian/control
+dependencies = [
+    "defusedxml>=0.7.1,<1.0.0",
+    "distro>=1.8.0,<2.0.0",
+    "mutagen>=1.46.0,<2.0.0",
+    "PyQt6>=6.3.0,<7.0",
+    "pywin32>=304; sys_platform == 'win32'",
+    "semantic-version>=2.0.0,<3.0.0",
+    "Send2Trash>=1.8.2,<3.0.0",
+    "xxhash>=3.0.0,<5.0.0",
+]
+
+[project.scripts]
+dupeguru = "dupeguru.main:main"
+
+[project.urls]
+Homepage = "https://github.com/carlbyington2/dupeguru"
+"Bug Reports" = "https://github.com/carlbyington2/dupeguru/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "dupeguru.core.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["dupeguru*"]
+
 [tool.black]
 line-length = 120
+target-version = ["py312"]
+
 [tool.isort]
 # make it compatible with black
 profile = "black"
