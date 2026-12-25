@@ -6,11 +6,10 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
-from PyQt6.QtCore import Qt, QCoreApplication, QTimer
+from PyQt6.QtCore import Qt, QCoreApplication
 from PyQt6.QtGui import QPixmap, QFont, QShowEvent
 from PyQt6.QtWidgets import QDialog, QDialogButtonBox, QSizePolicy, QHBoxLayout, QVBoxLayout, QLabel, QWidget
 
-from dupeguru.core.util import check_for_update
 from dupeguru.qt.util import move_to_screen_center
 from dupeguru.hscommon.trans import trget
 
@@ -60,11 +59,6 @@ class AboutBox(QDialog):
         version_label.setText(tr("Version {version}").format(version=QCoreApplication.instance().applicationVersion()))
         detail_layout.addWidget(version_label)
 
-        self.update_label = QLabel(tr("Checking for updates..."))
-        self.update_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
-        self.update_label.setOpenExternalLinks(True)
-        detail_layout.addWidget(self.update_label)
-
         license_label = QLabel()
         license_label.setText(tr("Licensed under GPLv3"))
         detail_layout.addWidget(license_label)
@@ -83,20 +77,7 @@ class AboutBox(QDialog):
         button_box.accepted.connect(self.accept)
         button_box.rejected.connect(self.reject)
 
-    def _check_for_update(self) -> None:
-        update = check_for_update(QCoreApplication.instance().applicationVersion(), include_prerelease=False)
-        if update is None:
-            self.update_label.setText(tr("No update available."))
-        else:
-            self.update_label.setText(
-                tr('New version {version} available, download <a href="{url}">here</a>.').format(
-                    version=update["version"], url=update["url"]
-                )
-            )
-
     def showEvent(self, event: QShowEvent) -> None:
-        self.update_label.setText(tr("Checking for updates..."))
         # have to do this here as the frameGeometry is not correct until shown
         move_to_screen_center(self)
         super().showEvent(event)
-        QTimer.singleShot(0, self._check_for_update)

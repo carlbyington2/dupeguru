@@ -1,14 +1,13 @@
 [build-system]
 # older releases reject the license format used below
 # sphinx and polib build the help and the translations. The developer pages of the help are made by
-# importing dupeguru.core, which needs the last four.
+# importing dupeguru.core, which needs the last three.
 requires = [
     "setuptools>=77.0.3",
     "sphinx>=5.3.0,<10.0.0",
     "polib>=1.1.0,<2.0.0",
     "defusedxml>=0.7.1,<1.0.0",
     "mutagen>=1.46.0,<2.0.0",
-    "semantic-version>=2.0.0,<3.0.0",
     "Send2Trash>=1.8.2,<3.0.0",
 ]
 build-backend = "setuptools.build_meta"
@@ -38,7 +37,6 @@ dependencies = [
     "mutagen>=1.46.0,<2.0.0",
     "PyQt6>=6.3.0,<7.0",
     "pywin32>=304; sys_platform == 'win32'",
-    "semantic-version>=2.0.0,<3.0.0",
     "Send2Trash>=1.8.2,<3.0.0",
     "xxhash>=3.0.0,<5.0.0",
 ]
