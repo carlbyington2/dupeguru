@@ -10,7 +10,6 @@ import os
 import logging
 import multiprocessing.util
 
-from PyQt6.QtCore import QDir
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QDialog
 
@@ -57,7 +56,6 @@ def main():
     QApplication.setOrganizationName("Hardcoded Software")
     QApplication.setApplicationName(__appname__)
     QApplication.setApplicationVersion(__full_version__)
-    QDir.addSearchPath("images", op.join(BASE_PATH, "images"))
     setup_qt_logging()
     settings = create_qsettings()
     lang = settings.value("Language")
@@ -88,7 +86,7 @@ def main():
     # has been installed
     from dupeguru.qt.app import DupeGuru
 
-    app.setWindowIcon(QIcon(f"images:{DupeGuru.LOGO_NAME}_32.png"))
+    app.setWindowIcon(QIcon(f":/{DupeGuru.LOGO_NAME}"))
     global dgapp
     dgapp = DupeGuru()
     install_excepthook("https://github.com/carlbyington2/dupeguru/issues")

@@ -49,7 +49,7 @@ tr = trget("ui")
 
 
 class DupeGuru(QObject):
-    LOGO_NAME = "dgse_logo"
+    LOGO_NAME = "logo_se"
     NAME = "dupeGuru"
     zipThresholdDecisionRequested = pyqtSignal(str, int, object)
 

@@ -42,7 +42,7 @@ class AboutBox(QDialog):
         main_layout = QHBoxLayout(self)
 
         logo_label = QLabel()
-        logo_label.setPixmap(QPixmap(f"images:{self.app.LOGO_NAME}_128.png"))
+        logo_label.setPixmap(QPixmap(f":/{self.app.LOGO_NAME}_big"))
         main_layout.addWidget(logo_label)
 
         detail_layout = QVBoxLayout()

@@ -13,6 +13,13 @@ ICONS = ["logo_se", "logo_se_big", "plus", "minus", "search_clear_13", "exchange
 ICONS += ["zoom_in", "zoom_out", "zoom_original", "zoom_best_fit"]
 
 
+def test_logo_loads():
+    from dupeguru.qt.app import DupeGuru
+
+    assert not QImage(f":/{DupeGuru.LOGO_NAME}").isNull()
+    assert not QImage(f":/{DupeGuru.LOGO_NAME}_big").isNull()
+
+
 @pytest.mark.parametrize("name", ICONS)
 def test_icons_load(name):
     assert not QImage(f":/{name}").isNull()
