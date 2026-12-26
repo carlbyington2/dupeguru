@@ -1,4 +1,4 @@
-=== 4.3.1^20261224git (2026-12-24)
+=== 4.3.1^20261225git (2026-12-25)
 * perf: Group identical files in Contents scans without a match per pair
 * fix: Never match files whose digests couldn't be read
 * perf: Group pictures with the same EXIF timestamp without a match per pair
@@ -26,6 +26,15 @@
 * feat: Tell when the results of a scan are incomplete
 * fix: Purge any number of pictures from the picture cache
 * feat: Scan HEIC, AVIF, JPEG XL, raw and larger pictures
+* fix: Don't remove image data from the icons when building
+* fix: Start dupeGuru when it's installed with pip
+* build: Require Python 3.12 everywhere
+* build: Move the package details to pyproject.toml
+* build: Allow Python 3.15
+* fix: Include the translations and help when installed with pip
+* feat: Remove the check for updates
+* fix: Show the logo in the About box and as the window icon
+* fix: Find the translations and help in every package
 
 === 4.3.1^20261220git (2026-12-20)
 * feat: Sort the duplicates within each group

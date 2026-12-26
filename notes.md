@@ -85,6 +85,15 @@ the following pull requests merged:
 * git 0f1d06e - feat: Tell when the results of a scan are incomplete
 * git 8e55068 - fix: Purge any number of pictures from the picture cache
 * git d7993e7 - feat: Scan HEIC, AVIF, JPEG XL, raw and larger pictures
+* git 252dad5 - fix: Don't remove image data from the icons when building
+* git 8af1e4c - fix: Start dupeGuru when it's installed with pip
+* git 953e8cb - build: Require Python 3.12 everywhere
+* git e843ce0 - build: Move the package details to pyproject.toml
+* git 963ed7d - build: Allow Python 3.15
+* git 4acee77 - fix: Include the translations and help when installed with pip
+* git f6e5fdc - feat: Remove the check for updates
+* git 29a811c - fix: Show the logo in the About box and as the window icon
+* git 6aa2ab6 - fix: Find the translations and help in every package
 
 
 ## Other changes
