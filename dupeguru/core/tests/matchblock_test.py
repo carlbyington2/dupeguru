@@ -302,3 +302,32 @@ def test_pictures_that_cannot_be_read_are_not_cached(tmpdir, monkeypatch, match_
     c = SqliteCache(dbname)
     eq_(list(c), ["good"])
     c.close()
+
+
+@pytest.mark.parametrize("error", [PermissionError, BlockingIOError, ImportError])
+def test_pictures_are_compared_without_other_processes(tmpdir, monkeypatch, error):
+    # The scan failed when the system didn't let us start them.
+    from dupeguru.hscommon.jobprogress.job import Job, JobCancelled
+
+    def denied():
+        raise error("denied")
+
+    colors = {"a": (1, 2, 3), "b": (1, 2, 3), "c": (200, 200, 200)}
+    monkeypatch.setattr(matchblock, "_extract_blocks", lambda picture, *args: (picture, [[colors[picture.path]]] * 8))
+    monkeypatch.setattr(matchblock.multiprocessing, "Pool", denied)
+    monkeypatch.setattr(SqliteCache, "purge_outdated", lambda self: None)
+    pictures = []
+    for name in colors:
+        picture = Picture(None)
+        picture.path = picture.unicode_path = name
+        picture.is_ref = False
+        picture.digest = b"same"
+        pictures.append(picture)
+    dbname = str(tmpdir.join("cache.db"))
+    matches = matchblock.getmatches(pictures, dbname, 95)
+    eq_([({m.first.path, m.second.path}, m.percentage) for m in matches], [({"a", "b"}, 100)])
+
+    # It can still be cancelled.
+    updates = []
+    with raises(JobCancelled):
+        matchblock.getmatches(pictures, dbname, 95, j=Job(1, lambda *args: updates.append(args) or len(updates) < 3))

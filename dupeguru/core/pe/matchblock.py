@@ -231,6 +231,41 @@ def get_match(first, second, percentage):
     return Match(first, second, percentage)
 
 
+class SerialPool:
+    """Stands in for a multiprocessing.Pool, and does the work in this process."""
+
+    class Result:
+        def __init__(self, value):
+            self.value = value
+
+        def ready(self):
+            return True
+
+        def wait(self, timeout=None):
+            pass
+
+        def get(self):
+            return self.value
+
+    def apply_async(self, func, args):
+        return self.Result(func(*args))
+
+    def close(self):
+        pass
+
+    join = terminate = close
+
+
+def create_pool():
+    try:
+        return multiprocessing.Pool()
+    except (OSError, ImportError) as e:
+        # The system, a sandbox or a security program can deny us new processes, or the shared memory
+        # they need. ImportError is for systems without the semaphores.
+        logging.warning("Can't start other processes to compare pictures, so this will be slower: %s", e)
+        return SerialPool()
+
+
 def async_compare(ref_ids, other_ids, dbname, threshold, picinfo, match_rotated=False, totals=None):
     # The list of ids in ref_ids have to be compared to the list of ids in other_ids. other_ids
     # can be None. In this case, ref_ids has to be compared with itself
@@ -359,7 +394,7 @@ def getmatches(
         # with itself. Thus, each chunk will show up as a ref_chunk having other_chunk set to None
         # once.
         comparisons_to_do = list(combinations(chunks + [None], 2))
-    pool = multiprocessing.Pool()
+    pool = create_pool()
     async_results = []
     matches = []
     comparison_count = 0
