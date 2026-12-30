@@ -21,6 +21,7 @@ requires-python = ">=3.12"
 license = "GPL-3.0-only"
 license-files = ["LICENSE"]
 authors = [{ name = "Virgil Dupras" }]
+maintainers = [{ name = "Carl Byington", email = "carl@five-ten-sg.com" }]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: End Users/Desktop",
@@ -60,7 +61,8 @@ dev = [
     "pyinstaller>=5.6,<7.0; sys_platform != 'linux'",
 ]
 
-[project.scripts]
+# a "script" would also open a console window on Windows
+[project.gui-scripts]
 dupeguru = "dupeguru.main:main"
 
 [project.urls]
@@ -78,6 +80,27 @@ include = ["dupeguru*"]
 
 [tool.setuptools.exclude-package-data]
 "dupeguru.qt" = ["dg.qrc"]
+
+# for .github/workflows/pypi-release.yml
+[tool.cibuildwheel]
+build = ["cp312-*", "cp313-*", "cp314-*", "cp315-*"]
+skip = ["*-musllinux_*"] # PyQt6 has no wheels for it
+archs = ["auto64"]
+build-frontend = "pip" # the default is "python -m build", which runs our build.py
+environment = { QT_QPA_PLATFORM = "offscreen" }
+test-requires = ["pytest>=7,<8", "polib>=1.1.0,<2.0.0"]
+test-command = "python -m pytest --import-mode=importlib -p no:cacheprovider -o faulthandler_timeout=120 --pyargs dupeguru"
+
+[tool.cibuildwheel.linux]
+# The latest PyQt6 needs a newer Linux than the one in the container. Without this, pip tries to compile it. With it,
+# pip installs the last PyQt6 that works there.
+test-environment = { PIP_ONLY_BINARY = ":all:" }
+# what Qt needs to run the tests
+before-all = "dnf install -y mesa-libEGL mesa-libGL fontconfig libxkbcommon dbus-libs glib2"
+
+[tool.cibuildwheel.macos]
+archs = ["x86_64", "arm64"]
+test-skip = "*-macosx_arm64" # an Intel Mac can build these, but not run them
 
 [tool.black]
 line-length = 120

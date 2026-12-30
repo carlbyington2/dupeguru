@@ -5,7 +5,7 @@ a system. It is written mostly in Python 3 and uses [Qt6](https://www.qt.io/) fo
 
 ## Why this fork?
 
-See the [notes.md](notes.md) file for an explanation of the reasons for the
+See the [notes.md](https://github.com/carlbyington2/dupeguru/blob/fedora-build/notes.md) file for an explanation of the reasons for the
 existance of this fork.
 
 ## Current status
@@ -33,6 +33,15 @@ Here's how this source tree is organized:
 * pkg/build-scripts: manual setup and build scripts to create packages
 * transifex.yml: integration with transifex translation
 * .github/workflows/{ubuntu,macos,windows}-release.yml - github workflows to create packages
+* .github/workflows/pypi-release.yml - github workflow to release dupeGuru on PyPI
+
+## How to install dupeGuru from PyPI
+
+On Linux, macOS or Windows, with Python 3.12 or later and [pipx](https://pipx.pypa.io/):
+
+> pipx install dupeguru
+
+Then run `dupeguru`. This doesn't add it to the menu of your desktop.
 
 ## How to build dupeGuru from source
 

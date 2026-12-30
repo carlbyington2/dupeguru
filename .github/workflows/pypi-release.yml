@@ -1,0 +1,112 @@
+name: PyPI release
+
+# Tag the commit with the date first: git tag 20261230 && git push origin 20261230
+on:
+  workflow_dispatch:
+    inputs:
+      index:
+        description: 'Upload to'
+        type: choice
+        options:
+          - nowhere
+          - testpypi
+          - pypi
+        default: testpypi
+
+permissions:
+  contents: read
+
+jobs:
+  sdist:
+    name: Source archive
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          fetch-depth: 0 # the version needs the tags and the history
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: "3.14"
+
+      - name: Set the version
+        run: |
+          version=$(python pkg/build-scripts/pypi-version.py)
+          echo "Version: $version" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the source archive
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --only-binary :all: --group build PySide6-Essentials twine
+          # The archive then has the icons, so installing it doesn't need pyside6-rcc.
+          python build.py --icons
+          # Not "python -m build": that runs our build.py.
+          python setup.py sdist
+          tar tzf dist/*.tar.gz | grep dupeguru/qt/dg_rc.py
+          python -m twine check --strict dist/*
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: pypi-sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  wheels:
+    name: Wheels for ${{ matrix.name }}
+    needs: sdist
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux, runner: ubuntu-latest }
+          - { name: windows, runner: windows-latest }
+          # This also builds the wheels for Apple silicon: those runners are often overloaded.
+          - { name: macos, runner: macos-26-intel }
+    steps:
+      - name: Set up Python 3.14
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: "3.14"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-sdist
+          path: dist
+
+      - name: Build and test the wheels
+        shell: bash
+        run: |
+          python -m pip install "cibuildwheel>=4.4,<5"
+          # The settings are in pyproject.toml.
+          python -m cibuildwheel --output-dir wheelhouse dist/*.tar.gz
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: pypi-wheels-${{ matrix.name }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  upload:
+    name: Upload to ${{ inputs.index }}
+    needs: [sdist, wheels]
+    if: inputs.index != 'nowhere'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.index }}
+    permissions:
+      id-token: write # PyPI trusts this workflow, so there's no password
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pypi-*
+          path: dist
+          merge-multiple: true
+
+      - run: ls -l dist
+
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: ${{ inputs.index == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
