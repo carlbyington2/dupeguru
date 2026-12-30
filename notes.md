@@ -94,6 +94,7 @@ the following pull requests merged:
 * git f6e5fdc - feat: Remove the check for updates
 * git 29a811c - fix: Show the logo in the About box and as the window icon
 * git 6aa2ab6 - fix: Find the translations and help in every package
+* git d002ec0 - build: Take the dependencies from pyproject.toml everywhere
 
 
 ## Other changes

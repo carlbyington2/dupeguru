@@ -1,4 +1,4 @@
-=== 4.3.1^20261225git (2026-12-25)
+=== 4.3.1^20261230git (2026-12-30)
 * perf: Group identical files in Contents scans without a match per pair
 * fix: Never match files whose digests couldn't be read
 * perf: Group pictures with the same EXIF timestamp without a match per pair
@@ -35,6 +35,7 @@
 * feat: Remove the check for updates
 * fix: Show the logo in the About box and as the window icon
 * fix: Find the translations and help in every package
+* build: Take the dependencies from pyproject.toml everywhere
 
 === 4.3.1^20261220git (2026-12-20)
 * feat: Sort the duplicates within each group
