@@ -87,7 +87,7 @@ class TestInvoke:
             "import os, sys, time\n"
             "for _ in range(200):\n"
             "    if os.path.exists(sys.argv[1]):\n"
-            "        sys.exit('closed ' + sys.argv[2])\n"
+            "        sys.exit('closed ' + os.path.basename(sys.argv[2]))\n"
             "    time.sleep(0.05)\n"
             "sys.exit('dupeGuru is waiting')\n"
         )
@@ -98,7 +98,8 @@ class TestInvoke:
         outputs = [record.getMessage() for record in caplog.records if "Custom command" in record.getMessage()]
         eq_(len(outputs), 2)
         for output, dupe in zip(outputs, app.selected_dupes):
-            assert f"closed {dupe.path}" in output
+            # Not the path: the log shows the output as bytes, with each "\\" of Windows doubled.
+            assert f"closed {dupe.name}" in output
 
     @pytest.mark.parametrize("command", [None, "", "  "])
     def test_no_command(self, app, monkeypatch, command):
