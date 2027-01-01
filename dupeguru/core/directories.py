@@ -4,6 +4,8 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
+import heapq
+import itertools
 import os
 from xml.etree import ElementTree as ET
 from defusedxml.ElementTree import parse as safe_parse
@@ -28,6 +30,10 @@ __all__ = [
 def _real_path(path) -> str:
     """``path`` with its links resolved, in the form used to compare it with other folders."""
     return os.path.normcase(os.path.realpath(path))
+
+
+def _is_through_link(path) -> bool:
+    return _real_path(path) != os.path.normcase(os.path.abspath(path))
 
 
 class DirectoryState:
@@ -79,6 +85,8 @@ class Directories:
         # exclude list changes.
         self._default_states = set()
         self._exclude_list = exclude_list
+        # For the order of the links that _get_files() has still to walk.
+        self._link_counter = itertools.count()
         #: The symlinks to files that the last :meth:`get_files` met, by the real path of
         #: their target (``os.path.normcase``-d): the scan skips them, and the results
         #: mark their targets.
@@ -113,6 +121,23 @@ class Directories:
             return DirectoryState.EXCLUDED
         return DirectoryState.NORMAL
 
+    def _scan_priority(self, path):
+        """Of several links to the same folder, only one is walked: the one with the lowest value."""
+        order = (DirectoryState.REFERENCE, DirectoryState.NORMAL, DirectoryState.EXCLUDED)
+        return order.index(self.get_state(Path(path)))
+
+    def _add_linked(self, linked, path):
+        # ``linked`` is a heap. The counter keeps the links with the same priority in order.
+        heapq.heappush(linked, (self._scan_priority(path), next(self._link_counter), path))
+
+    def _references_through_links(self):
+        """The folders set to Reference by hand whose path goes through a link."""
+        return [
+            path
+            for path, state in self.states.items()
+            if state == DirectoryState.REFERENCE and path in self and _is_through_link(path)
+        ]
+
     def _get_files(self, from_path, fileclasses, j, walked=None, linked=None):
         # Directory links (junctions on Windows, symlinks elsewhere) are followed, so a
         # link pointing back into one of its own parents makes this walk loop until the
@@ -121,7 +146,8 @@ class Directories:
         # A folder reached through a symlink or a junction is the same folder as its target:
         # walking both would list each of its files twice, and the scan would then offer to
         # delete a file as a duplicate of itself. ``walked`` holds the real path of each folder
-        # walked, and the folders behind links wait in ``linked`` until everything else is
+        # walked, and whether it was excluded: that must not keep us from walking it through a
+        # link that isn't. The folders behind links wait in ``linked`` until everything else is
         # walked, so that a file keeps its own path when it can be reached without a link.
         # get_files() shares both between the added folders; on its own, a walk ends with
         # the folders behind its links.
@@ -132,19 +158,20 @@ class Directories:
             linked = []
         stack = [from_path]
         while stack or (own_linked and linked):
-            current_path = stack.pop() if stack else linked.pop(0)
+            current_path = stack.pop() if stack else heapq.heappop(linked)[-1]
+            root_path = Path(current_path)
+            state = self.get_state(root_path)
             try:
                 real_path = _real_path(current_path)
             except OSError:
                 real_path = None
             if real_path is not None:
-                if real_path in walked:
+                walk_key = (real_path, state == DirectoryState.EXCLUDED)
+                if walk_key in walked:
                     continue
-                walked.add(real_path)
+                walked.add(walk_key)
             try:
                 with os.scandir(current_path) as iter:
-                    root_path = Path(current_path)
-                    state = self.get_state(root_path)
                     # if we have no un-excluded dirs under this directory skip going deeper
                     skip_dirs = state == DirectoryState.EXCLUDED and not any(
                         p.parts[: len(root_path.parts)] == root_path.parts for p in self.states
@@ -158,7 +185,7 @@ class Directories:
                                 if skip_dirs:
                                     continue
                                 if fs.is_link(item):
-                                    linked.append(item.path)
+                                    self._add_linked(linked, item.path)
                                 else:
                                     subdirs.append(item.path)
                                 continue
@@ -253,10 +280,13 @@ class Directories:
         file_count = 0
         walked = set()
         linked = []
-        # The added folders reached without a link first, as with the folders found in them.
-        paths = sorted(self._dirs, key=lambda path: _real_path(path) != os.path.normcase(os.path.abspath(path)))
+        # The added folders reached without a link first, as with the folders found in them. But before
+        # those, the ones set to Reference through a link: walked without the link, their files
+        # wouldn't be protected.
+        paths = self._references_through_links()
+        paths += sorted(self._dirs, key=lambda path: (_is_through_link(path), self._scan_priority(path)))
         while paths or linked:
-            path = paths.pop(0) if paths else linked.pop(0)
+            path = paths.pop(0) if paths else heapq.heappop(linked)[-1]
             for file in self._get_files(path, fileclasses, j, walked, linked):
                 file_count += 1
                 if not isinstance(j, job.NullJob):

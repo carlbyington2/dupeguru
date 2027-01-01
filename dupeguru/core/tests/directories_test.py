@@ -304,6 +304,62 @@ def test_get_files_lists_a_folder_added_twice_through_a_link_once(tmp_path):
     eq_(paths, sorted(expected))
 
 
+@mark.parametrize(
+    "states, expected",
+    [
+        # An excluded folder is still scanned through a link that isn't.
+        ({"real": DirectoryState.EXCLUDED}, [("link1/file", False)]),
+        ({"real": DirectoryState.EXCLUDED, "link1": DirectoryState.EXCLUDED}, [("link2/file", False)]),
+        # The links are walked in the order the system lists them, but one set to Reference goes first.
+        ({"real": DirectoryState.EXCLUDED, "link1": DirectoryState.REFERENCE}, [("link1/file", True)]),
+        ({"real": DirectoryState.EXCLUDED, "link2": DirectoryState.REFERENCE}, [("link2/file", True)]),
+        # Even before the folder itself, or nothing would protect its files.
+        ({"link1": DirectoryState.REFERENCE}, [("link1/file", True)]),
+        ({"link2": DirectoryState.REFERENCE}, [("link2/file", True)]),
+        ({"real": DirectoryState.REFERENCE}, [("real/file", True)]),
+        ({"link1": DirectoryState.EXCLUDED, "link2": DirectoryState.EXCLUDED}, [("real/file", False)]),
+    ],
+)
+def test_get_files_respects_the_state_of_links(tmp_path, states, expected):
+    real = tmp_path.joinpath("real")
+    real.mkdir()
+    real.joinpath("file").write_bytes(b"file")
+    for name in ("link1", "link2"):
+        make_folder_link(tmp_path.joinpath(name), real)
+    d = Directories()
+    d.add_path(tmp_path)
+    for name, state in states.items():
+        d.set_state(tmp_path.joinpath(name), state)
+    files = [(f.path.relative_to(tmp_path).as_posix(), f.is_ref) for f in islice(d.get_files(), 10)]
+    if expected == [("link1/file", False)]:
+        # Either link will do.
+        files = [(path.replace("link2", "link1"), is_ref) for path, is_ref in files]
+    eq_(files, expected)
+
+
+def test_get_files_protects_a_subfolder_set_to_reference_through_a_link(tmp_path):
+    scanned = make_linked_tree(tmp_path, loop=False)
+    d = Directories()
+    d.add_path(scanned)
+    d.set_state(scanned.joinpath("a link to real", "sub"), DirectoryState.REFERENCE)
+    files = {f.path.name: f.is_ref for f in islice(d.get_files(), 10)}
+    eq_(files, {"song.mp3": True, "photo.jpg": False, "doc.txt": False})
+
+
+def test_get_files_prefers_the_link_in_a_reference_folder(tmp_path):
+    target = tmp_path.joinpath("target")
+    target.mkdir()
+    target.joinpath("file").write_bytes(b"file")
+    d = Directories()
+    for name in ("normal", "reference"):
+        folder = tmp_path.joinpath(name)
+        folder.mkdir()
+        make_folder_link(folder.joinpath("link"), target)
+        d.add_path(folder)
+    d.set_state(tmp_path.joinpath("reference"), DirectoryState.REFERENCE)
+    eq_([(f.path.parent.parent.name, f.is_ref) for f in d.get_files()], [("reference", True)])
+
+
 def test_get_folders_does_not_follow_links(tmp_path):
     # No loop: the folder walk lists a folder after its subfolders, so a loop would recurse
     # without yielding anything to stop at.
