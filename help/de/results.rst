@@ -44,7 +44,7 @@ Manche Dateien in den Ergebnissen sind keine einfachen Kopien: Es sind Hardlinks
 
 * **Zwei überlappende Seiten**: Die Datei ist ein Hardlink, eine Datei mit mehreren Namen. Ihr Speicherplatz wird erst freigegeben, wenn ihr letzter Name gelöscht wird; sie als Duplikat ihrer anderen Namen zu löschen, gibt also nichts frei.
 * **Ein Pfeil, der auf eine Seite zeigt**: Ein symbolischer Link in den gescannten Ordnern zeigt auf diese Datei. Wird die Datei gelöscht oder verschoben, ist dieser Link defekt. Die symbolischen Links selbst erscheinen nie in den Ergebnissen.
-* **Ein Ordner mit einem Pfeil**: Die Datei wurde über einen verknüpften Ordner erreicht, einen symbolischen Link (oder unter Windows eine Verzeichnisverbindung) auf einen Ordner. Dieselbe Datei kann dann zweimal aufgeführt sein, einmal unter ihrem eigenen Pfad und einmal über den Link.
+* **Ein Ordner mit einem Pfeil**: Die Datei wurde über einen verknüpften Ordner erreicht, einen symbolischen Link (oder unter Windows eine Verzeichnisverbindung) auf einen Ordner. dupeGuru führt eine solche Datei nur einmal auf, siehe :doc:`folders`.
 
 Trifft mehr als eines davon auf eine Datei zu, zeigt sie das erste Symbol der Liste.
 
@@ -52,7 +52,7 @@ Bewegen Sie den Mauszeiger über das Symbol, um einen Tooltip mit den anderen Pf
 
 Zeilen einer Gruppe, die dieselbe Datei sind, haben Symbole derselben Farbe, und jede solche Menge in einer Gruppe hat ihre eigene Farbe. Ein graues Symbol bedeutet, dass die Datei nur mit Dateien außerhalb ihrer Gruppe verknüpft ist.
 
-Vorsicht, wenn zwei Zeilen einer Gruppe dieselbe Datei sind. Bei einer Datei, die über einen verknüpften Ordner aufgeführt ist, sind beide Zeilen die eine Datei: Wird eine gelöscht, ist sie für beide gelöscht, und wer beide Zeilen löscht, löscht die einzige Kopie. Bei einem Hardlink lässt das Löschen eines Namens die Datei unter ihren anderen Namen bestehen und gibt keinen Platz frei. Prüfen Sie vor dem Löschen, dass das, was Sie behalten, eine eigene Datei ist und nicht ein anderer Name oder ein anderer Pfad der Datei, die Sie löschen.
+Vorsicht, wenn zwei Zeilen einer Gruppe dieselbe Datei sind. Bei einem Hardlink lässt das Löschen eines Namens die Datei unter ihren anderen Namen bestehen und gibt keinen Platz frei. Ergebnisse, die von einer älteren Version von dupeGuru gespeichert wurden, können eine Datei außerdem zweimal aufführen, einmal unter ihrem eigenen Pfad und einmal über einen verknüpften Ordner: Dann sind beide Zeilen die eine Datei, und wer eine von beiden löscht, löscht die einzige Kopie. Prüfen Sie vor dem Löschen, dass das, was Sie behalten, eine eigene Datei ist und nicht ein anderer Name oder ein anderer Pfad der Datei, die Sie löschen.
 
 Nur Duplikate anzeigen
 ----------------------

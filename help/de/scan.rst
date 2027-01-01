@@ -128,17 +128,23 @@ aufgeführt.
 
 Die Einstellung :ref:`Filterempfindlichkeit <filter-hardness>` wird bei diesem Scan ignoriert.
 
+.. _folders-scan:
+
 Ordner
 ^^^^^^
 
 Dies ist ein spezieller Inhalts-Scantyp. Er funktioniert wie ein normaler Inhalts-Scan, versucht aber
 statt doppelter Dateien doppelte Ordner zu finden.
 Ein Ordner ist ein Duplikat eines anderen, wenn alle Dateien, die er enthält, denselben
-Inhalt wie die Dateien des anderen Ordners haben.
+Inhalt wie die Dateien des anderen Ordners haben. Auch Links in den Ordnern, etwa symbolische
+Links, müssen dieselben Namen haben und zu denselben Zielen führen.
 
 Dieser Scan ist natürlich rekursiv, und Unterordner werden geprüft. dupeGuru behält nur die größten
 Fische. Wenn also zwei als übereinstimmend geltende Ordner Unterordner enthalten, werden diese
 Unterordner nicht in die endgültigen Ergebnisse aufgenommen.
+
+Wenn Sie sowohl einen Ordner als auch einen Link auf ihn zur Ordnerliste hinzufügen, wird der Ordner nur
+einmal aufgeführt. Er ist also nie ein Duplikat von sich selbst. Mehr über Links finden Sie unter :doc:`folders`.
 
 In diesem Modus erhalten wir als Ergebnisse Ordner statt Dateien.
 

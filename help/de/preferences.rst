@@ -61,15 +61,35 @@ wenn der Dateiname dort bereits existiert.
     aufgerufen wird. Über diese Aktion können Sie jede externe Anwendung aufrufen. Das kann nützlich sein, wenn
     Sie zum Beispiel ein gutes Diff-Programm installiert haben.
 
-Das Format des Befehls ist dasselbe wie das, was Sie in die Befehlszeile schreiben würden, außer dass es
-2 Platzhalter gibt: **%d** und **%r**. Diese Platzhalter werden durch den Pfad des
-ausgewählten Duplikats (%d) und den Pfad der Referenzdatei des ausgewählten Duplikats (%r) ersetzt.
+Schreiben Sie das auszuführende Programm, gefolgt von seinen Argumenten. Es gibt 2 Platzhalter: **%d** und
+**%r**. Sie werden durch den Pfad des ausgewählten Duplikats (%d) und den Pfad der Referenzdatei des ausgewählten
+Duplikats (%r) ersetzt.
 
-Wenn der Pfad zu Ihrem Programm Leerzeichen enthält, sollten Sie ihn in "" Anführungszeichen setzen. Sie
-sollten auch die Platzhalter in Anführungszeichen setzen, da die Pfade zu Duplikaten und Referenzen sehr wahrscheinlich
-Leerzeichen enthalten. Hier ist ein Beispiel für einen eigenen Befehl::
+Sind mehrere Dateien ausgewählt, wird der Befehl für jede von ihnen einmal ausgeführt, nacheinander. Sie können
+dupeGuru währenddessen weiter benutzen. Um mehrere Dateipaare nebeneinander zu vergleichen, rufen Sie den Befehl für
+jedes Paar einzeln auf. Wenn Sie dupeGuru beenden, bleibt das gerade laufende Programm geöffnet, aber der
+Befehl wird für die übrigen Dateien nicht mehr ausgeführt.
+
+Wenn der Pfad zu Ihrem Programm Leerzeichen enthält, sollten Sie ihn in "" Anführungszeichen setzen. Die
+Platzhalter funktionieren mit und ohne Anführungszeichen, auch bei Pfaden mit Leerzeichen. Hier ist ein Beispiel
+für einen eigenen Befehl::
 
     "C:\Program Files\SuperDiffProg\SuperDiffProg.exe" "%d" "%r"
+
+dupeGuru führt das Programm selbst aus, ohne Shell. Pipes (``|``), Umleitungen (``>``), Variablen wie ``$HOME``
+und ``~`` funktionieren im Befehl nicht. Wenn Sie sie brauchen, führen Sie eine Shell aus und übergeben Sie ihr die
+Pfade als Argumente. Unter Linux und macOS sind sie in diesem Beispiel ``$1`` und ``$2``::
+
+    sh -c 'diff "$1" "$2" > /tmp/diff.txt' sh %d %r
+
+Schreiben Sie die Befehle unter Windows in ein PowerShell-Skript, in dem die Pfade ``$args[0]`` und
+``$args[1]`` sind::
+
+    powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\compare.ps1" "%d" "%r"
+
+Schreiben Sie **%d** oder **%r** nicht in die Befehle, die eine Shell ausführt, zum Beispiel zwischen die
+Anführungszeichen ``'`` des ersten Shell-Beispiels. Ein Dateiname kann Zeichen enthalten, die die Shell für Befehle
+halten würde.
 
 .. _filter-hardness:
 

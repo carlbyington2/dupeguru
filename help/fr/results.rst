@@ -44,7 +44,7 @@ Certains fichiers des résultats ne sont pas de simples copies : ce sont des lie
 
 * **Deux pages superposées** : le fichier est un lien en dur, un seul fichier avec plusieurs noms. Son espace disque n'est libéré qu'à la suppression de son dernier nom ; le supprimer comme doublon de ses autres noms ne libère donc rien.
 * **Une flèche pointant vers une page** : un lien symbolique des dossiers scannés pointe vers ce fichier. Supprimer ou déplacer le fichier casse ce lien. Les liens symboliques eux-mêmes n'apparaissent jamais dans les résultats.
-* **Un dossier avec une flèche** : le fichier a été atteint par un dossier lié, un lien symbolique (ou, sous Windows, une jonction) vers un dossier. Le même fichier peut alors apparaître deux fois, une fois sous son propre chemin et une fois par le lien.
+* **Un dossier avec une flèche** : le fichier a été atteint par un dossier lié, un lien symbolique (ou, sous Windows, une jonction) vers un dossier. dupeGuru ne liste un tel fichier qu'une seule fois, voir :doc:`folders`.
 
 Un fichier qui relève de plusieurs de ces cas affiche le premier symbole de la liste.
 
@@ -52,7 +52,7 @@ Survolez le symbole pour voir une info-bulle avec les autres chemins du fichier 
 
 Les lignes d'un groupe qui sont le même fichier ont des symboles de la même couleur, et chacun de ces ensembles dans un groupe a sa propre couleur. Un symbole gris signifie que le fichier n'est lié qu'à des fichiers hors de son groupe.
 
-Soyez prudent quand deux lignes d'un groupe sont le même fichier. Pour un fichier listé par un dossier lié, les deux lignes sont un seul et même fichier : en supprimer une le supprime pour les deux, et supprimer les deux lignes supprime la seule copie. Pour un lien en dur, supprimer un nom laisse le fichier sous ses autres noms et ne libère aucun espace. Avant de supprimer, vérifiez que ce que vous gardez est un fichier à part entière, et non un autre nom ou un autre chemin du fichier que vous supprimez.
+Soyez prudent quand deux lignes d'un groupe sont le même fichier. Pour un lien en dur, supprimer un nom laisse le fichier sous ses autres noms et ne libère aucun espace. Des résultats enregistrés par une ancienne version de dupeGuru peuvent aussi lister un fichier deux fois, une fois sous son propre chemin et une fois par un dossier lié : les deux lignes sont alors un seul et même fichier, et supprimer l'une ou l'autre supprime la seule copie. Avant de supprimer, vérifiez que ce que vous gardez est un fichier à part entière, et non un autre nom ou un autre chemin du fichier que vous supprimez.
 
 Ne pas montrer les références
 -----------------------------

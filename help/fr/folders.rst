@@ -86,6 +86,21 @@ Les dossiers de référence sont affichés en bleu et les dossiers exclus en rou
 mis sur **Référence** ou **Exclu** est affiché en orange, afin qu'un état défini profondément dans
 un dossier replié ne passe pas inaperçu. Les dossiers exclus par la liste d'exclusion ne comptent pas.
 
+Dossiers liés
+-------------
+
+Un dossier peut aussi être atteint par des liens vers lui : des liens symboliques ou, sous Windows, des jonctions.
+dupeGuru ne liste un tel dossier et ses fichiers qu'une seule fois ; ils ne sont donc jamais des doublons
+d'eux-mêmes, même si vous ajoutez à la liste à la fois le dossier et un lien vers lui.
+
+Les liens ont leur propre état. Si un lien vers un dossier est mis sur **Référence**, ce qui est scanné dans
+ce dossier est protégé, même si le dossier lui-même est mis sur **Normal**. En revanche, si un dossier est mis sur
+**Exclu**, il est quand même scanné par un lien qui ne l'est pas. Pour le laisser hors du scan, excluez aussi
+les liens vers lui.
+
+Un :ref:`scan des dossiers <folders-scan>` ne suit pas les liens qu'il trouve dans vos dossiers, seulement ceux
+que vous ajoutez vous-même à la liste.
+
 Scan
 ----
 

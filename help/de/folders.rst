@@ -86,6 +86,21 @@ Referenzordner werden blau und ausgeschlossene rot angezeigt. Ein normaler Ordne
 auf **Referenz** oder **Ausgeschlossen** gesetzt ist, wird orange angezeigt, damit ein tief in
 einem zugeklappten Ordner gesetzter Zustand nicht unbemerkt bleibt. Durch die Ausschlussliste ausgeschlossene Ordner zählen nicht.
 
+Verknüpfte Ordner
+-----------------
+
+Ein Ordner kann auch über Links auf ihn erreichbar sein: symbolische Links oder, unter Windows,
+Verzeichnisverbindungen. dupeGuru führt einen solchen Ordner und seine Dateien nur einmal auf. Sie sind also nie
+Duplikate von sich selbst, auch wenn Sie sowohl den Ordner als auch einen Link auf ihn zur Liste hinzufügen.
+
+Die Links haben einen eigenen Zustand. Wenn ein Link auf einen Ordner auf **Referenz** gesetzt ist, ist das, was in
+diesem Ordner gescannt wird, geschützt, auch wenn der Ordner selbst auf **Normal** gesetzt ist. Ist ein Ordner
+dagegen auf **Ausgeschlossen** gesetzt, wird er trotzdem über einen Link gescannt, der es nicht ist. Um ihn vom Scan
+auszunehmen, schließen Sie auch die Links auf ihn aus.
+
+Ein :ref:`Ordner-Scan <folders-scan>` folgt den Links, die er in Ihren Ordnern findet, nicht, sondern nur
+denen, die Sie selbst zur Liste hinzufügen.
+
 Scan
 ----
 

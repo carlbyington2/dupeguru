@@ -61,15 +61,34 @@ de destination si ce nom existe déjà dans la destination.
     Vous pouvez invoquer n'importe quelle application externe par cette action. Cela peut être utile si,
     par exemple, vous avez installé une bonne application de comparaison de fichiers.
 
-Le format de la commande est le même que ce que vous écririez en ligne de commande, sauf qu'il y
-a 2 marqueurs : **%d** et **%r**. Ces marqueurs seront remplacés par le chemin du
-doublon sélectionné (%d) et le chemin du fichier de référence du doublon sélectionné (%r).
+Écrivez le programme à lancer, suivi de ses arguments. Il y a 2 marqueurs : **%d** et **%r**. Ils seront remplacés
+par le chemin du doublon sélectionné (%d) et le chemin du fichier de référence du doublon sélectionné (%r).
 
-Si le chemin de votre exécutable contient des espaces, vous devez l'entourer de guillemets "". Vous
-devez aussi entourer les marqueurs de guillemets, car il est très probable que les chemins des doublons et des références
-contiennent des espaces. Voici un exemple de commande personnalisée ::
+Si plusieurs fichiers sont sélectionnés, la commande est lancée une fois pour chacun d'eux, l'un après l'autre. Vous
+pouvez continuer à utiliser dupeGuru pendant ce temps. Pour comparer plusieurs paires de fichiers côte à côte, invoquez
+la commande séparément pour chaque paire. Si vous quittez dupeGuru, le programme en cours reste ouvert, mais
+la commande n'est pas lancée pour les fichiers restants.
+
+Si le chemin de votre exécutable contient des espaces, vous devez l'entourer de guillemets "". Les
+marqueurs fonctionnent avec ou sans guillemets, même pour les chemins qui contiennent des espaces. Voici un exemple de
+commande personnalisée ::
 
     "C:\Program Files\SuperDiffProg\SuperDiffProg.exe" "%d" "%r"
+
+dupeGuru lance lui-même le programme, sans shell. Les tubes (``|``), les redirections (``>``), les variables comme
+``$HOME`` et ``~`` ne fonctionnent pas dans la commande. Si vous en avez besoin, lancez un shell et donnez-lui les
+chemins en arguments. Sous Linux et macOS, ce sont ``$1`` et ``$2`` dans cet exemple ::
+
+    sh -c 'diff "$1" "$2" > /tmp/diff.txt' sh %d %r
+
+Sous Windows, mettez les commandes dans un script PowerShell, où les chemins sont ``$args[0]`` et
+``$args[1]`` ::
+
+    powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\compare.ps1" "%d" "%r"
+
+N'écrivez pas **%d** ou **%r** à l'intérieur des commandes qu'un shell exécute, par exemple entre les guillemets
+``'`` du premier exemple de shell. Un nom de fichier peut contenir des caractères que le shell prendrait pour des
+commandes.
 
 .. _filter-hardness:
 

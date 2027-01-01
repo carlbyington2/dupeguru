@@ -127,17 +127,23 @@ Les fichiers illisibles ne correspondent jamais, et sont listés dans le journal
 
 La préférence :ref:`seuil du filtre <filter-hardness>` est ignorée pour ce scan.
 
+.. _folders-scan:
+
 Dossiers
 ^^^^^^^^
 
 C'est un type de scan par contenu particulier. Il fonctionne comme un scan par contenu normal, mais
 au lieu de chercher des fichiers en double, il cherche des dossiers en double.
 Un dossier est un doublon d'un autre si tous les fichiers qu'il contient ont le même
-contenu que les fichiers de l'autre dossier.
+contenu que les fichiers de l'autre dossier. Les liens présents dans les dossiers, comme les liens
+symboliques, doivent aussi avoir les mêmes noms et mener aux mêmes endroits.
 
 Ce scan est, bien sûr, récursif et les sous-dossiers sont vérifiés. dupeGuru ne garde que les plus gros
 poissons. Par conséquent, si deux dossiers considérés comme correspondants contiennent des sous-dossiers, ces
 sous-dossiers ne seront pas inclus dans les résultats finaux.
+
+Si vous ajoutez à la liste des dossiers à la fois un dossier et un lien vers lui, le dossier n'est listé
+qu'une seule fois ; il n'est donc jamais un doublon de lui-même. Voir :doc:`folders` pour en savoir plus sur les liens.
 
 Avec ce mode, nous obtenons des dossiers comme résultats au lieu de fichiers.
 
