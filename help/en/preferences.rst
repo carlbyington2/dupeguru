@@ -61,15 +61,29 @@ filename if the filename already exists in the destination.
     action. You can invoke any external application through this action. This can be useful if,
     for example, you have a nice diffing application installed.
 
-The format of the command is the same as what you would write in the command line, except that there
-are 2 placeholders: **%d** and **%r**. These placeholders will be replaced by the path of the
-selected dupe (%d) and the path of the selected dupe's reference file (%r).
+Write the program to run, followed by its arguments. There are 2 placeholders: **%d** and **%r**. They
+will be replaced by the path of the selected dupe (%d) and the path of the selected dupe's reference
+file (%r). If several files are selected, the command runs once for each of them.
 
-If the path to your executable contains space characters, you should enclose it in "" quotes. You
-should also enclose placeholders in quotes because it's very possible that paths to dupes and refs
-will contain spaces. Here's an example custom command::
+If the path to your executable contains space characters, you should enclose it in "" quotes. The
+placeholders work with or without quotes, even for paths that contain spaces. Here's an example
+custom command::
 
     "C:\Program Files\SuperDiffProg\SuperDiffProg.exe" "%d" "%r"
+
+dupeGuru runs the program itself, without a shell. Pipes (``|``), redirections (``>``), variables such
+as ``$HOME`` and ``~`` don't work in the command. If you need them, run a shell and give it the paths
+as arguments. On Linux and macOS, they are ``$1`` and ``$2`` in this example::
+
+    sh -c 'diff "$1" "$2" > /tmp/diff.txt' sh %d %r
+
+On Windows, put the commands in a PowerShell script, where the paths are ``$args[0]`` and
+``$args[1]``::
+
+    powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\compare.ps1" "%d" "%r"
+
+Don't write **%d** or **%r** inside the commands that a shell runs, such as between the ``'`` quotes
+of the first example. A file name can contain characters that the shell would take for commands.
 
 .. _filter-hardness:
 

@@ -9,7 +9,6 @@ import datetime
 import os
 import os.path as op
 import logging
-import shlex
 import subprocess
 import shutil
 from pathlib import Path
@@ -26,7 +25,7 @@ from dupeguru.hscommon import desktop
 
 from dupeguru.core import se, me, pe
 from dupeguru.core.pe.photo import get_delta_dimensions
-from dupeguru.core.util import cmp_value, fix_surrogate_encoding
+from dupeguru.core.util import cmp_value, fill_command, fix_surrogate_encoding, split_command
 from dupeguru.core import directories, results, export, fs, links, prioritize
 from dupeguru.core.ignore import IgnoreList
 from dupeguru.core.exclude import ExcludeDict as ExcludeList
@@ -846,9 +845,15 @@ class DupeGuru(Broadcaster):
         the selection holds references.
         """
         cmd = self.view.get_default("CustomCommand")
-        if not cmd:
+        if not cmd or not cmd.strip():
             msg = tr("You have no custom command set up. Set it up in your preferences.")
             self.view.show_message(msg)
+            return
+        try:
+            command = split_command(cmd)
+        except ValueError as e:
+            logging.error("Invalid custom command syntax: %s", e)
+            self.view.show_message(tr("Invalid custom command syntax: {error_message}").format(error_message=str(e)))
             return
         dupes = [dupe for dupe in self.selected_dupes if not is_virtual_file(dupe)]
         if not dupes:
@@ -858,17 +863,8 @@ class DupeGuru(Broadcaster):
         if not self._confirm_references(ref_count, len(dupes), _selected_references_message):
             return
         for dupe, ref in zip(dupes, refs):
-            # Tokenize the command template safely before substituting paths
-            try:
-                cmd_parts = shlex.split(cmd)
-            except ValueError as e:
-                logging.error("Invalid custom command syntax: %s", e)
-                self.view.show_message(
-                    tr("Invalid custom command syntax: {error_message}").format(error_message=str(e))
-                )
-                return
-            # Replace placeholders in each token individually to prevent injection
-            cmd_parts = [part.replace("%d", str(dupe.path)).replace("%r", str(ref.path)) for part in cmd_parts]
+            # The command is split before the paths are in it, so that they can't add to it.
+            cmd_parts = fill_command(command, dupe.path, ref.path)
             try:
                 p = subprocess.Popen(cmd_parts, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
                 output = p.stdout.read()
@@ -878,6 +874,7 @@ class DupeGuru(Broadcaster):
                 self.view.show_message(
                     tr("Failed to execute custom command: {error_message}").format(error_message=str(e))
                 )
+                return
 
     def load(self):
         """Load directory selection and ignore list from files in appdata.

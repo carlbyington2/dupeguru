@@ -5,9 +5,12 @@
 # http://www.gnu.org/licenses/gpl-3.0.html
 
 import time
+import re
+import shlex
 import sys
 import os
 
+from dupeguru.hscommon.plat import ISWINDOWS
 from dupeguru.hscommon.util import format_time_decimal
 
 
@@ -60,6 +63,32 @@ def fix_surrogate_encoding(s, encoding="utf-8"):
         return s.encode(encoding, "replace").decode(encoding)
     else:
         return s
+
+
+def split_command(command, windows=ISWINDOWS):
+    """Returns the program and the arguments that ``command`` is made of.
+
+    No shell is involved, only the quotes around what has spaces. On Windows, ``\\`` separates
+    folders and ``'`` is an ordinary character in their names.
+
+    Raises ``ValueError`` if a quote isn't closed.
+    """
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=False)
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    if windows:
+        lexer.escape = ""
+        lexer.quotes = '"'
+    return list(lexer)
+
+
+def fill_command(parts, dupe_path, ref_path):
+    """Returns ``parts`` with ``%d`` and ``%r`` replaced by the paths.
+
+    Both are replaced at once, because a path can itself contain ``%d`` or ``%r``.
+    """
+    paths = {"%d": str(dupe_path), "%r": str(ref_path)}
+    return [re.sub("%[dr]", lambda match: paths[match.group()], part) for part in parts]
 
 
 def executable_folder():
