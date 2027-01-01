@@ -217,14 +217,24 @@ class Directories:
             except OSError:
                 pass
 
-    def _get_folders(self, from_folder, j):
+    def _get_folders(self, from_folder, j, real_path, listed, references):
+        # Links in folders aren't followed here, but the added folders can lead to the same one
+        # through links. Listed twice, it would be a duplicate of itself, and deleting it would
+        # delete the one to keep. ``listed`` holds the real paths of the folders already listed,
+        # and ``references`` those set to Reference through a link, with their own path.
         j.check_if_cancelled()
         try:
             for subfolder in from_folder.subfolders:
-                yield from self._get_folders(subfolder, j)
+                subfolder_real_path = real_path / os.path.normcase(subfolder.path.name)
+                yield from self._get_folders(subfolder, j, subfolder_real_path, listed, references)
             state = self.get_state(from_folder.path)
-            if state != DirectoryState.EXCLUDED:
-                from_folder.is_ref = state == DirectoryState.REFERENCE
+            if state != DirectoryState.EXCLUDED and real_path not in listed:
+                listed.add(real_path)
+                from_folder.is_ref = state == DirectoryState.REFERENCE or any(
+                    self.get_state(path / real_path.relative_to(real_reference)) == DirectoryState.REFERENCE
+                    for real_reference, path in references
+                    if real_path.is_relative_to(real_reference)
+                )
                 logging.debug("Yielding Folder %r state: %d", from_folder, state)
                 yield from_folder
         except (OSError, fs.InvalidPath):
@@ -308,9 +318,12 @@ class Directories:
         if folderclass is None:
             folderclass = fs.Folder
         folder_count = 0
-        for path in self._dirs:
+        listed = set()
+        references = [(Path(_real_path(path)), path) for path in self._references_through_links()]
+        # As in get_files(), a folder is listed under its own path when it can be.
+        for path in sorted(self._dirs, key=lambda path: (_is_through_link(path), self._scan_priority(path))):
             from_folder = folderclass(path)
-            for folder in self._get_folders(from_folder, j):
+            for folder in self._get_folders(from_folder, j, Path(_real_path(path)), listed, references):
                 folder_count += 1
                 if not isinstance(j, job.NullJob):
                     j.set_progress(

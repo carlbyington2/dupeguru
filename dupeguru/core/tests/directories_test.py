@@ -370,6 +370,41 @@ def test_get_folders_does_not_follow_links(tmp_path):
     eq_(folders, sorted([".", "real", os.path.join("real", "sub")]))
 
 
+@mark.parametrize("link_first", [False, True])
+@mark.parametrize(
+    "states, expected",
+    [
+        ({}, {"real": False, "real/sub": False}),
+        ({"link": DirectoryState.EXCLUDED}, {"real": False, "real/sub": False}),
+        ({"real": DirectoryState.EXCLUDED}, {"link": False, "link/sub": False}),
+        ({"real": DirectoryState.REFERENCE}, {"real": True, "real/sub": True}),
+        # The state of the link protects the folder too.
+        ({"link": DirectoryState.REFERENCE}, {"real": True, "real/sub": True}),
+        ({"link/sub": DirectoryState.REFERENCE}, {"real": False, "real/sub": True}),
+    ],
+)
+def test_get_folders_lists_a_folder_and_an_added_link_to_it_once(tmp_path, states, expected, link_first):
+    # They used to be duplicates of each other.
+    tmp_path.joinpath("real", "sub").mkdir(parents=True)
+    make_folder_link(tmp_path.joinpath("link"), tmp_path.joinpath("real"))
+    d = Directories()
+    for name in ("link", "real") if link_first else ("real", "link"):
+        d.add_path(tmp_path.joinpath(name))
+    for name, state in states.items():
+        d.set_state(tmp_path.joinpath(name), state)
+    eq_({f.path.relative_to(tmp_path).as_posix(): f.is_ref for f in d.get_folders()}, expected)
+
+
+def test_get_folders_lists_a_folder_once_when_a_link_leads_to_its_parent(tmp_path):
+    parent = tmp_path.joinpath("parent")
+    parent.joinpath("sub").mkdir(parents=True)
+    make_folder_link(tmp_path.joinpath("link"), parent)
+    d = Directories()
+    d.add_path(tmp_path.joinpath("link"))
+    d.add_path(parent.joinpath("sub"))
+    eq_([f.path.relative_to(tmp_path).as_posix() for f in d.get_folders()], ["parent/sub", "link"])
+
+
 class EntryWithoutIsJunction:
     # os.DirEntry as Python before 3.12 has it.
     def __init__(self, entry):

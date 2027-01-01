@@ -107,8 +107,7 @@ column:
   results.
 * **A folder with an arrow**: the file was reached through a linked
   folder, a symbolic link (or, on Windows, a junction) to a
-  folder. The same file may then be listed twice, once under its own
-  path and once through the link.
+  folder. dupeGuru lists such a file only once, see :doc:`folders`.
 
 A file that is more than one of these shows the first symbol of the list.
 
@@ -123,11 +122,12 @@ Rows of a group that are the same file have symbols of the same
 colour, and each such set in a group has a colour of its own. A grey
 symbol means the file is linked only to files outside its group.
 
-Be careful when two rows of a group are the same file. With a file
-listed through a linked folder, both rows are the one file: deleting
-one deletes it for both, so deleting both rows deletes the only
-copy. With a hard link, deleting one name leaves the file under its
-other names and frees no space. Before deleting, check that what you
+Be careful when two rows of a group are the same file. With a hard
+link, deleting one name leaves the file under its other names and
+frees no space. Results saved by an older version of dupeGuru can also
+list a file twice, once under its own path and once through a linked
+folder: both rows are then the one file, and deleting either one
+deletes the only copy. Before deleting, check that what you
 keep is a file of its own, not another name or another path of the
 file you delete.
 

@@ -86,6 +86,21 @@ Reference folders are shown in blue and excluded ones in red. A normal folder wi
 to **Reference** or **Excluded** somewhere below it is shown in orange, so that a state set deep in
 a collapsed folder doesn't go unnoticed. Folders excluded by the exclude list don't count.
 
+Linked folders
+--------------
+
+A folder can also be reached through links to it: symbolic links or, on Windows, junctions.
+dupeGuru lists such a folder and its files only once, so they're never duplicates of themselves,
+even if you add both the folder and a link to it to the list.
+
+The links have a state of their own. If a link to a folder is set to **Reference**, what's scanned
+in that folder is protected, even if the folder itself is set to **Normal**. But if a folder is set
+to **Excluded**, it's still scanned through a link that isn't. To leave it out of the scan, also
+exclude the links to it.
+
+A :ref:`Folders scan <folders-scan>` doesn't follow the links it finds in your folders, only the
+ones you add to the list yourself.
+
 Scan
 ----
 

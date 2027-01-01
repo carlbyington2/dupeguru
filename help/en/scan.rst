@@ -136,6 +136,8 @@ Files that can't be read never match, and are listed in the debug log.
 
 The :ref:`filter hardness <filter-hardness>` preference is ignored in this scan.
 
+.. _folders-scan:
+
 Folders
 ^^^^^^^
 
@@ -148,6 +150,9 @@ symbolic links, must also have the same names and lead to the same places.
 This scan is, of course, recursive and subfolders are checked. dupeGuru keeps only the biggest
 fishes. Therefore, if two folders that are considered as matching contain subfolders, these
 subfolders will not be included in the final results.
+
+If you add both a folder and a link to it to the folder list, the folder is only listed
+once, so it's never a duplicate of itself. See :doc:`folders` for more about links.
 
 With this mode, we end up with folders as results instead of files.
 
