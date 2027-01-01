@@ -125,6 +125,49 @@ jobs:
             if (Test-Path $logFile) { Get-Content $logFile }
           }
 
+      - name: Test the installer and the uninstaller
+        timeout-minutes: 10
+        run: |
+          echo "*** Install, run the installed program, uninstall, and check that nothing is left"
+          $company = "$env:ProgramFiles\Hardcoded Software"
+          $program = "$company\dupeGuru\dupeguru-win64.exe"
+          $shortcuts = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\dupeGuru"
+          $key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\dupeGuru'
+
+          $installer = (Get-Item 'dist/dupeguru_win64_${{ steps.version.outputs.version }}.exe').FullName
+          $process = Start-Process -FilePath $installer -ArgumentList '/S', '/AllUsers' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Installer failed: $($process.ExitCode)" }
+          foreach ($path in $program, "$shortcuts\dupeGuru.lnk", $key) {
+            if (!(Test-Path $path)) { throw "Not installed: $path" }
+          }
+          Write-Output 'Installed'
+
+          $process = Start-Process -FilePath $program -ArgumentList '--smoke-test' -PassThru
+          if (!$process.WaitForExit(30000)) {
+            Stop-Process -Id $process.Id -Force
+            throw 'Installed application startup timed out'
+          }
+          if ($process.ExitCode -ne 0) { throw "Installed application failed: $($process.ExitCode)" }
+          Write-Output 'Installed application started and exited successfully'
+
+          # What Windows runs to uninstall it
+          $command = (Get-ItemProperty $key).QuietUninstallString
+          if ($command -notmatch '^"([^"]+)" (.+)$') { throw "Unexpected uninstall command: $command" }
+          Start-Process -FilePath $Matches[1] -ArgumentList $Matches[2] -Wait
+          # The uninstaller goes on in a copy of itself, so give that some time.
+          $left = @()
+          foreach ($try in 1..60) {
+            $left = @($company, $shortcuts, $key | Where-Object { Test-Path $_ })
+            if (!$left) { break }
+            Start-Sleep -Seconds 1
+          }
+          if ($left) {
+            foreach ($path in $left) { Write-Output "Left behind: $path" }
+            if (Test-Path $company) { Get-ChildItem -Recurse -Force $company | Select-Object -First 50 -ExpandProperty FullName }
+            throw 'The uninstaller left something behind'
+          }
+          Write-Output 'Uninstalled, and nothing is left'
+
       - name: Prepare release assets
         run: |
           echo "*** Prepare release assets"
