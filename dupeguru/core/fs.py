@@ -102,8 +102,9 @@ class OperationError(FSError):
 
 
 class FilesDB:
-    schema_version = 1
-    schema_version_description = "Changed from md5 to xxhash if available."
+    # Increasing this discards the digests of older versions.
+    schema_version = 2
+    schema_version_description = "Version 1 could have old digests of files that had changed."
 
     create_table_query = """CREATE TABLE IF NOT EXISTS files (path TEXT PRIMARY KEY, size INTEGER, mtime_ns INTEGER,
         entry_dt DATETIME, digest BLOB, digest_partial BLOB, digest_samples BLOB)"""
@@ -208,6 +209,16 @@ class FilesDB:
         mtime_ns = stat.st_mtime_ns
         try:
             with self.lock:
+                row = self.conn.execute(
+                    "SELECT size, mtime_ns FROM files WHERE path=:path", {"path": str(path)}
+                ).fetchone()
+                if row and (row[0] != size or (row[1] != mtime_ns and not self.ignore_mtime)):
+                    # All digest types share one row. Updating that row for one type must not make
+                    # the other types look current for a changed file.
+                    self.conn.execute(
+                        "UPDATE files SET digest=NULL, digest_partial=NULL, digest_samples=NULL WHERE path=:path",
+                        {"path": str(path)},
+                    )
                 self.conn.execute(
                     self.insert_query.format(key=key),
                     {"path": str(path), "size": size, "mtime_ns": mtime_ns, "value": value},

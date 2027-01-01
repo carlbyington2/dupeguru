@@ -6,6 +6,8 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
+import os
+import sqlite3
 import typing
 from os import urandom
 
@@ -241,4 +243,73 @@ def test_hash_cache_can_be_closed_twice(tmpdir):
     db.close()
     db.connect(str(root.joinpath("hash_cache.db")))
     eq_(db.get(path, "digest"), b"d")
+    db.close()
+
+
+def test_updated_file_does_not_reuse_stale_digests(tmpdir):
+    db = fs.FilesDB()
+    db.connect(str(tmpdir.join("digests.db")))
+    try:
+        path = Path(str(tmpdir.join("file.test")))
+        path.write_bytes(b"old")
+        db.put(path, "digest", b"old digest")
+
+        old_stat = path.stat()
+        path.write_bytes(b"new")
+        os.utime(path, ns=(old_stat.st_atime_ns + 1_000_000_000, old_stat.st_mtime_ns + 1_000_000_000))
+        db.put(path, "digest_partial", b"new partial digest")
+
+        eq_(db.get(path, "digest"), None)
+        eq_(db.get(path, "digest_partial"), b"new partial digest")
+    finally:
+        db.close()
+
+
+def test_edited_copy_is_not_a_duplicate_anymore(tmpdir, monkeypatch):
+    # The change is past the part that the partial digest reads.
+    db = fs.FilesDB()
+    db.connect(str(tmpdir.join("digests.db")))
+    monkeypatch.setattr(fs, "filesdb", db)
+    original, copy = Path(str(tmpdir.join("original"))), Path(str(tmpdir.join("copy")))
+    data = bytearray(100_000)
+
+    def scan():
+        files = [fs.File(original), fs.File(copy)]
+        for file in files:
+            file.is_ref = False
+        return len(engine.getmatches_by_contents(files))
+
+    try:
+        original.write_bytes(data)
+        copy.write_bytes(data)
+        eq_(scan(), 1)
+        data[90_000] = 1
+        mtime_ns = copy.stat().st_mtime_ns + 1_000_000_000
+        copy.write_bytes(data)
+        os.utime(copy, ns=(mtime_ns, mtime_ns))
+        eq_(scan(), 0)
+    finally:
+        db.close()
+
+
+def test_digests_of_older_versions_are_discarded(tmpdir):
+    # They can be those of a file before it changed, and nothing tells which ones are.
+    dbname = str(tmpdir.join("digests.db"))
+    path = Path(str(tmpdir.join("file.test")))
+    path.write_bytes(b"x")
+    db = fs.FilesDB()
+    db.connect(dbname)
+    db.put(path, "digest", b"maybe stale")
+    db.close()
+    with sqlite3.connect(dbname) as conn:
+        conn.execute("UPDATE schema_version SET version=1")
+    conn.close()
+    db.connect(dbname)
+    try:
+        eq_(db.get(path, "digest"), None)
+        db.put(path, "digest", b"current")
+    finally:
+        db.close()
+    db.connect(dbname)
+    eq_(db.get(path, "digest"), b"current")
     db.close()
