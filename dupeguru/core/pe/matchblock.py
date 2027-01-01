@@ -448,7 +448,9 @@ def getmatches(
     for ref_id, other_id, percentage in myiter:
         ref = id2picture[ref_id]
         other = id2picture[other_id]
-        if percentage == 100 and ref.digest != other.digest:
+        if percentage == 100 and (ref.digest is None or ref.digest != other.digest):
+            # Only the same file contents are 100%. Without a digest, as with a file that can't be
+            # read, we don't know.
             percentage = 99
         if percentage >= threshold:
             ref.dimensions  # pre-read dimensions for display in results

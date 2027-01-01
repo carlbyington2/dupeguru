@@ -331,3 +331,30 @@ def test_pictures_are_compared_without_other_processes(tmpdir, monkeypatch, erro
     updates = []
     with raises(JobCancelled):
         matchblock.getmatches(pictures, dbname, 95, j=Job(1, lambda *args: updates.append(args) or len(updates) < 3))
+
+
+@pytest.mark.parametrize(
+    "digests, threshold, expected",
+    [
+        ([b"same", b"same"], 100, [100]),
+        ([b"one", b"other"], 99, [99]),
+        # A file that can't be read has no digest. Two of them used to match at 100%.
+        ([None, None], 99, [99]),
+        ([None, None], 100, []),
+        ([None, b"one"], 99, [99]),
+        ([b"one", None], 99, [99]),
+    ],
+)
+def test_only_known_same_contents_are_a_full_match(tmpdir, monkeypatch, digests, threshold, expected):
+    monkeypatch.setattr(matchblock, "_extract_blocks", lambda picture, *args: (picture, [[(1, 2, 3)]] * 8))
+    monkeypatch.setattr(matchblock.multiprocessing, "Pool", matchblock.SerialPool)
+    monkeypatch.setattr(SqliteCache, "purge_outdated", lambda self: None)
+    pictures = []
+    for name, digest in zip("ab", digests):
+        picture = Picture(None)
+        picture.path = picture.unicode_path = name
+        picture.is_ref = False
+        picture.digest = digest
+        pictures.append(picture)
+    matches = matchblock.getmatches(pictures, str(tmpdir.join("cache.db")), threshold)
+    eq_([match.percentage for match in matches], expected)
