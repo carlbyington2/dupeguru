@@ -95,6 +95,7 @@ the following pull requests merged:
 * git 29a811c - fix: Show the logo in the About box and as the window icon
 * git 6aa2ab6 - fix: Find the translations and help in every package
 * git d002ec0 - build: Take the dependencies from pyproject.toml everywhere
+* PR1505 - Fall back to serial picture matching when worker creation is denied
 
 
 ## Other changes
