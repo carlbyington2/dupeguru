@@ -142,7 +142,8 @@ Folders
 This is a special Contents scan type. It works like a normal contents scan, but
 instead of trying to find duplicate files, it tries to find duplicate folders.
 A folder is duplicate to another if all files it contains have the same
-contents as the other folder's file.
+contents as the other folder's file. Any links in the folders, such as
+symbolic links, must also have the same names and lead to the same places.
 
 This scan is, of course, recursive and subfolders are checked. dupeGuru keeps only the biggest
 fishes. Therefore, if two folders that are considered as matching contain subfolders, these

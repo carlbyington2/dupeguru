@@ -16,6 +16,7 @@ from unicodedata import normalize
 from dupeguru.hscommon.util import flatten, multi_replace
 from dupeguru.hscommon.trans import trn
 from dupeguru.hscommon.jobprogress import job
+from dupeguru.core.fs import Folder
 
 (
     WEIGHT_WORDS,
@@ -475,8 +476,9 @@ def get_identical_sets(files, bigsize=0, j=job.nulljob):
 
         if _has_non_ref(group):
             if group[0].size == 0:
-                # skip hashing for zero length files
-                candidates = [group]
+                # Skip hashing for zero length files. A folder without any data can still hold links,
+                # empty files or other folders.
+                candidates = _buckets(group, "digest") if isinstance(group[0], Folder) else [group]
             else:
                 candidates = []
                 for bucket in _buckets(group, "digest_partial", after_partial):

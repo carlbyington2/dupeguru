@@ -13,7 +13,7 @@ from os import urandom
 
 from pathlib import Path
 from dupeguru.hscommon.testutil import eq_
-from dupeguru.core.tests.directories_test import create_fake_fs
+from dupeguru.core.tests.directories_test import create_fake_fs, make_folder_link
 
 from dupeguru.core import engine, fs
 
@@ -313,3 +313,61 @@ def test_digests_of_older_versions_are_discarded(tmpdir):
     db.connect(dbname)
     eq_(db.get(path, "digest"), b"current")
     db.close()
+
+
+def test_folder_digests_include_links_without_following_them(tmpdir):
+    root = Path(str(tmpdir))
+    target = root.joinpath("target")
+    target.mkdir()
+    target.joinpath("target.txt").write_bytes(b"target")
+    first = root.joinpath("first")
+    second = root.joinpath("second")
+    for path in (first, second):
+        path.mkdir()
+        path.joinpath("same.txt").write_bytes(b"same")
+    make_folder_link(first.joinpath("link"), target)
+
+    eq_(fs.Folder(first).size, fs.Folder(second).size)
+    assert fs.Folder(first).digest != fs.Folder(second).digest
+    assert fs.Folder(first).digest_partial != fs.Folder(second).digest_partial
+    assert fs.Folder(first).digest_samples != fs.Folder(second).digest_samples
+
+    digest = fs.Folder(first).digest
+    target.joinpath("target.txt").write_bytes(b"changed target")
+    eq_(fs.Folder(first).digest, digest)
+
+    make_folder_link(second.joinpath("link"), target)
+    eq_(fs.Folder(second).digest, digest)
+
+
+def test_folder_with_an_unreadable_link_has_no_digest(tmpdir, monkeypatch):
+    folder, target = Path(str(tmpdir.mkdir("folder"))), Path(str(tmpdir.mkdir("target")))
+    make_folder_link(folder.joinpath("link"), target)
+
+    def denied(path):
+        raise PermissionError(path)
+
+    monkeypatch.setattr(fs.os, "readlink", denied)
+    eq_(fs.Folder(folder).digest, None)
+
+
+def test_folders_without_data_are_compared(tmpdir):
+    # All the folders without any data used to match each other.
+    root = Path(str(tmpdir))
+    targets = [Path(str(tmpdir.mkdir(name))) for name in ("target1", "target2")]
+
+    def make_folders(prefix, link_targets):
+        folders = []
+        for index, target in enumerate(link_targets):
+            path = root.joinpath(f"{prefix}{index}")
+            path.mkdir()
+            if target is not None:
+                make_folder_link(path.joinpath("link"), target)
+            folder = fs.Folder(path)
+            folder.is_ref = False
+            folders.append(folder)
+        return folders
+
+    eq_(engine.getmatches_by_contents(make_folders("different", [None, *targets])), [])
+    eq_(len(engine.getmatches_by_contents(make_folders("same", [targets[0], targets[0]]))), 1)
+    eq_(len(engine.getmatches_by_contents(make_folders("empty", [None, None]))), 1)
