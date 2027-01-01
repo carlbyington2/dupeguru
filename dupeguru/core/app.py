@@ -9,7 +9,6 @@ import datetime
 import os
 import os.path as op
 import logging
-import subprocess
 import shutil
 from pathlib import Path
 from typing import Dict, Optional
@@ -25,7 +24,7 @@ from dupeguru.hscommon import desktop
 
 from dupeguru.core import se, me, pe
 from dupeguru.core.pe.photo import get_delta_dimensions
-from dupeguru.core.util import cmp_value, fill_command, fix_surrogate_encoding, split_command
+from dupeguru.core.util import cmp_value, fill_command, fix_surrogate_encoding, run_commands, split_command
 from dupeguru.core import directories, results, export, fs, links, prioritize
 from dupeguru.core.ignore import IgnoreList
 from dupeguru.core.exclude import ExcludeDict as ExcludeList
@@ -843,6 +842,8 @@ class DupeGuru(Broadcaster):
         is replaced with that dupe's ref file. If there's no selection, the command is not invoked.
         If the dupe is a ref, ``%d`` and ``%r`` will be the same, so the user is asked first when
         the selection holds references.
+
+        The commands run in the background, one after the other.
         """
         cmd = self.view.get_default("CustomCommand")
         if not cmd or not cmd.strip():
@@ -862,19 +863,13 @@ class DupeGuru(Broadcaster):
         ref_count = sum(1 for dupe, ref in zip(dupes, refs) if dupe is ref)
         if not self._confirm_references(ref_count, len(dupes), _selected_references_message):
             return
-        for dupe, ref in zip(dupes, refs):
-            # The command is split before the paths are in it, so that they can't add to it.
-            cmd_parts = fill_command(command, dupe.path, ref.path)
-            try:
-                p = subprocess.Popen(cmd_parts, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-                output = p.stdout.read()
-                logging.info("Custom command %s: %s", cmd_parts, output)
-            except OSError as e:
-                logging.error("Failed to execute custom command %s: %s", cmd_parts, e)
-                self.view.show_message(
-                    tr("Failed to execute custom command: {error_message}").format(error_message=str(e))
-                )
-                return
+        # The command is split before the paths are in it, so that they can't add to it.
+        commands = [fill_command(command, dupe.path, ref.path) for dupe, ref in zip(dupes, refs)]
+        try:
+            run_commands(commands)
+        except OSError as e:
+            logging.error("Failed to execute custom command %s: %s", commands[0], e)
+            self.view.show_message(tr("Failed to execute custom command: {error_message}").format(error_message=str(e)))
 
     def load(self):
         """Load directory selection and ignore list from files in appdata.

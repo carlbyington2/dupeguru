@@ -6,10 +6,10 @@ import pytest
 
 from dupeguru.hscommon.jobprogress.job import JobCancelled
 
-from dupeguru.core import app as core_app, engine, results
+from dupeguru.core import engine, results, util
 from dupeguru.core.scanner import ScanType, Scanner
 from dupeguru.core.se import fs
-from dupeguru.core.tests.base import DupeGuru
+from dupeguru.core.tests.base import DupeGuru, wait_for_custom_commands
 from dupeguru.core.zip_scan import (
     ReadOnlyGroup,
     ReadOnlyVirtualFileError,
@@ -332,15 +332,17 @@ def test_custom_command_ignores_virtual_members_in_mixed_selection(tmp_path, mon
     calls = []
 
     class Process:
-        stdout = io.BytesIO()
+        def wait(self):
+            return 0
 
     def popen(command, **_kwargs):
         calls.append(command)
         return Process()
 
-    monkeypatch.setattr(core_app.subprocess, "Popen", popen)
+    monkeypatch.setattr(util.subprocess, "Popen", popen)
 
     app.invoke_custom_command()
+    wait_for_custom_commands()
 
     assert len(calls) == 1
     assert str(first.path) in calls[0]

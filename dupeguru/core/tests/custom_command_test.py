@@ -2,11 +2,12 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
+import logging
 import sys
 
 import pytest
 
-from dupeguru.core.tests.base import NamedObject, TestApp
+from dupeguru.core.tests.base import NamedObject, TestApp, wait_for_custom_commands
 from dupeguru.core.engine import Group, Match
 from dupeguru.core.util import fill_command, split_command
 from dupeguru.hscommon.testutil import eq_
@@ -74,8 +75,30 @@ class TestInvoke:
         script.write_text("import sys\nopen(sys.argv[1], 'a').write(repr(sys.argv[2:]) + '\\n')\n")
         out = tmp_path / "out"
         eq_(self.invoke(app, monkeypatch, f'"{sys.executable}" "{script}" "{out}" %d "%r"'), [])
+        wait_for_custom_commands()
         ref = app.results.groups[0].ref
         eq_(out.read_text().splitlines(), [repr([str(d.path), str(ref.path)]) for d in app.selected_dupes])
+
+    def test_does_not_wait_for_the_program(self, app, monkeypatch, tmp_path, caplog):
+        # The window was frozen until a diff viewer was closed.
+        caplog.set_level(logging.INFO)
+        script = tmp_path / "viewer.py"
+        script.write_text(
+            "import os, sys, time\n"
+            "for _ in range(200):\n"
+            "    if os.path.exists(sys.argv[1]):\n"
+            "        sys.exit('closed ' + sys.argv[2])\n"
+            "    time.sleep(0.05)\n"
+            "sys.exit('dupeGuru is waiting')\n"
+        )
+        closed = tmp_path / "closed"
+        eq_(self.invoke(app, monkeypatch, f'"{sys.executable}" "{script}" "{closed}" %d'), [])
+        closed.touch()
+        wait_for_custom_commands()
+        outputs = [record.getMessage() for record in caplog.records if "Custom command" in record.getMessage()]
+        eq_(len(outputs), 2)
+        for output, dupe in zip(outputs, app.selected_dupes):
+            assert f"closed {dupe.path}" in output
 
     @pytest.mark.parametrize("command", [None, "", "  "])
     def test_no_command(self, app, monkeypatch, command):

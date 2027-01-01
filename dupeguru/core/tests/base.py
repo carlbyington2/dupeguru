@@ -4,6 +4,8 @@
 # which should be included with this package. The terms are also available at
 # http://www.gnu.org/licenses/gpl-3.0.html
 
+import threading
+
 from dupeguru.hscommon.testutil import TestApp as TestAppBase, CallLogger, eq_, with_app  # noqa
 from pathlib import Path
 from dupeguru.hscommon.util import get_file_ext, format_size
@@ -15,6 +17,13 @@ from dupeguru.core.engine import getwords
 from dupeguru.core.app import DupeGuru as DupeGuruBase
 from dupeguru.core.gui.result_table import ResultTable as ResultTableBase
 from dupeguru.core.gui.prioritize_dialog import PrioritizeDialog
+
+
+def wait_for_custom_commands():
+    for thread in threading.enumerate():
+        if thread.name == "custom command":
+            thread.join(60)
+            assert not thread.is_alive()
 
 
 class DupeGuruView:

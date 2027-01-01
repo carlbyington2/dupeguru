@@ -63,7 +63,12 @@ filename if the filename already exists in the destination.
 
 Write the program to run, followed by its arguments. There are 2 placeholders: **%d** and **%r**. They
 will be replaced by the path of the selected dupe (%d) and the path of the selected dupe's reference
-file (%r). If several files are selected, the command runs once for each of them.
+file (%r).
+
+If several files are selected, the command runs once for each of them, one after the other. You can
+keep using dupeGuru in the meantime. To compare several pairs of files side by side, invoke the
+command for each pair separately. If you quit dupeGuru, the program that is running stays open, but
+the command doesn't run for the remaining files.
 
 If the path to your executable contains space characters, you should enclose it in "" quotes. The
 placeholders work with or without quotes, even for paths that contain spaces. Here's an example

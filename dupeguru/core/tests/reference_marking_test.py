@@ -5,10 +5,10 @@ import pytest
 from dupeguru.hscommon.jobprogress.job import nulljob
 from dupeguru.hscommon.testutil import eq_
 
-from dupeguru.core import app as app_module
+from dupeguru.core import app as app_module, util
 from dupeguru.core.app import DestType
 from dupeguru.core.scanner import ScanType
-from dupeguru.core.tests.base import TestApp
+from dupeguru.core.tests.base import TestApp, wait_for_custom_commands
 from dupeguru.core.tests.results_test import GetTestGroups
 
 
@@ -248,12 +248,11 @@ class TestActions:
         class FakePopen:
             def __init__(self, cmd, **kwargs):
                 calls.append(cmd)
-                self.stdout = self
 
-            def read(self):
-                return b""
+            def wait(self):
+                return 0
 
-        monkeypatch.setattr(app_module.subprocess, "Popen", FakePopen)
+        monkeypatch.setattr(util.subprocess, "Popen", FakePopen)
         monkeypatch.setattr(app.view, "get_default", lambda key: "cmd %d %r" if key == "CustomCommand" else None)
         group = group_of(app, 3)
         app.selected_dupes = [group.ref, group.dupes[0]]
@@ -263,10 +262,12 @@ class TestActions:
         eq_(calls, [])
         app.view.proceed = True
         app.invoke_custom_command()
+        wait_for_custom_commands()
         eq_(len(calls), 2)
         app.view.messages.clear()
         app.selected_dupes = [group.dupes[0]]
         app.invoke_custom_command()
+        wait_for_custom_commands()
         eq_(app.view.messages, [])
         eq_(len(calls), 3)
 

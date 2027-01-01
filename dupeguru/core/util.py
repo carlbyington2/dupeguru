@@ -5,10 +5,14 @@
 # http://www.gnu.org/licenses/gpl-3.0.html
 
 import time
+import logging
 import re
 import shlex
+import subprocess
 import sys
 import os
+import tempfile
+import threading
 
 from dupeguru.hscommon.plat import ISWINDOWS
 from dupeguru.hscommon.util import format_time_decimal
@@ -89,6 +93,40 @@ def fill_command(parts, dupe_path, ref_path):
     """
     paths = {"%d": str(dupe_path), "%r": str(ref_path)}
     return [re.sub("%[dr]", lambda match: paths[match.group()], part) for part in parts]
+
+
+def run_commands(commands):
+    """Runs ``commands`` one after the other in the background, and logs their output.
+
+    The first one is started before returning, so that the caller gets the ``OSError`` of a program
+    that can't run. The commands not started yet when dupeGuru quits don't run.
+    """
+
+    def start(command):
+        # Not a pipe: nobody would read it after dupeGuru quits, and that could end the program.
+        output = tempfile.TemporaryFile()
+        try:
+            return subprocess.Popen(command, stdout=output, stderr=subprocess.STDOUT), output
+        except BaseException:
+            output.close()
+            raise
+
+    def finish(command, process, output):
+        with output:
+            process.wait()
+            output.seek(0)
+            logging.info("Custom command %s: %s", command, output.read())
+
+    def run():
+        finish(commands[0], *first)
+        for command in commands[1:]:
+            try:
+                finish(command, *start(command))
+            except OSError as e:
+                logging.error("Failed to execute custom command %s: %s", command, e)
+
+    first = start(commands[0])
+    threading.Thread(target=run, name="custom command", daemon=True).start()
 
 
 def executable_folder():
