@@ -408,13 +408,23 @@ class Directories:
                 # (unplugged drive, disconnected network share, malformed path, ...)
                 # prevent the rest of the selection from loading.
                 logging.warning("Could not load directory %s from the last session: %s", path, e)
+        only_set_by_hand = root.get("states") == "set_by_hand"
         for sn in root.iter("state"):
             attrib = sn.attrib
             if not ("path" in attrib and "value" in attrib):
                 continue
-            path = attrib["path"]
-            state = attrib["value"]
-            self.states[Path(path)] = int(state)
+            path = Path(attrib["path"])
+            state = int(attrib["value"])
+            if (
+                not only_set_by_hand
+                and state == DirectoryState.EXCLUDED
+                and self._default_state_for_path(path) == DirectoryState.EXCLUDED
+            ):
+                # Older versions also saved the folders the exclude list excludes. Loaded as if set
+                # by hand, they would stay excluded after the list changes.
+                continue
+            self.states[path] = state
+            self._default_states.discard(path)
 
     def save_to_file(self, outfile):
         """Save folder selection as XML to ``outfile``.
@@ -422,11 +432,14 @@ class Directories:
         :param file outfile: path or file pointer to XML file to save to.
         """
         with FileOrPath(outfile, "wb") as fp:
-            root = ET.Element("directories")
+            # get_state() finds the default states again, with the exclude list of then.
+            root = ET.Element("directories", {"states": "set_by_hand"})
             for root_path in self:
                 root_path_node = ET.SubElement(root, "root_directory")
                 root_path_node.set("path", str(root_path))
             for path, state in self.states.items():
+                if path in self._default_states:
+                    continue
                 state_node = ET.SubElement(root, "state")
                 state_node.set("path", str(path))
                 state_node.set("value", str(state))

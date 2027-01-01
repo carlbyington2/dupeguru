@@ -13,7 +13,7 @@ import pytest
 from pathlib import Path
 import dupeguru.hscommon.conflict
 import dupeguru.hscommon.util
-from dupeguru.hscommon.testutil import eq_, log_calls
+from dupeguru.hscommon.testutil import CallLogger, eq_, log_calls
 from dupeguru.hscommon.jobprogress.job import Job
 
 from dupeguru.core.tests.base import TestApp
@@ -29,6 +29,22 @@ def add_fake_files_to_directories(directories, files):
 
 
 class TestCaseDupeGuru:
+    def test_loading_a_folder_list_keeps_the_exclusion_filters(self, tmp_path):
+        # They were off for the scans after it, until dupeGuru was started again.
+        folder = tmp_path / "folder"
+        (folder / "filtered").mkdir(parents=True)
+        for path in (folder / "filtered" / "in a folder", folder / "file", folder / "skipped.tmp"):
+            path.write_bytes(b"x")
+        app = TestApp().app
+        app.exclude_list_dialog.exclude_list_table.view = CallLogger()
+        for regex in (r"^filtered$", r".*\.tmp$"):
+            app.exclude_list_dialog.add(regex)
+        app.add_directory(str(folder))
+        filename = str(tmp_path / "folders.dupegurudirs")
+        app.directories.save_to_file(filename)
+        app.load_directories(filename)
+        eq_([file.path.name for file in app.directories.get_files()], ["file"])
+
     def test_apply_filter_calls_results_apply_filter(self, monkeypatch):
         dgapp = TestApp().app
         monkeypatch.setattr(dgapp.results, "apply_filter", log_calls(dgapp.results.apply_filter))

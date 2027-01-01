@@ -853,3 +853,71 @@ class TestExcludeListunion(TestExcludeList):
 class TestExcludeDictunion(TestExcludeList):
     def setup_method(self, method):
         self.d = Directories(exclude_list=ExcludeDict(union_regex=True))
+
+
+def filtered(rule):
+    rules = ExcludeList()
+    rules.add(rule)
+    rules.mark(rule)
+    return rules
+
+
+def test_save_and_load_keeps_states_set_by_hand_but_not_default_ones(tmp_path):
+    rule = r"^filtered_"
+    rules = filtered(rule)
+    d = Directories(rules)
+    d.add_path(tmp_path)
+    default, by_hand = tmp_path / "filtered_default", tmp_path / "filtered_by_hand"
+    eq_(d.get_state(default), DirectoryState.EXCLUDED)
+    d.set_state(by_hand, DirectoryState.REFERENCE)
+    filename = str(tmp_path / "directories.xml")
+    d.save_to_file(filename)
+
+    d = Directories(rules)
+    # As when the folder tree shows them before the file is loaded.
+    for path in (default, by_hand):
+        eq_(d.get_state(path), DirectoryState.EXCLUDED)
+    d.load_from_file(filename)
+    eq_(d.get_state(default), DirectoryState.EXCLUDED)
+    eq_(d.get_state(by_hand), DirectoryState.REFERENCE)
+    rules.unmark(rule)
+    d.forget_default_states()
+    eq_(d.get_state(default), DirectoryState.NORMAL)
+    eq_(d.get_state(by_hand), DirectoryState.REFERENCE)
+
+
+def test_folder_excluded_by_hand_stays_so_without_a_rule_added_later(tmp_path):
+    rule = r"^filtered$"
+    d = Directories(filtered("something else"))
+    d.add_path(tmp_path)
+    d.set_state(tmp_path / "filtered", DirectoryState.EXCLUDED)
+    filename = str(tmp_path / "directories.xml")
+    d.save_to_file(filename)
+    rules = filtered(rule)
+    d = Directories(rules)
+    d.load_from_file(filename)
+    rules.unmark(rule)
+    d.forget_default_states()
+    eq_(d.get_state(tmp_path / "filtered"), DirectoryState.EXCLUDED)
+
+
+def test_load_file_of_an_older_version_with_default_states(tmp_path):
+    # Those files have the folders excluded by the exclude list too, and nothing tells which.
+    rule = r"^filtered$"
+    rules = filtered(rule)
+    states = {
+        "filtered": DirectoryState.EXCLUDED,
+        "other": DirectoryState.EXCLUDED,
+        "other/sub": DirectoryState.NORMAL,
+        "reference": DirectoryState.REFERENCE,
+    }
+    lines = "".join(f'<state path="{(tmp_path / name).as_posix()}" value="{states[name]}" />' for name in states)
+    filename = tmp_path / "directories.xml"
+    filename.write_text(f"<directories>{lines}</directories>", encoding="utf-8")
+    d = Directories(rules)
+    d.load_from_file(str(filename))
+    eq_({name: d.get_state(tmp_path / name) for name in states}, states)
+    rules.unmark(rule)
+    d.forget_default_states()
+    states["filtered"] = DirectoryState.NORMAL
+    eq_({name: d.get_state(tmp_path / name) for name in states}, states)
